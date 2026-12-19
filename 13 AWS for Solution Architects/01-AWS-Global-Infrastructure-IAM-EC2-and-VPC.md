@@ -21,6 +21,10 @@
 **Technical definition.** *Region* (geographic area) → multiple *AZs*; *edge locations* for CDN; *IAM*: identities, roles, policies (allow/deny JSON); *EC2*: virtual servers (families by purpose); *VPC*: subnets, route tables, internet/NAT gateways, security groups (stateful) and NACLs (stateless).
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/13-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Reg[Region] --> AZ1[AZ a] & AZ2[AZ b]
@@ -30,6 +34,8 @@ flowchart TB
     AZ1 --> VPC
     IGW[Internet gateway] --> Pub
 ```
+
+</details>
 IAM policy example (placeholders):
 ```json
 { "Version": "2012-10-17", "Statement": [{ "Effect": "Allow", "Action": ["s3:GetObject"], "Resource": "arn:aws:s3:::<bucket>/reports/*" }] }
@@ -58,10 +64,16 @@ AWS fits when the data or estate is already there or specific services lead. Use
 6. Clean up to avoid charges; set a billing budget.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/13-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     User --> ALB[ALB public] --> EC2a[EC2 AZ a] & EC2b[EC2 AZ b] --> RDS[(RDS Multi-AZ)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

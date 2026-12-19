@@ -22,6 +22,10 @@ Solution Architects are asked 'why this cloud?' and must translate between teams
 
 ## 6. How it works
 Decision flow:
+![Animated diagram: 6. How it works](../images/13-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Start] --> E{Existing enterprise agreements and Microsoft estate?}
@@ -32,6 +36,8 @@ flowchart TD
     Az & G & Aw --> R{Regulatory / region / sovereignty fit?}
     R --> Final[Validate with proof of concept + cost model]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use for cloud selection, migration planning and cross-team conversations. **Avoid** multi-cloud 'for resilience' without a concrete requirement: it multiplies cost and complexity.
@@ -66,11 +72,17 @@ Use for cloud selection, migration planning and cross-team conversations. **Avoi
 
 ## 10. Architecture patterns and a reference scenario
 Portable core with managed cloud-specific edges:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/13-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     App[Containers + open standards: PostgreSQL, OpenTelemetry, Kafka API] --> CloudA[Azure managed services]
     App --> CloudB[AWS managed services]
 ```
+
+</details>
 Reduce lock-in with open protocols, but accept managed-service lock-in where the value is higher than the exit cost.
 
 ## 11. Well-Architected view

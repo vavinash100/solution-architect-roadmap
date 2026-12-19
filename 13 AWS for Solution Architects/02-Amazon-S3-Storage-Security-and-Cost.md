@@ -22,10 +22,16 @@
 
 ## 6. How it works
 Storage classes [From source, **verify current names, pricing and minimum storage durations**]: Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval, Glacier Deep Archive.
+![Animated diagram: 6. How it works](../images/13-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     New[Upload] --> Std[Standard] -->|30 days| IA[Standard-IA] -->|90 days| Gl[Glacier] -->|365 days| Del[Expire]
 ```
+
+</details>
 Lifecycle rule (JSON sketch):
 ```json
 { "Rules": [{ "ID": "tier-and-expire", "Status": "Enabled", "Filter": {"Prefix": "logs/"},
@@ -60,11 +66,17 @@ Enable default encryption with KMS; use a bucket policy limiting access to a VPC
 
 ## 10. Architecture patterns and a reference scenario
 Data lake:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/13-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Src[Apps, logs] --> Raw[(S3 raw)] --> Etl[Glue/Spark] --> Cur[(S3 curated)] --> Ath[Athena / Redshift] --> BI
     Raw -->|lifecycle| Arch[(Glacier)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
