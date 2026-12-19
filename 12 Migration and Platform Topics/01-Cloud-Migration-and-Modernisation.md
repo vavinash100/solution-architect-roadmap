@@ -1,0 +1,102 @@
+# 01 Cloud migration and modernisation
+
+> Information reflects December 2026. **[Added]** topic. Azure first.
+
+## 1. Title and learning goals
+- Apply the "6 Rs" to an application portfolio.
+- Plan a migration in waves.
+- Use Azure Migrate and related tools.
+
+## 2. Level path
+- **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[Cloud 01](../01%20Cloud%20Architecture%20Foundations/01-Cloud-Fundamentals-and-Shared-Responsibility.md), [Cloud 02](../01%20Cloud%20Architecture%20Foundations/02-Azure-Landing-Zones-and-Governance.md), [Cloud 05](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md).
+
+## 4. Why
+Most real Solution Architect work is moving or modernising existing systems, which come with dependencies, licences and deadlines.
+
+## 5. What it is
+**Plain language.** Deciding, per application, whether to move it as is, tweak it, rebuild it, replace it or retire it.
+**Technical definition.** Strategies: *Rehost* (lift and shift), *Replatform* (minor changes, e.g. database to managed service), *Refactor/Re-architect*, *Repurchase* (SaaS), *Retire*, *Retain*. (Some frameworks add *Relocate*.)
+
+## 6. How it works
+1. Discover: inventory servers, apps, dependencies, owners, data classification.
+2. Assess: readiness, cost, risk, licences, performance baselines.
+3. Decide strategy per app; group into waves by dependency and risk.
+4. Prepare landing zone, connectivity, identity.
+5. Migrate (replicate, test, cut over), with rollback plan.
+6. Optimise after migration (rightsize, modernise, FinOps).
+
+```mermaid
+flowchart LR
+    Disc[Discover] --> Asm[Assess] --> Dec{Strategy}
+    Dec --> Rehost & Replat[Replatform] & Refac[Refactor] & Retire & Retain
+    Rehost & Replat & Refac --> Wave[Waves] --> Cut[Cutover] --> Opt[Optimise]
+```
+
+## 7. Need and when to use it
+Rehost when deadlines dominate (datacentre exit); replatform for quick wins; refactor where business value justifies. **Avoid** refactoring everything first.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other |
+|---|---|---|---|---|
+| Discovery/assessment | Azure Migrate | Application Discovery Service, Migration Hub | Migration Center | Movere-like tools (verify) |
+| Server migration | Azure Migrate, Site Recovery | Application Migration Service | Migrate to Virtual Machines | Veeam |
+| Database migration | Azure Database Migration Service | DMS | Database Migration Service | native tools |
+| Licence benefits | Azure Hybrid Benefit (check terms) | License Included/BYOL | BYOL | n/a |
+
+## 9. How to use it (hands-on, Azure first)
+1. Create an Azure Migrate project in the portal; deploy the appliance to discover servers.
+2. Review dependency analysis and the assessment report (sizing, readiness).
+3. Replicate a test VM; run a test migration into an isolated VNet; validate.
+4. Plan cutover: freeze window, DNS TTL lowered in advance, rollback criteria.
+5. After migration, enable monitoring and backup, then rightsize.
+- AWS: Application Migration Service. GCP: Migrate to Virtual Machines.
+
+## 10. Architecture patterns and a reference scenario
+Strangler fig for a legacy monolith:
+```mermaid
+flowchart LR
+    Users --> Facade[API gateway / proxy]
+    Facade -->|old routes| Mono[Legacy monolith]
+    Facade -->|new routes| New[New services]
+    Mono -.data sync.-> NewDB[(New DB)]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Rollback plans, parallel run. |
+| Security | Do not carry insecure legacy settings across. |
+| Cost | Rehost may cost more until optimised; use assessments. |
+| Operations | Update runbooks, monitoring. |
+| Performance | Baseline before and after. |
+
+## 12. Security, governance and cost
+Data transfer security; licence compliance; migration identities removed after use; track cost during dual-running.
+
+## 13. Common pitfalls and anti-patterns
+- Moving without dependency mapping.
+- Big-bang cutover.
+- Forgetting licences, certificates, firewall rules.
+- Never optimising after rehost.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** speed vs modernisation value. **Ask:** What is the deadline driver? Which apps are critical? **Checklist:** [ ] inventory [ ] strategy per app [ ] waves [ ] rollback [ ] post-migration optimisation.
+
+## 15. Glossary
+Rehost; replatform; refactor; repurchase; retire; retain; wave; cutover; strangler fig; Azure Migrate.
+
+## 16. Self-check questions and an exercise
+1. Which R for a datacentre-exit deadline?
+2. What is a strangler fig?
+3. Why lower DNS TTL?
+**Exercise.** Classify five applications.
+**Answers.** 1) Rehost. 2) Gradually replacing parts behind a facade. 3) Faster traffic switch at cutover. Exercise: justify each with value, risk and effort.
+
+## 17. Further reading
+- Microsoft Cloud Adoption Framework: Migrate (verify); AWS "6 Rs" paper (verify).
+
+## 18. Gaps identified and filled
+**[Added]** Whole document.

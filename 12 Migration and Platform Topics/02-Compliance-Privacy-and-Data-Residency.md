@@ -1,0 +1,100 @@
+# 02 Compliance, privacy and data residency
+
+> Information reflects December 2026. **[Added]** topic. This is architecture guidance, not legal advice; confirm obligations with legal/compliance.
+
+## 1. Title and learning goals
+- Translate regulations into architecture requirements.
+- Use data classification, residency and key management.
+- Gather evidence with policy and logs.
+
+## 2. Level path
+- **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[Cloud 02](../01%20Cloud%20Architecture%20Foundations/02-Azure-Landing-Zones-and-Governance.md); [Auth And Security 01](../07%20Auth%20And%20Security/01-Hashing-Encryption-and-Key-Management.md).
+
+## 4. Why
+Non-compliance means fines, lost customers and blocked launches. Architecture decides what is possible to prove.
+
+## 5. What it is
+**Plain language.** Showing that data is handled according to the rules that apply to you.
+**Technical definition.** Frameworks and laws such as GDPR (EU personal data), ISO 27001, SOC 2, PCI DSS (cards), HIPAA (US health data); *data residency* (where data is stored), *sovereignty* (whose laws apply), *data classification*, *DPIA* (data protection impact assessment).
+
+## 6. How it works
+1. Identify applicable obligations with legal.
+2. Classify data (public, internal, confidential, regulated).
+3. Map controls: residency (allowed regions policy), encryption (keys, customer-managed where required), access (RBAC, PIM), retention and deletion, logging, incident response.
+4. Provider compliance offerings (audit reports) cover the provider's part; you evidence yours.
+5. Continuous compliance: policy, Defender for Cloud regulatory dashboards, audits.
+
+```mermaid
+flowchart LR
+    Reg[Regulation] --> Req[Requirements] --> Ctl[Controls: policy, keys, RBAC, logs] --> Evid[Evidence: reports, audit logs] --> Audit[Audit]
+    Audit -->|findings| Req
+```
+
+## 7. Need and when to use it
+At design start for regulated data; retrofitting is expensive.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other |
+|---|---|---|---|---|
+| Compliance posture | Defender for Cloud regulatory compliance, Microsoft Purview | Security Hub, Audit Manager | Security Command Center | Vanta/Drata (verify) |
+| Residency control | Azure Policy allowed locations | SCPs/Region controls | Org Policy resource locations | n/a |
+| Customer-managed keys | Key Vault / Managed HSM | KMS / CloudHSM | Cloud KMS / HSM | HashiCorp Vault |
+| Provider audit reports | Service Trust Portal | AWS Artifact | Compliance Reports Manager | n/a |
+| Sovereign options | EU Data Boundary, sovereign clouds (verify offerings) | European Sovereign Cloud (verify) | Sovereign controls (verify) | n/a |
+
+## 9. How to use it (hands-on, Azure first)
+1. Assign the allowed-locations policy at the landing zone management group.
+2. Tag and label data classes; use Purview for discovery (verify scope).
+3. Enable customer-managed keys for storage/SQL if required; store keys in Key Vault with purge protection.
+4. Turn on diagnostic logs to a central workspace with retention matching the requirement.
+5. Enable a regulatory standard in Defender for Cloud and track findings.
+6. Document data flows and complete a DPIA where required.
+
+## 10. Architecture patterns and a reference scenario
+EU customer data stays in EU:
+```mermaid
+flowchart TB
+    EU[EU users] --> FD[Front Door] --> AppEU[App in EU region] --> DBEU[(DB EU, CMK)]
+    Policy[Policy: allowed regions = EU] -.enforces.-> AppEU & DBEU
+    Log[(Central logs, EU workspace)]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | DR region must meet residency rules too. |
+| Security | Core controls. |
+| Cost | HSM, retention and compliance tooling add cost. |
+| Operations | Evidence automation. |
+| Performance | Regional placement may add latency. |
+
+## 12. Security, governance and cost
+Privacy by design; data subject requests (find, export, delete); processors and sub-processors list; breach notification process.
+
+## 13. Common pitfalls and anti-patterns
+- Assuming provider certification equals your compliance.
+- Backups or analytics copies outside the allowed region.
+- Personal data in logs.
+- No deletion mechanism.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** compliance rigidity vs agility and cost. **Ask:** Which laws apply? Where are users and data? Who is controller/processor? **Checklist:** [ ] obligations listed [ ] classification [ ] residency policy [ ] keys [ ] logs [ ] deletion process.
+
+## 15. Glossary
+GDPR; DPIA; residency; sovereignty; controller; processor; CMK; HSM; retention; classification.
+
+## 16. Self-check questions and an exercise
+1. Residency vs sovereignty?
+2. Does provider certification make you compliant?
+3. Why include DR in residency?
+**Exercise.** Map GDPR "right to erasure" to architecture.
+**Answers.** 1) Where data sits vs which laws govern it. 2) No, shared responsibility. 3) Failover copies are still data. Exercise: identify all stores, backups, logs; build deletion workflow and retention.
+
+## 17. Further reading
+- Microsoft Service Trust Portal; GDPR text (eur-lex.europa.eu); verify links.
+
+## 18. Gaps identified and filled
+**[Added]** Whole document.
