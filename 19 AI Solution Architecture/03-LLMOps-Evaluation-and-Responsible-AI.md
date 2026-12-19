@@ -1,0 +1,101 @@
+# 03 LLMOps, evaluation and responsible AI
+
+> Information reflects December 2026. **[Added]** topic. Regulatory details change: confirm current law with your legal team (not legal advice).
+
+## 1. Title and learning goals
+- Build an evaluation and release process for LLM features.
+- Monitor quality, cost and safety in production.
+- Apply responsible-AI and governance practices.
+
+## 2. Level path
+- **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[01 LLM and RAG](01-LLM-Application-Architecture-and-RAG.md); [AI Security 02](../15%20AI%20Security/02-AI-Security-Frameworks-and-Governance.md).
+
+## 4. Why
+LLM outputs are non-deterministic; without evaluation, changes silently degrade quality or safety.
+
+## 5. What it is
+**Plain language.** Testing, releasing and watching AI features as carefully as other software, plus rules for fair and safe use.
+**Technical definition.** *LLMOps*: versioned prompts/models/indexes, offline evaluation datasets, online monitoring. *Responsible AI*: fairness, reliability and safety, privacy and security, inclusiveness, transparency, accountability (Microsoft's principles).
+
+## 6. How it works
+1. Build a golden dataset (representative questions, expected facts, edge cases, attacks).
+2. Evaluate on every change: groundedness, relevance, correctness, safety; combine automated (LLM-as-judge, validated against humans) with human review.
+3. Release gradually (canary); feature flags.
+4. Monitor: latency, tokens, cost per request, filter hits, user feedback, drift.
+5. Review incidents; update dataset.
+6. Governance: model inventory, impact assessment, human oversight, transparency notices.
+
+```mermaid
+flowchart LR
+    Change[Prompt/model/index change] --> Eval[Offline eval on golden set] --> Gate{Pass thresholds?}
+    Gate -->|yes| Canary[Canary release] --> Mon[Online monitoring + feedback] --> Data[Add failures to dataset]
+    Gate -->|no| Fix[Fix]
+    Data --> Eval
+```
+
+## 7. Need and when to use it
+Any production LLM feature. Depth scales with risk (decisions about people need more).
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other |
+|---|---|---|---|---|
+| Evaluation | Foundry evaluations | Bedrock evaluations | Vertex AI evaluation | promptfoo, RAGAS (verify), DeepEval |
+| Tracing | Application Insights/OpenTelemetry, Foundry tracing | CloudWatch, X-Ray | Cloud Trace | Langfuse |
+| Safety | Content Safety, Prompt Shields | Bedrock Guardrails | Model Armor (verify) | Llama Guard |
+| Governance | Microsoft Purview, Foundry controls | SageMaker governance | Vertex governance | internal registry |
+
+## 9. How to use it (hands-on, Azure first)
+1. Store prompts and configuration in Git; tag releases.
+2. Create 50–200 evaluation cases; run automatically in CI.
+3. Record thresholds (for example groundedness ≥ target set by the business).
+4. Turn on content filters and logging; set cost budgets.
+5. Create a feedback button and a triage process.
+6. Write a short AI impact assessment: purpose, data, risks, mitigations, human oversight.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Repo[Git: prompts + eval set] --> CI[CI: evaluation job] --> Deploy[Deploy to canary]
+    Prod[Production app] --> Tele[Telemetry + feedback] --> Dash[Quality/cost dashboard]
+    Dash --> Review[Weekly review] --> Repo
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Regression tests catch degradation. |
+| Security | Red-team tests, filters, logging. |
+| Cost | Token budgets, model choice by task. |
+| Operations | Versioning and dashboards. |
+| Performance | Latency percentiles tracked. |
+
+## 12. Security, governance and cost
+Privacy: minimise personal data in prompts and logs; retention limits; user transparency; regulation such as the EU AI Act may apply depending on use (verify applicability and dates).
+
+## 13. Common pitfalls and anti-patterns
+- Shipping on "it looked good in demos".
+- LLM judge never checked against humans.
+- Logging full prompts with personal data.
+- No owner for model risk.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** speed vs assurance. **Ask:** What harm could wrong output cause? Who reviews? **Checklist:** [ ] golden set [ ] CI evaluation [ ] canary [ ] monitoring [ ] impact assessment [ ] incident process.
+
+## 15. Glossary
+LLMOps; golden dataset; groundedness; LLM-as-judge; drift; red teaming; impact assessment; human oversight.
+
+## 16. Self-check questions and an exercise
+1. Why evaluate every change?
+2. What goes into a golden set?
+3. Why validate an LLM judge?
+**Exercise.** Define 5 metrics for a customer-support bot.
+**Answers.** 1) Outputs vary and regress. 2) Typical, edge, adversarial, restricted cases. 3) Judges can be biased or wrong. Exercise: resolution rate, groundedness, escalation rate, latency p95, cost per conversation.
+
+## 17. Further reading
+- Microsoft Responsible AI principles; NIST AI RMF (see [AI Security 02](../15%20AI%20Security/02-AI-Security-Frameworks-and-Governance.md)); verify links.
+
+## 18. Gaps identified and filled
+**[Added]** Whole document.
