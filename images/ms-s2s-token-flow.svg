@@ -1,5 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Segoe UI, Arial, sans-serif">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<style>
+.s1{opacity:0;animation:k1 12s ease-out infinite}
+@keyframes k1{0%,3.9%{opacity:0;transform:translateX(-14px)}8%{opacity:1;transform:translateX(0)}92%{opacity:1}100%{opacity:0}}
+.s2{opacity:0;animation:k2 12s ease-out infinite}
+@keyframes k2{0%,19.9%{opacity:0;transform:translateX(-14px)}24%{opacity:1;transform:translateX(0)}92%{opacity:1}100%{opacity:0}}
+.s3{opacity:0;animation:k3 12s ease-out infinite}
+@keyframes k3{0%,35.9%{opacity:0;transform:translateX(-14px)}40%{opacity:1;transform:translateX(0)}92%{opacity:1}100%{opacity:0}}
+.s4{opacity:0;animation:k4 12s ease-out infinite}
+@keyframes k4{0%,51.9%{opacity:0;transform:translateX(-14px)}56%{opacity:1;transform:translateX(0)}92%{opacity:1}100%{opacity:0}}
+.s5{opacity:0;animation:k5 12s ease-out infinite}
+@keyframes k5{0%,69.9%{opacity:0;transform:translateX(-14px)}74%{opacity:1;transform:translateX(0)}92%{opacity:1}100%{opacity:0}}
+</style>
+
 <rect width="960" height="520" fill="#ffffff"/>
 <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Service to service call with a managed identity</text>
 <text x="480" y="56" text-anchor="middle" font-size="13" fill="#475569">No secret is stored in either app. Entra ID issues a short-lived token.</text>
@@ -10,25 +23,10 @@
 <rect x="720" y="80" width="200" height="50" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="820" y="102" fill="#14532d">Target: Catalog API</text><text x="820" y="120" font-size="11" font-weight="400" fill="#166534">App Service + app registration</text>
 </g>
 <g stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"><line x1="140" y1="130" x2="140" y2="490"/><line x1="480" y1="130" x2="480" y2="490"/><line x1="820" y1="130" x2="820" y2="490"/></g>
-<g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)">
-<path d="M140 190 L478 190"/><path d="M478 260 L142 260"/><path d="M140 330 L818 330"/><path d="M818 410 L142 410"/>
-</g>
-<g font-size="13" fill="#0f172a">
-<circle cx="70" cy="190" r="14" fill="#2563eb"/><text x="70" y="195" text-anchor="middle" fill="#fff" font-weight="700">1</text>
-<text x="310" y="178" text-anchor="middle" font-weight="700">Ask for a token</text>
-<text x="310" y="212" text-anchor="middle" font-size="12" fill="#475569">resource = the target's Application ID URI</text>
-<circle cx="70" cy="260" r="14" fill="#2563eb"/><text x="70" y="265" text-anchor="middle" fill="#fff" font-weight="700">2</text>
-<text x="310" y="248" text-anchor="middle" font-weight="700">Access token (JWT)</text>
-<text x="310" y="282" text-anchor="middle" font-size="12" fill="#475569">carries the roles claim granted to the identity</text>
-<circle cx="70" cy="330" r="14" fill="#2563eb"/><text x="70" y="335" text-anchor="middle" fill="#fff" font-weight="700">3</text>
-<text x="480" y="318" text-anchor="middle" font-weight="700">HTTPS call with Authorization: Bearer token</text>
-<circle cx="70" cy="410" r="14" fill="#2563eb"/><text x="70" y="415" text-anchor="middle" fill="#fff" font-weight="700">5</text>
-<text x="480" y="398" text-anchor="middle" font-weight="700">200 OK (or 401 / 403)</text>
-</g>
-<!-- validation box -->
+<g class="s1"><path d="M140 190 L478 190" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/><circle cx="70" cy="190" r="14" fill="#2563eb"/><text x="70" y="195" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">1</text><text x="310" y="178" text-anchor="middle" font-weight="700" font-size="13" fill="#0f172a">Ask for a token</text><text x="310" y="212" text-anchor="middle" font-size="12" fill="#475569">resource = the target's Application ID URI</text></g><g class="s2"><path d="M478 260 L142 260" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/><circle cx="70" cy="260" r="14" fill="#2563eb"/><text x="70" y="265" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">2</text><text x="310" y="248" text-anchor="middle" font-weight="700" font-size="13" fill="#0f172a">Access token (JWT)</text><text x="310" y="282" text-anchor="middle" font-size="12" fill="#475569">carries the roles claim granted to the identity</text></g><g class="s3"><path d="M140 330 L818 330" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/><circle cx="70" cy="330" r="14" fill="#2563eb"/><text x="70" y="335" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">3</text><text x="480" y="318" text-anchor="middle" font-weight="700" font-size="13" fill="#0f172a">HTTPS call with Authorization: Bearer token</text></g><g class="s4">
 <rect x="610" y="348" width="330" height="48" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
 <circle cx="632" cy="372" r="14" fill="#2563eb"/><text x="632" y="377" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text>
 <text x="780" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">Validate: signature, issuer, audience,</text>
 <text x="780" y="384" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">expiry, and the required role</text>
-<text x="480" y="470" text-anchor="middle" font-size="12" fill="#475569">Wrong audience or missing role gives 401 or 403. Grant the role to the identity with Graph, CLI or PowerShell (not the portal).</text>
+</g><g class="s5"><path d="M818 410 L142 410" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/><circle cx="70" cy="410" r="14" fill="#2563eb"/><text x="70" y="415" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">5</text><text x="480" y="398" text-anchor="middle" font-weight="700" font-size="13" fill="#0f172a">200 OK (or 401 / 403)</text></g><text x="480" y="470" text-anchor="middle" font-size="12" fill="#475569">Wrong audience or missing role gives 401 or 403. Grant the role to the identity with Graph, CLI or PowerShell (not the portal).</text>
 </svg>

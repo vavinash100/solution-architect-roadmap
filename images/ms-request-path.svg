@@ -3,6 +3,13 @@
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker>
 <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
 </defs>
+<style>
+.flow{stroke-dasharray:6 4;animation:dash 0.8s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-10}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+</style>
+
 <rect width="960" height="560" fill="#ffffff"/>
 <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Microservices on App Service: request path and the three locks</text>
 <text x="480" y="56" text-anchor="middle" font-size="13" fill="#475569">Information reflects December 2026. Names are examples; adapt to your design.</text>
@@ -52,17 +59,27 @@
 <path d="M415 340 L490 285" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
 <path d="M415 360 L490 405" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
 <!-- service to service (green) -->
-<path d="M575 200 L575 250" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#g)"/>
-<path d="M660 285 L740 285" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#g)"/>
-<path d="M660 405 L740 405" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#g)"/>
-<path d="M575 320 L575 370" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#g)"/>
+<path d="M575 200 L575 250" stroke="#15803d" stroke-width="2" class="flow" fill="none" marker-end="url(#g)"/>
+<path d="M660 285 L740 285" stroke="#15803d" stroke-width="2" class="flow" fill="none" marker-end="url(#g)"/>
+<path d="M660 405 L740 405" stroke="#15803d" stroke-width="2" class="flow" fill="none" marker-end="url(#g)"/>
+<path d="M575 320 L575 370" stroke="#15803d" stroke-width="2" class="flow" fill="none" marker-end="url(#g)"/>
 <!-- locks -->
-<circle cx="415" cy="195" r="16" fill="#f59e0b"/><text x="415" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text>
-<circle cx="478" cy="248" r="16" fill="#f59e0b"/><text x="478" y="253" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text>
-<circle cx="680" cy="265" r="16" fill="#f59e0b"/><text x="680" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text>
+<circle class="pulse" style="animation-delay:0s" cx="415" cy="195" r="16" fill="#f59e0b"/><text x="415" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text>
+<circle class="pulse" style="animation-delay:0.5s" cx="478" cy="248" r="16" fill="#f59e0b"/><text x="478" y="253" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text>
+<circle class="pulse" style="animation-delay:1.0s" cx="680" cy="265" r="16" fill="#f59e0b"/><text x="680" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text>
 <!-- legend -->
 <rect x="20" y="526" width="920" height="28" fill="none"/>
 <text x="30" y="545" font-size="11.5" fill="#0f172a"><tspan font-weight="700" fill="#b45309">1 Network lock:</tspan> only the gateway or Front Door can reach the apps.  <tspan font-weight="700" fill="#b45309">2 Token lock:</tspan> validate the JWT.  <tspan font-weight="700" fill="#b45309">3 Role lock:</tspan> app roles per caller.</text>
 <text x="95" y="330" text-anchor="middle" font-size="11" fill="#475569">solid arrows: user traffic</text>
 <text x="95" y="346" text-anchor="middle" font-size="11" fill="#15803d">dashed: service to service</text>
+<circle r="5" fill="#2563eb"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M150 255 L215 190"/></circle>
+<circle r="5" fill="#2563eb"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite" path="M150 255 L215 330"/></circle>
+<circle r="5" fill="#2563eb"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M315 230 L315 290"/></circle>
+<circle r="5" fill="#2563eb"><animateMotion dur="2.4s" begin="1.4s" repeatCount="indefinite" path="M415 320 L490 165"/></circle>
+<circle r="5" fill="#2563eb"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M415 340 L490 285"/></circle>
+<circle r="5" fill="#2563eb"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M415 360 L490 405"/></circle>
+<circle r="5" fill="#15803d"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M575 200 L575 250"/></circle>
+<circle r="5" fill="#15803d"><animateMotion dur="2.4s" begin="2.2s" repeatCount="indefinite" path="M575 320 L575 370"/></circle>
+<circle r="5" fill="#15803d"><animateMotion dur="2.4s" begin="2.4s" repeatCount="indefinite" path="M660 285 L740 285"/></circle>
+<circle r="5" fill="#15803d"><animateMotion dur="2.4s" begin="2.8s" repeatCount="indefinite" path="M660 405 L740 405"/></circle>
 </svg>
