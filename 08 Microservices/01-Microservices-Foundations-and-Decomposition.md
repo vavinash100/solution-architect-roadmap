@@ -1,0 +1,110 @@
+# 01 Microservices foundations and decomposition
+
+> Information reflects December 2026. Azure first. **[Added]** document: the source cards start at "2/10", so this overview fills the missing cover card.
+
+## 1. Title and learning goals
+- Define a microservice and judge whether you need one.
+- Decompose by business capability and data ownership.
+- Migrate gradually with the strangler pattern.
+
+## 2. Level path
+- **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[System Design 06 Application architecture](../05%20System%20Design%20Concepts/06-Application-Architecture-and-Boundaries.md). Next: [02 API Gateway](02-API-Gateway.md).
+
+## 4. Why
+Microservices let independent teams ship independently, but add network failure, data consistency and operations cost. **[Added]** Teams that adopt them without a reason end up with a "distributed monolith".
+
+## 5. What it is
+**Plain language.** An application built as small services, each owning one business capability and its data.
+**Analogy.** A food court of independent stalls rather than one big kitchen.
+**Technical definition.** Independently deployable services communicating over the network through contracts (HTTP/gRPC/events), each with its own data store, organised around business capabilities (bounded contexts).
+
+## 6. How it works
+1. Map business capabilities (Catalogue, Orders, Payments, Notifications).
+2. Assign data ownership: one writer per dataset.
+3. Choose communication: synchronous for queries needing an immediate answer; asynchronous events for reactions.
+4. Add platform pieces: gateway, discovery, mesh, observability, CI/CD per service.
+5. Migrate with the **strangler fig**: route one capability at a time to the new service through a façade.
+
+```mermaid
+flowchart LR
+    C[Client] --> F[Façade / gateway]
+    F -->|new route| N[New Orders service]
+    F -->|old routes| M[(Legacy monolith)]
+    N --> D1[(Orders DB)]
+    M --> D2[(Legacy DB)]
+```
+*Traffic moves capability by capability; the monolith shrinks.*
+
+## 7. Need and when to use it
+**Use** with several teams, different scaling/release needs and mature DevOps. **Avoid** for small teams, unclear domains or without CI/CD and monitoring.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other |
+|---|---|---|---|---|
+| Run services | Container Apps, AKS | ECS, EKS | Cloud Run, GKE | Kubernetes |
+| Façade / gateway | API Management, Front Door | API Gateway | API Gateway, Apigee | Kong, YARP |
+| Service runtime toolkit | Dapr on Container Apps/AKS | App Mesh/Dapr | Dapr | Dapr, Spring Cloud |
+| Alternatives to microservices | Modular monolith, serverless functions | same | same | same |
+
+## 9. How to use it (hands-on, Azure first)
+1. Pick one capability (Notifications). Create a repo, Dockerfile and pipeline for it.
+2. Deploy to Container Apps (see System Design 06).
+3. Put APIM in front and route `/notifications/*` to it.
+4. Move its data into its own database; migrate with expand/contract.
+5. Add health endpoints `/healthz` and `/readyz`, OpenTelemetry.
+- AWS: ECS + API Gateway. GCP: Cloud Run + API Gateway.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    GW[API Management] --> Cat[Catalogue] & Ord[Orders] & Pay[Payments]
+    Ord -->|events| SB{{Service Bus}} --> Not[Notifications]
+    Cat --> D1[(DB)]
+    Ord --> D2[(DB)]
+    Pay --> D3[(DB)]
+```
+*Each service has its own database; events connect them.*
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Fault isolation, but more failure points. |
+| Security | More boundaries to authenticate. |
+| Cost | More baseline infrastructure per service. |
+| Operations | Needs platform engineering, tracing, pipelines. |
+| Performance | Network hops add latency. |
+
+## 12. Security, governance and cost
+Managed identity per service; network policies; API standards and a service catalogue. Cost: replicas, platform tooling, observability volume. Check current pricing.
+
+## 13. Common pitfalls and anti-patterns
+- Distributed monolith; shared database.
+- Too many tiny services (nano-services).
+- Missing observability and CI/CD.
+- Synchronous call chains across many services.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** team autonomy vs operational burden. **Ask:** How many teams? Release independence needed? Platform maturity? **Checklist:** [ ] reason documented; [ ] ownership map; [ ] platform ready; [ ] migration path.
+
+## 15. Glossary
+Microservice; bounded context; strangler fig; distributed monolith; contract; service catalogue.
+
+## 16. Self-check questions and an exercise
+1. Name two reasons to split a service.
+2. What is the strangler pattern?
+3. Why avoid a shared database?
+**Exercise.** Choose the first service to extract from an e-commerce monolith.
+**Answers.** 1) Independent scaling; independent release/ownership. 2) Gradually route functionality to new services behind a façade. 3) Hidden coupling and conflicting changes. Exercise: Notifications or Search (low coupling).
+
+## 17. Further reading
+- Microsoft Learn: Microservices architecture style, Azure Architecture Center (verify).
+- Sam Newman, *Building Microservices* (book).
+- Martin Fowler: Strangler Fig Application (verify).
+
+## 18. Gaps identified and filled
+**[From source]** Series on microservice patterns (cards 2–10 of 10). **[Added]** Overview, decomposition, strangler pattern, platform prerequisites. Missing source cards: 1/10, 5/10, 7/10.
+
+**See also:** [System Design 21 Architectural styles](../05%20System%20Design%20Concepts/21-Architectural-Styles.md) for where microservices sit among the other styles, and [22 Architectural patterns](../05%20System%20Design%20Concepts/22-Architectural-Patterns.md) for Strangler Fig and Anti-Corruption Layer.

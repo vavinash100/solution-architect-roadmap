@@ -1,0 +1,102 @@
+# 03 Service discovery and load balancing
+
+> Information reflects December 2026. Azure first. Source: card 3/10 (load balancing); discovery **[Added]**.
+
+## 1. Title and learning goals
+- Explain how a caller finds healthy instances.
+- Compare client-side and server-side load balancing.
+- Use Kubernetes/Container Apps built-ins.
+
+## 2. Level path
+- **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[02 API Gateway](02-API-Gateway.md); [System Design 03 Load balancing](../05%20System%20Design%20Concepts/03-Scalability-and-Load-Balancing.md).
+
+## 4. Why
+[From source] Instances start, stop and move; hard-coded addresses break and traffic must be spread. **[Added]** Autoscaling makes instance IPs change constantly.
+
+## 5. What it is
+**Plain language.** A directory of live service instances plus a way to pick one.
+**Analogy.** A switchboard that knows which operators are free.
+**Technical definition.** *Service discovery* maps a logical name to healthy endpoints (DNS-based or registry). *Load balancing* picks among them (round robin, least connections, weighted) either in a central proxy (server-side) or in the client library/sidecar (client-side).
+
+## 6. How it works
+1. Instances register (or the platform tracks them) and report health.
+2. The caller resolves `orders` to endpoints (Kubernetes Service → kube-proxy/EndpointSlices; Container Apps internal FQDN).
+3. A balancer chooses an endpoint; unhealthy ones are skipped.
+4. DNS caching and connection reuse can pin traffic; use readiness probes and sensible TTLs.
+
+```mermaid
+flowchart LR
+    C[Caller] -->|orders.internal| D[Discovery: DNS / registry]
+    D --> LB[Balancer]
+    LB --> I1[Orders #1]
+    LB --> I2[Orders #2]
+    LB -.skip unhealthy.-> I3[Orders #3 ✗]
+```
+*Names stay stable while instances change.*
+
+## 7. Need and when to use it
+Always, in dynamic environments. **Avoid** hand-maintained IP lists and DIY registries when the platform provides discovery.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other |
+|---|---|---|---|---|
+| Built-in discovery | AKS Services/CoreDNS; Container Apps environment DNS | ECS Service Connect / Cloud Map; EKS | GKE Services; Cloud Run URLs; Service Directory | Consul, Eureka, etcd |
+| Server-side balancing | Azure Load Balancer, Application Gateway | ELB (ALB/NLB) | Cloud Load Balancing | NGINX, HAProxy |
+| Client-side / mesh | Istio add-on, Dapr service invocation | App Mesh (verify status), Cloud Map | Cloud Service Mesh | Envoy, gRPC LB |
+
+## 9. How to use it (hands-on, Azure first)
+1. In AKS: `kubectl expose deployment orders --port 80` creates a ClusterIP service; call `http://orders` inside the cluster.
+2. Add readiness probe in the deployment so only ready pods receive traffic.
+3. In Container Apps: call `https://ca-orders.internal.<env-domain>` (internal ingress).
+4. For gRPC (long-lived HTTP/2) use a headless service or mesh, since L4 balancing pins a connection.
+5. Test: delete a pod during a load test, confirm no errors.
+- AWS: ECS Service Connect. GCP: Cloud Run service-to-service with IAM.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Web --> Ing[Ingress] --> Svc[K8s Service orders]
+    Svc --> P1[Pod 1] & P2[Pod 2] & P3[Pod 3]
+    P1 & P2 & P3 --> DB[(DB)]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Health-aware routing; zone spread. |
+| Security | Internal-only names; mTLS via mesh. |
+| Cost | Fewer idle instances via autoscale. |
+| Operations | Fewer manual changes. |
+| Performance | Connection reuse vs balance trade-off. |
+
+## 12. Security, governance and cost
+Restrict who can register services; network policies; avoid exposing internal names publicly. Cost mostly in balancer units and cross-zone traffic: check current pricing.
+
+## 13. Common pitfalls and anti-patterns
+- Long-lived connections defeating balancing.
+- No readiness probe.
+- DNS TTL too long.
+- Hard-coded IPs.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** simplicity (server-side) vs latency and control (client-side/mesh). **Ask:** Protocols (HTTP/gRPC)? Zones? Need mTLS? **Checklist:** [ ] discovery by name [ ] readiness [ ] zone-aware [ ] drain on shutdown.
+
+## 15. Glossary
+Service registry; CoreDNS; EndpointSlice; client-side LB; headless service; health probe.
+
+## 16. Self-check questions and an exercise
+1. Client-side vs server-side balancing?
+2. Why does gRPC need special care?
+3. What stops traffic to a starting pod?
+**Exercise.** Explain what happens when a pod fails its readiness probe.
+**Answers.** 1) Decision in the caller vs a proxy. 2) One long connection pins to one instance. 3) The readiness probe. Exercise: it is removed from endpoints and receives no traffic until it passes again.
+
+## 17. Further reading
+- Kubernetes docs: Services and EndpointSlices (kubernetes.io, verify).
+- Microsoft Learn: Container Apps networking (verify).
+
+## 18. Gaps identified and filled
+**[From source]** Load-balancing card 3/10. **[Added]** Discovery, gRPC pinning, probes. **Verify:** App Mesh status.
