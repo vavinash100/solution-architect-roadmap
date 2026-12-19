@@ -27,10 +27,16 @@ Cloud turns capital spending into variable operating cost; without ownership, sp
 4. Optimise: rightsize, scale down at night, delete orphaned resources, storage tiering, reservations/savings plans for steady load, spot for tolerant batch.
 5. Unit economics: cost per order / per tenant / per 1,000 requests.
 
+![Animated diagram: 6. How it works](../images/01-10-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Tag[Tag + structure] --> See[Cost Management views] --> Opt[Optimise levers] --> Gov[Budgets + policy] --> Tag
 ```
+
+</details>
 
 ## 7. Need and when to use it
 From day one. Commitments only after usage is stable.
@@ -51,10 +57,16 @@ az consumption budget create --budget-name monthly-learn --amount <amount> --cat
 - AWS: AWS Budgets. GCP: Budgets and alerts.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-10-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Sub1[Sub prod] & Sub2[Sub dev] --> CM[Cost Management] --> Export[Export to storage] --> BI[Dashboard: cost per order]
 ```
+
+</details>
 Dev environments auto-shut down outside working hours.
 
 ## 11. Well-Architected view

@@ -54,6 +54,10 @@ A defensible design uses several of these together, and proves it with a restore
 
 ## 6. How it works
 **1. Choosing a storage service.**
+![Animated diagram: 6. How it works](../images/01-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[What is the data?] --> Q1{Is it a file that an operating system must mount?}
@@ -67,7 +71,13 @@ flowchart TD
     Q4 -->|messages| Qu[Storage queues, or Service Bus for anything with real requirements]
     Q4 -->|records| Tb[Table storage, or Cosmos DB if it grows up]
 ```
+
+</details>
 **2. Choosing redundancy by what you must survive.**
+![Animated diagram: 6. How it works](../images/01-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     R[What must this survive?] --> A{Loss of a whole region?}
@@ -79,7 +89,13 @@ flowchart TD
     C -->|yes| RA[RA-GZRS or RA-GRS]
     LRS & ZRS & GZ & RA --> Note[None of these is backup: add soft delete, versioning, immutability and Azure Backup]
 ```
+
+</details>
 **3. The lifecycle of an object.**
+![Animated diagram: 6. How it works](../images/01-06-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     W[Written to Hot] -->|no read for 30 days| Co[Cool]
@@ -90,9 +106,15 @@ flowchart LR
     Ver -->|older than policy| Del[Deleted by lifecycle rule]
     W -.deleted.-> Soft[Soft delete window] -->|window expires| Gone[Permanently removed]
 ```
+
+</details>
 Set lifecycle rules from measured access patterns. Moving data to Archive that is read monthly costs more than leaving it in Hot once rehydration and early-deletion charges are counted.
 
 **4. Securing a storage account.**
+![Animated diagram: 6. How it works](../images/01-06-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     N[Disable public blob access and restrict network access] --> P[Private endpoint plus the private DNS zone]
@@ -103,6 +125,8 @@ flowchart LR
     U & X --> E[Encryption: platform keys by default, customer-managed keys from Key Vault if required]
     E --> L[Diagnostic logs and Defender for Storage]
 ```
+
+</details>
 Account keys are the storage equivalent of a root password: full control, no attribution in logs, painful to rotate. Prefer Entra ID data-plane roles, and where a signed URL is unavoidable prefer a **user delegation SAS**, which is tied to an identity and can be revoked.
 
 **5. Mapping a data requirement to a service.**
@@ -119,6 +143,10 @@ Account keys are the storage equivalent of a root password: full control, no att
 | Archive of records with a retention obligation | Blob with immutability policy and a lifecycle rule |
 
 **6. Residency and sovereignty.**
+![Animated diagram: 6. How it works](../images/01-06-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     D[Data classification] --> R{Must it stay in a country or region?}
@@ -128,6 +156,8 @@ flowchart TD
     P1 --> P4[Check every dependent service: backups, logs, monitoring and support data may move]
     P3 & P4 --> Doc[Record the decision and the evidence]
 ```
+
+</details>
 The trap is the dependencies: a database pinned to one region whose diagnostic logs, backups or a managed service's metadata sit elsewhere. See [Compliance, privacy and data residency](../12%20Migration%20and%20Platform%20Topics/02-Compliance-Privacy-and-Data-Residency.md).
 
 ## 7. Need and when to use it
@@ -174,6 +204,10 @@ The trap is the dependencies: a database pinned to one region whose diagnostic l
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: a data estate with mixed obligations.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-06-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     App[Applications] -->|managed identity| Op[(Operational store: Azure SQL or Cosmos DB)]
@@ -187,6 +221,8 @@ flowchart TB
     Op & Blob --> BK[Azure Backup vault with its own retention and a separate access path]
     All[All accounts] --> Priv[Private endpoints, no public access, Defender for Storage]
 ```
+
+</details>
 Patterns: *separate accounts by data class*; *operational store plus lake, not one store for both*; *open file formats in the lake*; *immutability for records, backup for recoverability, redundancy for availability, used together*; *logs tiered to cheap storage rather than kept in an expensive one*.
 
 ## 11. Well-Architected view

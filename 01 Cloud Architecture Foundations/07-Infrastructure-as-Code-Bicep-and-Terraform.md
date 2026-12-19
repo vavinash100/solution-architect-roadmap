@@ -27,11 +27,17 @@ Clicking in the portal cannot be reviewed, repeated or audited. **[Added]** IaC 
 4. Apply via pipeline using a workload identity.
 5. State: Bicep relies on Azure itself; Terraform stores state (remote, locked, encrypted, e.g. Azure Storage backend).
 
+![Animated diagram: 6. How it works](../images/01-07-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Git[Git PR] --> Plan[what-if / plan] --> Review[Review + policy checks] --> Apply[Apply via pipeline OIDC] --> Azure
     Apply --> State[(Terraform state, remote)]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use always beyond experiments. Bicep for Azure-only teams; Terraform for multi-cloud or existing Terraform skills.
@@ -63,11 +69,17 @@ az deployment group create -g rg-app -f main.bicep -p name=<uniquename>
 Terraform (sketch): `provider "azurerm" { features {} }`, a `azurerm_storage_account` resource, then `terraform init && terraform plan && terraform apply`. API versions shown are examples (verify latest).
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-07-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Mod[Shared modules repo] --> Env1[dev stack] & Env2[prod stack]
     Env2 --> Gate[Approval + what-if review]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

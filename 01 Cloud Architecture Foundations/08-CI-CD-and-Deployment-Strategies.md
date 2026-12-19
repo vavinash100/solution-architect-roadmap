@@ -27,11 +27,17 @@ Frequent small releases reduce risk; manual deployments are slow and error-prone
 4. Release strategy: *rolling* (replace gradually), *blue-green* (switch traffic), *canary* (small percentage first), *feature flags* (separate deploy from release).
 5. Rollback plan; database migrations backward-compatible (expand/contract).
 
+![Animated diagram: 6. How it works](../images/01-08-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C[Commit] --> B[Build + test + scan] --> A[(Artefact registry)] --> D1[Dev] --> D2[Staging] --> Gate{Approval} --> P[Prod: canary → full]
     P -->|metrics bad| RB[Rollback]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Always. Canary/blue-green for high-risk or high-traffic services.
@@ -64,12 +70,18 @@ Action versions change often (verify). Use environment protection rules for appr
 - AWS: OIDC role assumption. GCP: Workload Identity Federation.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-08-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Users --> FD[Front Door weighted routing] -->|95%| Stable[Revision v1]
     FD -->|5%| Canary[Revision v2]
     Canary --> Mon[Metrics + alerts] -->|auto promote or rollback| FD
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

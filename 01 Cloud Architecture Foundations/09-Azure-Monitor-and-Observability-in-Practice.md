@@ -27,6 +27,10 @@ You cannot operate what you cannot see; alerts must reflect user impact.
 4. Alert rules (metric, log, availability) route via action groups.
 5. SLO burn-rate alerts replace noisy threshold alerts.
 
+![Animated diagram: 6. How it works](../images/01-09-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     App[App + OpenTelemetry] --> AI[Application Insights]
@@ -34,6 +38,8 @@ flowchart LR
     AI --> LAW --> KQL[KQL / workbooks]
     LAW --> Alert[Alert rules] --> AG[Action group: email, Teams, pager]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Every production workload. Central workspace per environment/region by policy.
@@ -62,11 +68,17 @@ Create an alert on error rate; document what action to take (runbook link).
 - AWS: CloudWatch Logs Insights. GCP: Logs Explorer.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-09-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Svc1 & Svc2 --> OTel[OpenTelemetry] --> AI[Application Insights] --> Map[Application map + trace correlation]
     AI --> SLO[Burn-rate alert] --> Oncall[On-call]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
