@@ -28,6 +28,10 @@ LLM outputs are non-deterministic; without evaluation, changes silently degrade 
 5. Review incidents; update dataset.
 6. Governance: model inventory, impact assessment, human oversight, transparency notices.
 
+![Animated diagram: 6. How it works](../images/19-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Change[Prompt/model/index change] --> Eval[Offline eval on golden set] --> Gate{Pass thresholds?}
@@ -35,6 +39,8 @@ flowchart LR
     Gate -->|no| Fix[Fix]
     Data --> Eval
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Any production LLM feature. Depth scales with risk (decisions about people need more).
@@ -56,12 +62,18 @@ Any production LLM feature. Depth scales with risk (decisions about people need 
 6. Write a short AI impact assessment: purpose, data, risks, mitigations, human oversight.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/19-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Repo[Git: prompts + eval set] --> CI[CI: evaluation job] --> Deploy[Deploy to canary]
     Prod[Production app] --> Tele[Telemetry + feedback] --> Dash[Quality/cost dashboard]
     Dash --> Review[Weekly review] --> Repo
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

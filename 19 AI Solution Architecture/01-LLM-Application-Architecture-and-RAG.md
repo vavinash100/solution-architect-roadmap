@@ -24,6 +24,10 @@ Models know only their training data and can make things up. RAG grounds answers
 Ingestion: documents → clean → chunk → embed → index (with metadata and access-control labels).
 Query: question → (optional rewrite) → embed → hybrid search (keyword + vector) → rerank → build prompt with top chunks → model → answer with citations → output checks.
 
+![Animated diagram: 6. How it works](../images/19-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Ingest
@@ -34,6 +38,8 @@ flowchart LR
     end
     Idx --> Ret
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use RAG for questions over private or changing knowledge. **Not** when a database query or rule gives an exact answer; **not** a substitute for permissions. Fine-tuning changes style or skills, not fresh facts.
@@ -62,6 +68,10 @@ answer = llm.chat([system_prompt, {"role":"user","content": build_prompt(q, chun
 
 ## 10. Architecture patterns and a reference scenario
 Internal policy assistant:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/19-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     User --> App[Web app: Entra sign-in] --> API[Orchestrator API]
@@ -70,6 +80,8 @@ flowchart TB
     API --> Log[Log: question, chunk IDs, no secrets]
     Blob[(Source docs)] --> Pipeline[Ingestion pipeline] --> Search
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

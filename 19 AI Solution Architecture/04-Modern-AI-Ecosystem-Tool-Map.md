@@ -38,6 +38,10 @@ The AI tool landscape changes monthly; names go stale, layers do not. An archite
 
 ## 6. How it works
 **1. The layers in one request.**
+![Animated diagram: 6. How it works](../images/19-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U[User or app] --> G[AI security: input guardrails, PII masking]
@@ -52,13 +56,25 @@ flowchart TB
     A -.traces, cost, eval scores.-> OB[Observability: Langfuse, Phoenix, LangSmith, Azure Monitor]
     AUTO[Automation: Temporal, Airflow, Power Automate] -.schedule and trigger.-> A
 ```
+
+</details>
 **2. Ingestion path (offline).**
+![Animated diagram: 6. How it works](../images/19-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Src[Documents, PDFs, wikis] --> Parse[Parse: Unstructured, Document Intelligence] --> Chunk[Chunk] --> Emb[Embedding model] --> VDB[(Vector DB + metadata)]
     Chunk -.optional.-> KG[Knowledge graph: GraphRAG, Neo4j]
 ```
+
+</details>
 **3. Where Azure, AWS and GCP sit in the same picture.**
+![Animated diagram: 6. How it works](../images/19-04-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Azure
@@ -71,12 +87,18 @@ flowchart LR
         VA[Vertex AI: models + Agent Builder + ADK] --- VS[Vector Search] --- CL[Cloud Logging and Monitoring]
     end
 ```
+
+</details>
 **4. Choosing a tool inside a layer: seven criteria.** (1) Does it solve the job or just wrap it? (2) Hosting: SaaS, self-host, in your tenant? (3) Data residency and privacy terms. (4) Licence (open source type) and vendor lock-in. (5) Maturity: release cadence, community, enterprise support. (6) Integration with your identity, network and monitoring. (7) Total cost, including the people who run it.
 
 ## 7. Need and when to use it
 **Use a framework** (LangGraph, Semantic Kernel, Microsoft Agent Framework, Strands) when the workflow has several steps, tools or agents; **call the model API directly** for a single prompt. **Use a managed vector service** (Azure AI Search, OpenSearch, Vertex Vector Search) when you need hybrid search, security trimming and operations handled; **use pgvector** when data is modest and already in PostgreSQL; **use a dedicated vector DB** (Qdrant, Milvus, Weaviate, Pinecone) when scale or features demand it. **Use guardrails at both ends** for any user-facing system. **Use observability from day one**: you cannot improve what you cannot trace. **Self-host models** (vLLM, Ollama) for privacy, cost control at volume or offline use; **use hosted models** for quality and speed to market. **Avoid** stacking five frameworks for one prototype, or choosing by GitHub stars alone.
 
 **Quick chooser.**
+![Animated diagram: 7. Need and when to use it](../images/19-04-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Need] --> Q1{Mostly Microsoft estate?}
@@ -87,6 +109,8 @@ flowchart TD
     Q3 -->|yes| GC[Vertex AI + Vector Search + ADK + Model Armor or safety filters, verify + Cloud Monitoring]
     Q3 -->|no or multi-cloud| OSS[Open stack: LangGraph + Qdrant or pgvector + Langfuse + NeMo Guardrails + vLLM]
 ```
+
+</details>
 
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
@@ -116,6 +140,10 @@ flowchart TD
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: enterprise knowledge assistant.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/19-04-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Staff[Staff in Teams or web] -->|Entra ID SSO| App[Assistant API on Container Apps]
@@ -128,6 +156,8 @@ flowchart LR
     Ingest[Logic Apps + Document Intelligence] --> Search
     App -.OpenTelemetry.-> Mon[Application Insights + evaluation dashboards]
 ```
+
+</details>
 Patterns: *gateway for models* (central logging, quotas, key hiding), *retrieval with security trimming*, *guardrails on both sides*, *evaluation in CI*, *tool access via MCP with least privilege*.
 
 ## 11. Well-Architected view

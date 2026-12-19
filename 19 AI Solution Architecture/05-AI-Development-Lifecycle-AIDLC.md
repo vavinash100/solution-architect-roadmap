@@ -49,6 +49,10 @@
 
 ## 6. How it works
 **1. Meaning A: the lifecycle loop.**
+![Animated diagram: 6. How it works](../images/19-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     F[1 Frame problem and risk tier] --> D[2 Data: rights, quality, lineage]
@@ -61,7 +65,13 @@ flowchart LR
     O -->|feedback and incidents| M
     O --> R[8 Retrain, replace or retire]
 ```
+
+</details>
 **2. Meaning A: what changes between classic and AI software.**
+![Animated diagram: 6. How it works](../images/19-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph Classic[Classic software]
@@ -72,7 +82,13 @@ flowchart TB
         A3 --> A4[Continuous evaluation against a test set]
     end
 ```
+
+</details>
 **3. Meaning B: AI-DLC flow [Web-checked].**
+![Animated diagram: 6. How it works](../images/19-05-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Inception
@@ -91,7 +107,13 @@ flowchart LR
     REPO -.-> C1
     REPO -.-> O1
 ```
+
+</details>
 **4. Who does what (Meaning B).**
+![Animated diagram: 6. How it works](../images/19-05-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     actor Team as Product owner, architect, developers
@@ -107,7 +129,13 @@ sequenceDiagram
     AI->>Team: results for review
     Team-->>AI: accept, or request changes
 ```
+
+</details>
 **5. Governance gates for AI-assisted coding (any approach).**
+![Animated diagram: 6. How it works](../images/19-05-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     P[AI-generated change] --> T[Automated tests + SAST + SCA + secret scan]
@@ -115,6 +143,8 @@ flowchart LR
     H --> A[Architecture check against standards]
     A --> M[Merge via normal pipeline: SSDLC gates]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Use Meaning A's lifecycle** for any product with a model or LLM component, scaled by risk (a marketing text helper needs lighter governance than a credit-decision model). **Consider Meaning B (AI-DLC or similar AI-native methods)** when a team has strong requirements discipline, good automated tests and architects ready to review AI output; it is not a replacement for engineering judgement. **Avoid** AI-autonomous generation of production systems without review, and avoid adopting a new methodology label without changing roles, rituals and controls.
@@ -159,6 +189,10 @@ flowchart LR
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: claims-triage assistant built with both meanings.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/19-05-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph Delivery[Meaning B: how we build]
@@ -171,6 +205,8 @@ flowchart TB
     Pn -.new requirements.-> Bi
     Bt -.decisions log.-> Rp[(Repository context)]
 ```
+
+</details>
 Patterns: *evaluation as a test suite*, *human-in-the-loop for high-impact decisions*, *model and prompt registry*, *decision log in the repo*, *progressive rollout and shadow mode*.
 
 ## 11. Well-Architected view

@@ -29,6 +29,10 @@ Patterns, from least to most autonomous:
 5. Autonomous agent loop with tools.
 Controls: step/time/token limits, tool allow-lists, per-tool approval for risky actions, idempotent tools, state persisted for resume, full tracing.
 
+![Animated diagram: 6. How it works](../images/19-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     Goal --> Plan[Model decides next step] --> Tool{Tool call?}
@@ -36,6 +40,8 @@ flowchart TD
     Tool -->|risky write| Human[Human approval] --> Run
     Plan -->|done or limit| Final[Answer + trace]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use an agent when steps cannot be predicted. **Use a workflow** when they can: cheaper, testable, safer. Begin simple.
@@ -58,12 +64,18 @@ Use an agent when steps cannot be predicted. **Use a workflow** when they can: c
 
 ## 10. Architecture patterns and a reference scenario
 Support triage agent:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/19-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Ticket --> Router[Classifier] --> Agent[Agent: search KB, read order]
     Agent -->|refund request| Approve[Human approval] --> Refund[Refund API]
     Agent --> Reply[Draft reply] --> Agent2[Human reviews before send]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
