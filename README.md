@@ -2,7 +2,7 @@
 
 **A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 156 documents, about 520 study hours and 470+ diagrams. AWS and GCP equivalents are in every topic.**
 
-**Author:** Avinash Vadagaynavar  |  **Information reflects:** December 2026  |  **License:** [MIT](LICENSE)
+**Author:** Avinash Vadagaynava  |  **Information reflects:** December 2026  |  **License:** [MIT](LICENSE)
 
 ---
 
@@ -36,30 +36,30 @@ You do not need prior architecture experience. Every document starts at novice l
 **Prefer one file?** [`00 Consolidated Reading Pack`](00%20Consolidated%20Reading%20Pack) holds a single Word document (with diagrams as pictures and clickable contents) with every note in reading order.
 
 ## The roadmap
-| Step | Folder | Docs | Hours | Origin |
-|---|---|---|---|---|
-| 1 | [01 Cloud Architecture Foundations](01%20Cloud%20Architecture%20Foundations/README.md) | 18 | 67.5 | Added |
-| 2 | [02 Azure Platform Deep Dives](02%20Azure%20Platform%20Deep%20Dives/README.md): SQL, Cosmos DB, Functions, AVD | 4 | 19 | Added |
-| 3 | [03 DotNET on Azure](03%20DotNET%20on%20Azure/README.md): platform, ASP.NET Core, EF Core, resilience, Aspire and Blazor | 5 | 24 | Added |
-| 4 | [04 Engineering Fundamentals](04%20Engineering%20Fundamentals/README.md): Git, Python, SQL, DSA | 4 | 18 | AI Learning Notes |
-| 5 | [05 System Design Concepts](05%20System%20Design%20Concepts/README.md) | 23 | 73 | Twitter Learnings, plus Added: architectural styles, architectural patterns, design patterns |
-| 6 | [06 API Design](06%20API%20Design/README.md) | 9 | 22 | Twitter Learnings |
-| 7 | [07 Auth And Security](07%20Auth%20And%20Security/README.md) | 7 | 21 | Twitter Learnings |
-| 8 | [08 Microservices](08%20Microservices/README.md) | 8 | 17 | Twitter Learnings |
-| 9 | [09 Containers and Kubernetes](09%20Containers%20and%20Kubernetes/README.md) | 2 | 8 | AI Learning Notes |
-| 10 | [10 DevSecOps](10%20DevSecOps/README.md) | 8 | 22 | Twitter Learnings |
-| 11 | [11 Data and Integration Architecture](11%20Data%20and%20Integration%20Architecture/README.md) | 8 | 28 | Added |
-| 12 | [12 Migration and Platform Topics](12%20Migration%20and%20Platform%20Topics/README.md) | 3 | 10 | Added |
-| 13 | [13 AWS for Solution Architects](13%20AWS%20for%20Solution%20Architects/README.md) | 3 | 11 | AI Learning Notes + Added |
-| 14 | [14 AI and ML Foundations](14%20AI%20and%20ML%20Foundations/README.md) | 7 | 27 | AI Learning Notes |
-| 15 | [15 AI Security](15%20AI%20Security/README.md) | 7 | 18 | Twitter Learnings |
-| 16 | [16 MCP](16%20MCP/README.md) | 7 | 17.5 | Twitter Learnings + AI Learning Notes |
-| 17 | [17 RAG and Vector Databases](17%20RAG%20and%20Vector%20Databases/README.md) | 6 | 20 | AI Learning Notes |
-| 18 | [18 Agentic AI and Frameworks](18%20Agentic%20AI%20and%20Frameworks/README.md) | 4 | 15 | AI Learning Notes |
-| 19 | [19 AI Solution Architecture](19%20AI%20Solution%20Architecture/README.md) | 5 | 16 | Added |
-| 20 | [20 AI Systems Design and Guardrails](20%20AI%20Systems%20Design%20and%20Guardrails/README.md) | 4 | 16 | AI Learning Notes |
-| 21 | [21 Solution Architect Practice](21%20Solution%20Architect%20Practice/README.md): role, business case, RFPs, governance, certifications, capstones | 8 | 29 | Added |
-| 22 | [22 AI Interview Preparation](22%20AI%20Interview%20Preparation/README.md) | 4 | 12 | AI Learning Notes |
+| Step | Folder | Docs | Hours |
+|---|---|---|---|
+| 1 | [01 Cloud Architecture Foundations](01%20Cloud%20Architecture%20Foundations/README.md) | 18 | 67.5 |
+| 2 | [02 Azure Platform Deep Dives](02%20Azure%20Platform%20Deep%20Dives/README.md): SQL, Cosmos DB, Functions, AVD | 4 | 19 |
+| 3 | [03 DotNET on Azure](03%20DotNET%20on%20Azure/README.md): platform, ASP.NET Core, EF Core, resilience, Aspire and Blazor | 5 | 24 |
+| 4 | [04 Engineering Fundamentals](04%20Engineering%20Fundamentals/README.md): Git, Python, SQL, DSA | 4 | 18 |
+| 5 | [05 System Design Concepts](05%20System%20Design%20Concepts/README.md) | 23 | 73 |
+| 6 | [06 API Design](06%20API%20Design/README.md) | 9 | 22 |
+| 7 | [07 Auth And Security](07%20Auth%20And%20Security/README.md) | 7 | 21 |
+| 8 | [08 Microservices](08%20Microservices/README.md) | 8 | 17 |
+| 9 | [09 Containers and Kubernetes](09%20Containers%20and%20Kubernetes/README.md) | 2 | 8 |
+| 10 | [10 DevSecOps](10%20DevSecOps/README.md) | 8 | 22 |
+| 11 | [11 Data and Integration Architecture](11%20Data%20and%20Integration%20Architecture/README.md) | 8 | 28 |
+| 12 | [12 Migration and Platform Topics](12%20Migration%20and%20Platform%20Topics/README.md) | 3 | 10 |
+| 13 | [13 AWS for Solution Architects](13%20AWS%20for%20Solution%20Architects/README.md) | 3 | 11 |
+| 14 | [14 AI and ML Foundations](14%20AI%20and%20ML%20Foundations/README.md) | 7 | 27 |
+| 15 | [15 AI Security](15%20AI%20Security/README.md) | 7 | 18 |
+| 16 | [16 MCP](16%20MCP/README.md) | 7 | 17.5 |
+| 17 | [17 RAG and Vector Databases](17%20RAG%20and%20Vector%20Databases/README.md) | 6 | 20 |
+| 18 | [18 Agentic AI and Frameworks](18%20Agentic%20AI%20and%20Frameworks/README.md) | 4 | 15 |
+| 19 | [19 AI Solution Architecture](19%20AI%20Solution%20Architecture/README.md) | 5 | 16 |
+| 20 | [20 AI Systems Design and Guardrails](20%20AI%20Systems%20Design%20and%20Guardrails/README.md) | 4 | 16 |
+| 21 | [21 Solution Architect Practice](21%20Solution%20Architect%20Practice/README.md): role, business case, RFPs, governance, certifications, capstones | 8 | 29 |
+| 22 | [22 AI Interview Preparation](22%20AI%20Interview%20Preparation/README.md) | 4 | 12 |
 
 Dependencies: Cloud 01 → everything; System Design → Microservices and Data/Integration; API Design + Auth → Microservices and DevSecOps; AI and ML Foundations → RAG → Agentic AI → AI Solution Architecture; AI Security + MCP → Agentic AI security; Capstones (Practice 06) are best started in parallel from step 3 onward.
 
@@ -78,7 +78,7 @@ Dependencies: Cloud 01 → everything; System Design → Microservices and Data/
 - **Not guaranteed:** commands, SDK calls, policy snippets and links marked **verify** were not executed or opened. Test everything in a non-production environment.
 - **Prices and limits** are deliberately not stated. Use the official pricing pages and calculators.
 - **AI assistance:** this material was drafted with the help of an AI assistant (Claude by Anthropic) from the author's study notes and public documentation, and curated by the author. Treat it as a well-structured study aid, not as official vendor guidance.
-- **Sources and corrections:** see [docs/SOURCES-AND-CORRECTIONS.md](docs/SOURCES-AND-CORRECTIONS.md). The original social-media cards and PDFs that inspired some topics are **not** redistributed here.
+- **Sources and corrections:** see [docs/SOURCES-AND-CORRECTIONS.md](docs/SOURCES-AND-CORRECTIONS.md). Third-party source material that inspired some topics is **not** redistributed here.
 
 ## Known gaps
 Power Platform and Dataverse, Microsoft 365 and Copilot extensibility, Microsoft Fabric in depth, security operations (Defender, Sentinel), testing and chaos engineering and industry architectures are not yet covered. See [docs/ROADMAP-AND-GAPS.md](docs/ROADMAP-AND-GAPS.md).
