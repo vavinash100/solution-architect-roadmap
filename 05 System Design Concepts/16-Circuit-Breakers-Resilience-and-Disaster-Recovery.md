@@ -32,6 +32,10 @@ You will be able to:
 
 **DR strategies (cost vs speed):** backup and restore → pilot light → warm standby → active-active.
 
+![Animated diagram: 6. How it works](../images/05-16-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 stateDiagram-v2
     [*] --> Closed
@@ -40,6 +44,8 @@ stateDiagram-v2
     HalfOpen --> Closed: probes succeed
     HalfOpen --> Open: probe fails
 ```
+
+</details>
 *Open fails fast; half-open tests recovery.*
 
 ## 7. Need and when to use it
@@ -74,6 +80,10 @@ services.AddHttpClient("inventory").AddStandardResilienceHandler(o => {
 - AWS: AWS Backup plan and Fault Injection Service. GCP: Backup and DR plus manual failure drills.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-16-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     FD[Front Door: health probes] --> R1[Region 1 active]
@@ -82,6 +92,8 @@ flowchart TB
     SQL1 -->|async geo-replication| SQL2[(SQL secondary)]
     R1 --> PAY[Payments API: breaker + timeout + fallback 'pay later']
 ```
+
+</details>
 *Warm standby with a degrade-gracefully path.*
 
 ## 11. Well-Architected view

@@ -29,12 +29,18 @@ You will be able to:
 4. Events leave through the outbox; consumers use an inbox for de-duplication.
 5. Handle the late-arrival case (payment succeeds after the hold expired): refund or re-validate.
 
+![Animated diagram: 6. How it works](../images/05-15-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     A[Reserve seat] --> B[Charge payment] --> C[Confirm order] --> D[Send ticket]
     B -.fail.-> X1[Release seat]
     C -.fail.-> X2[Refund + release seat]
 ```
+
+</details>
 *Forward steps on top; compensations undo earlier work.*
 
 ## 7. Need and when to use it
@@ -72,6 +78,10 @@ COMMIT;
 - AWS: Step Functions with Catch states. GCP: Workflows with try/except.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-15-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant O as Orders
@@ -84,6 +94,8 @@ sequenceDiagram
     O->>I: release (compensation)
     O->>O: mark cancelled
 ```
+
+</details>
 *Orchestration keeps the process visible in one place.*
 
 ## 11. Well-Architected view

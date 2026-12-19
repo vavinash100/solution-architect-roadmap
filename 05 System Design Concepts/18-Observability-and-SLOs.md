@@ -30,6 +30,10 @@ You will be able to:
 5. Alert on burn rate (budget consumption speed), not raw CPU.
 6. Review: when the budget is spent, slow feature work and fix reliability.
 
+![Animated diagram: 6. How it works](../images/05-18-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     App[App with OpenTelemetry] --> OTel[OTel Collector / Azure Monitor agent]
@@ -37,6 +41,8 @@ flowchart LR
     AI --> Dash[Workbooks: SLO view]
     AI --> Alert[Alerts: burn rate] --> OnCall[On-call]
 ```
+
+</details>
 *Telemetry flows to one store, and alerts follow objectives.*
 
 ## 7. Need and when to use it
@@ -76,6 +82,10 @@ requests
 - AWS: CloudWatch alarms + X-Ray. GCP: Cloud Monitoring SLO service.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-18-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Web --> API --> SQL
@@ -85,6 +95,8 @@ flowchart TB
     AI --> SLO[SLO workbook]
     SLO --> Page[Page on burn rate > 14x for 1h]
 ```
+
+</details>
 *Trace context ties the three tiers into one story.*
 
 ## 11. Well-Architected view

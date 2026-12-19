@@ -29,12 +29,18 @@ You will be able to:
 4. Tag resources (owner, environment, cost centre); set budgets and alerts.
 5. Review cost per transaction; right-size; use reservations for steady load.
 
+![Animated diagram: 6. How it works](../images/05-19-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Git --> CI[CI: build, test, scan] --> Art[(Artifact registry)]
     Art --> Stg[Staging] --> Can[Canary 5%] --> Full[100%]
     Can -.SLO breach.-> RB[Auto rollback]
 ```
+
+</details>
 *Same artefact, progressive exposure, automated retreat.*
 
 ## 7. Need and when to use it
@@ -70,6 +76,10 @@ az consumption budget create --budget-name monthly-app --amount <amount> --categ
 - AWS: CodeDeploy blue/green. GCP: Cloud Deploy pipelines.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-19-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Dev --> GH[GitHub Actions]
@@ -79,6 +89,8 @@ flowchart TB
     CAv2 --> AI[(App Insights)]
     AI -->|SLO check| GH
 ```
+
+</details>
 *Promotion is data-driven.*
 
 ## 11. Well-Architected view

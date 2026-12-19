@@ -29,6 +29,10 @@ You will be able to:
 4. Data: classify, encrypt at rest, restrict by network and role.
 5. Threat model with STRIDE; list top risks; assign controls and owners.
 
+![Animated diagram: 6. How it works](../images/05-17-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Internet -->|WAF, TLS| Edge[Edge]
@@ -43,6 +47,8 @@ flowchart LR
       DB
     end
 ```
+
+</details>
 *Every arrow crossing a zone needs authentication, authorisation and logging.*
 
 ## 7. Need and when to use it
@@ -73,6 +79,10 @@ az role assignment create --assignee <principal-id> --role "Key Vault Secrets Us
 - AWS: IAM roles for tasks + Secrets Manager. GCP: service accounts with Workload Identity.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-17-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U[User] -->|OIDC login| Entra[Entra ID]
@@ -83,6 +93,8 @@ flowchart TB
     App -->|private endpoint| SQL[(SQL)]
     App --> LA[Log Analytics: audit trail]
 ```
+
+</details>
 *Identity at the front, managed identity behind, private data path, audit at the side.*
 
 ## 11. Well-Architected view
