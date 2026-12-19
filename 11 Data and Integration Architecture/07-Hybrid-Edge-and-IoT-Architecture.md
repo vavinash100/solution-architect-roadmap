@@ -21,6 +21,10 @@ Many enterprises keep workloads on premises for latency, data residency, connect
 **Technical definition.** *Hybrid*: on-premises plus cloud under common management (Azure Arc projects servers, Kubernetes and data services into Azure). *Edge*: compute near data sources (Azure Local, IoT Edge). *IoT*: devices → gateway → cloud ingestion (IoT Hub/MQTT) → processing.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/11-07-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Dev[Sensors / devices] --> Edge[Edge gateway: local rules, ML inference, buffer] -->|MQTT/AMQP, intermittent link| Hub[IoT Hub / MQTT broker]
@@ -28,6 +32,8 @@ flowchart LR
     Cloud[Cloud: device twin, config, OTA updates] --> Edge
     OnPrem[(On-prem servers + Arc)] -.management plane.-> Azure[Azure portal / Policy / Defender]
 ```
+
+</details>
 1. Connectivity: VPN or ExpressRoute for sites; offline-tolerant design at the edge.
 2. Identity: device identity (certificates/TPM), workload identity.
 3. Local processing and store-and-forward.
@@ -56,11 +62,17 @@ Azure Arc/Local suit Microsoft-centric hybrids; confirm the current IoT service 
 
 ## 10. Architecture patterns and a reference scenario
 Factory:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/11-07-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     PLC[Machines/PLC] --> GW[Edge gateway: anomaly model] --> Hub[IoT Hub] --> TS[(Time-series store)] --> Dash[Dashboards + maintenance alerts]
     Dash --> Cmd[Command back to gateway]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -21,6 +21,10 @@ At scale, every team solving infrastructure, security and pipelines separately i
 **Technical definition.** *IDP*: portal/CLI/APIs over templates, pipelines, policies and observability; *golden paths* (opinionated, supported routes); *team topologies* (platform team serves stream-aligned teams). *DORA metrics*: deployment frequency, lead time for changes, change failure rate, time to restore.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/11-08-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Dev[Developer] --> Portal[Portal / CLI: Backstage or similar] --> Tpl[Templates: repo + pipeline + IaC]
@@ -28,6 +32,8 @@ flowchart LR
     Pol[Policy + landing zone guardrails] -.enforce.-> Env
     Env --> Obs[Observability + cost per team]
 ```
+
+</details>
 1. Discover developer pain (surveys, DORA).
 2. Build thin golden paths (for example 'new web API on Container Apps').
 3. Provide self-service environments with policy guardrails and cost tags.
@@ -55,6 +61,10 @@ Reuse your Git/CI platform and landing zone; add a portal only when the catalogu
 5. Track DORA metrics and survey developers quarterly.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/11-08-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     T1[Team A] & T2[Team B] --> GP[Golden path template]
@@ -62,6 +72,8 @@ flowchart TB
     Pipe --> LZ[Landing zone subscriptions with policies]
     Plat[Platform team] -.owns.-> GP & Pipe & LZ
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

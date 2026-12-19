@@ -27,6 +27,10 @@ Many solution architects design SaaS products or internal platforms serving mult
 | Pool | Logical only | Lowest | One stack | Many small tenants |
 | Bridge | Mixed | Medium | Moderate | Tiered offerings |
 
+![Animated diagram: 6. How it works](../images/11-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Users --> Auth[Identity: tenant claim in token] --> Gw[Gateway: tenant routing + quotas]
@@ -35,6 +39,8 @@ flowchart TB
     App --> Silo[(Dedicated DB for premium tenant)]
     Meter[Usage metering] --> Bill[Billing]
 ```
+
+</details>
 1. Resolve tenant from token/host/header on every request.
 2. Enforce isolation at data layer (row-level security, separate schemas/databases).
 3. Control noisy neighbours (quotas, throttling, queues per tenant tier).
@@ -62,12 +68,18 @@ Azure offers a documented multitenancy guidance set in the Architecture Center; 
 5. Test isolation: automated tests that tenant A cannot read tenant B across every endpoint.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/11-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     T1[Tenant A] & T2[Tenant B] --> FD[Front Door] --> App[Shared app on Container Apps]
     App --> Pool[(Elastic pool: small tenants)]
     App --> Ded[(Dedicated DB: enterprise tenant)]
 ```
+
+</details>
 Scenario: B2B invoicing SaaS with Basic (pooled) and Enterprise (dedicated DB, own key) tiers.
 
 ## 11. Well-Architected view

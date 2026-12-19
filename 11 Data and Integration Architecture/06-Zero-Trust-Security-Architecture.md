@@ -21,6 +21,10 @@ Perimeter security fails once attackers are inside or users work from anywhere. 
 **Technical definition.** Principles: *verify explicitly*, *use least privilege* (just-in-time/just-enough access), *assume breach* (segment, monitor, limit blast radius). Reference: NIST SP 800-207. Pillars in Microsoft's model: identities, endpoints, applications, data, infrastructure, network.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/11-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     User[User + device] --> PEP[Policy enforcement: Conditional Access, MFA, device compliance] --> App[App / API]
@@ -29,6 +33,8 @@ flowchart LR
     App --> Data[Data: labels, encryption, DLP]
     All[Logs] --> SIEM[Sentinel: detect + respond]
 ```
+
+</details>
 1. Strong identity: phishing-resistant MFA, risk-based Conditional Access.
 2. Device health required for sensitive apps.
 3. App access via identity-aware proxy/ZTNA rather than VPN to the whole network.
@@ -59,6 +65,10 @@ Use the identity provider you already run as the policy centre; integrate cloud-
 7. Run a tabletop incident exercise.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/11-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Int[Internet] --> FD[Front Door + WAF] --> App[App in spoke VNet]
@@ -66,6 +76,8 @@ flowchart TB
     Admin[Admins] -->|PIM + Bastion| App
     Logs --> Sentinel
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
