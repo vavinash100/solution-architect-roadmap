@@ -24,6 +24,10 @@ Chat, live dashboards, collaborative editing, trading screens, delivery tracking
 | **Half-duplex** | Both directions, but only one at a time | Walkie-talkie ('over') | Classic HTTP request then response; old Ethernet hubs; polling |
 | **Full-duplex** | Both directions at the same time | A phone call | WebSocket; a TCP connection; gRPC bidirectional streaming over HTTP/2 |
 
+![Animated diagram: 5. What it is](../images/06-09-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Simplex
@@ -37,6 +41,8 @@ flowchart LR
         S3[A] <-->|both at once| R3[B]
     end
 ```
+
+</details>
 **Nuance [Added]:** TCP itself is full-duplex. HTTP/1.1 is *used* in a request-then-response (half-duplex-like) pattern. SSE is one-way from server to client after the initial request (simplex-like for data). WebSocket makes the web full-duplex.
 
 **The real-time options.**
@@ -57,6 +63,10 @@ flowchart LR
 
 ## 6. How it works
 **1. Polling vs long polling vs SSE vs WebSocket on a timeline.**
+![Animated diagram: 6. How it works](../images/06-09-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant C as Client
@@ -81,7 +91,13 @@ sequenceDiagram
     S-->>C: message B
     S-->>C: message C
 ```
+
+</details>
 **2. WebSocket lifecycle.**
+![Animated diagram: 6. How it works](../images/06-09-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 stateDiagram-v2
     [*] --> Connecting: client sends HTTP Upgrade
@@ -93,7 +109,13 @@ stateDiagram-v2
     Open --> Closed: network drop, client must reconnect
     Closed --> Connecting: reconnect with backoff and resume
 ```
+
+</details>
 **3. Scaling problem and the backplane.** One server holds each socket in its memory. User A on server 1 cannot reach user B on server 2 unless servers share messages.
+![Animated diagram: 6. How it works](../images/06-09-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U1[User A] --> LB[Load balancer: WebSocket aware]
@@ -103,9 +125,15 @@ flowchart TB
     S1 <--> BP[Backplane: Redis pub/sub, Service Bus, or managed service]
     S2 <--> BP
 ```
+
+</details>
 Two ways out: run a backplane (Redis pub/sub, or Azure SignalR Service which holds the connections for you), or use a managed real-time service such as Azure Web PubSub so your servers do not hold sockets at all.
 
 **4. Managed real-time on Azure.**
+![Animated diagram: 6. How it works](../images/06-09-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Clients[Browsers and mobile apps] <-->|WebSocket, SSE or long polling fallback| SR[Azure SignalR Service or Web PubSub]
@@ -113,7 +141,13 @@ flowchart LR
     App --> Bus[Event Grid or Service Bus for business events]
     Bus --> App
 ```
+
+</details>
 **5. Choosing (decision flow).**
+![Animated diagram: 6. How it works](../images/06-09-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Need live updates] --> Q1{Does the client need to send frequent messages back?}
@@ -126,7 +160,13 @@ flowchart TD
     SSE --> Q4{Strict proxy blocks streaming?}
     Q4 -->|yes| LP[Long polling fallback]
 ```
+
+</details>
 **6. LLM streaming example (SSE).**
+![Animated diagram: 6. How it works](../images/06-09-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant B as Browser
@@ -141,6 +181,8 @@ sequenceDiagram
     M-->>A: done
     A-->>B: data: [DONE] then close
 ```
+
+</details>
 
 ## 7. Need and when to use it
 | Use | When | Avoid |
@@ -178,6 +220,10 @@ sequenceDiagram
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: live order tracking and chat.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/06-09-8.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Cust[Customer app] <-->|WebSocket| SR[Azure SignalR Service]
@@ -189,6 +235,8 @@ flowchart LR
     Cust -->|chat message| SR --> Chat[Chat service] --> DB[(Cosmos DB history)]
     Notify[Notification service] -->|SSE: status feed to web dashboard| Dash[Ops dashboard]
 ```
+
+</details>
 Patterns: *publish/subscribe with groups (rooms)*, *backplane*, *fan-out on write*, *presence tracking*, *resume with last-event id*, *separate real-time channel from the system of record*, *graceful degradation to polling*.
 
 ## 11. Well-Architected view

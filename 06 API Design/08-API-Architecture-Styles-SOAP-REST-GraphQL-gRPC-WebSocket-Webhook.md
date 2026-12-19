@@ -38,6 +38,10 @@
 
 ## 6. How it works
 **1. SOAP: envelope, protocol, receiver.**
+![Animated diagram: 6. How it works](../images/06-08-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant S as SOAP sender
@@ -47,7 +51,13 @@ sequenceDiagram
     R->>R: validate against WSDL/XSD, check WS-Security
     R-->>S: XML response envelope or SOAP Fault
 ```
+
+</details>
 **2. REST: request and response on resources.**
+![Animated diagram: 6. How it works](../images/06-08-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant C as Client app
@@ -57,7 +67,13 @@ sequenceDiagram
     C->>W: POST /users/42/posts
     W-->>C: 201 Created + Location header
 ```
+
+</details>
 **3. GraphQL: one endpoint, you choose the fields.**
+![Animated diagram: 6. How it works](../images/06-08-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C[Client] -->|HTTP POST: query asking for name and last 3 posts| G[GraphQL server]
@@ -66,7 +82,13 @@ flowchart LR
     G --> R3[Comments service or DB]
     R1 & R2 & R3 --> G -->|one JSON shaped like the query| C
 ```
+
+</details>
 **4. gRPC: typed binary calls.**
+![Animated diagram: 6. How it works](../images/06-08-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     P[.proto contract] -->|generate code| A[Service A client stub]
@@ -74,7 +96,13 @@ flowchart LR
     A -->|binary protobuf over HTTP/2, multiplexed| B
     B -->|response or stream of messages| A
 ```
+
+</details>
 **5. WebSocket: upgrade once, talk both ways.**
+![Animated diagram: 6. How it works](../images/06-08-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant C as Browser or app
@@ -86,7 +114,13 @@ sequenceDiagram
     C->>S: client message any time
     C->>S: close frame, connection ends
 ```
+
+</details>
 **6. Webhook: the server calls you.**
+![Animated diagram: 6. How it works](../images/06-08-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant Shop as Order system (sender)
@@ -97,6 +131,8 @@ sequenceDiagram
     You-->>Shop: 200 quickly, process asynchronously
     Note over Shop,You: no 2xx: sender retries with backoff, and you must tolerate duplicates
 ```
+
+</details>
 **7. Other real-time options.**
 | Option | How | Use when |
 |---|---|---|
@@ -108,6 +144,10 @@ sequenceDiagram
 
 ## 7. Need and when to use it
 **Decision flow.**
+![Animated diagram: 7. Need and when to use it](../images/06-08-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[What do you need?] --> Q1{Who calls whom?}
@@ -123,6 +163,8 @@ flowchart TD
     Q5 -->|yes| SO[SOAP]
     Q5 -->|no| RE[REST: default]
 ```
+
+</details>
 | Style | Choose when | Avoid when |
 |---|---|---|
 | SOAP | The counterparty only offers SOAP; formal contracts and WS-Security are mandated | Building new public or mobile APIs |
@@ -155,6 +197,10 @@ flowchart TD
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: e-commerce platform using all six.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/06-08-8.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Mobile[Mobile app] -->|REST or GraphQL| GW[API Management]
@@ -167,6 +213,8 @@ flowchart LR
     PayPSP[Payment provider] -->|webhook: payment succeeded| Hook[Webhook receiver] --> Bus
     Bank[Legacy bank gateway] <-->|SOAP via adapter| Pay
 ```
+
+</details>
 Patterns: *API gateway* at the edge, *BFF* per client type, *gRPC inside / REST or GraphQL outside*, *webhooks plus reconciliation job* (poll as a safety net), *anti-corruption layer* wrapping SOAP.
 
 ## 11. Well-Architected view
