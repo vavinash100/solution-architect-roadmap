@@ -27,10 +27,16 @@ Answer frame:
 3. **Trade-offs**: when it fails or costs more.
 4. **Example** from a project or realistic scenario.
 
+![Animated diagram: 6. How it works](../images/22-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Q[Question] --> Def[Define] --> How[How it works] --> Trade[Trade-offs] --> Ex[Example] --> Follow[Invite follow-up]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use for revision after studying the topic documents. **Do not** memorise answers; practise explaining aloud.
@@ -51,10 +57,16 @@ Practise with Azure examples first, then state the AWS/GCP equivalent when asked
 
 ## 10. Architecture patterns and a reference scenario
 Revision loop:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/22-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Study[Study topic doc] --> Ask[Answer questions aloud] --> Gap[Note gaps] --> Lab[Small lab] --> Study
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
