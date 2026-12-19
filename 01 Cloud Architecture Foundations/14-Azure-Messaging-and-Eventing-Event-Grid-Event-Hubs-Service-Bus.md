@@ -36,6 +36,10 @@ Distributed systems talk through messages. The wrong service gives lost events, 
 
 ## 6. How it works
 **1. Where each fits in one system.**
+![Animated diagram: 6. How it works](../images/01-14-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Blob[Blob Storage: file uploaded] -->|system event| EG[Event Grid]
@@ -49,7 +53,13 @@ flowchart LR
     EH --> SA[Stream Analytics or Databricks]
     EH -->|Capture| Lake[(Data Lake)]
 ```
+
+</details>
 **2. Event Grid push delivery with retry.**
+![Animated diagram: 6. How it works](../images/01-14-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant P as Publisher
@@ -65,9 +75,15 @@ sequenceDiagram
     H-->>T: 200 OK
     Note over T,D: after max attempts or time-to-live, event goes to dead-letter storage (if configured)
 ```
+
+</details>
 Endpoint validation: when you create a webhook subscription, Event Grid sends a validation event the endpoint must answer, so only owners receive events.
 
 **3. Service Bus peek-lock and dead-lettering.**
+![Animated diagram: 6. How it works](../images/01-14-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 stateDiagram-v2
     [*] --> Active: message sent
@@ -80,7 +96,13 @@ stateDiagram-v2
     DeadLetter --> Active: fixed and resubmitted by operator
     Completed --> [*]
 ```
+
+</details>
 **4. Event Hubs partitions and consumer groups.**
+![Animated diagram: 6. How it works](../images/01-14-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Prod[Producers] -->|partition key = device id| P0[Partition 0]
@@ -89,9 +111,15 @@ flowchart LR
     P0 & P1 & P2 --> CG1[Consumer group A: analytics, own checkpoints]
     P0 & P1 & P2 --> CG2[Consumer group B: alerts, own checkpoints]
 ```
+
+</details>
 Order is guaranteed *inside* a partition only: choose a partition key (for example device id) so related events stay together.
 
 **5. Choosing (decision flow).**
+![Animated diagram: 6. How it works](../images/01-14-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Something must be communicated] --> Q1{Is it a fact that already happened, fire and forget?}
@@ -102,7 +130,13 @@ flowchart TD
     Q3 -->|yes| SB[Service Bus]
     Q3 -->|no, simple backlog, very cheap| SQ[Storage Queues]
 ```
+
+</details>
 **6. Delivery guarantees and idempotency.**
+![Animated diagram: 6. How it works](../images/01-14-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     M[Message delivered at least once] --> C{Seen this message id before?}
@@ -110,6 +144,8 @@ flowchart LR
     C -->|no| Do[Process and store id in same transaction]
     Do --> Ack[Acknowledge]
 ```
+
+</details>
 Every service above can deliver a message more than once, so consumers must be **idempotent**.
 
 ## 7. Need and when to use it
@@ -150,6 +186,10 @@ Every service above can deliver a message more than once, so consumers must be *
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: order platform.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-14-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     UI[Web and mobile] --> API[Orders API on Container Apps]
@@ -162,6 +202,8 @@ flowchart TB
     Telemetry[Service logs and clickstream] --> EH[Event Hubs] --> Analytics[Stream analytics and Data Lake]
     SB --> Hook[Event Grid or webhook publisher to partners]
 ```
+
+</details>
 Patterns: *transactional outbox*, *saga with compensation*, *competing consumers*, *claim check*, *event-carried state transfer*, *fan-out*, *dead-letter and replay tooling*, *schema versioning*.
 
 ## 11. Well-Architected view

@@ -36,6 +36,10 @@ Many teams need containers and microservices but not Kubernetes administration. 
 
 ## 6. How it works
 **1. Architecture at a glance.**
+![Animated diagram: 6. How it works](../images/01-15-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Users[Users] --> DNS[DNS and custom domain]
@@ -52,7 +56,13 @@ flowchart TB
     Env -.logs and metrics.-> LA[Log Analytics and Azure Monitor]
     Api -.managed identity.-> KV[Key Vault]
 ```
+
+</details>
 **2. Revisions and traffic splitting (blue-green and canary).**
+![Animated diagram: 6. How it works](../images/01-15-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Push[Deploy new image] --> R2[Revision v2 created]
@@ -63,7 +73,13 @@ flowchart LR
     Ok -->|yes| Shift[Shift to 100 percent v2, deactivate v1]
     Ok -->|no| Back[Set 100 percent back to v1: instant rollback]
 ```
+
+</details>
 **3. Scaling: HTTP and event-driven, down to zero.**
+![Animated diagram: 6. How it works](../images/01-15-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Req[HTTP requests] --> Rule1[HTTP scale rule: concurrent requests per replica]
@@ -73,9 +89,15 @@ flowchart LR
     Scaler -->|add or remove replicas| Rep[Replicas: 0 to N between min and max]
     Rep -.cold start when 0.-> Note[First request waits for a replica]
 ```
+
+</details>
 Idle apps can scale to zero (consumption); set `minReplicas` to 1 or more for latency-sensitive APIs.
 
 **4. Choosing a compute service (decision flow).**
+![Animated diagram: 6. How it works](../images/01-15-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Workload] --> Q1{Container or code only?}
@@ -87,7 +109,13 @@ flowchart TD
     Q3 -->|yes| ACA[Container Apps]
     Q3 -->|single long-running VM-like app| VM[VM or App Service for Containers]
 ```
+
+</details>
 **5. Networking choices.**
+![Animated diagram: 6. How it works](../images/01-15-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Public[Default: public environment]
@@ -99,9 +127,15 @@ flowchart LR
     FD[Front Door Premium with Private Link, verify] --> P2
     AG[Application Gateway] --> P2
 ```
+
+</details>
 For internet apps, put Front Door or Application Gateway (with WAF) in front; for internal APIs, use internal ingress and private DNS ([13 Traffic management](13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md)).
 
 **6. Deployment pipeline.**
+![Animated diagram: 6. How it works](../images/01-15-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Git[Git push] --> CI[CI: build, test, scan]
@@ -111,6 +145,8 @@ flowchart LR
     Rev --> Health[Health probes pass]
     Health --> Traffic[Shift traffic]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 | Use Container Apps when | Avoid when |
@@ -170,6 +206,10 @@ az containerapp create -n hello -g rg-aca-demo --environment aca-env \
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: microservices platform without Kubernetes admin.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-15-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Users --> FD[Front Door Premium + WAF]
@@ -184,6 +224,8 @@ flowchart TB
     Env[Environment in hub-spoke spoke VNet] -.-> Log[Log Analytics, Application Insights]
     All[All apps] -.managed identity.-> KV[Key Vault]
 ```
+
+</details>
 Patterns: *revision-based canary release*, *event-driven worker scaling*, *internal-only services behind a gateway*, *sidecar via Dapr*, *jobs for batch and migrations*, *one environment per lifecycle stage and network boundary*.
 
 ## 11. Well-Architected view
