@@ -29,6 +29,10 @@ You will be able to:
 4. Add derived views for reads that the record store serves poorly.
 5. Plan for growth: size per row, retention, partition key candidates.
 
+![Animated diagram: 6. How it works](../images/05-07-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 erDiagram
     EVENT ||--o{ SEAT : has
@@ -38,6 +42,8 @@ erDiagram
     EVENT { int id PK  string name  datetime starts_at }
     SEAT { int id PK  int event_id FK  string state }
 ```
+
+</details>
 *Relational core: constraints enforce "a seat is sold at most once".*
 
 ## 7. Need and when to use it
@@ -80,6 +86,10 @@ CREATE TABLE seat (
 - AWS: RDS/Aurora via `aws rds create-db-instance`. GCP: `gcloud sql instances create`. Verify current flags.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-07-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     API --> SQL[(Azure SQL: system of record)]
@@ -88,6 +98,8 @@ flowchart LR
     Q --> R[(Redis: derived cache)]
     SQL --> RPT[Reporting replica]
 ```
+
+</details>
 *One authoritative store, several rebuildable views.*
 
 ## 11. Well-Architected view

@@ -30,6 +30,10 @@ You will be able to:
 - **Reuse connections and bound waiting.** Reuse avoids repeated setup; pools limit costly concurrent connections. Use an end-to-end deadline with shorter dependency timeouts so abandoned work stops. Connection, TLS and response timeouts cover different phases.
 - **Diagnose one layer at a time.** Separate DNS errors, connection failures, certificate errors and application responses. Measure from real user regions. A timeout means the outcome may be unknown, so retry writes only with a safe retry contract.
 
+![Animated diagram: 6. How it works](../images/05-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     DNS[DNS resolver: address lookup] -.query/answer.-> B[Browser]
@@ -37,6 +41,8 @@ flowchart LR
     E -->|re-encrypted to origin| L[Load balancer]
     L --> A[App]
 ```
+
+</details>
 *DNS provides an address; application requests then follow the HTTPS path.*
 
 ## 7. Need and when to use it
@@ -76,6 +82,10 @@ curl -w "dns:%{time_namelookup} connect:%{time_connect} tls:%{time_appconnect} t
 ## 10. Architecture patterns and a reference scenario
 **Scenario.** Ticketing site with global users, private backend.
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U[User] --> D[Azure DNS]
@@ -84,6 +94,8 @@ flowchart TB
     ILB --> APP[App subnet]
     APP -->|private endpoint| SQL[(Azure SQL)]
 ```
+
+</details>
 *Public edge, private origin and private data path.*
 
 ## 11. Well-Architected view

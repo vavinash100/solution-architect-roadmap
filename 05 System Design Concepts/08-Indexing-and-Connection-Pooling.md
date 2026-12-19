@@ -36,6 +36,10 @@ You will be able to:
 3. Total connections = instances × pool size, which must stay below the database limit. Autoscaling multiplies it.
 4. Use a timeout while waiting for a connection; never hold connections across slow external calls.
 
+![Animated diagram: 6. How it works](../images/05-08-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     R1[Request] --> P[Pool: 20 connections per instance]
@@ -43,6 +47,8 @@ flowchart LR
     P --> DB[(Database: max connections)]
     P -.queue/timeout.-> R3[Waiting request]
 ```
+
+</details>
 *The pool protects the database; waiting is bounded.*
 
 ## 7. Need and when to use it
@@ -73,12 +79,18 @@ SELECT name FROM event WHERE city = N'Pune' AND starts_at >= '2027-01-01' ORDER 
 - AWS: RDS Proxy; GCP: Cloud SQL connectors.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-08-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     CA[Container Apps: max 20 replicas × pool 10] --> PG[PgBouncer / managed pooler]
     PG --> DB[(PostgreSQL: limit respected)]
     DB --> QPI[Query insights → index review monthly]
 ```
+
+</details>
 *A pooler caps connections even when replicas surge.*
 
 ## 11. Well-Architected view

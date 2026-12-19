@@ -25,6 +25,10 @@ You will be able to:
 ## 6. How it works
 **Cache-aside (the common path).** [From source] Read the cache first; on a miss, fetch the authoritative record and cache a copy. After a committed write, invalidate or update affected entries under a documented policy. Concurrent fills and writes can race; cache-aside alone does not give strong consistency.
 
+![Animated diagram: 6. How it works](../images/05-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant App
@@ -39,6 +43,8 @@ sequenceDiagram
         App->>Cache: 3. set(key, value, TTL)
     end
 ```
+
+</details>
 *A miss fetches the truth; a hit reuses a copy. Cache freshness and final transaction correctness are separate decisions.*
 
 **Key ideas [From source]:**
@@ -84,6 +90,10 @@ return dto;
 ## 10. Architecture patterns and a reference scenario
 **Scenario.** Ticketing browse path.
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U[User] --> CDN[Front Door cache: images, JS]
@@ -92,6 +102,8 @@ flowchart LR
     API -->|miss| DB[(SQL: authoritative)]
     API -->|seat claim: never cached| DB
 ```
+
+</details>
 *Cached availability is a hint; every seat claim confirms in the authoritative store.*
 
 ## 11. Well-Architected view

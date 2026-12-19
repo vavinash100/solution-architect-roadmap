@@ -29,6 +29,10 @@ You will be able to:
 4. Define contracts (API, events) and version them.
 5. Count the costs of splitting: network latency, partial failure, distributed transactions, testing and operations.
 
+![Animated diagram: 6. How it works](../images/05-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Monolith [Modular monolith: one deployable]
@@ -40,6 +44,8 @@ flowchart LR
     O -->|in-process interface| P
     Monolith --> DB[(One database, schema per module)]
 ```
+
+</details>
 *Boundaries live in code and schema first; a module can become a service later.*
 
 ## 7. Need and when to use it
@@ -74,6 +80,10 @@ az containerapp create -g rg-demo-weu -n ca-orders --environment cae-demo \
 ## 10. Architecture patterns and a reference scenario
 **Scenario.** Ticketing starts as a modular monolith; the Notifications module is extracted first because it needs queue-driven scaling.
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Web[Web/API: Container Apps] --> Orders
@@ -86,6 +96,8 @@ flowchart TB
     Core --> SQL[(Azure SQL)]
     Notif --> Email[Email provider]
 ```
+
+</details>
 *Extraction follows a real reason (independent scaling), and the link is an event, not a shared table.*
 
 ## 11. Well-Architected view
