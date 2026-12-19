@@ -1,0 +1,119 @@
+# 01 Kubernetes architecture, pods and workload controllers
+
+> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+
+## 1. Title and learning goals
+- Describe control plane and node components.
+- Write a Pod, Deployment, StatefulSet, DaemonSet and Job.
+- Choose the right controller.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[Cloud 05 Compute](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md). Overview in [Migration 03](../12%20Migration%20and%20Platform%20Topics/03-Kubernetes-and-AKS-Essentials.md).
+
+## 4. Why
+[From source] Notes cover fundamentals, architecture, pods, workload controllers, Deployment, StatefulSet with headless services. **[Added]** Operating guidance and Azure mapping.
+
+## 5. What it is
+**Plain language.** Kubernetes keeps your containers running in the shape you declared.
+**Technical definition.** *Control plane*: API server, etcd (state store), scheduler, controller manager. *Node*: kubelet, container runtime, kube-proxy. *Pod*: smallest unit, one or more containers sharing network and storage. *Controllers* reconcile desired vs actual state.
+
+## 6. How it works
+```mermaid
+flowchart TB
+    subgraph CP[Control plane]
+      API[API server] --- ETCD[(etcd)]
+      SCH[Scheduler] --> API
+      CM[Controller manager] --> API
+    end
+    API --> K1[Node 1: kubelet, runtime, pods]
+    API --> K2[Node 2: kubelet, runtime, pods]
+```
+| Controller | Use | Identity/storage |
+|---|---|---|
+| Deployment | Stateless apps, rolling updates | Interchangeable pods |
+| StatefulSet | Databases, ordered stable pods | Stable names, per-pod volumes, headless Service |
+| DaemonSet | One pod per node (log agents) | Node-level |
+| Job / CronJob | Run-to-completion / scheduled | Batch |
+Pod lifecycle: Pending → Running → Succeeded/Failed; probes (readiness, liveness) govern traffic and restarts.
+
+## 7. Need and when to use it
+Deployment for most services; StatefulSet only if you must run stateful software yourself (prefer managed databases). **Avoid** bare Pods in production.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Managed Kubernetes | AKS | EKS | GKE | OpenShift, k3s |
+| Serverless containers | Container Apps, ACI | Fargate, App Runner | Cloud Run | Knative |
+| Persistent volumes | Azure Disk/Files CSI | EBS/EFS CSI | Persistent Disk/Filestore CSI | Rook/Ceph |
+
+Prefer AKS when the workload needs Kubernetes APIs; otherwise Container Apps.
+
+## 9. How to use it (hands-on, Azure first)
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: web }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: web } }
+  template:
+    metadata: { labels: { app: web } }
+    spec:
+      containers:
+        - name: web
+          image: <registry>.azurecr.io/web:1.0.0
+          ports: [{ containerPort: 8080 }]
+          resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { memory: 256Mi } }
+          readinessProbe: { httpGet: { path: /healthz, port: 8080 } }
+```
+`kubectl apply -f web.yaml`, `kubectl get pods`, `kubectl describe pod <name>`, `kubectl rollout status deployment/web`, `kubectl rollout undo deployment/web`.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart LR
+    Dep[Deployment] --> RS[ReplicaSet] --> P1[Pod] & P2[Pod] & P3[Pod]
+```
+Rolling update replaces pods gradually (`maxSurge`, `maxUnavailable`); `Recreate` stops all first (downtime).
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Replicas across zones, probes, pod disruption budgets. |
+| Security | Non-root, read-only file system, network policies. |
+| Cost Optimization | Requests/limits for bin-packing. |
+| Operational Excellence | GitOps, rollouts, rollbacks. |
+| Performance Efficiency | Right-size and autoscale. |
+
+## 12. Security, governance and cost
+RBAC, Pod Security Standards, image scanning, secrets from Key Vault CSI, no `latest` tags.
+
+## 13. Common pitfalls and anti-patterns
+- No resource requests.
+- Running databases in StatefulSets without backup plan.
+- Missing readiness probes.
+- Bare Pods.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** control vs operations. **Stakeholder questions:** Who owns upgrades? Stateful needs? **Checklist:** [ ] controller choice [ ] probes [ ] limits [ ] PDB [ ] backup for stateful.
+
+## 15. Glossary
+- Pod; node; control plane; etcd; kubelet; ReplicaSet; Deployment; StatefulSet; DaemonSet; Job; probe.
+
+## 16. Self-check questions and an exercise
+1. Deployment vs StatefulSet?
+2. What does the scheduler do?
+3. Readiness vs liveness probe?
+
+**Exercise.** Write a Job that runs a database migration once.
+
+**Answers.** 1) Interchangeable vs stable identity and storage. 2) Assigns pods to nodes. 3) Readiness gates traffic; liveness restarts a stuck container. Exercise: `kind: Job`, `restartPolicy: OnFailure`, `backoffLimit: 3`.
+
+## 17. Further reading
+- kubernetes.io/docs/concepts
+- Microsoft Learn: AKS documentation (verify)
+
+## 18. Gaps identified and filled
+**[From source]** architecture, pods, controllers. **[Added]** probes, security, managed alternatives.
