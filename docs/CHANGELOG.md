@@ -1,0 +1,53 @@
+# Changelog and web-check log
+
+History of additions and the facts verified against public documentation. Information reflects **December 2026**.
+
+## Added in the latest round (14 December 2026)
+| Request | Where |
+|---|---|
+| SSDLC (Secure SDLC) and NIST SSDF | [DevSecOps 08](../10%20DevSecOps/08-Secure-SDLC-and-NIST-SSDF.md) |
+| AIDLC (both meanings: building AI systems, and AWS AI-DLC) | [AI Solution Architecture 05](../19%20AI%20Solution%20Architecture/05-AI-Development-Lifecycle-AIDLC.md) |
+| SSO, SAML, OAuth 2.0, OIDC, JWT, API keys; plus the "8 Authentication Methods" source image (Basic, Bearer, HMAC, mTLS) | [Auth 06](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) |
+| Access, ID and refresh tokens; silent authentication | [Auth 07](../07%20Auth%20And%20Security/07-Tokens-Access-ID-Refresh-and-Silent-Authentication.md) |
+| Front Door vs Application Gateway vs API Management vs Load Balancer vs Traffic Manager (+ AWS/GCP), reverse proxy vs gateway vs balancer, networking primer (VNet, DNS, WAF) | [Cloud 13](../01%20Cloud%20Architecture%20Foundations/13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md) |
+| Simplex, half and full duplex, polling, SSE, WebSockets | [API Design 09](../06%20API%20Design/09-Real-Time-Communication-Simplex-Duplex-SSE-and-WebSockets.md) |
+| Top 6 API styles (SOAP, REST, GraphQL, gRPC, WebSocket, Webhook) | [API Design 08](../06%20API%20Design/08-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md) |
+| Modern AI ecosystem tool map (11 layers, 100+ tools) | [AI Solution Architecture 04](../19%20AI%20Solution%20Architecture/04-Modern-AI-Ecosystem-Tool-Map.md) |
+| Top 25 types of RAG | [RAG 06](../17%20RAG%20and%20Vector%20Databases/06-Types-of-RAG-Systems.md) |
+| Event Grid, Event Hubs, Service Bus | [Cloud 14](../01%20Cloud%20Architecture%20Foundations/14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) |
+| Azure Container Apps | [Cloud 15](../01%20Cloud%20Architecture%20Foundations/15-Azure-Container-Apps-Deep-Dive.md) |
+| Azure quick reference and in-memory data grids ("DataGrid" interpreted as this; open an issue if something else was meant) | [Cloud 16](../01%20Cloud%20Architecture%20Foundations/16-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md) |
+
+**Newly web-checked (Dec 2026):** Microsoft's load-balancing guidance; Application Gateway V1 retired 28 April 2026; Basic SKU public IPs retired 30 September 2025; NIST SSDF v1.1 is still final and v1.2 is a draft; AWS AI-DLC phases and terms. **Not checked:** other vendor features, tiers and links marked "verify"; Mermaid rendering in your viewer was linted for syntax risks but not rendered.
+
+## Microsoft and Azure gap review, 14 December 2026
+A review of the whole set against what a Microsoft-focused Solution Architect needs found the patterns well covered and the **Microsoft product estate and the commercial side of the role** thin. These documents close the first tier of that gap.
+
+| Gap found | Now covered by |
+|---|---|
+| Azure SQL at choice level only: no purchasing models, tiers, HA or DR mechanics | [Azure Platform Deep Dives 01](../02%20Azure%20Platform%20Deep%20Dives/01-Azure-SQL-Database-and-Managed-Instance-Deep-Dive.md) |
+| Cosmos DB named in 24 documents but never explained: partitioning, request units, consistency | [Azure Platform Deep Dives 02](../02%20Azure%20Platform%20Deep%20Dives/02-Azure-Cosmos-DB-Deep-Dive.md) |
+| Functions mentioned in 12 documents, no hosting-plan or Durable coverage | [Azure Platform Deep Dives 03](../02%20Azure%20Platform%20Deep%20Dives/03-Azure-Functions-and-Durable-Functions-Deep-Dive.md) |
+| Desktop virtualisation absent entirely | [Azure Platform Deep Dives 04](../02%20Azure%20Platform%20Deep%20Dives/04-Azure-Virtual-Desktop-and-Windows-365.md) |
+| Governance at overview level: no Policy authoring, custom roles or ARM internals | [Cloud 17](../01%20Cloud%20Architecture%20Foundations/17-Azure-Governance-Policy-RBAC-and-ARM-Internals.md) |
+| Hybrid identity absent: Entra Connect, cloud sync, PHS/PTA/federation, B2B, devices | [Cloud 18](../01%20Cloud%20Architecture%20Foundations/18-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md) |
+| Licensing almost absent: one mention each of Azure Hybrid Benefit and Enterprise Agreement | [Solution Architect Practice 08](../21%20Solution%20Architect%20Practice/08-Microsoft-Licensing-Agreements-and-Commercial-Models.md) |
+| Cloud documents 03 to 06 were summaries, about 4.5 KB each | Rewritten at full depth: networking, identity, compute, storage and data |
+
+**Newly web-checked in this round (December 2026):** Azure SQL purchasing models and service tiers; Azure Functions hosting options, including that Flex Consumption is generally available and the classic Consumption plan is now labelled legacy; the Entra Connect to cloud sync decision guide and the hybrid authentication guidance; the AVD and Windows 365 comparison; Microsoft's gradual move of Enterprise Agreement customers to the Microsoft Customer Agreement, that Software Assurance benefits including Azure Hybrid Benefit are not available in CSP, and that Azure reservation exchanges for savings-plan-eligible services end on 1 February 2027.
+
+**Closed since (19 Dec 2026):** a worked microservices example on App Service with Application Gateway, Front Door, APIM and managed-identity service-to-service auth ([08 Microservices 09](../08%20Microservices/09-Microservices-on-App-Service-Gateway-APIM-and-Service-to-Service-Auth.md)) and deployment strategies in depth ([01 Cloud 19](../01%20Cloud%20Architecture%20Foundations/19-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md)). Earlier:  architectural styles, architectural patterns and design patterns, now documents 21 to 23 in [05 System Design Concepts](../05%20System%20Design%20Concepts/README.md). Also the .NET application platform, now the [03 DotNET on Azure](../03%20DotNET%20on%20Azure/README.md) folder (platform and version policy, ASP.NET Core, EF Core and Dapper, resilience and observability, Aspire and Blazor).
+
+**Still open (Tier 2 and Tier 3 of the same review, not yet written):** Power Platform and Dataverse; Microsoft 365, Graph and Copilot extensibility; Azure Integration Services as a suite; specialised workloads (SAP, Azure VMware Solution, HPC); a Microsoft Fabric deep dive; security operations with Defender and Sentinel; testing, performance and chaos engineering; sustainability and accessibility.
+
+
+## Facts checked in December 2026 (web research)
+- Azure Cache for Redis Basic/Standard/Premium retires on 30 Sep 2028; Azure Managed Redis is the replacement. Enterprise tiers retire earlier (around March 2027: verify exact date).
+- MCP spec 2026-07-28 is stateless: no required `initialize` handshake or session ID, new `server/discover`, new request headers.
+- RFC 9457 replaces RFC 7807 (problem details).
+- OWASP Top 10:2025 and OWASP LLM Top 10 2025 lists as used in DevSecOps 03 and AI Security 06.
+- OWASP Top 10 for Agentic Applications 2026 exists (published December 2025); only ASI01 was confirmed by name.
+- API Management can expose REST APIs as MCP servers (tools only).
+
+**Not web-checked in this second pass:** the documents added from `AI Learning Notes` and the "Added" folders were written from the notes' structure plus my own knowledge. SDK calls, CLI flags, exam codes, product names (Foundry, agent services, Fabric, Azure Local, IoT services) and links are marked "verify" where I was not certain, and have not been run or opened.
+
