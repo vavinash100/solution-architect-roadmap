@@ -48,6 +48,10 @@ Microsoft's own SQL Database FAQ now positions **Hyperscale as the recommended t
 
 ## 6. How it works
 **1. Choosing the deployment option.**
+![Animated diagram: 6. How it works](../images/02-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Existing or new SQL workload] --> Q1{New application?}
@@ -60,7 +64,13 @@ flowchart TD
     Q4 -->|yes| MI
     Q4 -->|no| DB
 ```
+
+</details>
 **2. Choosing a tier.**
+![Animated diagram: 6. How it works](../images/02-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     T[Picked Azure SQL Database] --> P{vCore or DTU?}
@@ -75,7 +85,13 @@ flowchart TD
     SV -->|yes| SRV[Serverless compute tier]
     SV -->|no| PRV[Provisioned compute]
 ```
+
+</details>
 **3. High availability inside a region.**
+![Animated diagram: 6. How it works](../images/02-01-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph GPt[General Purpose]
@@ -88,9 +104,15 @@ flowchart LR
         BCP --> R3[Readable secondary]
     end
 ```
+
+</details>
 General Purpose recovers by attaching a new compute node to the same remote storage; Business Critical keeps a cluster of replicas, which is why it fails over faster and costs roughly two to three times more.
 
 **4. Business continuity across regions.**
+![Animated diagram: 6. How it works](../images/02-01-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     App[Application] --> L[Listener or failover group endpoint]
@@ -101,6 +123,8 @@ flowchart TB
     P -.region outage.-> FO{Failover group}
     FO -->|automatic or manual failover, endpoint follows| S
 ```
+
+</details>
 | Mechanism | What it gives you | Watch out for |
 |---|---|---|
 | Automated backups + point-in-time restore | Recovery to a point inside the retention window | Restore time grows with database size, except Hyperscale which restores fast |
@@ -110,6 +134,10 @@ flowchart TB
 | Zone redundancy | Survives a datacentre failure within a region | Availability varies by tier and region: verify |
 
 **5. Where a connection actually goes.**
+![Animated diagram: 6. How it works](../images/02-01-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant App
@@ -126,9 +154,15 @@ sequenceDiagram
         GW->>Node: gateway forwards all traffic
     end
 ```
+
+</details>
 Connection policy matters: *Redirect* gives lower latency but needs a wider port range open; *Proxy* works through restrictive firewalls at the cost of latency (verify the current port ranges).
 
 **6. Security layers.**
+![Animated diagram: 6. How it works](../images/02-01-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     N[Network: Private Endpoint, firewall rules, deny public access] --> I[Identity: Entra ID authentication, managed identity, no SQL logins where possible]
@@ -136,6 +170,8 @@ flowchart LR
     A --> D[Data: Transparent Data Encryption, Always Encrypted, dynamic data masking]
     D --> M[Monitoring: auditing to Log Analytics, Defender for SQL, vulnerability assessment]
 ```
+
+</details>
 - **Transparent Data Encryption (TDE)** encrypts data at rest and is on by default; you can bring your own key from Key Vault.
 - **Always Encrypted** encrypts chosen columns so that the database engine never sees plaintext; the key lives with the client. It limits which operations work on those columns (verify current support for ranges and joins).
 - **Dynamic data masking** hides values from unprivileged readers at query time; it is a presentation control, not a security boundary.
@@ -177,6 +213,10 @@ flowchart LR
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: multi-tenant SaaS on Azure SQL.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/02-01-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Users --> FD[Front Door with WAF]
@@ -190,6 +230,8 @@ flowchart TB
     Pool -.geo-replication.-> DR[Secondary region pool]
     Pool --> Aud[Auditing to Log Analytics and Defender for SQL]
 ```
+
+</details>
 Patterns: *database per tenant in an elastic pool* with a *catalog* that maps tenant to database; *promote noisy tenants to dedicated databases*; *sharding* when one pool is not enough ([System Design 11](../05%20System%20Design%20Concepts/11-Sharding-Partitioning-and-Consistent-Hashing.md)); *read-scale secondary* for reporting; *retry on transient faults* in every client.
 
 ## 11. Well-Architected view

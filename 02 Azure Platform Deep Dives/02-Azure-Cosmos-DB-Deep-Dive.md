@@ -49,6 +49,10 @@ Cosmos DB is Azure's answer for global, low-latency, high-throughput application
 
 ## 6. How it works
 **1. How a partition key spreads data.**
+![Animated diagram: 6. How it works](../images/02-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     C[Container: orders, partition key = customerId] --> L1[Logical partition cust-001]
@@ -61,7 +65,13 @@ flowchart TB
     Ln --> P3[Physical partition 3]
     P1 --> R[Four replicas each, managed by Azure]
 ```
+
+</details>
 **2. Choosing a partition key.**
+![Animated diagram: 6. How it works](../images/02-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Candidate key] --> C1{High cardinality: many distinct values?}
@@ -74,9 +84,15 @@ flowchart TD
     C4 -->|no| Syn[Use a synthetic key: combine fields, or add a suffix bucket]
     C4 -->|yes| Good[Good key]
 ```
+
+</details>
 Rules of thumb: prefer a value that is in the `WHERE` clause of your hottest queries, that has thousands or millions of distinct values, and whose busiest value still stays small. Synthetic keys (`tenantId_yyyyMM`, or `deviceId_0` through `deviceId_9`) fix skew. The key is immutable once the container exists: changing it means creating a new container and migrating.
 
 **3. What a query costs.**
+![Animated diagram: 6. How it works](../images/02-02-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Q[Query arrives] --> F{Does it filter on the partition key?}
@@ -87,7 +103,13 @@ flowchart LR
     Idx -->|yes| Cheap[Lowest RU]
     Idx -->|no| Scan[Scan within partition: higher RU]
 ```
+
+</details>
 **4. The change feed.** Every container keeps an ordered record of creates and updates per logical partition, which readers consume at their own pace.
+![Animated diagram: 6. How it works](../images/02-02-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     W[Write to container] --> CF[(Change feed, ordered per logical partition)]
@@ -96,9 +118,15 @@ flowchart LR
     CF --> P3[Processor: keep a search index in sync]
     CF --> P4[Processor: audit log]
 ```
+
+</details>
 It gives you event-driven integration without a separate outbox, but note: deletes do not appear by default (use a soft-delete flag with time-to-live), and ordering is guaranteed only inside a logical partition.
 
 **5. Global distribution and write modes.**
+![Animated diagram: 6. How it works](../images/02-02-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph Single[Single-region writes]
@@ -112,9 +140,15 @@ flowchart TB
     end
     Multi --> Conf[Write conflicts possible: resolve by last-writer-wins on a chosen property, or a custom stored procedure]
 ```
+
+</details>
 Multi-region writes buy local write latency and higher availability, and they cost more, forbid Strong consistency, and oblige you to think about conflict resolution. Most systems do not need them.
 
 **6. Picking a consistency level.**
+![Animated diagram: 6. How it works](../images/02-02-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[What does the application need?] --> Q1{Must every reader everywhere see the latest write immediately?}
@@ -127,6 +161,8 @@ flowchart TD
     Q4 -->|yes| CPf[Consistent prefix]
     Q4 -->|no| EV[Eventual: cheapest and fastest]
 ```
+
+</details>
 **7. Indexing and time-to-live.** By default every property is indexed, which makes queries easy and writes more expensive. On write-heavy containers, switch to an include/exclude policy that indexes only what you query. Container or item level **time-to-live** expires old items automatically, which is the cheapest way to keep a telemetry container from growing forever.
 
 ## 7. Need and when to use it
@@ -161,6 +197,10 @@ flowchart TD
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: global retail catalogue and orders.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/02-02-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Shop[Storefront in three regions] -->|reads, preferred local region| Cat[(Catalogue container: partition key = categoryId)]
@@ -172,6 +212,8 @@ flowchart TB
     Ord -.analytical store.-> Fab[Microsoft Fabric for reporting]
     Cat -.single-region writes, session consistency.-> Note[Reads local, writes to the write region]
 ```
+
+</details>
 Patterns: *one container per access pattern* rather than per entity; *materialised views built from the change feed*; *synthetic partition keys* for skew; *time-to-live for telemetry*; *analytical store for reporting so OLTP RUs are not spent on reports*; *optimistic concurrency with ETags*.
 
 ## 11. Well-Architected view
