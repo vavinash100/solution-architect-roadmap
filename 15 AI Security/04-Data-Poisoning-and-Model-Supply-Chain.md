@@ -1,0 +1,99 @@
+# 04 Data poisoning and model supply chain
+
+> Information reflects December 2026. Source: pages 5–6.
+
+## 1. Title and learning goals
+- Explain poisoning and backdoor attacks.
+- Secure datasets, models and ML libraries.
+- Verify model provenance.
+
+## 2. Level path
+- **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[03 Threat modelling](03-Threat-Modelling-AI-Systems.md); [DevSecOps 06 SCA](../10%20DevSecOps/06-SAST-and-Software-Composition-Analysis.md).
+
+## 4. Why
+[From source] Models inherit the quality and safety of their data and artefacts; downloaded weights can carry malicious code. **[Added]** Serialised model formats (for example Python pickle) can execute code on load.
+
+## 5. What it is
+**Plain language.** Poisoning corrupts what the model learns; supply-chain attacks hide in the files and libraries you download.
+**Technical definition.** *Data poisoning*: inserting malicious or biased samples to degrade or backdoor a model. *Model supply chain*: pre-trained models, datasets, ML frameworks, containers and plugins.
+
+## 6. How it works
+Controls:
+1. Data provenance and versioning; restrict write access to datasets.
+2. Validate and sanitise training data; detect outliers and label flips.
+3. Use safe formats (safetensors) and scan model files; never load untrusted pickles.
+4. Pin and verify artefacts by hash/signature; use private registries; SBOM/ML-BOM.
+5. Isolate training and evaluation environments; evaluate for backdoors and regressions before promotion.
+6. For RAG: control who can add documents; review content sources.
+
+```mermaid
+flowchart LR
+    Src[Data sources] --> Val[Validate + provenance] --> Train[Isolated training] --> Eval[Eval + backdoor tests] --> Reg[(Signed model registry)] --> Deploy
+    Ext[Public models/libs] --> Scan[Scan + hash pin] --> Reg
+```
+
+## 7. Need and when to use it
+Any team training, fine-tuning or downloading models. Higher rigour for safety-critical systems.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other |
+|---|---|---|---|---|
+| Model registry | Azure ML registries, Foundry model catalog | SageMaker Model Registry | Vertex AI Model Registry | MLflow, Hugging Face (private) |
+| Artefact scanning | Defender for Cloud, ACR scanning | ECR/Inspector | Artifact Analysis | Trivy, ModelScan, picklescan |
+| Data lineage | Microsoft Purview | Glue Data Catalog / DataZone | Dataplex | OpenLineage |
+
+## 9. How to use it (hands-on, Azure first)
+1. Store datasets in Blob with versioning, immutable storage for gold sets, private endpoints.
+2. Register models in Azure ML registry with metadata (dataset hash, code commit).
+3. Scan: `modelscan -p ./model` (verify tool usage); prefer safetensors.
+4. Pin Python dependencies with hashes (`pip install --require-hashes`).
+5. Gate promotion on evaluation suite including adversarial samples.
+- AWS: SageMaker registry approvals. GCP: Vertex registry.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Data[(Versioned data)] --> Pipe[Training pipeline: managed identity] --> Reg[(Registry: signed, scanned)]
+    Reg -->|approval| Endpoint[Inference endpoint]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Reproducible pipelines. |
+| Security | Core. |
+| Cost | Rebuild cost after poisoning is high. |
+| Operations | Lineage and approvals. |
+| Performance | Eval gates add time. |
+
+## 12. Security, governance and cost
+Licence compliance for datasets and models; access reviews; retain lineage for audits.
+
+## 13. Common pitfalls and anti-patterns
+- Loading models from unknown hubs.
+- Training on scraped data with no checks.
+- Shared notebooks with production credentials.
+- No rollback model.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** openness (public models) vs control. **Ask:** Where does every artefact come from? **Checklist:** [ ] provenance [ ] safe formats [ ] hash pinning [ ] eval gates [ ] rollback.
+
+## 15. Glossary
+Poisoning; backdoor; provenance; pickle; safetensors; ML-BOM; lineage; registry.
+
+## 16. Self-check questions and an exercise
+1. Why is pickle risky?
+2. What is a backdoor trigger?
+3. Name two provenance controls.
+**Exercise.** Design intake for a downloaded open model.
+**Answers.** 1) Loading can run arbitrary code. 2) Hidden pattern causing malicious behaviour. 3) Signed registry, hashes. Exercise: quarantine, scan, evaluate in sandbox, register with metadata, approve, deploy.
+
+## 17. Further reading
+- OWASP LLM03 Supply Chain and LLM04 Data and Model Poisoning (genai.owasp.org).
+- Hugging Face safetensors docs (verify).
+
+## 18. Gaps identified and filled
+**[From source]** Pages 5–6. **[Added]** Safe formats, registries, RAG ingestion control.

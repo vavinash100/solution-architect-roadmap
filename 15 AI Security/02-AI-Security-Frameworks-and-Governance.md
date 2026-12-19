@@ -1,0 +1,104 @@
+# 02 AI security frameworks and governance
+
+> Information reflects December 2026. Source: page 3. Names checked: OWASP LLM Top 10 (2025) and OWASP Top 10 for Agentic Applications (2026, published 9 December 2025).
+
+## 1. Title and learning goals
+- Know the main frameworks and what each is for.
+- Pick a framework combination for your context.
+- Connect governance to engineering controls.
+
+## 2. Level path
+- **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[01 Foundations](01-AI-Security-Foundations-and-Attack-Surface.md).
+
+## 4. Why
+[From source] Teams need shared language and evidence for risk, audit and regulation. **[Added]** Frameworks overlap; choosing one per purpose avoids duplicate work.
+
+## 5. What it is
+**Plain language.** Published checklists and standards for AI risk.
+**Technical definitions.**
+- **OWASP Top 10 for LLM Applications (2025):** developer-focused risk list.
+- **OWASP Top 10 for Agentic Applications (2026):** risks of autonomous agents (ASI01 Agent Goal Hijack … ASI10; verify each name on genai.owasp.org).
+- **MITRE ATLAS:** adversary tactics and techniques against AI systems.
+- **NIST AI RMF (+ AI 600-1 generative AI profile):** risk management (govern, map, measure, manage).
+- **ISO/IEC 42001:** AI management system standard (certifiable).
+- **EU AI Act:** regulation with risk tiers and obligations (check current application dates).
+
+## 6. How it works
+| Purpose | Use |
+|---|---|
+| Build-time developer checklist | OWASP LLM Top 10, Agentic Top 10 |
+| Threat modelling / red team | MITRE ATLAS |
+| Organisational risk programme | NIST AI RMF |
+| Certification / management system | ISO/IEC 42001 |
+| Legal obligations | EU AI Act and local law |
+
+```mermaid
+flowchart TB
+    Law[EU AI Act, local law] --> Gov[ISO 42001 / NIST AI RMF: governance]
+    Gov --> Eng[OWASP LLM + Agentic lists: engineering controls]
+    Eng --> Test[MITRE ATLAS: threat model + red team]
+    Test --> Gov
+```
+
+## 7. Need and when to use it
+Use governance frameworks when you need audit evidence; OWASP and ATLAS for day-to-day engineering. **Do not** treat compliance as security.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other |
+|---|---|---|---|---|
+| Compliance tooling | Microsoft Purview, Defender for Cloud regulatory compliance, Azure Policy | AWS Audit Manager, Config | Assured Workloads, Security Command Center | OneTrust, Vanta |
+| Responsible AI tooling | Foundry evaluations, Responsible AI dashboard | SageMaker Clarify, Bedrock evaluations | Vertex AI Model Evaluation | Fairlearn, MLflow |
+
+## 9. How to use it (hands-on, Azure first)
+1. Create an AI risk register (system, owner, data, risk tier, controls, review date).
+2. Map each system to OWASP LLM risks (a 10-row checklist) and the EU AI Act risk class.
+3. Use Azure Policy initiatives and Purview for data classification and labels.
+4. Schedule quarterly reviews and red-team exercises; track findings.
+- AWS: Audit Manager frameworks. GCP: Assured Workloads.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart LR
+    Register[(AI register)] --> Review[Risk review board] --> Controls[Policy + guardrails] --> Evidence[(Evidence: logs, evals, tests)] --> Register
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Documented fallbacks. |
+| Security | Control mapping. |
+| Cost | Compliance effort scales with risk tier. |
+| Operations | Evidence collection automated. |
+| Performance | Evaluation benchmarks. |
+
+## 12. Security, governance and cost
+Assign accountable owners; keep records for audits; privacy impact assessments; check legal advice for obligations (I am not a lawyer).
+
+## 13. Common pitfalls and anti-patterns
+- Framework shopping with no controls.
+- Compliance theatre.
+- Ignoring the agent-specific list.
+- Stale registers.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** certification cost vs customer assurance. **Ask:** Which jurisdictions? Customers requiring ISO? **Checklist:** [ ] register [ ] framework mapping [ ] owners [ ] review cadence.
+
+## 15. Glossary
+OWASP; MITRE ATLAS; NIST AI RMF; ISO/IEC 42001; EU AI Act; risk tier; AI management system.
+
+## 16. Self-check questions and an exercise
+1. Which framework is for attacker tactics?
+2. Which is certifiable?
+3. Why is the agentic list separate?
+**Exercise.** Map a hiring-screening model to frameworks.
+**Answers.** 1) MITRE ATLAS. 2) ISO/IEC 42001. 3) Agents add autonomy, tools and memory risks. Exercise: likely high-risk under the EU AI Act; apply NIST RMF govern/map, OWASP checks, bias evaluation, human oversight.
+
+## 17. Further reading
+- genai.owasp.org (checked); atlas.mitre.org (verify); nist.gov AI RMF.
+- EU AI Act text via eur-lex.europa.eu (verify).
+
+## 18. Gaps identified and filled
+**[From source]** Page 3. **[Added]** Purpose mapping, register, verification note for ASI names.
