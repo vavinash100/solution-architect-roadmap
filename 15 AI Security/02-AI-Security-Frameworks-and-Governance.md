@@ -35,6 +35,10 @@
 | Certification / management system | ISO/IEC 42001 |
 | Legal obligations | EU AI Act and local law |
 
+![Animated diagram: 6. How it works](../images/15-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Law[EU AI Act, local law] --> Gov[ISO 42001 / NIST AI RMF: governance]
@@ -42,6 +46,8 @@ flowchart TB
     Eng --> Test[MITRE ATLAS: threat model + red team]
     Test --> Gov
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use governance frameworks when you need audit evidence; OWASP and ATLAS for day-to-day engineering. **Do not** treat compliance as security.
@@ -60,10 +66,16 @@ Use governance frameworks when you need audit evidence; OWASP and ATLAS for day-
 - AWS: Audit Manager frameworks. GCP: Assured Workloads.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/15-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Register[(AI register)] --> Review[Risk review board] --> Controls[Policy + guardrails] --> Evidence[(Evidence: logs, evals, tests)] --> Register
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -29,11 +29,17 @@ Controls:
 5. Isolate training and evaluation environments; evaluate for backdoors and regressions before promotion.
 6. For RAG: control who can add documents; review content sources.
 
+![Animated diagram: 6. How it works](../images/15-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Src[Data sources] --> Val[Validate + provenance] --> Train[Isolated training] --> Eval[Eval + backdoor tests] --> Reg[(Signed model registry)] --> Deploy
     Ext[Public models/libs] --> Scan[Scan + hash pin] --> Reg
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Any team training, fine-tuning or downloading models. Higher rigour for safety-critical systems.
@@ -54,11 +60,17 @@ Any team training, fine-tuning or downloading models. Higher rigour for safety-c
 - AWS: SageMaker registry approvals. GCP: Vertex registry.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/15-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Data[(Versioned data)] --> Pipe[Training pipeline: managed identity] --> Reg[(Registry: signed, scanned)]
     Reg -->|approval| Endpoint[Inference endpoint]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

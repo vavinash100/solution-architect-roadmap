@@ -30,6 +30,10 @@ Controls:
 6. **Observability:** trace each step; immutable audit trail; anomaly alerts.
 7. **Multi-agent:** authenticate and authorise messages between agents; no implicit trust.
 
+![Animated diagram: 6. How it works](../images/15-07-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U[User] --> A[Agent: own identity] -->|OBO token, scoped| T1[Tool: read]
@@ -38,6 +42,8 @@ flowchart LR
     A --> Aud[(Audit trail)]
     K[Kill switch / budget] -.controls.-> A
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Any agentic workflow. Start with narrow scope and expand with evidence.
@@ -60,6 +66,10 @@ Any agentic workflow. Start with narrow scope and expand with evidence.
 - AWS/GCP: equivalent identity, sandbox and gateway pieces.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/15-07-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     User --> Agent
@@ -69,6 +79,8 @@ flowchart TB
     Agent --> Sandbox[Sandbox: code, no secrets]
     GW --> Log[(Audit)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

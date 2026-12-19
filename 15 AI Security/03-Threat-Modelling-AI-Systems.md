@@ -30,6 +30,10 @@
 | Denial of service | Token floods, expensive prompts | Quotas, rate limits, max tokens |
 | Elevation of privilege | Prompt injection triggers privileged tool | Least-privilege tools, approvals |
 
+![Animated diagram: 6. How it works](../images/15-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U[User] -->|prompt| O[Orchestrator] --> M[Model]
@@ -40,6 +44,8 @@ flowchart LR
       M
     end
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Before launch and when adding tools, data sources or autonomy.
@@ -60,12 +66,18 @@ Before launch and when adding tools, data sources or autonomy.
 ## 10. Architecture patterns and a reference scenario
 Support bot with refund tool: threats include injected instruction in a ticket to issue refunds (E), another customer's data retrieved (I), token floods (D). Mitigations: refund tool requires human approval above a limit, ACL-trimmed retrieval, per-user quotas.
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/15-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     T1[Threat: injected refund instruction] --> M1[Approval + amount cap]
     T2[Threat: cross-tenant retrieval] --> M2[Document-level ACLs]
     T3[Threat: token flood] --> M3[Quota + max tokens]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

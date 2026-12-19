@@ -32,12 +32,18 @@ Defences:
 4. Adversarial testing and robust training for classifiers; input validation.
 5. For LLMs: filter sensitive output, avoid training on secrets, keep private data in retrieval (with ACLs) rather than weights where possible.
 
+![Animated diagram: 6. How it works](../images/15-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Atk[Attacker] -->|many queries| API[Model API] -->|outputs| Atk
     API --> RL[Rate limit + anomaly detection]
     Data[(Training data)] --> DP[Minimise + de-identify + DP] --> Model
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Higher priority for models trained on personal or proprietary data, or exposed publicly.
@@ -58,12 +64,18 @@ Higher priority for models trained on personal or proprietary data, or exposed p
 - AWS: Macie + Comprehend. GCP: Sensitive Data Protection.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/15-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Raw[(Raw data)] --> Redact[PII redaction] --> Train[Fine-tune in private network] --> Model
     User --> APIM[Quota + auth] --> Model
     Model --> OutFilter[Output filter] --> User
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -31,6 +31,10 @@ Attack surface by stage:
 6. **Operations:** logging, monitoring (privacy, cost abuse).
 Principles: least privilege for models and tools; separate trusted and untrusted content; validate and constrain outputs; human approval for high-impact actions; monitor and rate limit.
 
+![Animated diagram: 6. How it works](../images/15-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     D[Data] --> T[Training] --> M[Model registry] --> I[Inference API] --> A[Agent + tools]
@@ -39,6 +43,8 @@ flowchart LR
     classDef risk fill:#fee,stroke:#c00;
     class D,M,U,A risk;
 ```
+
+</details>
 *Highlighted nodes are the most common entry points.*
 
 ## 7. Need and when to use it
@@ -62,6 +68,10 @@ Prompt Shields detect direct jailbreak and indirect (document) attacks (checked 
 - AWS: Bedrock Guardrails + VPC endpoints. GCP: Vertex AI + VPC Service Controls.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/15-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     User --> APIM[APIM: auth, limits] --> App[App / orchestrator]
@@ -70,6 +80,8 @@ flowchart TB
     App -->|least-privilege tools, approval| Tools
     LLM --> Log[Logs: prompts + outputs, redacted]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

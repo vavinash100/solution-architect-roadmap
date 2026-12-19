@@ -35,6 +35,10 @@
 | LLM10 | Unbounded Consumption | Quotas, max tokens, budgets |
 Defence in depth for injection: input and output filters (Prompt Shields), privilege separation (the model never holds credentials), allow-listed tools with validated arguments, human confirmation for high-impact actions, monitoring and logging.
 
+![Animated diagram: 6. How it works](../images/15-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     In[User/doc input] --> PS[Prompt Shields + filters] --> LLM
@@ -42,6 +46,8 @@ flowchart LR
     Act -->|yes| Human[Human approval]
     Act -->|no| Tool[Scoped tool call]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Every LLM app; most critical with tools, private data or untrusted content.
@@ -62,6 +68,10 @@ Every LLM app; most critical with tools, private data or untrusted content.
 - AWS: Bedrock Guardrails. GCP: Model Armor.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/15-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U --> GW[APIM] --> Orch[Orchestrator]
@@ -69,6 +79,8 @@ flowchart TB
     Orch --> PS[Prompt Shields] --> M[Model]
     M --> Orch --> Tools[Scoped tools: user token, caps, approval]
 ```
+
+</details>
 Principle: assume the model may be fully compromised by injected text; limit what it can do.
 
 ## 11. Well-Architected view
