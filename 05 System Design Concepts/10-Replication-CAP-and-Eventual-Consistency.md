@@ -29,6 +29,10 @@ You will be able to:
 4. Partition: nodes cannot talk. You either refuse some requests (consistent) or answer with possibly stale data (available).
 5. Choose per feature: seat claims need current truth; event descriptions tolerate staleness.
 
+![Animated diagram: 6. How it works](../images/05-10-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     W[Write] --> L[(Leader)]
@@ -37,6 +41,8 @@ flowchart LR
     R1[Read: must be current] --> L
     R2[Read: may be stale] --> F1
 ```
+
+</details>
 *Route reads by how stale they may be.*
 
 ## 7. Need and when to use it
@@ -63,6 +69,10 @@ flowchart LR
 - AWS: Aurora Global Database. GCP: Cloud SQL cross-region replica.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-10-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph Region1[Primary region]
@@ -74,6 +84,8 @@ flowchart TB
     SQL1 -->|async geo-replication| SQL2
     API1 -.reports.-> SQL2
 ```
+
+</details>
 *Seat claims hit the primary; reports and DR use the secondary.*
 
 ## 11. Well-Architected view

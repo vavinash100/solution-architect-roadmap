@@ -30,6 +30,10 @@ Three common patterns for "claim a seat":
 
 Keep transactions short; never wait for user input or remote calls inside one.
 
+![Animated diagram: 6. How it works](../images/05-09-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant A as Buyer A
@@ -40,6 +44,8 @@ sequenceDiagram
     DB-->>A: 1 row affected (won)
     DB-->>B: 0 rows affected (lost)
 ```
+
+</details>
 *The database decides one winner atomically.*
 
 ## 7. Need and when to use it
@@ -69,6 +75,10 @@ WHERE id=@seat AND state='AVAILABLE';
 - AWS: DynamoDB `ConditionExpression`. GCP: Spanner read-write transactions.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-09-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U[User] --> API
@@ -76,6 +86,8 @@ flowchart LR
     API -->|2 create order, same transaction| SQL
     JOB[Timer job] -->|release expired holds| SQL
 ```
+
+</details>
 *Hold and order creation commit together; expiry returns seats.*
 
 ## 11. Well-Architected view

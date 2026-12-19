@@ -29,6 +29,10 @@ You will be able to:
 4. After N failed attempts, the message goes to a *dead-letter queue* (DLQ) for inspection.
 5. Ordering is guaranteed only within a partition or session; design for out-of-order arrival.
 
+![Animated diagram: 6. How it works](../images/05-12-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     P[Producer: Orders] --> T{{Topic: order-confirmed}}
@@ -36,6 +40,8 @@ flowchart LR
     T --> S2[Subscription: analytics] --> W2[Analytics worker]
     S1 -.after N failures.-> DLQ[(Dead-letter queue)]
 ```
+
+</details>
 *One event, independent consumers, and a safe place for poison messages.*
 
 ## 7. Need and when to use it
@@ -72,6 +78,10 @@ processor.ProcessMessageAsync += async a => { await HandleAsync(a.Message); awai
 - AWS: `aws sqs create-queue` with a redrive policy. GCP: Pub/Sub subscription with dead-letter topic.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-12-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     API --> SQL[(SQL: orders + outbox)]
@@ -81,6 +91,8 @@ flowchart TB
     SB --> Inv[Inventory updater]
     SB --> DLQ[(DLQ + alert)]
 ```
+
+</details>
 *Durable decoupling after commit; failures are visible.*
 
 ## 11. Well-Architected view

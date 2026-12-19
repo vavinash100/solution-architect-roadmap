@@ -30,6 +30,10 @@ You will be able to:
 5. Return `429 Too Many Requests` with `Retry-After`; clients back off (see [14](14-Idempotency-and-Retries.md)).
 6. Prioritise: protect login and payment over search.
 
+![Animated diagram: 6. How it works](../images/05-13-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C[Client] --> G[Gateway: token bucket per key]
@@ -38,6 +42,8 @@ flowchart LR
     S --> Q[(Bounded queue)]
     Q -->|full| Y[503 shed load]
 ```
+
+</details>
 *Limits at the edge, bounds inside.*
 
 ## 7. Need and when to use it
@@ -74,12 +80,18 @@ builder.Services.AddRateLimiter(o => o.AddTokenBucketLimiter("api", l => {
 - AWS: usage plans with throttling. GCP: Apigee spike arrest.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-13-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     FD[Front Door WAF: IP rate rule] --> APIM[APIM: per-user limit]
     APIM --> App[App: bulkhead per dependency]
     App --> PAY[Payment provider: concurrency cap]
 ```
+
+</details>
 *Layered protection: edge, gateway, application, dependency.*
 
 ## 11. Well-Architected view

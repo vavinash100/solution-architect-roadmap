@@ -35,6 +35,10 @@ You will be able to:
 3. Honour `Retry-After`.
 4. Retry at one layer only; nested retries multiply (3 × 3 × 3 = 27 calls).
 
+![Animated diagram: 6. How it works](../images/05-14-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant C as Client
@@ -47,6 +51,8 @@ sequenceDiagram
     S->>K: k1 exists, done
     S-->>C: stored result (no second charge)
 ```
+
+</details>
 *The key turns an unsafe retry into a safe replay.*
 
 ## 7. Need and when to use it
@@ -79,6 +85,10 @@ services.AddHttpClient("pay").AddStandardResilienceHandler(o => {
 - AWS: Lambda Powertools idempotency. GCP: store keys in Firestore.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-14-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C[Client: generates key] -->|retry with jitter| API
@@ -86,6 +96,8 @@ flowchart LR
     API --> PSP[Payment provider: also given the key]
     Q[Service Bus: duplicate detection] --> Con[Consumer: inbox table]
 ```
+
+</details>
 *Keys at every boundary where a retry or redelivery can happen.*
 
 ## 11. Well-Architected view

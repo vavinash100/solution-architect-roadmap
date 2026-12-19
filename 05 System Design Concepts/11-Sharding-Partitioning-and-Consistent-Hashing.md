@@ -29,6 +29,10 @@ You will be able to:
 4. Rebalance with consistent hashing or a directory/range map.
 5. Watch for hot keys (a single mega-event) and plan to split them (key + suffix).
 
+![Animated diagram: 6. How it works](../images/05-11-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     K[Key] --> H[hash]
@@ -38,6 +42,8 @@ flowchart LR
     Ring --> N3[(Node C)]
     N4[(New node D)] -.takes ~1/N of keys.-> Ring
 ```
+
+</details>
 *Adding a node moves only the keys in its arc.*
 
 ## 7. Need and when to use it
@@ -66,6 +72,10 @@ az cosmosdb sql container create -g rg-demo-weu -a cosmos-demo -d tickets -n ord
 - AWS: DynamoDB table with partition key and sort key. GCP: Spanner interleaved tables.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-11-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     API --> R[Router: shard map]
@@ -73,6 +83,8 @@ flowchart TB
     R -->|tenant 1001..2000| S2[(Shard 2)]
     R --> Dir[(Directory: tenant → shard)]
 ```
+
+</details>
 *A directory lets you move a big tenant without rehashing everyone.*
 
 ## 11. Well-Architected view
