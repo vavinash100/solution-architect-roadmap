@@ -1,0 +1,103 @@
+# 03 System design for AI apps: scaling, caching, deployment and interview guide
+
+> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+
+## 1. Title and learning goals
+- Apply a repeatable interview framework to AI system design questions.
+- Scale and cache LLM workloads; deploy models.
+- Work through case studies (chatbot, document Q&A, agent).
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[02 Components](02-LLM-and-Agentic-System-Components.md); [System Design 01 requirements](../05%20System%20Design%20Concepts/01-Requirements-and-Trade-offs.md).
+
+## 4. Why
+[From source] The 20-section notes include LLM app architecture, prompt/chunking/vector DB design, model deployment and scaling, agents, tool calling, observability, cost, and an interview guide. **[Added]** Real architect interviews and RFP reviews use the same structure.
+
+## 5. What it is
+**Plain language.** A step-by-step way to answer 'design an AI product' without missing parts.
+**Technical definition.** Framework: clarify requirements → estimate load and tokens → draw the high-level design → deep-dive risky parts → address scale, reliability, security, cost → state trade-offs.
+
+## 6. How it works
+1. Clarify: users, use case, accuracy, latency, data sensitivity, budget.
+2. Estimate: requests/s, tokens per request (input + output), storage for vectors, GPU or API limits.
+3. Draw components ([02](02-LLM-and-Agentic-System-Components.md)).
+4. Deep dive: retrieval quality, caching, concurrency, streaming, tool safety.
+5. Scale: horizontal API tier, queue long jobs, batch embeddings, autoscale model endpoints, regional deployments.
+6. Operate: observability, evaluation, rollout, cost controls.
+7. Trade-offs: quality vs latency vs cost.
+
+```mermaid
+flowchart LR
+    Req[Requirements] --> Est[Estimate load + tokens] --> HLD[High-level design] --> Deep[Deep dives] --> Scale[Scale + reliability] --> Sec[Security + cost] --> Trade[Trade-offs]
+```
+
+## 7. Need and when to use it
+Use for interviews, design reviews and RFP responses. **Avoid** jumping to tools before requirements.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Autoscaling inference | Container Apps/AKS KEDA, managed endpoints | SageMaker autoscaling, EKS | Vertex autoscaling, GKE | KServe, Ray Serve |
+| Queues for long jobs | Service Bus, Storage Queues | SQS | Pub/Sub, Cloud Tasks | Kafka, RabbitMQ |
+| Caching | Azure Managed Redis, CDN | ElastiCache, CloudFront | Memorystore, Cloud CDN | Redis, Varnish |
+
+In interviews name one concrete service per box but say what you would swap.
+
+## 9. How to use it (hands-on, Azure first)
+Case study practice (use a timer, 45 minutes each):
+1. Customer-support chatbot with company knowledge (RAG).
+2. Document Q&A for 1M PDFs with per-user permissions.
+3. Coding assistant agent with sandboxed execution.
+For each: write requirements, a token/cost estimate (variables only, no prices), diagram, three failure modes, two trade-offs.
+
+## 10. Architecture patterns and a reference scenario
+Document Q&A at scale:
+```mermaid
+flowchart TB
+    Up[Upload] --> Q[Queue] --> Wk[Workers: parse, chunk, embed] --> VDB[(Sharded vector index)]
+    User --> API --> Auth[ACL filter] --> VDB --> Rerank --> LLM --> User
+```
+Bottlenecks: embedding throughput, index size, LLM concurrency limits.
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Multi-region failover plan; degraded mode. |
+| Security | Isolation per tenant; injection controls. |
+| Cost Optimization | Cost per request; routing small/large models; caching. |
+| Operational Excellence | SLOs, runbooks, evaluation. |
+| Performance Efficiency | Streaming, batching, parallel retrieval. |
+
+## 12. Security, governance and cost
+Authentication, tenant isolation, prompt-injection defences, PII redaction, audit logs.
+
+## 13. Common pitfalls and anti-patterns
+- No numbers: skipping estimation.
+- Ignoring evaluation and observability.
+- Single model for everything.
+- Forgetting data refresh and deletion.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** quality/latency/cost triangle. **Stakeholder questions:** What is the target SLO? What is the cost per user? **Checklist:** [ ] requirements [ ] estimates [ ] diagram [ ] failure modes [ ] trade-offs [ ] metrics.
+
+## 15. Glossary
+- Token budget; QPS; p95 latency; sharding; batching; autoscaling; SLO; degraded mode.
+
+## 16. Self-check questions and an exercise
+1. How estimate load for an LLM feature?
+2. How scale document ingestion?
+3. Name three ways to cut LLM cost.
+
+**Exercise.** Do case study 2 and present in 10 minutes.
+
+**Answers.** 1) Users × requests/user × tokens/request, plus peak factor. 2) Queue + parallel workers + batched embedding. 3) Caching, model routing, shorter prompts/context. Exercise: include sharding by tenant, ACL filtering, reindex strategy.
+
+## 17. Further reading
+- System Design Concepts [README](../05%20System%20Design%20Concepts/README.md)
+- Azure Architecture Center AI guidance (verify)
+
+## 18. Gaps identified and filled
+**[From source]** AI app design topics and interview guide. **[Added]** estimation method, case studies.
