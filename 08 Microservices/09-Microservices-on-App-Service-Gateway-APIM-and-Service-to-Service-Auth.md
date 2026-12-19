@@ -119,6 +119,14 @@ flowchart TB
 | **East-west** (service to service) | A **service** with its own identity | **Managed identity** requesting a token for the target API | App-only token with `roles` |
 
 ## 6. How it works
+![Request path and the three locks for microservices on App Service](../images/ms-request-path.svg)
+
+*Figure: user traffic (solid) and service-to-service calls (dashed), with the network, token and role locks.*
+
+![Service-to-service call with a managed identity](../images/ms-s2s-token-flow.svg)
+
+*Figure: how a caller gets a token from Entra ID and how the target validates it.*
+
 **1. The target architecture.** Seven services on three App Service plans. Only the gateway chain is reachable from the internet.
 
 ```mermaid
