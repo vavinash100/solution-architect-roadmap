@@ -21,6 +21,10 @@
 **Technical definition.** *Multi-agent system (MAS)*: agents with roles, shared or passed state and a coordination pattern: hierarchical (orchestrator-workers), sequential pipeline, parallel fan-out, debate/critic, swarm/handoff.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/18-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U[Task] --> O[Orchestrator]
@@ -28,6 +32,8 @@ flowchart TB
     O --> R[Research agent] & C[Coder agent] & V[Reviewer agent]
     R & C & V --> O --> Out[Final result]
 ```
+
+</details>
 1. Orchestrator decomposes the task (planner agent produces steps).
 2. Workers execute with their own tools and limited permissions.
 3. Results pass back; reviewer checks quality.
@@ -54,11 +60,17 @@ Prefer durable workflow engines for long-running coordination; frameworks for ra
 - Implement with LangGraph (doc 04) or an Azure-native framework.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/18-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Req[Request] --> Orch[Orchestrator] -->|queue| W1[Worker 1] & W2[Worker 2]
     W1 & W2 --> Store[(Shared state)] --> Orch
 ```
+
+</details>
 Scenario: market-research report with planner, researcher and writer, human sign-off before sending.
 
 ## 11. Well-Architected view

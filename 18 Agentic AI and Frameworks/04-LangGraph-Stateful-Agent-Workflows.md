@@ -21,6 +21,10 @@
 **Technical definition.** `StateGraph` with typed state, *nodes* (functions), *edges* (fixed or conditional), *checkpointer* (persist state per thread), *interrupts* (pause for humans), *subgraphs*.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/18-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[START] --> Plan[plan node] --> Tool[tool node] --> Check{enough info?}
@@ -29,6 +33,8 @@ flowchart TD
     Approve -->|yes| Human[interrupt: human review] --> Final
     Approve -->|no| Final[answer node] --> E[END]
 ```
+
+</details>
 ```python
 # sketch (verify API for your version)
 g = StateGraph(State)
@@ -59,12 +65,18 @@ Choose LangGraph for Python agent graphs; durable workflow engines when workflow
 6. Trace runs; unit-test nodes and routes separately.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/18-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Sup[Supervisor node] --> A1[Research subgraph] & A2[Writer subgraph]
     A1 & A2 --> Sup --> End[END]
     CP[(Checkpoint DB)] -.persist.-> Sup
 ```
+
+</details>
 Scenario: refund agent: classify → fetch order → propose refund → human approval → call payment API (idempotent).
 
 ## 11. Well-Architected view

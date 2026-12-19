@@ -23,11 +23,17 @@
 ## 6. How it works
 [From source] loop: perceive → reason → plan → act → observe → repeat.
 
+![Animated diagram: 6. How it works](../images/18-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     G[Goal] --> Think[LLM reasons / plans] --> Act[Tool call] --> Obs[Observation] --> Mem[(Memory)] --> Think
     Think -->|done| Out[Result]
 ```
+
+</details>
 Patterns: **ReAct** (reason and act interleaved), **plan-and-execute** (plan first, then run steps), **reflection** (self-critique), **tool routing**, **human-in-the-loop** (approval).
 Agent type table [From source]: rule-based (no memory), model-based (internal state), goal-based (search/plan), utility-based (trade-offs), learning (improves from experience).
 
@@ -59,6 +65,10 @@ for step in range(MAX_STEPS):
 ```
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/18-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     User --> Agent[Agent runtime on Container Apps]
@@ -67,6 +77,8 @@ flowchart TB
     Agent --> State[(Cosmos DB: state)]
     Agent --> Trace[OpenTelemetry]
 ```
+
+</details>
 Scenario: IT-helpdesk agent resets passwords only after human approval.
 
 ## 11. Well-Architected view

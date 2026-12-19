@@ -21,11 +21,17 @@
 **Technical definition.** Open-source framework with abstractions: *chat models*, *prompt templates*, *output parsers*, *runnables/LCEL* (compose with `|`), *retrievers*, *document loaders*, *text splitters*, *vector store integrations*, *tools*, *memory/checkpointing*.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/18-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     L[Loader] --> S[Splitter] --> E[Embeddings] --> V[(Vector store)]
     Q[Question] --> R[Retriever from V] --> P[Prompt template] --> M[Chat model] --> O[Output parser] --> A[Answer]
 ```
+
+</details>
 ```python
 # LCEL sketch (verify imports for your version)
 chain = prompt | llm | StrOutputParser()
@@ -53,12 +59,18 @@ Choose Semantic Kernel/Agent Framework for .NET and Azure-first teams; LangChain
 - Azure: `AzureChatOpenAI`/Foundry integration (verify class names).
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/18-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     API[FastAPI] --> Chain[LangChain RAG chain] --> AIS[(Azure AI Search)]
     Chain --> LLM[Foundry model]
     Chain --> Trace[Tracing]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
