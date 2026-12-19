@@ -21,6 +21,10 @@
 **Technical definition.** *Control plane*: API server, etcd (state store), scheduler, controller manager. *Node*: kubelet, container runtime, kube-proxy. *Pod*: smallest unit, one or more containers sharing network and storage. *Controllers* reconcile desired vs actual state.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/09-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph CP[Control plane]
@@ -31,6 +35,8 @@ flowchart TB
     API --> K1[Node 1: kubelet, runtime, pods]
     API --> K2[Node 2: kubelet, runtime, pods]
 ```
+
+</details>
 | Controller | Use | Identity/storage |
 |---|---|---|
 | Deployment | Stateless apps, rolling updates | Interchangeable pods |
@@ -72,10 +78,16 @@ spec:
 `kubectl apply -f web.yaml`, `kubectl get pods`, `kubectl describe pod <name>`, `kubectl rollout status deployment/web`, `kubectl rollout undo deployment/web`.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/09-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Dep[Deployment] --> RS[ReplicaSet] --> P1[Pod] & P2[Pod] & P3[Pod]
 ```
+
+</details>
 Rolling update replaces pods gradually (`maxSurge`, `maxUnavailable`); `Recreate` stops all first (downtime).
 
 ## 11. Well-Architected view

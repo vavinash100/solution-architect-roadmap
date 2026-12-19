@@ -21,12 +21,18 @@
 **Technical definition.** *Service* selects pods by label and load-balances; *Ingress*/Gateway routes HTTP(S) by host/path via a controller; *ConfigMap*/*Secret* inject configuration; *HPA* scales pods on metrics, *VPA* adjusts requests, *Cluster Autoscaler* adds nodes.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/09-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     User --> LB[Cloud load balancer] --> Ing[Ingress controller] -->|host/path| Svc[Service ClusterIP] --> P1[Pod] & P2[Pod]
     CM[ConfigMap / Secret] -.env or volume.-> P1
     HPA[HPA] -.scales.-> P1
 ```
+
+</details>
 | Service type | Reach |
 |---|---|
 | ClusterIP | Inside cluster only |
@@ -69,6 +75,10 @@ spec:
 Config: `kubectl create configmap app-config --from-literal=LOG_LEVEL=info`; mount secrets from Key Vault via the CSI driver instead of `kubectl create secret` with real values.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/09-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Internet --> WAF --> AGC[App Gateway for Containers] --> Svc --> Pods
@@ -76,6 +86,8 @@ flowchart TB
     HPA --> Pods
     CA[Cluster autoscaler] --> Nodes
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
