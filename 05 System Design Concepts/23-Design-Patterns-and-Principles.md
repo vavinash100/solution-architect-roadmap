@@ -98,6 +98,10 @@ Design patterns are the **bottom row** of the three levels in [21](21-Architectu
 ## 6. How it works
 **1. The mechanism behind most patterns: program to an interface.** The caller knows only the abstraction. The container or a factory provides the implementation. Swapping the implementation never touches the caller.
 
+![Animated diagram: 6. How it works](../images/05-23-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     CL[Caller: CheckoutService] -->|depends on| IF[Interface: IDiscountStrategy]
@@ -107,7 +111,13 @@ flowchart LR
     DI[DI container] -->|chooses and supplies| CL
 ```
 
+</details>
+
 **2. Strategy: swap the algorithm.**
+
+![Animated diagram: 6. How it works](../images/05-23-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 classDiagram
@@ -126,7 +136,13 @@ classDiagram
     IDiscountStrategy <|.. LoyaltyDiscount
 ```
 
+</details>
+
 **3. Decorator: wrap to add behaviour, same interface in and out.**
+
+![Animated diagram: 6. How it works](../images/05-23-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -135,9 +151,15 @@ flowchart LR
     D1 --> R[SqlProductRepository: the real one]
 ```
 
+</details>
+
 The caller still sees one `IProductRepository`. Logging and caching are added without changing the repository. Compare this picture with the Sidecar in [22](22-Architectural-Patterns.md): it is the same idea one level up.
 
 **4. Chain of Responsibility: the ASP.NET Core middleware pipeline.** Each handler may act, pass on, or stop.
+
+![Animated diagram: 6. How it works](../images/05-23-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -151,9 +173,15 @@ flowchart LR
     M1 --> RS[Response]
 ```
 
+</details>
+
 The response travels back through the same handlers in reverse. **Order matters**: putting authentication after the endpoint would be a security defect.
 
 **5. Observer: publish a change, many reactions.**
+
+![Animated diagram: 6. How it works](../images/05-23-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 sequenceDiagram
@@ -168,9 +196,15 @@ sequenceDiagram
     E->>A: 4. Notify
 ```
 
+</details>
+
 The order does not know who listens. Add a handler without touching the order. When handlers move to other services, this exact shape becomes Service Bus topics.
 
 **6. State: an order's allowed moves.**
+
+![Animated diagram: 6. How it works](../images/05-23-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 stateDiagram-v2
@@ -184,6 +218,8 @@ stateDiagram-v2
     Cancelled --> [*]
     Refunded --> [*]
 ```
+
+</details>
 
 A State pattern (or a small transition table) makes illegal moves, such as shipping a cancelled order, impossible by construction.
 
@@ -420,6 +456,10 @@ def make_reader(kind): return READERS[kind]()
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: checkout pricing and notification in an online shop, with six patterns.**
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-23-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     API[Checkout endpoint] --> MW[Middleware chain: correlation, auth, rate limit]
@@ -434,6 +474,8 @@ flowchart TB
     EVT --> H3[Outbox writer]
     H3 --> BUS[[Service Bus]]
 ```
+
+</details>
 
 | Step | Pattern | What would go wrong without it |
 |---|---|---|
