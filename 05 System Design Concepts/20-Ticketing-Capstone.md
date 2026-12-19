@@ -31,6 +31,10 @@ Documents [01](01-Requirements-and-Trade-offs.md) to [19](19-Deployment-Evolutio
 5. Order confirmed; the outbox publishes the event; workers send tickets (12).
 6. Telemetry and SLO burn-rate alerts watch the whole path (18).
 
+![Animated diagram: 6. How it works](../images/05-20-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U[Users] --> FD[Front Door + WAF + cache]
@@ -45,6 +49,8 @@ flowchart TB
     API -->|breaker + idempotency key| PSP[Payment provider]
     API --> AI[(App Insights)]
 ```
+
+</details>
 *The complete path, with every earlier document represented by one component.*
 
 ## 7. Need and when to use it
@@ -78,6 +84,10 @@ Build the thin slice in this order:
 ## 10. Architecture patterns and a reference scenario
 **Scenario.** 20,000 users hit a 5,000-seat sale in the first minute.
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-20-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant U as User
@@ -96,6 +106,8 @@ sequenceDiagram
     DB-->>SB: relay publishes OrderConfirmed
     SB-->>U: ticket email
 ```
+
+</details>
 *Two short database transactions bracket the slow external payment.*
 
 **Key decisions to defend:** SQL conditional update rather than distributed locks; async ticket generation; waiting room to protect the database; Redis only for non-authoritative reads.

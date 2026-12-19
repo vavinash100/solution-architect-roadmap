@@ -66,6 +66,10 @@ The next two documents cover the other rows: [22 Architectural patterns](22-Arch
 ## 6. How it works
 **1. The deployment spectrum.** The styles from monolith to serverless trade *simplicity* against *independence*.
 
+![Animated diagram: 6. How it works](../images/05-21-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     M[Monolith: 1 deployable] -->|add internal boundaries| MM[Modular monolith: 1 deployable, many modules]
@@ -76,9 +80,15 @@ flowchart LR
     SL -.most independence.-> INDEP[Most to operate and observe]
 ```
 
+</details>
+
 Moving right buys independent deployment and scaling and costs operational complexity. **Move only as far as a real need pushes you.**
 
 **2. Layered versus hexagonal: which way dependencies point.** This is the most misunderstood difference. In layered the *business logic depends on the data layer*. In hexagonal the *data code depends on the business logic's interface*.
+
+![Animated diagram: 6. How it works](../images/05-21-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart TB
@@ -96,9 +106,15 @@ flowchart TB
     end
 ```
 
+</details>
+
 *Why it matters:* in hexagonal you can test the core with a fake repository and no database, and swap SQL for Cosmos DB by writing one new adapter.
 
 **3. Event-driven: two topologies.**
+
+![Animated diagram: 6. How it works](../images/05-21-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart TB
@@ -116,6 +132,8 @@ flowchart TB
     end
 ```
 
+</details>
+
 Broker is more decoupled and harder to follow. Mediator (orchestration) is easier to follow and reason about, with the coordinator as a coupling point. See [15 Workflows, sagas and outbox](15-Workflows-Sagas-and-Outbox.md).
 
 **4. The same feature in each style** (*place an order* in the online shop).
@@ -132,6 +150,10 @@ Broker is more decoupled and harder to follow. Mediator (orchestration) is easie
 
 **5. How to choose a starting style.**
 
+![Animated diagram: 6. How it works](../images/05-21-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     Q1{Small team or unclear domain?} -->|yes| A1[Start with a modular monolith]
@@ -145,6 +167,8 @@ flowchart TD
     A3 --> Z
     A4 --> Z
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Use the question "what forces are acting on this system?"**
@@ -257,6 +281,10 @@ az containerapp up --name shop-host --resource-group <rg> --source ./src/Shop.Ho
 | Year 2: product search is the hot spot, two teams collide | One module has a different scaling and release need | **+ Service-based** | Search extracted to its own service with its own index. The rest stays one deployable |
 | Year 3: partners need real-time stock and shipping events | Many consumers of the same facts | **+ Event-driven** | Domain events published through Service Bus topics and Event Grid |
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-21-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Y0[Year 0]
@@ -274,6 +302,8 @@ flowchart LR
     end
     Y0 --> Y1 --> Y3
 ```
+
+</details>
 
 Each step was triggered by a **measured pain**, not by fashion. That is the habit to build. The full end-to-end version of this thinking is the [20 Ticketing capstone](20-Ticketing-Capstone.md).
 
