@@ -28,6 +28,10 @@
 4. Half-open: allow probes; success closes.
 5. Emit metrics on state changes.
 
+![Animated diagram: 6. How it works](../images/08-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     O[Orders] --> B{Breaker}
@@ -35,6 +39,8 @@ flowchart LR
     B -->|open| F[Fallback response]
     P -.errors/timeouts.-> B
 ```
+
+</details>
 *The breaker sits in the caller, not in the failing service.*
 
 ## 7. Need and when to use it
@@ -67,6 +73,10 @@ spec:
 - AWS: Resilience4j in the service. GCP: Envoy outlier detection via mesh.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/08-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant U as User
@@ -79,6 +89,8 @@ sequenceDiagram
     U->>O: checkout
     O-->>U: "Payments unavailable, try again" (fast)
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -28,6 +28,10 @@ Microservices let independent teams ship independently, but add network failure,
 4. Add platform pieces: gateway, discovery, mesh, observability, CI/CD per service.
 5. Migrate with the **strangler fig**: route one capability at a time to the new service through a façade.
 
+![Animated diagram: 6. How it works](../images/08-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C[Client] --> F[Façade / gateway]
@@ -36,6 +40,8 @@ flowchart LR
     N --> D1[(Orders DB)]
     M --> D2[(Legacy DB)]
 ```
+
+</details>
 *Traffic moves capability by capability; the monolith shrinks.*
 
 ## 7. Need and when to use it
@@ -58,6 +64,10 @@ flowchart LR
 - AWS: ECS + API Gateway. GCP: Cloud Run + API Gateway.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/08-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     GW[API Management] --> Cat[Catalogue] & Ord[Orders] & Pay[Payments]
@@ -66,6 +76,8 @@ flowchart TB
     Ord --> D2[(DB)]
     Pay --> D3[(DB)]
 ```
+
+</details>
 *Each service has its own database; events connect them.*
 
 ## 11. Well-Architected view

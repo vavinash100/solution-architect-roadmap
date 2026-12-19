@@ -27,6 +27,10 @@
 3. A balancer chooses an endpoint; unhealthy ones are skipped.
 4. DNS caching and connection reuse can pin traffic; use readiness probes and sensible TTLs.
 
+![Animated diagram: 6. How it works](../images/08-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C[Caller] -->|orders.internal| D[Discovery: DNS / registry]
@@ -35,6 +39,8 @@ flowchart LR
     LB --> I2[Orders #2]
     LB -.skip unhealthy.-> I3[Orders #3 ✗]
 ```
+
+</details>
 *Names stay stable while instances change.*
 
 ## 7. Need and when to use it
@@ -56,12 +62,18 @@ Always, in dynamic environments. **Avoid** hand-maintained IP lists and DIY regi
 - AWS: ECS Service Connect. GCP: Cloud Run service-to-service with IAM.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/08-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Web --> Ing[Ingress] --> Svc[K8s Service orders]
     Svc --> P1[Pod 1] & P2[Pod 2] & P3[Pod 3]
     P1 & P2 & P3 --> DB[(DB)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

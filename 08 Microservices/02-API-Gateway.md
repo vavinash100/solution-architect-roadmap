@@ -27,6 +27,10 @@
 3. It routes by path/host to the service, optionally aggregating several calls.
 4. It logs and emits metrics; responses can be cached.
 
+![Animated diagram: 6. How it works](../images/08-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C[Mobile / Web] --> G[API Gateway: auth, limits, routing]
@@ -34,6 +38,8 @@ flowchart LR
     G --> P[Payments]
     G --> U[Users]
 ```
+
+</details>
 *One entry point; services stay private.*
 
 ## 7. Need and when to use it
@@ -63,12 +69,18 @@ flowchart LR
 - AWS: API Gateway with a JWT authoriser. GCP: API Gateway + Cloud Endpoints.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/08-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     FD[Front Door + WAF] --> APIM[APIM] --> CA[Container Apps internal ingress]
     APIM --> Entra[Entra ID: token validation]
     CA --> SQL[(DB)]
 ```
+
+</details>
 Backend-for-frontend variant: one gateway per client type (web, mobile).
 
 ## 11. Well-Architected view
