@@ -21,6 +21,10 @@
 **Technical definition.** An MCP client connects over stdio or Streamable HTTP, discovers capabilities (`tools/list`, `resources/list`; in spec 2026-07-28 `server/discover`), and invokes `tools/call`. Servers wrap data sources: SQL queries, file reads, APIs.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/16-07-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     App[Agent app / LangGraph] --> Client[MCP client] -->|stdio or HTTP| Srv[MCP server]
@@ -28,6 +32,8 @@ flowchart LR
     Srv --> FS[Allow-listed folder]
     Srv --> API[Business API]
 ```
+
+</details>
 1. Client connects and discovers tools (name, description, JSON schema).
 2. Tools are converted to the model's tool format.
 3. Model chooses a tool; client sends `tools/call` with arguments.
@@ -65,12 +71,18 @@ async with stdio_client(params) as (r, w):
 5. Log tool calls with user identity.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-07-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Agent --> GW[APIM gateway: auth, limits]
     GW --> M1[Orders MCP server] --> V[(SQL views, read-only)]
     GW --> M2[Docs MCP server] --> Blob[(Blob container)]
 ```
+
+</details>
 Scenario: support agent reads order status through a view-based tool; refunds go through a separate approval-gated tool.
 
 ## 11. Well-Architected view

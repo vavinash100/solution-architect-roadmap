@@ -35,6 +35,10 @@ Threats and controls:
 | Token passthrough | Forwarding client token to other APIs | Never pass through; exchange for audience-specific tokens |
 Remote servers: authorisation follows OAuth 2.1-style flows; servers act as OAuth resource servers (check current authorisation spec). Do not accept opaque state handles as authentication.
 
+![Animated diagram: 6. How it works](../images/16-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U[User] --> H[Host: consent UI] -->|OAuth token, audience=server| S[MCP server]
@@ -42,6 +46,8 @@ flowchart LR
     S --> V[Validate input + authorise per tool]
     H -.allow-list.-> Cat[Approved server catalogue]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Every MCP deployment, especially remote and third-party servers.
@@ -64,6 +70,10 @@ Every MCP deployment, especially remote and third-party servers.
 - AWS/GCP: equivalent identity and gateway controls.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Host --> APIM[APIM: JWT, limits, IP filter] --> MCP[MCP server: validate + authorise]
@@ -71,6 +81,8 @@ flowchart TB
     APIM --> Sentinel[Sentinel: anomaly alerts]
     Reg[API Center: approved servers] -.governs.-> Host
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

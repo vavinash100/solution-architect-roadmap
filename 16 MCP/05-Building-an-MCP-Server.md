@@ -28,12 +28,18 @@
 5. Test with MCP Inspector; add unit tests for handlers.
 6. Deploy and register in a catalogue.
 
+![Animated diagram: 6. How it works](../images/16-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Dev[Define tools + schemas] --> Impl[Implement handlers: validate, authorise, call API]
     Impl --> Test[Inspector + unit tests]
     Test --> Deploy[Container Apps / APIM] --> Cat[API Center registry]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Build a server when you own a capability that agents need. **Reuse APIM's REST-to-MCP feature** when a REST API already exists. **Avoid** wrapping databases directly.
@@ -64,6 +70,10 @@ server.tool("get_order_status", "Get status of one order (read-only).",
 - AWS: Lambda with HTTP function URL behind auth. GCP: Cloud Run with IAM.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Agent --> APIM[APIM MCP server: auth, limits]
@@ -71,6 +81,8 @@ flowchart TB
     Agent --> Custom[Custom MCP server on Container Apps] --> DB[(Read replica)]
     APIM --> AC[API Center catalogue]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
