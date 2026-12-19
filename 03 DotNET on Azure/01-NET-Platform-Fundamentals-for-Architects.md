@@ -63,6 +63,10 @@ Legacy Windows technologies such as ASP.NET Web Forms and WCF belong to .NET Fra
 
 ## 6. How it works
 **1. How code gets to running.**
+![Animated diagram: 6. How it works](../images/03-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Src[C# source] --> Roslyn[Roslyn compiler] --> IL[Intermediate language in an assembly]
@@ -73,9 +77,15 @@ flowchart LR
     Tiered --> Run[Running process]
     AOT --> Run2[Running process with no just-in-time compiler]
 ```
+
+</details>
 The just-in-time model is why a .NET process is slower in its first seconds and faster afterwards. That matters for serverless cold start, for autoscale, and for benchmarks taken too early.
 
 **2. Choosing a deployment shape.**
+![Animated diagram: 6. How it works](../images/03-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Publishing an application] --> Q1{Is start-up time or memory the binding constraint?}
@@ -86,9 +96,15 @@ flowchart TD
     Q3 -->|yes, containers| FD[Framework-dependent on a patched Microsoft base image]
     Q3 -->|no, copied onto a machine you do not own| SC[Self-contained]
 ```
+
+</details>
 In containers, framework-dependent on a Microsoft base image is usually right: rebuilding on the patched image is how you consume the monthly runtime patches.
 
 **3. Planning the annual upgrade.**
+![Animated diagram: 6. How it works](../images/03-01-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     N[November: new major ships] --> A[Assess: breaking changes, library support, base images]
@@ -98,9 +114,15 @@ flowchart LR
     D --> E[Record the support end date of the new version in the backlog]
     E -.twelve months later.-> N
 ```
+
+</details>
 The upgrade cost is dominated by the libraries you depend on, not by your own code. Keep the dependency list short and current for exactly this reason.
 
 **4. Migrating from .NET Framework.**
+![Animated diagram: 6. How it works](../images/03-01-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     App[.NET Framework application] --> Q1{What does it use?}
@@ -114,9 +136,15 @@ flowchart TD
     Strat -->|value in the existing logic| Strang[Strangler fig: new routes to the new application, old routes to the old one, behind one gateway]
     Strat -->|small application| Big[Rewrite in one step]
 ```
+
+</details>
 The *strangler fig* is the pattern that works at scale: put a gateway in front, move one route or module at a time, and keep both running until the old one is empty ([Migration 01](../12%20Migration%20and%20Platform%20Topics/01-Cloud-Migration-and-Modernisation.md)).
 
 **5. Where .NET runs on Azure.**
+![Animated diagram: 6. How it works](../images/03-01-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Code[.NET application] --> AS[App Service: simplest managed web hosting]
@@ -126,6 +154,8 @@ flowchart LR
     Code --> VM[Virtual machines: lift and shift, or Windows-only dependencies]
     Code --> Batch[Azure Batch: large parallel compute]
 ```
+
+</details>
 **6. Performance characteristics worth knowing.** Modern .NET is fast on throughput and memory for server workloads; the garbage collector has server and workstation modes, and container-aware limits. The practical architect-level points: set the container memory limit so the garbage collector sizes itself correctly; prefer asynchronous I/O end to end so threads are not blocked; avoid synchronous-over-asynchronous calls, which cause thread-pool starvation and look like a mysterious latency cliff under load; and measure with a warm process, because the first requests include just-in-time compilation.
 
 ## 7. Need and when to use it
@@ -180,6 +210,10 @@ Record the numbers. This single exercise settles most arguments about packaging.
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: a .NET estate with a managed upgrade path.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/03-01-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Repo[Repositories with central package management] --> CI[CI: build on the pinned SDK, run tests, scan dependencies]
@@ -195,6 +229,8 @@ flowchart TB
     Monthly[Monthly rebuild job] --> Img
     Annual[Annual upgrade slot] --> Repo
 ```
+
+</details>
 Patterns: *strangler fig for the legacy application*, *one pinned SDK per repository*, *central package management so versions move together*, *monthly rebuild for runtime patches*, *an annual upgrade slot in the plan rather than a crisis*.
 
 ## 11. Well-Architected view

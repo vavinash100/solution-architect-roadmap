@@ -51,6 +51,10 @@ Both are first-class. The decision that matters more is whether the endpoint lay
 
 ## 6. How it works
 **1. The request pipeline.**
+![Animated diagram: 6. How it works](../images/03-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     R[Request] --> M1[Exception handler]
@@ -63,9 +67,15 @@ flowchart LR
     M7 --> E[Endpoint: your handler]
     E --> Out[Response travels back out through the same middleware in reverse]
 ```
+
+</details>
 Order is behaviour, not style. Authentication must precede authorization; routing must precede both; the exception handler must be first to catch anything after it. A middleware added after the endpoint mapping never runs for that endpoint.
 
 **2. How a service is resolved.**
+![Animated diagram: 6. How it works](../images/03-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant Req as Incoming request
@@ -80,7 +90,13 @@ sequenceDiagram
     H-->>Req: response
     Scope->>DI: scope disposed, scoped instances disposed with it
 ```
+
+</details>
 **3. Structuring a solution so it survives growth.**
+![Animated diagram: 6. How it works](../images/03-02-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph Api[Api project: thin]
@@ -100,9 +116,15 @@ flowchart TB
     Inf --> Dom
     App -.depends on interfaces, not implementations.-> Inf
 ```
+
+</details>
 The rule that carries the weight: **dependencies point inward**, and the domain references no framework. Whether you call it clean, hexagonal or onion architecture matters less than keeping the arrow directions honest. For a small service, two projects are enough; do not build four for a single endpoint.
 
 **4. Securing an API with Entra ID.**
+![Animated diagram: 6. How it works](../images/03-02-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant C as Client application
@@ -115,6 +137,8 @@ sequenceDiagram
     A->>A: authorization policy checks the required scope or app role
     A-->>C: 200, or 401 if the token fails, or 403 if the policy fails
 ```
+
+</details>
 ```csharp
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddMicrosoftIdentityWebApi(builder.Configuration.GetSection("AzureAd"));   // verify package and method names
@@ -136,6 +160,10 @@ The distinction to teach the team: **401 means the token was not valid; 403 mean
 | Background work | `IHostedService` or `BackgroundService` for in-process work; a queue and a separate worker for anything that must survive a restart |
 
 **6. Liveness and readiness, which are not the same.**
+![Animated diagram: 6. How it works](../images/03-02-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     L[Liveness probe] --> LQ{Is the process healthy in itself?}
@@ -143,6 +171,8 @@ flowchart LR
     R[Readiness probe] --> RQ{Can it serve traffic right now?}
     RQ -->|checks database, queue, downstream| RA[If it fails, stop sending traffic but do not restart]
 ```
+
+</details>
 A liveness probe that checks the database will restart every instance when the database has a bad minute, turning a dependency blip into an outage.
 
 ## 7. Need and when to use it
@@ -191,6 +221,10 @@ builder.Host.UseDefaultServiceProvider((ctx, o) => {
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: a production ASP.NET Core service.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/03-02-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Client[Clients] --> FD[Front Door with WAF]
@@ -207,6 +241,8 @@ flowchart TB
     App --> OT[OpenTelemetry to Application Insights]
     App --> Cfg[Configuration: App Configuration plus Key Vault references, bound and validated at start-up]
 ```
+
+</details>
 Patterns: *thin endpoints, rich application layer*; *policy-based authorisation*; *options pattern with start-up validation*; *problem details for every error*; *separate liveness and readiness*; *defence in depth, with the API validating tokens even behind a gateway that already did*.
 
 ## 11. Well-Architected view
