@@ -30,6 +30,10 @@
 | Heap | O(1) top | O(n) | O(log n) | priority queues, schedulers |
 | Graph | n/a | BFS/DFS O(V+E) | n/a | dependencies, networks |
 
+![Animated diagram: 6. How it works](../images/04-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     P[Problem] --> S{Pattern}
@@ -39,6 +43,8 @@ flowchart LR
     S --> DP[Dynamic programming]
     S --> Gr[Greedy]
 ```
+
+</details>
 Binary search: halve a sorted range each step, O(log n). Merge sort: divide, sort halves, merge, O(n log n). Dynamic programming: store sub-results to avoid recomputation.
 
 ## 7. Need and when to use it
@@ -71,11 +77,17 @@ class LRU:
 3. Practise 20 problems across patterns.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/04-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Req[Request] --> Cache[Hash map cache] -->|miss| DB[(B-tree index)] 
     Jobs --> Heap[Priority queue] --> Workers
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

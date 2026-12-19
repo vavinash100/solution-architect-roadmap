@@ -21,6 +21,10 @@ None. Used by [Cloud 07–08](../01%20Cloud%20Architecture%20Foundations/07-Infr
 **Technical definition.** Distributed version control: commits form a graph; branches are movable pointers; remotes sync repositories.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/04-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 gitGraph
     commit id: "init"
@@ -32,6 +36,8 @@ gitGraph
     merge feature/login
     commit id: "release v1.0" tag: "v1.0"
 ```
+
+</details>
 Core flow: `git clone` → `git switch -c feature/x` → edit → `git add` → `git commit` → `git push` → pull request → review/CI → merge.
 Merge preserves history; rebase rewrites a branch onto a new base for linear history (never rebase shared branches).
 
@@ -59,10 +65,16 @@ git tag -a v1.0.0 -m "First release"
 Set `.gitignore` for `.env`, `.venv`, build output; enable branch protection (PR + status checks) on `main`.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/04-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Dev[Feature branch] --> PR[Pull request] --> CI[Checks: tests, scans] --> Rev[Review] --> Main[main] --> Deploy[Deploy pipeline]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

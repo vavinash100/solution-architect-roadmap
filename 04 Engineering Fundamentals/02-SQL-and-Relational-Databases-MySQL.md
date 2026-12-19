@@ -21,10 +21,16 @@
 **Technical definition.** Declarative language over tables (rows and columns) with primary/foreign keys; ACID transactions; MySQL's InnoDB storage engine; B-tree indexes.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/04-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Q[SQL query] --> Parse[Parser] --> Opt[Optimiser: chooses indexes] --> Exec[Executor] --> Eng[InnoDB engine + buffer pool] --> Disk[(Disk)]
 ```
+
+</details>
 Logical order of a query: FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT.
 ```sql
 SELECT d.name, COUNT(*) AS staff, AVG(e.salary) AS avg_pay
@@ -56,12 +62,18 @@ With a Microsoft background Azure SQL is natural; choose MySQL/PostgreSQL for op
 - AWS: RDS. GCP: Cloud SQL.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/04-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     App --> Pool[Connection pool] --> Primary[(MySQL primary)]
     Primary -->|async replication| R1[(Read replica)]
     App -->|reads| R1
 ```
+
+</details>
 Scenario: banking-style ledger needs transactions; reporting uses replicas.
 
 ## 11. Well-Architected view

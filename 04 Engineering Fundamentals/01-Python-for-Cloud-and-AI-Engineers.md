@@ -21,11 +21,17 @@ None.
 **Technical definition.** Dynamically typed, interpreted language; core types `int`, `float`, `str`, `bool`, `list`, `tuple`, `set`, `dict`; functions, classes, modules, context managers, type hints, `venv`/`pip`.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/04-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Src[script.py] --> Interp[Python interpreter] --> Libs[Standard library + packages from pip]
     Venv[.venv isolates dependencies] -.-> Interp
 ```
+
+</details>
 1. Create `python -m venv .venv`; activate; `pip install -r requirements.txt`.
 2. Write functions with type hints and docstrings.
 3. Handle errors with `try/except`; use `with` for files.
@@ -57,11 +63,17 @@ for c in svc.list_containers(): print(c.name)
 - AWS: `boto3.client('s3')`. GCP: `storage.Client()`.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/04-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Timer[Timer trigger] --> Fn[Azure Function in Python] --> Blob[(Blob)] 
     Fn --> KV[Key Vault via managed identity]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
