@@ -1,0 +1,107 @@
+# 04 LangGraph: stateful agent workflows
+
+> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
+
+## 1. Title and learning goals
+- Model an agent as a graph of nodes and edges with state.
+- Use conditional routing, human-in-the-loop and checkpoints.
+- Build RAG and multi-agent graphs.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[03 LangChain](03-LangChain-Essentials.md); [01 Agents](01-AI-Agents-and-Agentic-AI-Fundamentals.md).
+
+## 4. Why
+[From source] Notes cover core concepts, state management, LLM and tool integration, conditional routing, memory, human-in-the-loop, multi-agent graphs, RAG, deployment and debugging. **[Added]** Explicit graphs give control, resumability and testability that free-running loops lack.
+
+## 5. What it is
+**Plain language.** A flowchart you can run: boxes (nodes) do work, arrows (edges) decide what comes next, and a shared notebook (state) travels along.
+**Technical definition.** `StateGraph` with typed state, *nodes* (functions), *edges* (fixed or conditional), *checkpointer* (persist state per thread), *interrupts* (pause for humans), *subgraphs*.
+
+## 6. How it works
+```mermaid
+flowchart TD
+    S[START] --> Plan[plan node] --> Tool[tool node] --> Check{enough info?}
+    Check -->|no| Plan
+    Check -->|yes| Approve{needs approval?}
+    Approve -->|yes| Human[interrupt: human review] --> Final
+    Approve -->|no| Final[answer node] --> E[END]
+```
+```python
+# sketch (verify API for your version)
+g = StateGraph(State)
+g.add_node('plan', plan); g.add_node('tool', run_tool); g.add_node('answer', answer)
+g.add_edge(START, 'plan'); g.add_conditional_edges('plan', route, {'tool':'tool','done':'answer'})
+g.add_edge('tool', 'plan'); g.add_edge('answer', END)
+app = g.compile(checkpointer=checkpointer)
+```
+
+## 7. Need and when to use it
+Use for multi-step, branching or long-running agent flows needing pause/resume and audit. **Avoid** for one-shot prompts.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Graph orchestration | Durable Functions, Logic Apps, Agent Framework workflows (verify) | Step Functions | Cloud Workflows | LangGraph, Temporal |
+| Checkpoint store | Cosmos DB, PostgreSQL, Redis | DynamoDB, RDS | Firestore, Cloud SQL | Postgres, SQLite (dev) |
+| Hosting | Container Apps, AKS, LangGraph Platform (verify) | ECS/EKS | Cloud Run | Docker |
+
+Choose LangGraph for Python agent graphs; durable workflow engines when workflows span days and need enterprise SLAs.
+
+## 9. How to use it (hands-on, Azure first)
+1. Define typed state (messages, plan, results).
+2. Implement nodes as small pure functions; call tools through validated wrappers.
+3. Add conditional edges for routing and loops with a counter limit.
+4. Compile with a PostgreSQL/Cosmos-backed checkpointer; use `thread_id` per conversation.
+5. Insert an interrupt before risky tools; resume after approval.
+6. Trace runs; unit-test nodes and routes separately.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Sup[Supervisor node] --> A1[Research subgraph] & A2[Writer subgraph]
+    A1 & A2 --> Sup --> End[END]
+    CP[(Checkpoint DB)] -.persist.-> Sup
+```
+Scenario: refund agent: classify → fetch order → propose refund → human approval → call payment API (idempotent).
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Resume after failure from checkpoints. |
+| Security | Approval nodes before writes; permissions per tool. |
+| Cost Optimization | Loop and token limits. |
+| Operational Excellence | Graph visualisation and traces in debugging. |
+| Performance Efficiency | Parallel branches. |
+
+## 12. Security, governance and cost
+Checkpoints contain conversation data: encrypt and set retention; authenticate thread access.
+
+## 13. Common pitfalls and anti-patterns
+- Cycles without exit conditions.
+- Huge unstructured state.
+- Side effects in nodes without idempotency.
+- No tests for routers.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** control vs flexibility. **Stakeholder questions:** What must pause for humans? How long can a run live? **Checklist:** [ ] state schema [ ] limits [ ] checkpoints [ ] approvals [ ] tests.
+
+## 15. Glossary
+- StateGraph; node; edge; conditional edge; checkpoint; interrupt; thread; subgraph; supervisor.
+
+## 16. Self-check questions and an exercise
+1. What does a checkpointer give?
+2. How add a human approval?
+3. Why limit loops?
+
+**Exercise.** Draw a graph for an expense-claim agent with human approval above a threshold.
+
+**Answers.** 1) Persisted state, resume and memory per thread. 2) Interrupt before the node, resume with the decision. 3) Prevent infinite cost. Exercise: extract → validate → policy check → [amount > limit → human] → pay (idempotent).
+
+## 17. Further reading
+- LangGraph documentation (langchain-ai.github.io/langgraph, verify)
+
+## 18. Gaps identified and filled
+**[From source]** LangGraph concepts and projects. **[Added]** durable alternatives, security, testing.

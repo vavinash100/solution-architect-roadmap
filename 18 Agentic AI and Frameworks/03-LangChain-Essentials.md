@@ -1,0 +1,101 @@
+# 03 LangChain essentials
+
+> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
+
+## 1. Title and learning goals
+- Use models, prompts, chains, memory, tools and retrievers.
+- Build a RAG chain.
+- Know where LangChain fits and its trade-offs.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[RAG 01](../17%20RAG%20and%20Vector%20Databases/01-RAG-Fundamentals-and-Pipeline.md); basic Python.
+
+## 4. Why
+[From source] Notes cover setup, LLM integrations, prompts, chains, agents, memory, tools, document loaders, text splitters, embeddings, RAG applications and best practices. **[Added]** Version churn: LangChain APIs have changed repeatedly; stable chains today are built with the LCEL pipe syntax and agents with LangGraph (verify current guidance).
+
+## 5. What it is
+**Plain language.** A toolkit of building blocks for apps that call language models.
+**Technical definition.** Open-source framework with abstractions: *chat models*, *prompt templates*, *output parsers*, *runnables/LCEL* (compose with `|`), *retrievers*, *document loaders*, *text splitters*, *vector store integrations*, *tools*, *memory/checkpointing*.
+
+## 6. How it works
+```mermaid
+flowchart LR
+    L[Loader] --> S[Splitter] --> E[Embeddings] --> V[(Vector store)]
+    Q[Question] --> R[Retriever from V] --> P[Prompt template] --> M[Chat model] --> O[Output parser] --> A[Answer]
+```
+```python
+# LCEL sketch (verify imports for your version)
+chain = prompt | llm | StrOutputParser()
+rag = {'context': retriever, 'question': RunnablePassthrough()} | prompt | llm | StrOutputParser()
+print(rag.invoke('What is our refund policy?'))
+```
+
+## 7. Need and when to use it
+Use for fast prototyping and when you need many integrations. **Avoid** when a few direct SDK calls are clearer, or when abstractions hide behaviour you must control.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Orchestration framework | Semantic Kernel, Microsoft Agent Framework | Strands (verify) | ADK (verify) | LangChain, LlamaIndex, Haystack |
+| Tracing | App Insights/OpenTelemetry | CloudWatch | Cloud Trace | LangSmith, Langfuse |
+| Model access | Foundry SDK (Azure OpenAI) | Bedrock | Vertex | OpenAI-compatible APIs |
+
+Choose Semantic Kernel/Agent Framework for .NET and Azure-first teams; LangChain/LangGraph for Python ecosystems and portability.
+
+## 9. How to use it (hands-on, Azure first)
+1. `pip install langchain langchain-openai langchain-community chromadb` (pin versions; verify package names).
+2. Authenticate with Entra ID or key from Key Vault (never hard-code).
+3. Build the RAG chain above; load PDFs with a loader, split with `RecursiveCharacterTextSplitter`.
+4. Add tracing; test with your golden questions.
+- Azure: `AzureChatOpenAI`/Foundry integration (verify class names).
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    API[FastAPI] --> Chain[LangChain RAG chain] --> AIS[(Azure AI Search)]
+    Chain --> LLM[Foundry model]
+    Chain --> Trace[Tracing]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Pin versions; handle API errors. |
+| Security | Validate tools and inputs. |
+| Cost Optimization | Avoid hidden extra LLM calls (cost). |
+| Operational Excellence | Tracing; tests. |
+| Performance Efficiency | Cache and batch. |
+
+## 12. Security, governance and cost
+Community integrations are third-party code: review dependencies; do not pass secrets in prompts or logs.
+
+## 13. Common pitfalls and anti-patterns
+- Unpinned versions.
+- Deep abstraction stacks hard to debug.
+- Legacy `ConversationChain` style code from old tutorials.
+- Using agents where a chain is enough.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** speed vs control. **Stakeholder questions:** Team skills? Need portability? Support lifetime of framework? **Checklist:** [ ] pinned versions [ ] tracing [ ] tests [ ] exit path from framework.
+
+## 15. Glossary
+- Chain; runnable; LCEL; retriever; loader; splitter; output parser; tool; checkpoint.
+
+## 16. Self-check questions and an exercise
+1. What does `|` do in LCEL?
+2. Which component splits documents?
+3. Why pin versions?
+
+**Exercise.** Convert the project in [RAG 04](../17%20RAG%20and%20Vector%20Databases/04-RAG-Project-Structure-and-Code.md) to LangChain components.
+
+**Answers.** 1) Pipes the output of one runnable into the next. 2) Text splitter. 3) APIs change often. Exercise: loader→splitter→embeddings→Chroma→retriever→chain; keep settings module.
+
+## 17. Further reading
+- python.langchain.com documentation (verify)
+- LangChain GitHub releases
+
+## 18. Gaps identified and filled
+**[From source]** LangChain topics. **[Added]** version caveats, alternatives, security.

@@ -1,0 +1,102 @@
+# 02 Multi-agent systems
+
+> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
+
+## 1. Title and learning goals
+- Describe orchestrator, planner, research and worker agents.
+- Choose communication patterns.
+- Evaluate cost and failure modes.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[01 Agent fundamentals](01-AI-Agents-and-Agentic-AI-Fundamentals.md).
+
+## 4. Why
+[From source] Notes cover multi-agent architecture, communication, orchestration, planner and research agents, frameworks, evaluation and challenges. **[Added]** More agents means more cost, latency and security surface; the benefit must be proven.
+
+## 5. What it is
+**Plain language.** Several specialised agents working together, coordinated by a manager.
+**Technical definition.** *Multi-agent system (MAS)*: agents with roles, shared or passed state and a coordination pattern: hierarchical (orchestrator-workers), sequential pipeline, parallel fan-out, debate/critic, swarm/handoff.
+
+## 6. How it works
+```mermaid
+flowchart TB
+    U[Task] --> O[Orchestrator]
+    O --> P[Planner agent] --> O
+    O --> R[Research agent] & C[Coder agent] & V[Reviewer agent]
+    R & C & V --> O --> Out[Final result]
+```
+1. Orchestrator decomposes the task (planner agent produces steps).
+2. Workers execute with their own tools and limited permissions.
+3. Results pass back; reviewer checks quality.
+4. Shared state (blackboard) or message passing; limits on rounds.
+
+## 7. Need and when to use it
+Use when sub-tasks need different tools, skills or context sizes, or independent review improves quality. **Avoid** when one agent with good tools suffices.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Frameworks | Microsoft Agent Framework, Semantic Kernel, AutoGen (verify status) | Strands Agents (verify), Bedrock multi-agent | ADK (verify) | LangGraph, CrewAI |
+| Durable orchestration | Durable Functions, Logic Apps | Step Functions | Workflows | Temporal |
+| Messaging between agents | Service Bus, Event Grid | SQS/SNS | Pub/Sub | Kafka |
+
+Prefer durable workflow engines for long-running coordination; frameworks for rapid prototyping.
+
+## 9. How to use it (hands-on, Azure first)
+1. Define roles and tool sets (planner: none; researcher: search; coder: sandbox).
+2. Choose a pattern (orchestrator-workers).
+3. Set `max_rounds`, token budget and timeouts per agent.
+4. Log every inter-agent message with a trace ID.
+5. Evaluate end-to-end on test tasks and per-agent quality.
+- Implement with LangGraph (doc 04) or an Azure-native framework.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart LR
+    Req[Request] --> Orch[Orchestrator] -->|queue| W1[Worker 1] & W2[Worker 2]
+    W1 & W2 --> Store[(Shared state)] --> Orch
+```
+Scenario: market-research report with planner, researcher and writer, human sign-off before sending.
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Isolate failures; retries per agent. |
+| Security | Per-agent identity and tool allow-list. |
+| Cost Optimization | Costs multiply with agents and rounds. |
+| Operational Excellence | End-to-end traces; per-agent evaluation. |
+| Performance Efficiency | Parallelise independent workers. |
+
+## 12. Security, governance and cost
+Prompt injection can spread between agents; validate messages between agents; restrict tools; approvals for external actions.
+
+## 13. Common pitfalls and anti-patterns
+- Agents talking endlessly.
+- No clear ownership of the final answer.
+- Same broad permissions for every agent.
+- No per-agent metrics.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** quality gain vs cost/complexity. **Stakeholder questions:** Can a single agent do it? What review is needed? **Checklist:** [ ] roles [ ] limits [ ] permissions [ ] metrics [ ] human gate.
+
+## 15. Glossary
+- Orchestrator; planner; worker; handoff; blackboard; swarm; critic; fan-out.
+
+## 16. Self-check questions and an exercise
+1. When is multi-agent justified?
+2. What is a handoff?
+3. How limit runaway cost?
+
+**Exercise.** Design agents for a code-review assistant.
+
+**Answers.** 1) Different tools/skills/context or independent review. 2) Passing control and context to another agent. 3) Round, token and time budgets. Exercise: analyser, security reviewer, summariser; orchestrator merges findings.
+
+## 17. Further reading
+- LangGraph multi-agent docs (verify)
+- Microsoft Agent Framework docs (verify)
+
+## 18. Gaps identified and filled
+**[From source]** MAS topics. **[Added]** patterns, security, cost control.
