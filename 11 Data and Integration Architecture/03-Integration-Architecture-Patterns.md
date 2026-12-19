@@ -21,6 +21,10 @@ Enterprises run dozens of systems (ERP, CRM, legacy, SaaS). Integration is often
 **Technical definition.** Styles: synchronous API, asynchronous messaging, event notification, batch file/ETL, data replication. Patterns: *content-based router*, *splitter/aggregator*, *message translator*, *canonical data model*, *claim check*, *anti-corruption layer*, *strangler fig*, *saga* ([Microservices 06](../08%20Microservices/06-Data-Ownership-Saga-and-CQRS.md)).
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/11-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     ERP[(ERP)] --> Adp1[Adapter] --> Bus[Service Bus topics]
@@ -30,6 +34,8 @@ flowchart LR
     Orch --> DLQ[Dead-letter + alerts]
     Partners[B2B partners EDI/AS2] --> Orch
 ```
+
+</details>
 1. Identify systems, data owners, volumes, protocols, latency needs.
 2. Choose style per interaction (events for notifications, APIs for queries, batch for bulk).
 3. Define message contracts and versioning; avoid point-to-point sprawl.
@@ -59,11 +65,17 @@ Azure integration services suit Microsoft/SaaS estates; MuleSoft/Boomi when alre
 
 ## 10. Architecture patterns and a reference scenario
 Legacy modernisation with anti-corruption layer:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/11-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     NewSvc[New services] --> ACL[Anti-corruption layer] --> Legacy[(Legacy ERP)]
     Legacy -->|CDC events| Bus[Event bus] --> NewSvc
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -21,11 +21,17 @@ Fraud checks, telemetry, personalisation and operational dashboards need seconds
 **Technical definition.** *Event streaming*: an append-only, partitioned, replayable log (Kafka, Event Hubs). Processing: windows (tumbling, hopping, sliding), watermarks for late events, stateful aggregation, joins, sinks.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/11-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     P[Producers: apps, IoT] --> EH[Event Hubs / Kafka topics partitioned by key] --> SP[Stream processing: windows + state] --> Hot[(Serving store / alerts)]
     EH --> Cap[Capture to lake] --> Lake[(Lakehouse)]
 ```
+
+</details>
 1. Choose partition key (ordering is per partition).
 2. Consumers in groups track offsets; replay by resetting offsets.
 3. Process with windows and watermarks; handle duplicates (idempotent sinks).
@@ -58,11 +64,17 @@ GROUP BY deviceId, TumblingWindow(minute, 1)
 
 ## 10. Architecture patterns and a reference scenario
 Fraud scoring:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/11-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Tx[Transactions] --> EH[Event Hubs] --> Score[Stream job + model] --> Alert[Alert topic] --> Case[Case management]
     EH --> Lake[(Lake)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

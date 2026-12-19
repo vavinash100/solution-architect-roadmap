@@ -21,12 +21,18 @@ Pay-per-use and scale-to-zero reduce idle cost and operations for spiky or event
 **Technical definition.** *Functions-as-a-service* with triggers and bindings; *Event Grid* (reactive discrete events); *Service Bus* (reliable messaging); *Event Hubs* (streams); *Durable Functions* (stateful orchestration); *Container Apps* scale rules (KEDA) and jobs.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/11-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Blob[Blob created] -->|Event Grid| F1[Function: validate] --> SB[Service Bus queue] --> F2[Function: process] --> DB[(Cosmos DB)]
     F2 --> DF[Durable orchestration: approvals, retries]
     HTTP[HTTP request] --> APIM --> F3[Function API]
 ```
+
+</details>
 1. Event source emits an event.
 2. Trigger starts a function instance (scale controller adds instances with load).
 3. Function is stateless; state lives in storage/DB.
@@ -58,11 +64,17 @@ func new --template "Azure Service Bus Queue trigger" --name ProcessOrder
 
 ## 10. Architecture patterns and a reference scenario
 Order processing:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/11-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Web --> API[Function API] --> Q[Service Bus queue] --> Wk[Worker functions scale on queue length] --> DB[(Cosmos/SQL)]
     Wk -->|failure| DLQ[Dead-letter] --> Ops[Alert + replay tool]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -21,12 +21,18 @@ Almost every enterprise engagement includes reporting, analytics or AI data. Ope
 **Technical definition.** *Data warehouse* (structured, schema-on-write), *data lake* (raw files, schema-on-read), *lakehouse* (open table formats such as Delta/Iceberg with warehouse features), *ELT* (load then transform), *medallion* layers, *data catalogue*, *lineage*, *data mesh* (domain-owned data products).
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/11-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Src[(Operational DBs, SaaS, files)] --> Ing[Ingest: Data Factory / CDC] --> B[(Bronze: raw)] --> S[(Silver: cleaned, conformed)] --> G[(Gold: business models)] --> BI[Power BI / reports]
     G --> ML[ML + AI features]
     Cat[Catalogue + lineage + access policies] -.governs.-> B & S & G
 ```
+
+</details>
 1. Ingest with CDC or batch.
 2. Store raw immutably (bronze).
 3. Clean, deduplicate, conform keys (silver).
@@ -60,11 +66,17 @@ SELECT order_date, store_id, SUM(amount) AS revenue FROM silver.orders GROUP BY 
 
 ## 10. Architecture patterns and a reference scenario
 Reference: retail analytics.
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/11-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     POS[(POS)] & Web[(Web events)] & ERP[(ERP)] --> Ing[Ingestion] --> Lake[(Lakehouse medallion)] --> Sem[Semantic model] --> Rep[Dashboards]
     Lake --> Feat[Feature tables] --> ML[Demand forecast]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
