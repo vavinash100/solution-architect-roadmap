@@ -36,6 +36,10 @@
 | Resource | App | Docs, schemas | Data leakage |
 | Prompt | User | Summarise this PR | Prompt injection via arguments |
 
+![Animated diagram: 6. How it works](../images/16-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     S[MCP server] --> T[Tools: actions]
@@ -45,6 +49,8 @@ flowchart LR
     A[App] --> R
     U[User] --> P
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Tools for actions or queries needing arguments; resources for stable reference data; prompts for repeatable workflows. **Avoid** huge tool lists; keep tool count focused.
@@ -67,6 +73,10 @@ Tools for actions or queries needing arguments; resources for stable reference d
 - AWS/GCP: same JSON definitions.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Server[Orders MCP server] --> T1[tool: get_order_status read-only]
@@ -74,6 +84,8 @@ flowchart TB
     Server --> R1[resource: orders://schema]
     Server --> P1[prompt: summarise-open-orders]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -41,6 +41,10 @@ Mcp-Method: tools/call
 Mcp-Name: search_orders
 ```
 
+![Animated diagram: 6. How it works](../images/16-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant C as Client
@@ -51,6 +55,8 @@ sequenceDiagram
     C->>S: POST tools/call (version + capabilities in _meta)
     S-->>C: result (JSON or SSE stream)
 ```
+
+</details>
 
 ## 7. Need and when to use it
 stdio: local, single-user tools (file system, dev tools). Streamable HTTP: shared, remote or enterprise servers.
@@ -71,6 +77,10 @@ stdio: local, single-user tools (file system, dev tools). Streamable HTTP: share
 - AWS/GCP: same container hosting.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Client --> FD[Front Door] --> APIM[APIM policies by Mcp-Method] --> LB[Round-robin LB]
@@ -78,6 +88,8 @@ flowchart TB
     LB --> I2[Server instance 2]
     I1 & I2 --> Store[(Shared state only if explicit handles)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

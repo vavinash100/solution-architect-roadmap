@@ -27,6 +27,10 @@
 3. The model decides to call a tool; the host asks the user/policy; the client sends the request; the server executes and returns a result.
 4. The result goes back into the model's context.
 
+![Animated diagram: 6. How it works](../images/16-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Before[N × M custom connectors]
@@ -42,6 +46,8 @@ flowchart LR
       P --- T2[Tool B]
     end
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use MCP when several AI clients need the same tools, or when you want a governed tool layer. **Prefer a plain API call** when a single app needs a single stable integration and no model-chosen tool use.
@@ -59,6 +65,10 @@ Use MCP when several AI clients need the same tools, or when you want a governed
 - AWS/GCP: host your server on Lambda/Cloud Run.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     IDE[AI app: host + clients] --> GW[APIM: MCP gateway]
@@ -67,6 +77,8 @@ flowchart TB
     S1 --> API[Orders API]
     GW --> Log[(Audit + metrics)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

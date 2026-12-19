@@ -32,6 +32,10 @@ Example request (spec 2026-07-28 style: each request carries protocol version an
 ```
 **Source difference.** Cards describe an `initialize` handshake followed by `tools/list`. The 2026-07-28 revision removed protocol-level sessions and the required handshake; servers advertise versions and capabilities through `server/discover`, and every request carries the protocol version. Earlier spec versions (2025-03-26 to 2025-11-25) still use initialise, so clients must handle both.
 
+![Animated diagram: 6. How it works](../images/16-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Host[AI application: host]
@@ -43,6 +47,8 @@ flowchart LR
     C2 <-->|JSON-RPC| S2[Server: Files]
     LLM <--> C1 & C2
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Understand before designing servers or choosing gateways. A gateway sits between clients and servers; it does not change the model.
@@ -61,6 +67,10 @@ Understand before designing servers or choosing gateways. A gateway sits between
 - AWS/GCP: same protocol.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant U as User
@@ -75,6 +85,8 @@ sequenceDiagram
     S-->>C: result
     C-->>H: result into context
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
