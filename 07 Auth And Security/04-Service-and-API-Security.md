@@ -27,12 +27,18 @@
 4. Secrets: store in Key Vault, fetch at runtime via identity, rotate automatically, scan repos for leaks, avoid env-file sprawl.
 5. Segment networks: private endpoints, NSGs, egress allow-lists.
 
+![Animated diagram: 6. How it works](../images/07-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     A[Service A: identity] -->|mTLS + token| B[Service B]
     A -->|managed identity| KV[Key Vault]
     B --> PDP[Authorize: A may call /orders/read]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Always for production; mTLS via mesh or platform where many services exist. **Avoid** static shared passwords and "internal = trusted".
@@ -54,6 +60,10 @@ Always for production; mTLS via mesh or platform where many services exist. **Av
 - AWS: IAM roles for tasks. GCP: Workload Identity.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/07-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     CA[Container App: managed identity] --> SQL[(SQL: Entra auth)]
@@ -61,6 +71,8 @@ flowchart TB
     CA -->|private endpoint| ST[(Storage)]
     KV -->|SecretNearExpiry| EG[Event Grid] --> Fn[Rotation function]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

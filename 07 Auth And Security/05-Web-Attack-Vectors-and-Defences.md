@@ -32,12 +32,18 @@
 | Clickjacking | Framing | `frame-ancestors` CSP / `X-Frame-Options` |
 Security headers: `Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`.
 
+![Animated diagram: 6. How it works](../images/07-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     In[Untrusted input] --> V[Validate] --> E[Encode on output] --> Out[HTML/SQL/Shell]
     In --> P[Parameterise queries]
     Browser --> H[Headers: CSP, HSTS, SameSite]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 All web apps and APIs. Layer defences: code fix first, WAF as a safety net.
@@ -61,12 +67,18 @@ cmd.CommandText = "SELECT * FROM users WHERE email=@e"; cmd.Parameters.AddWithVa
 - AWS: WAF managed rule groups. GCP: Cloud Armor preconfigured WAF rules.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/07-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U --> FD[Front Door WAF + headers] --> App[App: encoding, parameterised SQL]
     App --> DB[(DB: least privilege user)]
     App --> Egress[Egress proxy]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

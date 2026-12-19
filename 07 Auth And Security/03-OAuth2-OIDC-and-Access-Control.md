@@ -29,6 +29,10 @@ Authorization code + PKCE:
 4. App calls the API with the access token; API validates and authorises.
 Use client credentials flow for service-to-service. Avoid implicit and password grants. OAuth 2.1 consolidates these rules.
 
+![Animated diagram: 6. How it works](../images/07-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant U as User
@@ -42,6 +46,8 @@ sequenceDiagram
     I-->>A: ID token + access token
     A->>R: Bearer access token
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use OIDC for login, OAuth scopes for API access, RBAC for coarse roles, ABAC/policy for context rules (tenant, amount, time). **Do not** use ID tokens as API access tokens.
@@ -62,6 +68,10 @@ Use OIDC for login, OAuth scopes for API access, RBAC for coarse roles, ABAC/pol
 - AWS: Cognito user pool app client with PKCE. GCP: Identity Platform OIDC.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/07-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     SPA -->|auth code + PKCE| Entra
@@ -69,6 +79,8 @@ flowchart TB
     API --> PDP[Policy decision: role + attributes]
     Job[Batch job: managed identity] -->|client credentials| Entra
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

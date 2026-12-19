@@ -25,6 +25,10 @@ Sessions: login → server creates session, sets cookie (`HttpOnly; Secure; Same
 JWT: login → issuer signs access token (short, 5–15 min) + refresh token (rotating, server-tracked) → resource server verifies signature, `exp`, `aud`, `iss` → revoke via short life, denylist or token introspection.
 Validate the algorithm explicitly (never accept `none`; do not let the token choose).
 
+![Animated diagram: 6. How it works](../images/07-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Session
@@ -34,6 +38,8 @@ flowchart LR
       C2[Bearer token] --> S2[Verify signature + claims]
     end
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Sessions: server-rendered web apps, need instant logout. JWT: APIs, service-to-service, distributed validation. Often combine: session cookie for the browser, tokens between services.
@@ -56,6 +62,10 @@ builder.Services.AddAuthentication().AddJwtBearer(o => { o.Authority = "https://
 - AWS: Cognito. GCP: Identity Platform.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/07-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Browser -->|session cookie| BFF[BFF server]
@@ -63,6 +73,8 @@ flowchart TB
     BFF --> Redis[(Session + token store)]
     BFF --> IdP[Entra ID]
 ```
+
+</details>
 The BFF keeps tokens out of the browser.
 
 ## 11. Well-Architected view

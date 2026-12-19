@@ -28,12 +28,18 @@
 4. In transit: TLS 1.2+ (prefer 1.3).
 5. Rotate keys; re-wrap data keys instead of re-encrypting all data.
 
+![Animated diagram: 6. How it works](../images/07-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     D[Plaintext] --> E[AES-GCM with data key] --> C[Ciphertext]
     DK[Data key] -->|wrapped by| KEK[Key Vault KEK]
     C --- WDK[Wrapped data key stored alongside]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Hash passwords; encrypt sensitive fields and storage; sign tokens and artefacts. **Avoid** custom algorithms, ECB mode, nonce reuse, and secrets in code.
@@ -59,12 +65,18 @@ az keyvault key create --vault-name kv-demo-<unique> -n kek-app --kty RSA --size
 - AWS: KMS `GenerateDataKey`. GCP: Cloud KMS envelope encryption.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/07-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     App -->|managed identity| KV[Key Vault: KEK]
     App --> Blob[(Blob: ciphertext + wrapped key)]
     KV -->|audit| LA[Log Analytics]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
