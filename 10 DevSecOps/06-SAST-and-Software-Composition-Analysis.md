@@ -27,6 +27,10 @@
 4. Fix: upgrade, patch, replace, or mitigate; record accepted risks with expiry.
 5. Automate updates (Dependabot/Renovate) with tests.
 
+![Animated diagram: 6. How it works](../images/10-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Code --> SAST[SAST: CodeQL / Semgrep] --> Findings
@@ -35,6 +39,8 @@ flowchart LR
     Triage -->|yes| Fix[Fix/upgrade]
     Triage -->|no| Accept[Accept with expiry]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Always on first-party and dependency code. **Avoid** failing builds on unreviewed low findings; start in report mode.
@@ -55,12 +61,18 @@ Always on first-party and dependency code. **Avoid** failing builds on unreviewe
 - AWS: Inspector for ECR/Lambda. GCP: Artifact Analysis scanning.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/10-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     PR --> CodeQL & DepReview
     Main --> Build --> SBOM[(SBOM stored with image)]
     SBOM --> Monitor[Continuous re-scan for new CVEs]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

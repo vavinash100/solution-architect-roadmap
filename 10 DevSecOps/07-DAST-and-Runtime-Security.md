@@ -27,12 +27,18 @@
 4. Fail the build on agreed risk levels; triage false positives.
 5. In production: WAF, Defender for Cloud, Sentinel analytics, alerts and playbooks.
 
+![Animated diagram: 6. How it works](../images/10-07-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Deploy[Staging deploy] --> ZAP[ZAP baseline/active scan] --> Report[SARIF/HTML report] --> Gate{High findings?}
     Gate -->|yes| Block
     Gate -->|no| Prod[Prod] --> Mon[WAF + Defender + Sentinel] --> IR[Incident response]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Web apps and APIs. **Never scan** systems without permission; do not run active scans against production without a plan.
@@ -57,11 +63,17 @@ Web apps and APIs. **Never scan** systems without permission; do not run active 
 - AWS: GuardDuty + WAF. GCP: Web Security Scanner + Cloud Armor.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/10-07-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Pipeline --> Stg[Staging] --> ZAP
     Prod --> FD[Front Door WAF] --> LA[Log Analytics] --> Sentinel --> Playbook[Logic App playbook: block IP, notify]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

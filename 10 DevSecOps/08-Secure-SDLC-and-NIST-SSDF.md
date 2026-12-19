@@ -42,6 +42,10 @@ Security bolted on at the end finds problems when they are most expensive to fix
 
 ## 6. How it works
 **1. The lifecycle with security gates.**
+![Animated diagram: 6. How it works](../images/10-08-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     A[1 Requirements: security and privacy needs] --> B[2 Design: threat model]
@@ -55,7 +59,13 @@ flowchart LR
     D -.gate: no critical findings.-> E
     E -.gate: risk accepted or fixed.-> F
 ```
+
+</details>
 **2. The same flow as a pipeline.**
+![Animated diagram: 6. How it works](../images/10-08-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     Dev[Developer commits] --> Pre[Pre-commit: secret scan, lint]
@@ -70,7 +80,13 @@ flowchart TD
     Prod --> Mon[Runtime protection, vulnerability management, incident response]
     Mon --> Dev
 ```
+
+</details>
 **3. How SSDF groups sit on the lifecycle.**
+![Animated diagram: 6. How it works](../images/10-08-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     PO[PO Prepare: policy, roles, toolchain, environments] --> PW[PW Produce: design, code, review, test]
@@ -78,11 +94,19 @@ flowchart LR
     PS --> RV[RV Respond: find, prioritise, fix, root cause]
     RV -.improves.-> PO
 ```
+
+</details>
 **4. Evidence trail (what an auditor or customer asks to see).**
+![Animated diagram: 6. How it works](../images/10-08-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     R[Requirement ids] --> T[Threat model] --> Cd[Reviewed pull requests] --> S[Scan reports] --> Ar[Signed artefacts + SBOM] --> Rel[Release approvals] --> Inc[Vulnerability and incident records]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Use** a Secure SDLC for every system that handles customer data, money, identity, safety or regulated information; it is also the way to answer customer security questionnaires, government supplier requirements and many compliance regimes. **Scale it by risk:** a prototype needs secret scanning and dependency checks; a payments API needs the full set. **Avoid** treating SSDF as a certificate (there is none) or turning every gate into a manual approval that teams bypass.
@@ -125,6 +149,10 @@ Pick a target from OWASP SAMM scoring instead of guessing.
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: customer portal on Azure.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/10-08-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Req[Backlog with security requirements and abuse cases] --> TM[Threat model on data flow diagram]
@@ -136,6 +164,8 @@ flowchart TB
     CA --> Mon[Defender for Cloud + Azure Monitor + vulnerability management]
     Mon --> Req
 ```
+
+</details>
 Patterns: *shift-left plus shift-right*, *policy as code*, *paved road templates* (secure-by-default repositories and pipelines), *security champions* in each team, *risk-based gates*.
 
 ## 11. Well-Architected view

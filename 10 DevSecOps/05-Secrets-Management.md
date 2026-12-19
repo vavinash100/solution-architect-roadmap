@@ -26,12 +26,18 @@
 3. If a secret leaks: revoke/rotate first, then clean history if needed, then review logs for misuse.
 4. Prevention: Key Vault references, managed identities, `.env` in `.gitignore`, templates with placeholders.
 
+![Animated diagram: 6. How it works](../images/10-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Dev[git commit] --> Hook[pre-commit: gitleaks] -->|clean| Push[git push] --> PP[Push protection] --> CI[CI scan] --> Repo
     Hook -.secret found.-> Block[Blocked]
     Repo -.leak found.-> Rotate[Rotate secret, audit use]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 All repositories. Pair detection with elimination (identity-based access).
@@ -59,6 +65,10 @@ repos:
 - AWS: Secrets Manager rotation with Lambda. GCP: Secret Manager versions.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/10-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     App -->|managed identity| KV[Key Vault]
@@ -66,6 +76,8 @@ flowchart TB
     CI --> Scan[gitleaks + push protection]
     KV -->|near expiry| EG[Event Grid] --> Rot[Rotation]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
