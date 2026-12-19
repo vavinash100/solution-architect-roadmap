@@ -1,0 +1,15 @@
+# Third-party source material (screenshots and PDFs of other people's work): do not publish
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.pdf
+Claude outputs/
+# Local and editor files
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
+.vscode/
+.idea/
