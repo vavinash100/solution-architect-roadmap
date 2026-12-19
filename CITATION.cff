@@ -3,7 +3,7 @@ message: "If you use this roadmap, please cite it as below."
 title: "Solution Architect Learning Roadmap: Microsoft and Azure first"
 type: dataset
 authors:
-  - family-names: Vadagaynava
+  - family-names: Vadagaynavar
     given-names: Avinash
 date-released: 2026-12-19
 license: MIT
