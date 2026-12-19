@@ -1,0 +1,108 @@
+# 06 Zero Trust security architecture
+
+> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Azure first; verify product names and features, which change often.
+
+## 1. Title and learning goals
+- State Zero Trust principles and pillars.
+- Design identity, device, network, data and workload controls.
+- Build a Zero Trust roadmap for an organisation.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[Auth And Security README](../07%20Auth%20And%20Security/README.md); [Cloud 03 networking](../01%20Cloud%20Architecture%20Foundations/03-Azure-Networking-Fundamentals.md); [Cloud 04 identity](../01%20Cloud%20Architecture%20Foundations/04-Identity-Entra-ID-and-RBAC.md).
+
+## 4. Why
+Perimeter security fails once attackers are inside or users work from anywhere. Architects must produce a coherent security architecture, not isolated tools.
+
+## 5. What it is
+**Plain language.** Never trust a request just because it comes from 'inside the network': check who, what device, what for, every time.
+**Technical definition.** Principles: *verify explicitly*, *use least privilege* (just-in-time/just-enough access), *assume breach* (segment, monitor, limit blast radius). Reference: NIST SP 800-207. Pillars in Microsoft's model: identities, endpoints, applications, data, infrastructure, network.
+
+## 6. How it works
+```mermaid
+flowchart LR
+    User[User + device] --> PEP[Policy enforcement: Conditional Access, MFA, device compliance] --> App[App / API]
+    PEP --> PDP[Policy decision: risk signals, identity protection]
+    App --> Seg[Microsegmented network + Private Link]
+    App --> Data[Data: labels, encryption, DLP]
+    All[Logs] --> SIEM[Sentinel: detect + respond]
+```
+1. Strong identity: phishing-resistant MFA, risk-based Conditional Access.
+2. Device health required for sensitive apps.
+3. App access via identity-aware proxy/ZTNA rather than VPN to the whole network.
+4. Microsegmentation, private endpoints, firewall egress control.
+5. Data classification, encryption, DLP.
+6. Continuous monitoring and automated response.
+
+## 7. Need and when to use it
+Adopt as the design principle for all new systems; migrate legacy gradually. **Avoid** treating it as a product to buy.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Identity + access policy | Entra ID, Conditional Access, PIM | IAM Identity Center, IAM | Cloud Identity, BeyondCorp Enterprise | Okta, Ping |
+| ZTNA / app access | Entra Private Access/Application Proxy (verify) | Verified Access | IAP, BeyondCorp | Zscaler, Cloudflare Access |
+| SIEM/XDR | Sentinel, Defender XDR | Security Lake, GuardDuty | Chronicle, SCC | Splunk, Elastic |
+| Data protection | Purview, Key Vault | Macie, KMS | Sensitive Data Protection, KMS | Vault, DLP tools |
+
+Use the identity provider you already run as the policy centre; integrate cloud-native detection with your SIEM.
+
+## 9. How to use it (hands-on, Azure first)
+1. Inventory: identities, apps, data stores, network paths.
+2. Enforce MFA for all, phishing-resistant for admins; block legacy authentication.
+3. Conditional Access: require compliant device for admin portals; sign-in risk policies.
+4. Replace public endpoints with private endpoints; add NSG deny-by-default.
+5. Workloads: managed identities, no secrets in code ([DevSecOps 05](../10%20DevSecOps/05-Secrets-Management.md)).
+6. Send logs to Sentinel; create analytics rules and automated playbooks.
+7. Run a tabletop incident exercise.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Int[Internet] --> FD[Front Door + WAF] --> App[App in spoke VNet]
+    App -->|private endpoint| Data[(Data services)]
+    Admin[Admins] -->|PIM + Bastion| App
+    Logs --> Sentinel
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Break-glass accounts; tested recovery. |
+| Security | Core pillar. |
+| Cost Optimization | Licences and logging volume (check pricing); prioritise by risk. |
+| Operational Excellence | Policy as code, automation of response. |
+| Performance Efficiency | Latency of inspection paths. |
+
+## 12. Security, governance and cost
+Governance: policy exceptions with expiry and owners; metrics (MFA coverage, privileged standing access, mean time to detect/respond).
+
+## 13. Common pitfalls and anti-patterns
+- Buying tools without policy design.
+- MFA with weak methods (SMS only).
+- Flat internal network.
+- No incident exercises.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** security vs usability vs cost; big-bang vs staged adoption. **Stakeholder questions:** Crown-jewel data? User/device mix? Regulatory drivers? **Checklist:** [ ] identity first [ ] device posture [ ] segmentation [ ] data protection [ ] detection and response [ ] roadmap.
+
+## 15. Glossary
+- Zero Trust; PEP/PDP; Conditional Access; ZTNA; microsegmentation; PIM; DLP; SIEM; XDR; blast radius.
+
+## 16. Self-check questions and an exercise
+1. Three Zero Trust principles?
+2. Why segment networks?
+3. What replaces broad VPN access?
+
+**Exercise.** Draft a 12-month Zero Trust roadmap in three phases.
+
+**Answers.** 1) Verify explicitly, least privilege, assume breach. 2) Limit lateral movement and blast radius. 3) Per-application identity-aware access (ZTNA). Exercise: phase 1 identity and MFA; phase 2 devices, privileged access, logging; phase 3 segmentation, data protection, automation.
+
+## 17. Further reading
+- NIST SP 800-207
+- Microsoft Zero Trust guidance (verify)
+
+## 18. Gaps identified and filled
+**[Added]** whole document; ties the Auth, DevSecOps and Cloud documents into one architecture.

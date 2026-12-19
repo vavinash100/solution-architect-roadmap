@@ -1,0 +1,111 @@
+# 05 Multi-tenant SaaS architecture
+
+> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Azure first; verify product names and features, which change often.
+
+## 1. Title and learning goals
+- Compare silo, pool and bridge tenancy models.
+- Design tenant identity, data isolation and noisy-neighbour control.
+- Plan onboarding, metering and operations.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[System Design 11 sharding](../05%20System%20Design%20Concepts/11-Sharding-Partitioning-and-Consistent-Hashing.md); [Auth And Security 03](../07%20Auth%20And%20Security/03-OAuth2-OIDC-and-Access-Control.md).
+
+## 4. Why
+Many solution architects design SaaS products or internal platforms serving multiple customers or business units; tenancy choices drive cost, security and operability.
+
+## 5. What it is
+**Plain language.** One system serving many customers while keeping their data and performance separate.
+**Technical definition.** *Tenant*: customer organisation. Models: *silo* (dedicated stack per tenant), *pool* (shared resources, tenant ID in data), *bridge/hybrid* (shared app, separate databases or tiers).
+
+## 6. How it works
+| Model | Isolation | Cost per tenant | Operations | Use |
+|---|---|---|---|---|
+| Silo | Strongest | Highest | Many stacks to update | Regulated, large tenants |
+| Pool | Logical only | Lowest | One stack | Many small tenants |
+| Bridge | Mixed | Medium | Moderate | Tiered offerings |
+
+```mermaid
+flowchart TB
+    Users --> Auth[Identity: tenant claim in token] --> Gw[Gateway: tenant routing + quotas]
+    Gw --> App[Shared application tier]
+    App -->|tenant context| Pool[(Pooled DB: tenant_id + row-level security)]
+    App --> Silo[(Dedicated DB for premium tenant)]
+    Meter[Usage metering] --> Bill[Billing]
+```
+1. Resolve tenant from token/host/header on every request.
+2. Enforce isolation at data layer (row-level security, separate schemas/databases).
+3. Control noisy neighbours (quotas, throttling, queues per tenant tier).
+4. Automate onboarding (infrastructure + config + identity).
+5. Meter usage and cost per tenant.
+
+## 7. Need and when to use it
+Use pooled models for many small tenants; silo for compliance or large customers. **Avoid** relying on application code alone for isolation in sensitive domains.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Tenant identity | Entra ID multitenant apps, Entra External ID (verify; Azure AD B2C closed to new customers) | Cognito | Identity Platform | Keycloak, Auth0 |
+| Data isolation | Azure SQL row-level security, elastic pools, Cosmos partition keys | RDS RLS, DynamoDB tenant keys, Aurora | Cloud SQL, Spanner, Firestore | PostgreSQL RLS |
+| Tenant routing/quotas | Front Door, APIM | API Gateway usage plans | Apigee | Kong, Envoy |
+| Tenant onboarding | Deployment Stacks, Bicep + pipelines | CloudFormation StackSets | Terraform | Terraform, Crossplane |
+
+Azure offers a documented multitenancy guidance set in the Architecture Center; follow it for tenant models, noisy neighbour and metering patterns (verify current content).
+
+## 9. How to use it (hands-on, Azure first)
+1. Add a `tenant_id` claim via app roles/groups or custom claim.
+2. In SQL: `CREATE SECURITY POLICY tenant_filter ADD FILTER PREDICATE dbo.fn_tenant(tenant_id) ON dbo.Orders;` with `SESSION_CONTEXT` set per request.
+3. Add per-tenant rate limits in APIM using the tenant claim as the key.
+4. Script onboarding: create tenant record, seed data, assign plan, emit audit event.
+5. Test isolation: automated tests that tenant A cannot read tenant B across every endpoint.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart LR
+    T1[Tenant A] & T2[Tenant B] --> FD[Front Door] --> App[Shared app on Container Apps]
+    App --> Pool[(Elastic pool: small tenants)]
+    App --> Ded[(Dedicated DB: enterprise tenant)]
+```
+Scenario: B2B invoicing SaaS with Basic (pooled) and Enterprise (dedicated DB, own key) tiers.
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Per-tenant failure isolation; tenant-aware DR. |
+| Security | Isolation tests, per-tenant keys for premium. |
+| Cost Optimization | Cost allocation per tenant; pool vs dedicated economics. |
+| Operational Excellence | Tenant-aware logs/metrics; automated onboarding. |
+| Performance Efficiency | Throttling and fair-share scheduling. |
+
+## 12. Security, governance and cost
+Cross-tenant leakage is the top risk: enforce at multiple layers, test continuously; data residency per tenant; tenant-scoped audit logs.
+
+## 13. Common pitfalls and anti-patterns
+- Tenant ID only in application filters.
+- No per-tenant quotas.
+- Manual onboarding.
+- Shared encryption keys when contracts require separation.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** isolation vs cost vs operational simplicity. **Stakeholder questions:** Tenant size distribution? Compliance? Customisation needs? **Checklist:** [ ] model per tier [ ] isolation tests [ ] quotas [ ] metering [ ] onboarding automation.
+
+## 15. Glossary
+- Tenant; silo; pool; bridge; noisy neighbour; row-level security; metering; tenant onboarding; deployment stamp.
+
+## 16. Self-check questions and an exercise
+1. Silo vs pool?
+2. How prevent cross-tenant access?
+3. What is a noisy neighbour?
+
+**Exercise.** Define tiers and tenancy models for a SaaS with 5,000 small and 20 large customers.
+
+**Answers.** 1) Dedicated resources per tenant vs shared with logical separation. 2) Tenant claim in token, enforced at gateway, app and database (RLS), plus tests. 3) One tenant's load degrading others. Exercise: pooled for small tenants, dedicated stamps/databases for large; per-tenant quotas.
+
+## 17. Further reading
+- Azure Architecture Center: multitenant solutions (verify)
+- AWS SaaS Lens (verify)
+
+## 18. Gaps identified and filled
+**[Added]** whole document.

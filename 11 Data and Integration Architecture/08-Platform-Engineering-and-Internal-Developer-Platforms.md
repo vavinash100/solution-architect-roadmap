@@ -1,0 +1,105 @@
+# 08 Platform engineering and internal developer platforms
+
+> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Azure first; verify product names and features, which change often.
+
+## 1. Title and learning goals
+- Explain platform engineering, golden paths and self-service.
+- Design an internal developer platform (IDP) on Azure.
+- Measure with DORA metrics and developer experience.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[Cloud 07 IaC](../01%20Cloud%20Architecture%20Foundations/07-Infrastructure-as-Code-Bicep-and-Terraform.md); [Cloud 08 CI/CD](../01%20Cloud%20Architecture%20Foundations/08-CI-CD-and-Deployment-Strategies.md); [Cloud 02 landing zones](../01%20Cloud%20Architecture%20Foundations/02-Azure-Landing-Zones-and-Governance.md).
+
+## 4. Why
+At scale, every team solving infrastructure, security and pipelines separately is slow and risky. Platforms provide paved roads with guardrails built in.
+
+## 5. What it is
+**Plain language.** A product built by a platform team that lets developers create environments, deploy and observe their apps with a few clicks or commands.
+**Technical definition.** *IDP*: portal/CLI/APIs over templates, pipelines, policies and observability; *golden paths* (opinionated, supported routes); *team topologies* (platform team serves stream-aligned teams). *DORA metrics*: deployment frequency, lead time for changes, change failure rate, time to restore.
+
+## 6. How it works
+```mermaid
+flowchart LR
+    Dev[Developer] --> Portal[Portal / CLI: Backstage or similar] --> Tpl[Templates: repo + pipeline + IaC]
+    Tpl --> Git[Git repo] --> CI[CI/CD] --> Env[Environments: Container Apps/AKS]
+    Pol[Policy + landing zone guardrails] -.enforce.-> Env
+    Env --> Obs[Observability + cost per team]
+```
+1. Discover developer pain (surveys, DORA).
+2. Build thin golden paths (for example 'new web API on Container Apps').
+3. Provide self-service environments with policy guardrails and cost tags.
+4. Offer docs, catalogue and support; treat the platform as a product with a roadmap.
+5. Measure adoption and outcomes.
+
+## 7. Need and when to use it
+Use when many teams duplicate effort or compliance needs consistency. **Avoid** for small organisations (a template repo and a pipeline suffice) or mandating a platform nobody wants.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Developer portal | Backstage on AKS/Container Apps, Microsoft Dev Box, Azure Deployment Environments | Backstage, Proton (verify status) | Backstage | Port, Cortex, Humanitec |
+| Self-service environments | Azure Deployment Environments | Service Catalog | Infrastructure Manager (verify) | Terraform Cloud, Crossplane |
+| GitOps | Flux, Azure DevOps/GitHub | Argo CD, Flux | Config Sync, Argo CD | Argo CD |
+| Policy | Azure Policy, Defender for Cloud | Config, SCPs | Org Policy | OPA/Gatekeeper, Kyverno |
+
+Reuse your Git/CI platform and landing zone; add a portal only when the catalogue and templates prove their value.
+
+## 9. How to use it (hands-on, Azure first)
+1. Choose one golden path (for example containerised API).
+2. Create a template repository: app skeleton, Dockerfile, Bicep, pipeline with OIDC, observability defaults, `CODEOWNERS`.
+3. Use Azure Deployment Environments or a pipeline to create dev/test environments on demand with expiry (cost control).
+4. Register services in a catalogue with owner, tier and runbook.
+5. Track DORA metrics and survey developers quarterly.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    T1[Team A] & T2[Team B] --> GP[Golden path template]
+    GP --> Pipe[Standard pipeline: tests, scans, deploy]
+    Pipe --> LZ[Landing zone subscriptions with policies]
+    Plat[Platform team] -.owns.-> GP & Pipe & LZ
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Standard, tested deployment and rollback paths. |
+| Security | Guardrails by default; least-privilege identities for pipelines. |
+| Cost Optimization | Auto-expiry of environments; cost visibility per team. |
+| Operational Excellence | Core: consistency and automation. |
+| Performance Efficiency | Faster feedback loops. |
+
+## 12. Security, governance and cost
+Platform is high-privilege infrastructure: protect pipeline identities, templates and the portal; review changes to templates.
+
+## 13. Common pitfalls and anti-patterns
+- Platform built without user research.
+- Forcing one path for all needs.
+- Ticket-based 'platform' with no self-service.
+- No product ownership or support.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** standardisation vs team autonomy. **Stakeholder questions:** How many teams? Which pains cost most? Who funds the platform team? **Checklist:** [ ] golden paths [ ] self-service [ ] guardrails [ ] metrics [ ] product owner.
+
+## 15. Glossary
+- IDP; golden path; platform team; DORA; Backstage; GitOps; self-service; developer experience.
+
+## 16. Self-check questions and an exercise
+1. What is a golden path?
+2. Name the four DORA metrics.
+3. Why treat the platform as a product?
+
+**Exercise.** Write the vision and first three capabilities for a platform team.
+
+**Answers.** 1) A supported, opinionated route that makes the right way the easy way. 2) Deployment frequency, lead time, change failure rate, time to restore. 3) Users have choices; adoption depends on usefulness and support. Exercise: e.g. create service from template, ephemeral environments, standard observability.
+
+## 17. Further reading
+- Team Topologies (book)
+- DORA research (dora.dev, verify)
+- backstage.io docs
+
+## 18. Gaps identified and filled
+**[Added]** whole document.

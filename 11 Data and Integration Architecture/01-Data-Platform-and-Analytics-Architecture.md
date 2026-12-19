@@ -1,0 +1,107 @@
+# 01 Data platform and analytics architecture
+
+> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Azure first; verify product names and features, which change often.
+
+## 1. Title and learning goals
+- Explain data warehouse, data lake and lakehouse.
+- Design a medallion (bronze/silver/gold) pipeline.
+- Apply data governance and choose between Fabric, Databricks and Synapse-style services.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[Cloud 06 data services](../01%20Cloud%20Architecture%20Foundations/06-Storage-and-Data-Services-Choices.md); [Engineering Fundamentals 02 SQL](../04%20Engineering%20Fundamentals/02-SQL-and-Relational-Databases-MySQL.md).
+
+## 4. Why
+Almost every enterprise engagement includes reporting, analytics or AI data. Operational databases are the wrong place for heavy analytics.
+
+## 5. What it is
+**Plain language.** A separate, organised place where data from many systems is cleaned and combined for reports and AI.
+**Technical definition.** *Data warehouse* (structured, schema-on-write), *data lake* (raw files, schema-on-read), *lakehouse* (open table formats such as Delta/Iceberg with warehouse features), *ELT* (load then transform), *medallion* layers, *data catalogue*, *lineage*, *data mesh* (domain-owned data products).
+
+## 6. How it works
+```mermaid
+flowchart LR
+    Src[(Operational DBs, SaaS, files)] --> Ing[Ingest: Data Factory / CDC] --> B[(Bronze: raw)] --> S[(Silver: cleaned, conformed)] --> G[(Gold: business models)] --> BI[Power BI / reports]
+    G --> ML[ML + AI features]
+    Cat[Catalogue + lineage + access policies] -.governs.-> B & S & G
+```
+1. Ingest with CDC or batch.
+2. Store raw immutably (bronze).
+3. Clean, deduplicate, conform keys (silver).
+4. Model business entities and aggregates (gold, star schema).
+5. Serve to BI, APIs and ML; govern with catalogue, quality rules and access control.
+
+## 7. Need and when to use it
+Use for cross-system analytics, historical reporting, ML features. **Avoid** running heavy analytics on production OLTP, or building a platform before there are business questions.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Unified analytics platform | Microsoft Fabric (OneLake) | SageMaker Unified Studio / Glue + Athena + Redshift (verify) | BigQuery + Dataplex | Databricks, Snowflake |
+| Lake storage | ADLS Gen2 / OneLake | S3 | Cloud Storage | MinIO + Iceberg |
+| Warehouse | Fabric Warehouse, Synapse dedicated pools (verify roadmap) | Redshift | BigQuery | Snowflake |
+| Orchestration/ETL | Data Factory (Fabric), Databricks Workflows | Glue, MWAA | Dataflow, Composer | Airflow, dbt |
+| Catalogue/governance | Microsoft Purview | Glue Catalog, Lake Formation, DataZone | Dataplex | DataHub, OpenMetadata |
+
+**Azure/Fabric** for Microsoft/Power BI estates; **GCP** for BigQuery-first analytics; **AWS** for S3-centred lakes; **Databricks/Snowflake** for multi-cloud data platforms. Check Fabric capacity model and current feature status before committing.
+
+## 9. How to use it (hands-on, Azure first)
+1. Create a Fabric workspace and a lakehouse (or ADLS Gen2 with containers `bronze`, `silver`, `gold`).
+2. Ingest a sample CSV with a pipeline (copy activity) into bronze as Delta/Parquet.
+3. Transform with a notebook (PySpark) or SQL into silver then gold.
+4. Build a Power BI report on gold.
+5. Register assets in Purview; define who may read each layer (RBAC).
+```sql
+-- gold: daily sales fact (sketch)
+SELECT order_date, store_id, SUM(amount) AS revenue FROM silver.orders GROUP BY order_date, store_id;
+```
+
+## 10. Architecture patterns and a reference scenario
+Reference: retail analytics.
+```mermaid
+flowchart TB
+    POS[(POS)] & Web[(Web events)] & ERP[(ERP)] --> Ing[Ingestion] --> Lake[(Lakehouse medallion)] --> Sem[Semantic model] --> Rep[Dashboards]
+    Lake --> Feat[Feature tables] --> ML[Demand forecast]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Re-runnable pipelines, idempotent loads, DR for the lake. |
+| Security | Column/row-level security, masking, private networking. |
+| Cost Optimization | Capacity sizing, pause/scale, tier cold data (check pricing). |
+| Operational Excellence | Data quality tests, lineage, monitoring. |
+| Performance Efficiency | Partitioning, file sizes, caching in semantic models. |
+
+## 12. Security, governance and cost
+Classify and mask personal data; separate raw (restricted) from curated; retention and right-to-erasure design; audit access.
+
+## 13. Common pitfalls and anti-patterns
+- Data swamp: no catalogue or ownership.
+- Copying data many times.
+- No quality checks.
+- Starting with tools instead of questions.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** central platform vs domain ownership; cost vs freshness. **Stakeholder questions:** Which decisions will the data support? Who owns each dataset? How fresh must data be? **Checklist:** [ ] business questions [ ] layers [ ] quality rules [ ] governance [ ] capacity plan.
+
+## 15. Glossary
+- Warehouse; lake; lakehouse; ELT; CDC; medallion; Delta/Iceberg; star schema; data product; lineage.
+
+## 16. Self-check questions and an exercise
+1. Lake vs warehouse?
+2. What is CDC?
+3. Why keep a bronze layer?
+
+**Exercise.** Sketch gold tables for an e-commerce business.
+
+**Answers.** 1) Raw flexible files vs modelled structured data; lakehouse combines. 2) Change data capture: stream row changes from a source. 3) Reprocess and audit from raw data. Exercise: fact_orders, dim_customer, dim_product, dim_date.
+
+## 17. Further reading
+- Microsoft Learn: Fabric documentation (verify)
+- Kimball dimensional modelling (book)
+
+## 18. Gaps identified and filled
+**[Added]** whole document; source notes covered SQL and data science but not platform architecture.

@@ -1,0 +1,106 @@
+# 03 Integration architecture patterns (iPaaS, ESB, API-led, B2B)
+
+> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Azure first; verify product names and features, which change often.
+
+## 1. Title and learning goals
+- Choose integration styles: API, messaging, file, ETL, events.
+- Apply enterprise integration patterns.
+- Pick Azure integration services (Logic Apps, Service Bus, APIM, Data Factory).
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[API Design README](../06%20API%20Design/README.md); [Microservices 05 events](../08%20Microservices/05-Event-Driven-Communication.md).
+
+## 4. Why
+Enterprises run dozens of systems (ERP, CRM, legacy, SaaS). Integration is often the largest part of a solution and the main cause of delays.
+
+## 5. What it is
+**Plain language.** Making separate systems exchange data and trigger each other reliably.
+**Technical definition.** Styles: synchronous API, asynchronous messaging, event notification, batch file/ETL, data replication. Patterns: *content-based router*, *splitter/aggregator*, *message translator*, *canonical data model*, *claim check*, *anti-corruption layer*, *strangler fig*, *saga* ([Microservices 06](../08%20Microservices/06-Data-Ownership-Saga-and-CQRS.md)).
+
+## 6. How it works
+```mermaid
+flowchart LR
+    ERP[(ERP)] --> Adp1[Adapter] --> Bus[Service Bus topics]
+    Bus --> Orch[Logic App / workflow: route, transform, enrich]
+    Orch --> CRM[(CRM SaaS)]
+    Orch --> API[APIM facade over legacy]
+    Orch --> DLQ[Dead-letter + alerts]
+    Partners[B2B partners EDI/AS2] --> Orch
+```
+1. Identify systems, data owners, volumes, protocols, latency needs.
+2. Choose style per interaction (events for notifications, APIs for queries, batch for bulk).
+3. Define message contracts and versioning; avoid point-to-point sprawl.
+4. Add reliability: retries, idempotency, dead-letter queues, monitoring.
+5. Secure and govern: managed identities, API policies, catalogue.
+
+## 7. Need and when to use it
+Use iPaaS/workflows for SaaS and business-process integration; messaging for decoupling; APIs for real-time queries. **Avoid** a heavyweight central bus for trivial integrations, and database-level integration across systems.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Workflow/iPaaS | Logic Apps, Power Automate | Step Functions, AppFlow, EventBridge Pipes | Workflows, Application Integration | MuleSoft, Boomi, Camel |
+| Messaging | Service Bus, Event Grid | SQS, SNS, EventBridge | Pub/Sub | RabbitMQ, Kafka |
+| API facade | API Management | API Gateway | Apigee | Kong |
+| ETL | Data Factory | Glue | Dataflow, Data Fusion | Airflow, Talend |
+| B2B/EDI | Logic Apps Standard B2B (verify) | B2B Data Interchange (verify) | partner solutions | Boomi, IBM Sterling |
+
+Azure integration services suit Microsoft/SaaS estates; MuleSoft/Boomi when already standardised; keep contracts portable (OpenAPI, AsyncAPI, CloudEvents).
+
+## 9. How to use it (hands-on, Azure first)
+1. Create a Service Bus namespace with topic `orders` and subscription `crm`.
+2. Logic App (Standard): trigger on the subscription, transform JSON, call CRM API with managed identity.
+3. Configure retry and dead-letter handling; alert on dead-letter count.
+4. Put the legacy SOAP service behind APIM with a REST facade and policy for rate limiting.
+5. Document contracts (OpenAPI/AsyncAPI) in API Center.
+
+## 10. Architecture patterns and a reference scenario
+Legacy modernisation with anti-corruption layer:
+```mermaid
+flowchart LR
+    NewSvc[New services] --> ACL[Anti-corruption layer] --> Legacy[(Legacy ERP)]
+    Legacy -->|CDC events| Bus[Event bus] --> NewSvc
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | At-least-once delivery with idempotent handlers; DLQs. |
+| Security | Identity per integration, no shared secrets. |
+| Cost Optimization | Per-execution pricing and throughput units (check pricing). |
+| Operational Excellence | Run history, correlation IDs, runbooks. |
+| Performance Efficiency | Batching, async for slow systems. |
+
+## 12. Security, governance and cost
+Least-privilege identities per connector; validate inbound payloads; encrypt B2B messages; audit trails for regulated flows.
+
+## 13. Common pitfalls and anti-patterns
+- Point-to-point spaghetti.
+- Chatty synchronous chains.
+- No idempotency/retry design.
+- Canonical model so heavy it blocks change.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** loose coupling vs traceability; central platform vs team autonomy. **Stakeholder questions:** Which system is the source of truth? What happens when a target is down? **Checklist:** [ ] style per flow [ ] contracts [ ] retries/DLQ [ ] monitoring [ ] ownership.
+
+## 15. Glossary
+- iPaaS; ESB; EIP; canonical model; claim check; dead-letter queue; anti-corruption layer; EDI; AS2; CloudEvents.
+
+## 16. Self-check questions and an exercise
+1. Events vs APIs for integration?
+2. What is a dead-letter queue?
+3. Why an anti-corruption layer?
+
+**Exercise.** Design order-to-cash integration among web shop, ERP and CRM.
+
+**Answers.** 1) Events for notifications/decoupling, APIs for on-demand queries. 2) Holds messages that repeatedly fail for inspection. 3) Protects new models from legacy semantics. Exercise: order event → ERP create order (idempotent) → shipment events → invoice → CRM update; DLQs and reconciliation job.
+
+## 17. Further reading
+- 'Enterprise Integration Patterns' (Hohpe, Woolf)
+- Azure Architecture Center: integration (verify)
+
+## 18. Gaps identified and filled
+**[Added]** whole document.
