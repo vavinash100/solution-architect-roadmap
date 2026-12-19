@@ -37,6 +37,10 @@ Four questions: What are we building? What can go wrong? What will we do about i
 | Denial of service | Availability | Rate limits, scaling |
 | Elevation of privilege | Authorisation | Least privilege, checks |
 
+![Animated diagram: 6. How it works](../images/10-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U[User: external] -->|HTTPS| W[Web app]
@@ -46,6 +50,8 @@ flowchart LR
       U
     end
 ```
+
+</details>
 
 ## 7. Need and when to use it
 New systems, major changes, handling sensitive data. Keep it light for small changes.
@@ -67,10 +73,16 @@ New systems, major changes, handling sensitive data. Keep it light for small cha
 ## 10. Architecture patterns and a reference scenario
 Ticketing checkout: spoofing of buyer (mitigation: Entra login, MFA), tampering with price (server-side pricing), repudiation of payment (audit log), disclosure of card data (tokenised provider), DoS at sale (waiting room, limits), elevation via admin API (separate role, PIM).
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/10-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     DFD --> STRIDE[STRIDE per element] --> Risks[Rated risks] --> Backlog[Mitigation tickets] --> Review[Re-review on change]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

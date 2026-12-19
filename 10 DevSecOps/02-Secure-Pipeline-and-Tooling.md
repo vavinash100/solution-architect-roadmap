@@ -30,10 +30,16 @@
 | Deploy | Policy admission | Azure Policy, Gatekeeper/Kyverno |
 | Run | Detection | Defender for Cloud, Falco |
 
+![Animated diagram: 6. How it works](../images/10-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C[Commit] --> S[Secrets] --> A[SAST + SCA + IaC] --> B[Build + SBOM + sign] --> D[DAST on staging] --> G{Gate} --> P[Deploy]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Every repository deployed to production. Tune: fast checks on PRs, slow scans nightly.
@@ -75,6 +81,10 @@ Pin actions to commit SHAs for production; verify current action versions. Use O
 - AWS: CodeBuild buildspec with `aws-actions/configure-aws-credentials` OIDC. GCP: Workload Identity Federation.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/10-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     GH[GitHub Actions] -->|OIDC| Entra --> ACR[(ACR)]
@@ -82,6 +92,8 @@ flowchart TB
     ACR -->|Notation signature| AKS
     AKS -->|Policy: only signed images| Run[Pods]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

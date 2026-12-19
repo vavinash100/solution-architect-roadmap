@@ -35,11 +35,17 @@
 | A10 | Mishandling of Exceptional Conditions (new) | Fail safe/closed, handle errors explicitly |
 Secure-coding principles: validate input, encode output, least privilege, fail securely, no secrets in code, keep dependencies updated.
 
+![Animated diagram: 6. How it works](../images/10-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     I[Input] --> V[Validate] --> L[Logic: authz + safe errors] --> O[Encode output] --> R[Response]
     L --> Log[Log security events]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use as design-review and test checklist, training syllabus, and scanner mapping. It is not a complete standard; use ASVS for depth.
@@ -59,10 +65,16 @@ Use as design-review and test checklist, training syllabus, and scanner mapping.
 - AWS/GCP: same code practices; use native log services.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/10-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Code --> PR[PR review checklist per A01–A10] --> CI[CodeQL, SCA] --> Test[Security tests] --> Prod[Prod logging + alerts]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

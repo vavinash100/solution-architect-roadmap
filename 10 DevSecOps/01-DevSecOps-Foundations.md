@@ -30,11 +30,17 @@
 6. Feed learnings back into design.
 Prioritise by exploitability and business impact, not CVSS alone (consider reachability and exposure).
 
+![Animated diagram: 6. How it works](../images/10-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     P[Plan: threat model] --> C[Code: pre-commit, IDE] --> B[Build: SAST, SCA, secrets] --> T[Test: DAST] --> R[Release: sign, gate] --> O[Operate: monitor, respond]
     O -.feedback.-> P
 ```
+
+</details>
 
 ## 7. Need and when to use it
 All software delivery. Start small: secret scanning and dependency scanning, then expand. **Avoid** gates that block everything on low-severity noise.
@@ -56,12 +62,18 @@ All software delivery. Start small: secret scanning and dependency scanning, the
 - AWS: Inspector + CodeGuru. GCP: Artifact Analysis + Cloud Build.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/10-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Dev --> Repo[GitHub: push protection] --> CI[Actions: SAST/SCA/IaC scan]
     CI --> Reg[(ACR: signed images)] --> AKS[AKS / Container Apps]
     AKS --> Def[Defender for Cloud] --> SIEM[Sentinel]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
