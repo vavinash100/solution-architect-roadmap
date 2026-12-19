@@ -1,0 +1,104 @@
+# 01 AWS global infrastructure, IAM, EC2 and VPC
+
+> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+
+## 1. Title and learning goals
+- Explain regions, Availability Zones and edge locations.
+- Use IAM users, roles and policies.
+- Launch EC2 and design a VPC; map each to Azure.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[Cloud 01](../01%20Cloud%20Architecture%20Foundations/01-Cloud-Fundamentals-and-Shared-Responsibility.md).
+
+## 4. Why
+[From source] Your AWS notes cover cloud models, global infrastructure, IAM with JSON policies and best practices, EC2 types/CLI, VPC components with Terraform, S3 and cost. **[Added]** Azure-first mapping so you can translate your Microsoft knowledge.
+
+## 5. What it is
+**Plain language.** The AWS equivalents of Azure's regions, identities, virtual machines and networks.
+**Technical definition.** *Region* (geographic area) → multiple *AZs*; *edge locations* for CDN; *IAM*: identities, roles, policies (allow/deny JSON); *EC2*: virtual servers (families by purpose); *VPC*: subnets, route tables, internet/NAT gateways, security groups (stateful) and NACLs (stateless).
+
+## 6. How it works
+```mermaid
+flowchart TB
+    Reg[Region] --> AZ1[AZ a] & AZ2[AZ b]
+    subgraph VPC[VPC 10.0.0.0/16]
+      Pub[Public subnet: ALB, NAT] --> Priv[Private subnet: EC2/app] --> Data[Data subnet: RDS]
+    end
+    AZ1 --> VPC
+    IGW[Internet gateway] --> Pub
+```
+IAM policy example (placeholders):
+```json
+{ "Version": "2012-10-17", "Statement": [{ "Effect": "Allow", "Action": ["s3:GetObject"], "Resource": "arn:aws:s3:::<bucket>/reports/*" }] }
+```
+Policies attach to roles; workloads assume roles (no long-lived keys).
+
+## 7. Need and when to use it
+AWS fits when the data or estate is already there or specific services lead. Use multiple AZs for availability; roles instead of users for workloads.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Region/zone | Region, availability zone | Region, AZ | Region, zone | n/a |
+| Identity | Entra ID, RBAC, managed identity | IAM, Identity Center, roles | Cloud IAM, service accounts | Okta |
+| VM | Virtual Machines, VMSS | EC2, Auto Scaling | Compute Engine, MIG | KVM |
+| Network | VNet, NSG, Azure Firewall | VPC, security groups, NACL | VPC, firewall rules | pfSense |
+
+**Choose AWS** for breadth of services, mature ecosystem or existing estate; **Azure** for Microsoft integration; **GCP** for data/AI platform strengths.
+
+## 9. How to use it (hands-on, Azure first)
+1. Create an account with MFA; do not use the root user daily.
+2. IAM Identity Center or an admin role for yourself; least-privilege roles for apps.
+3. `aws ec2 describe-regions --output table`; `aws sts get-caller-identity`.
+4. VPC with two AZs: public and private subnets, NAT, route tables (use Terraform: `aws_vpc`, `aws_subnet`).
+5. Launch EC2 in a private subnet with an instance profile (role); connect via SSM Session Manager rather than open SSH.
+6. Clean up to avoid charges; set a billing budget.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart LR
+    User --> ALB[ALB public] --> EC2a[EC2 AZ a] & EC2b[EC2 AZ b] --> RDS[(RDS Multi-AZ)]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Multi-AZ; Auto Scaling. |
+| Security | Least-privilege IAM, no root keys, security groups. |
+| Cost Optimization | Right-size; Savings Plans after sizing (check pricing). |
+| Operational Excellence | CloudWatch, Systems Manager. |
+| Performance Efficiency | Instance family and placement choice. |
+
+## 12. Security, governance and cost
+MFA on root and admins; SCPs via Organizations; CloudTrail on; avoid wildcards in policies.
+
+## 13. Common pitfalls and anti-patterns
+- Using root account.
+- Wildcard `*` actions/resources.
+- Single AZ.
+- Public subnets for databases.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** multi-cloud vs depth in one cloud. **Stakeholder questions:** Where is the data? Skills? Which services are decisive? **Checklist:** [ ] account structure [ ] IAM roles [ ] multi-AZ [ ] logging [ ] budget.
+
+## 15. Glossary
+- Region; AZ; edge location; IAM; role; policy; EC2; AMI; VPC; subnet; security group; NACL; NAT gateway.
+
+## 16. Self-check questions and an exercise
+1. Security group vs NACL?
+2. Why roles instead of access keys?
+3. Region vs AZ?
+
+**Exercise.** Map your Azure landing zone to AWS Organizations and accounts.
+
+**Answers.** 1) Stateful instance-level vs stateless subnet-level. 2) Temporary credentials, no secrets to leak. 3) Geographic area vs isolated datacentre within it. Exercise: management groups → OUs; subscriptions → accounts; Azure Policy → SCPs/Config; Entra → Identity Center.
+
+## 17. Further reading
+- docs.aws.amazon.com: IAM, VPC, EC2 user guides
+- AWS Well-Architected Framework
+
+## 18. Gaps identified and filled
+**[From source]** AWS basics. **[Added]** Azure mapping, landing-zone translation.
