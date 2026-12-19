@@ -96,6 +96,10 @@ Architecture rarely invents new solutions. It **recognises a recurring problem a
 ## 6. How it works
 **1. Finding the right pattern: start from the symptom, not the name.**
 
+![Animated diagram: 6. How it works](../images/05-22-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Symptom] --> A{Cannot replace legacy in one go?}
@@ -113,7 +117,13 @@ flowchart TD
     F -->|no| P7[Check the catalogue tables in section 5]
 ```
 
+</details>
+
 **2. Strangler Fig.** The facade is the only thing clients know. Behind it, traffic moves feature by feature.
+
+![Animated diagram: 6. How it works](../images/05-22-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -126,9 +136,15 @@ flowchart LR
     OLD --> ODB[(Legacy database)]
 ```
 
+</details>
+
 Over time the "everything else" arrow shrinks to nothing and the legacy application is switched off.
 
 **3. CQRS: separate models for writing and reading.**
+
+![Animated diagram: 6. How it works](../images/05-22-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -141,9 +157,15 @@ flowchart LR
     QH --> RS
 ```
 
+</details>
+
 The read store lags behind the write store by a small amount. That **eventual consistency** is the price. See [Microservices 06](../08%20Microservices/06-Data-Ownership-Saga-and-CQRS.md).
 
 **4. Queue-based load leveling with competing consumers.**
+
+![Animated diagram: 6. How it works](../images/05-22-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -157,7 +179,13 @@ flowchart LR
     Q -.queue age and length.-> AS[Autoscaler adds or removes consumers]
 ```
 
+</details>
+
 **5. Claim Check: send the reference, not the payload.**
+
+![Animated diagram: 6. How it works](../images/05-22-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 sequenceDiagram
@@ -173,7 +201,13 @@ sequenceDiagram
     C->>Q: 6. Complete the message
 ```
 
+</details>
+
 **6. Sidecar and Ambassador.**
+
+![Animated diagram: 6. How it works](../images/05-22-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -183,9 +217,15 @@ flowchart LR
     SC -->|retries, mTLS, tracing| EXT[Other services]
 ```
 
+</details>
+
 The application stays simple and language-agnostic. The platform capability rides beside it. This is the container-level cousin of the **Decorator** design pattern in [23](23-Design-Patterns-and-Principles.md).
 
 **7. Deployment Stamps.** Each stamp is a full copy of the application. A global router sends each tenant or region to its stamp.
+
+![Animated diagram: 6. How it works](../images/05-22-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart TB
@@ -196,6 +236,8 @@ flowchart TB
     S2 --> D2[(Own data)]
     S3 --> D3[(Own data)]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Apply a pattern when** you can state the problem in one sentence *and* you have evidence the problem exists: a measured spike, a real failure, a real constraint. **Do not apply a pattern because it exists.**
@@ -376,6 +418,10 @@ In-process limiters protect one instance. For a limit shared across instances, e
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: placing an order, using eight patterns together.**
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-22-8.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     W[Web and mobile apps] --> BFF[BFF: one per client type]
@@ -392,6 +438,8 @@ flowchart LR
     BUS --> SAGA[Saga orchestrator: Durable Functions]
 ```
 
+</details>
+
 | Concern | Pattern used | Why here |
 |---|---|---|
 | Different client needs | BFF | Mobile wants a light payload, partners want a stable contract |
@@ -404,6 +452,10 @@ flowchart LR
 | Fast "My orders" screen | CQRS read model | Reads are shaped for the UI |
 
 **Sequence of the happy path:**
+
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-22-9.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 sequenceDiagram
@@ -421,6 +473,8 @@ sequenceDiagram
     P->>S: 6. Payment result
     S->>B: 7. Publish OrderConfirmed or OrderCancelled
 ```
+
+</details>
 
 **Patterns that work together:** Outbox + Idempotent Receiver, Retry + Circuit Breaker + Bulkhead, CQRS + Materialized View, Strangler Fig + Anti-Corruption Layer, Competing Consumers + Queue-Based Load Leveling.
 
