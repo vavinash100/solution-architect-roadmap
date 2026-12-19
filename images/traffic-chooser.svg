@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="960" height="560" fill="#ffffff"/>
+<text x="480" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Which Azure traffic service do I need?</text>
+<text x="480" y="56" text-anchor="middle" font-size="13" fill="#475569">A starting point, not a rule. Services are often combined. Check current feature pages.</text>
+<g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M480 150 L480 190"/><path d="M400 235 L240 290"/><path d="M560 235 L720 290"/>
+<path d="M240 340 L140 400"/><path d="M240 340 L340 400"/>
+<path d="M720 340 L600 400"/><path d="M720 340 L720 400"/><path d="M720 340 L850 400"/>
+</g>
+<!-- start -->
+<rect x="360" y="78" width="240" height="72" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="480" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Start: what carries the traffic?</text>
+<text x="480" y="126" text-anchor="middle" font-size="12" fill="#475569">Users, apps or services calling you</text>
+<!-- decision 1 -->
+<rect x="360" y="190" width="240" height="50" rx="25" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+<text x="480" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">Is it web (HTTP or HTTPS)?</text>
+<text x="300" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
+<text x="660" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Yes</text>
+<!-- no branch -->
+<rect x="120" y="290" width="240" height="50" rx="25" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+<text x="240" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">Spread across regions?</text>
+<text x="170" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Yes</text>
+<text x="320" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
+<rect x="40" y="400" width="200" height="90" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="140" y="430" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Traffic Manager</text>
+<text x="140" y="450" text-anchor="middle" font-size="12" fill="#1e3a8a">DNS-based, any protocol</text>
+<text x="140" y="468" text-anchor="middle" font-size="12" fill="#1e3a8a">no traffic passes through it</text>
+<rect x="260" y="400" width="200" height="90" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="360" y="430" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Load Balancer</text>
+<text x="360" y="450" text-anchor="middle" font-size="12" fill="#1e3a8a">regional, layer 4 (TCP, UDP)</text>
+<text x="360" y="468" text-anchor="middle" font-size="12" fill="#1e3a8a">VMs and scale sets</text>
+<!-- yes branch -->
+<rect x="600" y="290" width="240" height="50" rx="25" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+<text x="720" y="312" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">What do you need most?</text>
+<text x="720" y="330" text-anchor="middle" font-size="11" fill="#713f12">pick the closest fit</text>
+<rect x="480" y="400" width="190" height="110" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="575" y="428" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Front Door</text>
+<text x="575" y="448" text-anchor="middle" font-size="12" fill="#1e3a8a">global edge, CDN, WAF</text>
+<text x="575" y="466" text-anchor="middle" font-size="12" fill="#1e3a8a">fast failover across</text>
+<text x="575" y="484" text-anchor="middle" font-size="12" fill="#1e3a8a">regions</text>
+<rect x="690" y="400" width="130" height="110" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="755" y="428" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">App Gateway</text>
+<text x="755" y="448" text-anchor="middle" font-size="12" fill="#1e3a8a">regional layer 7</text>
+<text x="755" y="466" text-anchor="middle" font-size="12" fill="#1e3a8a">WAF, path routing</text>
+<text x="755" y="484" text-anchor="middle" font-size="12" fill="#1e3a8a">inside your VNet</text>
+<rect x="830" y="400" width="120" height="110" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="890" y="428" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">APIM</text>
+<text x="890" y="448" text-anchor="middle" font-size="12" fill="#1e3a8a">API policies,</text>
+<text x="890" y="466" text-anchor="middle" font-size="12" fill="#1e3a8a">keys, quotas,</text>
+<text x="890" y="484" text-anchor="middle" font-size="12" fill="#1e3a8a">JWT checks</text>
+<text x="480" y="538" text-anchor="middle" font-size="12" fill="#475569">Typical combo: Front Door (edge) then Application Gateway or APIM (regional) then your apps.</text>
+</svg>
