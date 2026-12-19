@@ -34,6 +34,10 @@ Teams often pick technology first and discover later that the design cannot meet
 4. **Expose constraints and trade-offs.** Estimate traffic, regions, retention, team size and budget. Stronger guarantees add coordination, latency and operating complexity. Treat provider limits and external payment dependencies as part of the design boundary.
 5. **Record decisions and test assumptions.** Start with a design the team can operate, add components for a demonstrated need, write a short decision note, test the riskiest assumption first.
 
+![Animated diagram: 6. How it works](../images/05-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     A[Browse event] --> B[Hold and pay]
@@ -41,6 +45,8 @@ flowchart LR
     Q[Quality goals: latency, availability, cost] -.constrain.-> B
     R[Business invariant: one buyer per seat] -.constrain.-> B
 ```
+
+</details>
 *One journey, two kinds of requirements. The design must satisfy both the user action and its measurable guarantees.*
 
 ## 7. Need and when to use it
@@ -80,6 +86,10 @@ Consequences: Simple and correct; hot events may need sharding later.
 ## 10. Architecture patterns and a reference scenario
 **Scenario.** A ticketing platform for concerts. Peak sale: 20,000 users in the first minute, 500 seats per event.
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph Requirements
@@ -92,6 +102,8 @@ flowchart TB
     A --> T[Tests: concurrency, burst, failure]
     T -->|revise| Requirements
 ```
+
+</details>
 *Requirements drive decisions, decisions drive the design, and tests feed back into the requirements.*
 
 ## 11. Well-Architected view

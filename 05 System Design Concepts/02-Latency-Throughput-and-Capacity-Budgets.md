@@ -38,6 +38,10 @@ Teams often say "make the system faster" and then optimise the wrong thing. [Fro
 
 Latency is the sum of several parts along the request path: network time, queueing, application work and calls to dependencies. [Added] Throughput depends on how many requests the slowest shared resource can serve at once.
 
+![Animated diagram: 6. How it works](../images/05-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C[Client] -->|network time| LB[Load balancer]
@@ -47,6 +51,8 @@ flowchart LR
     DB -->|response| APP
     APP -->|response| C
 ```
+
+</details>
 
 *One request's latency is the sum of its parts along this path. Each part has its own budget.*
 
@@ -125,6 +131,10 @@ az monitor app-insights query \
 
 **Scenario:** an event-ticketing API serves 1 million page views a day. Browsing is read-heavy and checkout is write-heavy.
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U[Users] --> FD[Azure Front Door]
@@ -137,6 +147,8 @@ flowchart TB
     AKS -.telemetry.-> AI[Application Insights]
     AKS2 -.telemetry.-> AI
 ```
+
+</details>
 
 *Browsing reads from a cache. Checkout writes to the database. Telemetry flows to Application Insights so the team can track each path's percentiles separately.*
 

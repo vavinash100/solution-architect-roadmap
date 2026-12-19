@@ -34,6 +34,10 @@ You will be able to:
 - Scale on useful signals (CPU, latency, queue age, concurrency). Allow for startup time; autoscaling cannot absorb every burst. Set minimum and maximum capacity and prevent rapid flapping.
 - Survive change: readiness checks admit traffic; drain active requests before removing an instance; spread across zones; verify capacity after losing the largest zone; protect the load-balancing layer and shared dependencies too.
 
+![Animated diagram: 6. How it works](../images/05-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     LB[Load balancer: health-aware] --> A[App A zone 1]
@@ -41,6 +45,8 @@ flowchart LR
     A --> S[(Durable state: data, sessions, files)]
     B --> S
 ```
+
+</details>
 *Instances change; durable state stays shared and must itself be highly available.*
 
 ## 7. Need and when to use it
@@ -93,6 +99,10 @@ az monitor autoscale rule create -g rg-demo-weu --autoscale-name as-web \
 ## 10. Architecture patterns and a reference scenario
 **Scenario.** Event-ticketing web tier.
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U[Users] --> FD[Front Door + WAF]
@@ -105,6 +115,8 @@ flowchart TB
     A2 --> SQL
     A1 --> BL[(Blob: uploads)]
 ```
+
+</details>
 *Stateless web tier in two zones; shared state in redundant managed stores.*
 
 Pattern notes: scale the web tier on request concurrency; scale workers on queue age; keep minimum capacity high enough to survive losing a zone.
