@@ -29,6 +29,10 @@
 5. Use GET for reads (cacheable), never to change state.
 6. Return `201 Created` + `Location` on POST creation.
 
+![Animated diagram: 6. How it works](../images/06-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C[Client] -->|GET /orders/42| R[(Order 42)]
@@ -36,6 +40,8 @@ flowchart LR
     C -->|DELETE /orders/42| R
     C -->|POST /orders| N[New order]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Always for HTTP APIs. **Exceptions:** RPC-style needs (see [07](07-REST-vs-GraphQL-vs-gRPC.md)); action endpoints where a noun does not fit, documented clearly.
@@ -63,6 +69,10 @@ paths:
 - AWS: import into API Gateway. GCP: deploy spec to Apigee/API Gateway.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/06-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Spec[OpenAPI in repo] --> CI[CI: lint + contract tests]
@@ -70,6 +80,8 @@ flowchart TB
     Spec --> Docs[Developer portal]
     Spec --> SDK[Generated client SDKs]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -31,6 +31,10 @@ Error body:
 ```
 Send `Content-Type: application/problem+json`.
 
+![Animated diagram: 6. How it works](../images/06-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     R[Request] --> A{Authenticated?}
@@ -43,6 +47,8 @@ flowchart TD
     S -->|yes| E4[409]
     S -->|no| OK[2xx]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Always. Use 404 instead of 403 when revealing existence is itself a leak.
@@ -65,11 +71,17 @@ return Results.Problem(title: "Seat unavailable", statusCode: 409, type: "https:
 - AWS: customise Gateway Responses. GCP: Apigee FaultRules.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/06-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     App -->|problem+json| APIM -->|passes through| Client
     App -->|trace id in extension| Logs[(App Insights)]
 ```
+
+</details>
 Include `traceId` so support can find the log entry.
 
 ## 11. Well-Architected view

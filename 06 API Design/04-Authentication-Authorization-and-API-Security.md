@@ -29,6 +29,10 @@
 6. Rate limit by identity and cost class; return 429.
 7. Return minimal data (field-level authorisation); never expose secrets.
 
+![Animated diagram: 6. How it works](../images/06-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     R[Request + token] --> AN{Token valid?}
@@ -39,6 +43,8 @@ flowchart LR
     IN -->|no| X3[400/422]
     IN -->|yes| H[Handle]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Every endpoint. Higher rigor for money, personal data and admin actions.
@@ -65,6 +71,10 @@ if (order is null || order.OwnerId != User.FindFirst("oid")?.Value) return Resul
 - AWS: Cognito + Verified Permissions. GCP: Identity Platform.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/06-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U --> FD[Front Door WAF] --> APIM[APIM: JWT, limits, schema]
@@ -72,6 +82,8 @@ flowchart TB
     API --> Proxy[Egress proxy allow-list] --> Ext[Allowed external hosts]
     API --> SQL[(SQL)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

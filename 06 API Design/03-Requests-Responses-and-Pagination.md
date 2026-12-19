@@ -27,6 +27,10 @@
 4. Always cap `limit` (default 20, maximum 100; set what suits you).
 5. Cursor pagination: encode last sort key + id; query `WHERE (created_at, id) < (@c, @i) ORDER BY created_at DESC, id DESC LIMIT n`.
 
+![Animated diagram: 6. How it works](../images/06-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     Client->>API: GET /orders?limit=2
@@ -34,6 +38,8 @@ sequenceDiagram
     Client->>API: GET /orders?limit=2&after=c1
     API-->>Client: items[2], next=null
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Offset** for small, stable, UI-page-number lists. **Cursor** for large, fast-changing feeds. Always paginate collections.
@@ -52,11 +58,17 @@ sequenceDiagram
 - AWS: DynamoDB tokens. GCP: Firestore `startAfter`.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/06-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C --> API --> SQL[(SQL: index created_at,id)]
     API -->|signed cursor| C
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

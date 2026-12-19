@@ -27,6 +27,10 @@
 4. Provider retries with backoff, uses event ids for de-duplication, offers replay and a delivery log.
 5. Docs: OpenAPI as the source; examples; changelog; SDKs; contract tests.
 
+![Animated diagram: 6. How it works](../images/06-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant P as Provider
@@ -36,6 +40,8 @@ sequenceDiagram
     S-->>P: 200 (queue work)
     P->>S: retry later if no 2xx
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Versioning for public/long-lived APIs; webhooks when polling is wasteful. **Avoid** webhooks for critical data without a reconciliation endpoint.
@@ -60,6 +66,10 @@ Reject timestamps older than a few minutes. Keep secrets in Key Vault.
 - AWS: EventBridge API destinations. GCP: Pub/Sub push endpoint.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/06-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Spec[OpenAPI] --> Tests[Contract tests]
@@ -67,6 +77,8 @@ flowchart LR
     Events[Domain events] --> Disp[Webhook dispatcher] --> Sub[Subscriber URLs]
     Disp --> Log[(Delivery log + replay)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -31,6 +31,10 @@
 | Streaming | Limited (SSE) | Subscriptions | Native bidirectional |
 | Best for | Public APIs, CRUD | Many clients, varied data needs | Internal low-latency services |
 
+![Animated diagram: 6. How it works](../images/06-07-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     Q{Who calls it?} -->|Public / partners| REST
@@ -38,6 +42,8 @@ flowchart TD
     Q -->|Internal services, streaming| GRPC[gRPC]
     GQL -.often fronts.-> REST
 ```
+
+</details>
 
 ## 7. Need and when to use it
 REST by default; GraphQL as a BFF over services; gRPC between internal services. **Avoid** GraphQL without depth/cost limits, and gRPC for public browser APIs.
@@ -57,6 +63,10 @@ REST by default; GraphQL as a BFF over services; gRPC between internal services.
 - AWS: AppSync for GraphQL. GCP: Cloud Run gRPC.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/06-07-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Web & Mobile --> BFF[GraphQL BFF]
@@ -64,6 +74,8 @@ flowchart TB
     BFF -->|gRPC| Orders & Catalog
     APIM --> Orders
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

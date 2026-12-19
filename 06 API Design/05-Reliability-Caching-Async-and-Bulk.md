@@ -28,6 +28,10 @@
 5. Bulk: `POST /orders:batch` returns per-item results (207-style body or 200 with item statuses); cap batch size.
 6. Uploads: request a presigned URL, upload to Blob directly, then confirm.
 
+![Animated diagram: 6. How it works](../images/06-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     Client->>API: POST /reports
@@ -38,6 +42,8 @@ sequenceDiagram
     Client->>API: GET /jobs/9
     API-->>Client: 200 succeeded, result URL
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use async when work exceeds a few seconds; bulk when clients send many items; presigned uploads for files above small sizes.
@@ -57,12 +63,18 @@ Use async when work exceeds a few seconds; bulk when clients send many items; pr
 - AWS: S3 presigned PUT. GCP: signed URL v4.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/06-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C --> API --> SB{{Queue}} --> W[Worker] --> Blob[(Blob result)]
     C -->|SAS URL| Blob
     API --> Jobs[(Jobs table)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
