@@ -40,6 +40,10 @@ Every internet-facing system needs something between users and servers, and Azur
 | Azure API Management | Regional or multi-region | 7 (API level) | The API gateway: auth, quotas, policies, developer portal, versioning |
 
 ## 6. How it works
+![Which Azure traffic service do I need?](../images/traffic-chooser.svg)
+
+*Figure: a starting-point chooser for Traffic Manager, Load Balancer, Front Door, Application Gateway and APIM.*
+
 **1. Where each sits in a request path.**
 ```mermaid
 flowchart LR
