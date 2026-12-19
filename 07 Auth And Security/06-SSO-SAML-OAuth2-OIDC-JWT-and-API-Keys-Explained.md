@@ -40,6 +40,10 @@ These words are mixed up in almost every project: people say 'we use OAuth for l
 
 ## 6. How it works
 **1. Who talks to whom.** Every modern sign-in has the same actors: the *user*, the *client app*, the *identity provider (IdP, e.g. Microsoft Entra ID)* and the *resource/API*.
+![Animated diagram: 6. How it works](../images/07-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U[User] -->|1. wants to use| App[Client app]
@@ -50,7 +54,13 @@ flowchart LR
     API -->|6. checks token| API
 ```
 
+</details>
+
 **2. SSO in one picture.** Sign in once at the IdP; each later app just asks the IdP, which already knows you.
+![Animated diagram: 6. How it works](../images/07-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     actor U as User
@@ -68,7 +78,13 @@ sequenceDiagram
     I-->>B: already signed in: token, no prompt
 ```
 
+</details>
+
 **3. OAuth 2.0 authorisation code flow with PKCE (the standard user flow).**
+![Animated diagram: 6. How it works](../images/07-06-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     actor U as User
@@ -84,6 +100,8 @@ sequenceDiagram
     C->>R: API call with Authorization: Bearer access_token
     R-->>C: data
 ```
+
+</details>
 PKCE (RFC 7636) stops a thief who steals the one-time code from using it: only the real client knows the verifier.
 
 **4. Choosing the OAuth flow ('grant').**
@@ -98,20 +116,32 @@ PKCE (RFC 7636) stops a thief who steals the one-time code from using it: only t
 **5. OIDC adds three things to OAuth:** the `openid` scope, an **ID token** (a JWT about the user: `sub`, `iss`, `aud`, `exp`, `nonce`, maybe `name`, `email`) and standard endpoints (`/.well-known/openid-configuration` discovery, `userinfo`, JWKS keys).
 
 **6. JWT structure and validation.**
+![Animated diagram: 6. How it works](../images/07-06-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     H[Header: alg RS256, kid] --- P[Payload: iss, sub, aud, exp, iat, scp/roles] --- S[Signature by IdP private key]
     API[API receives JWT] --> V1[Verify signature using IdP public keys JWKS] --> V2[Check iss, aud, exp, nbf] --> V3[Check scopes/roles] --> OK[Allow]
 ```
+
+</details>
 A JWT is signed (integrity), not encrypted by default: anyone can read the payload, so never put secrets in it.
 
 **7. API keys.** A long random string sent in a header (`x-api-key`, not in the URL). It tells the API *which application* is calling so it can meter, rate limit and block it. It does **not** identify a user, cannot express fine-grained permissions, never expires unless you rotate it, and is leaked easily (code, logs, browsers).
+![Animated diagram: 6. How it works](../images/07-06-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     App[Client app] -->|x-api-key: ***| GW[API gateway] --> Chk{Key valid + plan allows?}
     Chk -->|yes| Back[Backend] 
     Chk -->|no| R401[401 / 429]
 ```
+
+</details>
 
 **8. The eight authentication methods side by side [From source: 'Match the proof to the trust boundary'].** The source image groups API keys, Basic Auth, Bearer tokens, JWT, OAuth 2.0, OIDC, HMAC and mutual TLS. The rule it teaches: pick the *proof* that fits who is calling and how much you trust the network between you.
 | # | Method | What the client sends | What it proves | Strength | Weakness / watch-out | Typical use |
@@ -126,6 +156,10 @@ flowchart LR
 | 8 | Mutual TLS (mTLS) | Client certificate during the TLS handshake | Both sides hold certificates from a trusted CA | Strong machine identity in both directions | Operationally heavy: issuing, rotating, revoking certificates | Service-to-service trust, zero-trust, regulated partners |
 
 **Request signing (HMAC) in one picture:**
+![Animated diagram: 6. How it works](../images/07-06-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant C as Client
@@ -140,7 +174,13 @@ sequenceDiagram
         S-->>C: 401 Unauthorized
     end
 ```
+
+</details>
 **Mutual TLS in one picture:**
+![Animated diagram: 6. How it works](../images/07-06-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant A as Service A (client)
@@ -154,7 +194,13 @@ sequenceDiagram
     Note over A,B: Both directions verified: encrypted channel opens
     A->>B: API request over the mutually authenticated channel
 ```
+
+</details>
 **Which of the eight fits which boundary?**
+![Animated diagram: 6. How it works](../images/07-06-8.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     Start[Who is calling across which boundary?] --> H{Human user?}
@@ -166,8 +212,14 @@ flowchart TD
     N -->|legacy system only supports it| B[Basic Auth over HTTPS only, plan to replace]
 ```
 
+</details>
+
 ## 7. Need and when to use it
 **Decision flow (start here).**
+![Animated diagram: 7. Need and when to use it](../images/07-06-9.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     Q1{Is a human user signing in?} -->|yes| Q2{Users from your company or customers?}
@@ -182,6 +234,8 @@ flowchart TD
     Q6 -->|enterprise partner| CC[OAuth Client Credentials with certificate or federated credential]
     Q6 -->|public/simple developer API| AK[API key at the gateway for identification + quota, plus OAuth if data is user-specific]
 ```
+
+</details>
 **Use / avoid summary.**
 | Mechanism | Use when | Avoid when |
 |---|---|---|
@@ -228,6 +282,10 @@ flowchart TD
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: customer web portal with partner API.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/07-06-10.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Cust[Customers] -->|OIDC login, code + PKCE| SPA[Web app]
@@ -237,6 +295,8 @@ flowchart TB
     GW --> Orders[Orders API] -->|managed identity| DB[(Database)]
     IdP[Entra ID + External ID] -.issues tokens.-> SPA & Admin & Partner
 ```
+
+</details>
 Pattern notes: browsers talk to a *backend-for-frontend* or use PKCE with short-lived tokens; every API validates tokens itself (defence in depth) even behind a gateway.
 
 ## 11. Well-Architected view

@@ -31,6 +31,10 @@ Most real incidents come from token handling: ID tokens sent to APIs, refresh to
 
 ## 6. How it works
 **1. Token lifecycle.**
+![Animated diagram: 6. How it works](../images/07-07-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Login[Interactive sign-in + MFA] --> T[ID token + access token + refresh token]
@@ -40,7 +44,13 @@ flowchart LR
     New --> Use
     Ref -->|expired, revoked or policy change| Login
 ```
+
+</details>
 **2. Refresh token flow.**
+![Animated diagram: 6. How it works](../images/07-07-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant C as Client app
@@ -53,6 +63,8 @@ sequenceDiagram
     C->>R: retry with new access token
     R-->>C: 200 data
 ```
+
+</details>
 **Rotation and reuse detection:** every refresh returns a *new* refresh token and invalidates the old one. If an old one is presented again, the IdP assumes theft and revokes the whole family: the real user must sign in again, the thief is locked out.
 
 **3. Silent authentication: ways to renew without a login screen.**
@@ -64,6 +76,10 @@ sequenceDiagram
 | Service tokens (client credentials / managed identity) | App gets its own token on demand | Servers, jobs | Not a user token |
 
 Failure codes to handle: `login_required` (no IdP session), `interaction_required` (MFA or Conditional Access prompt needed), `consent_required` (new scope). Treat them as 'show the sign-in UI', not as errors.
+![Animated diagram: 6. How it works](../images/07-07-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     Need[Need a token] --> Cache{Valid access token in cache?}
@@ -75,6 +91,8 @@ flowchart TD
     Frame -->|no| Inter[Interactive sign-in: popup or redirect]
     Silent -->|interaction_required| Inter
 ```
+
+</details>
 
 **4. Where to keep tokens.**
 | Client type | Recommended storage | Avoid |
@@ -120,6 +138,10 @@ try {
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: SPA + BFF + API.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/07-07-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Browser[Browser SPA] <-->|HttpOnly session cookie only| BFF[Backend-for-frontend]
@@ -127,6 +149,8 @@ flowchart LR
     BFF -->|access token aud=orders-api| API[Orders API]
     API -->|on-behalf-of, aud=inventory-api| Inv[Inventory API]
 ```
+
+</details>
 The browser never sees an access or refresh token, so cross-site scripting cannot steal them; the BFF renews silently on the user's behalf.
 
 ## 11. Well-Architected view
