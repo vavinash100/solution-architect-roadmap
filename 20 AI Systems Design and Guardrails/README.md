@@ -8,7 +8,8 @@
 | 02 | [LLM and agentic system components deep dive](02-LLM-and-Agentic-System-Components.md) | AI_Systems_Design_.pdf, System Design AI Apps.pdf | 4 h |
 | 03 | [System design for AI apps: scaling, caching, deployment and interview guide](03-System-Design-Interview-for-AI-Apps.md) | System Design AI Apps.pdf | 4 h |
 | 04 | [AI guardrails: architecture and implementation](04-AI-Guardrails-Architecture-and-Implementation.md) | AI_Guardrail.pdf | 4 h |
+| 05 | [AI evals: Azure, AWS, GCP, Ragas and DeepEval](05-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md) | Added topic | 3 h |
 
-Total about 16 hours. Suggested order: 01 → 02 → 04 → 03. Link with [AI Security](../15%20AI%20Security/README.md).
+Total about 19 hours. Suggested order: 01 → 02 → 04 → 05 → 03. Link with [AI Security](../15%20AI%20Security/README.md).
 
-**Status:** Written 4 of 4. CLI flags, API versions and links marked "verify" were not checked against live documentation.
+**Status:** Written 5 of 5. CLI flags, API versions and links marked "verify" were not checked against live documentation.
