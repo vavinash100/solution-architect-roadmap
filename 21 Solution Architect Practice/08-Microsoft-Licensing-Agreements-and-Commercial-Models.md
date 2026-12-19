@@ -45,6 +45,10 @@ Architects are asked commercial questions constantly: 'can we reuse our SQL lice
 
 ## 6. How it works
 **1. How an architect's decision becomes a bill.**
+![Animated diagram: 6. How it works](../images/21-08-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     D[Design decision] --> R[Resource type, size and region]
@@ -54,7 +58,13 @@ flowchart LR
     Disc --> Bill[Invoice line]
     Bill --> Tag[Tags decide which team sees it]
 ```
+
+</details>
 **2. Choosing a commitment.**
+![Animated diagram: 6. How it works](../images/21-08-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Workload] --> Q1{Will it run broadly unchanged for at least a year?}
@@ -69,7 +79,13 @@ flowchart TD
     Q4 -->|no| Q5{Would buying licences with Software Assurance be cheaper over three years than paying the Azure licence element?}
     Q5 -->|model it| Model[Take it to procurement with numbers]
 ```
+
+</details>
 **3. The agreement decision, and why architects care.**
+![Animated diagram: 6. How it works](../images/21-08-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     A[Agreement renewal or change] --> Q1{Does the design rely on Azure Hybrid Benefit for Windows or SQL?}
@@ -81,7 +97,13 @@ flowchart TD
     Q3 -->|yes| EA[EA, or MCA-E modelled in parallel]
     Q3 -->|no| MCA[MCA direct]
 ```
+
+</details>
 **4. The architect's cost conversation, in order.**
+![Animated diagram: 6. How it works](../images/21-08-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     S1[1 Do we need the resource at all?] --> S2[2 Is it the right size and tier?]
@@ -91,6 +113,8 @@ flowchart LR
     S5 --> S6[6 Is any of it interruptible: spot?]
     S6 --> S7[7 Is it tagged so the owner sees the cost?]
 ```
+
+</details>
 The order matters: committing to the wrong size for three years locks in a mistake. Right-size first, commit second.
 
 **5. What usually goes unclaimed.** Industry analyses of Azure estates repeatedly find large shares of steady production still on pay-as-you-go and a significant share of eligible Windows and SQL cores running without Azure Hybrid Benefit. Treat both as a checklist item in every design review rather than a procurement problem: the architect is the person who knows which workloads are steady and which cores are eligible.
@@ -134,6 +158,10 @@ The order matters: committing to the wrong size for three years locks in a mista
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: a three-year Azure estate plan.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/21-08-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Est[Estate] --> Steady[Steady baseline: always-on production]
@@ -149,6 +177,8 @@ flowchart TB
     Res2 & Sav & Auto & Spot2 & Dev --> Gov[Tags, budgets and monthly review with named owners]
     Gov --> MACC2[Burn down the consumption commitment, including eligible marketplace spend]
 ```
+
+</details>
 Patterns: *right-size before committing*; *commit only the predictable core*; *stack Azure Hybrid Benefit with commitments*; *separate the commercial plan from the technical design but review them together*; *one named owner per cost centre*; *re-model at every renewal rather than rolling forward*.
 
 ## 11. Well-Architected view
