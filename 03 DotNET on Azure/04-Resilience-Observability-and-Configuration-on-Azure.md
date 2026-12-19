@@ -49,6 +49,10 @@ All three are produced by **OpenTelemetry** in modern .NET, which is vendor-neut
 
 ## 6. How it works
 **1. Resilience in one picture.**
+![Animated diagram: 6. How it works](../images/03-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Call[Outbound call] --> OT[Overall timeout]
@@ -62,6 +66,8 @@ flowchart LR
     Dep -->|transient failure| RT
     RT -->|attempts exhausted| Err[Error, and the breaker counts it]
 ```
+
+</details>
 ```csharp
 builder.Services.AddHttpClient<CatalogClient>(c => c.BaseAddress = new Uri(baseUrl))
     .AddStandardResilienceHandler();   // verify current option names before customising
@@ -69,6 +75,10 @@ builder.Services.AddHttpClient<CatalogClient>(c => c.BaseAddress = new Uri(baseU
 One line gives timeout, retry, rate limiting and circuit breaking with defaults. Customise only with evidence, because every number you change is a number you then own.
 
 **2. Why jitter matters.**
+![Animated diagram: 6. How it works](../images/03-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph NoJ[Retry without jitter]
@@ -78,7 +88,13 @@ flowchart TB
         B1[100 clients fail at once] --> B2[Each waits a randomised interval] --> B3[Retries spread out] --> B4[Dependency recovers]
     end
 ```
+
+</details>
 **3. Where resilience belongs, and where it does not.**
+![Animated diagram: 6. How it works](../images/03-04-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     Q[An outbound call] --> A{Is it idempotent?}
@@ -91,9 +107,15 @@ flowchart TD
     Q --> H{Is it a message consumer?}
     H -->|yes| I[Let the broker redeliver and dead-letter, rather than retrying forever in process]
 ```
+
+</details>
 A common mistake is stacking retries at several layers: the client retries three times, the gateway retries three times, the service retries three times, and one failure becomes twenty-seven calls. Decide which layer owns retry, and make the others fail fast.
 
 **4. Observability wiring.**
+![Animated diagram: 6. How it works](../images/03-04-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     App[ASP.NET Core application] --> OTel[OpenTelemetry SDK]
@@ -104,6 +126,8 @@ flowchart LR
     Exp --> AI[Application Insights and Log Analytics]
     AI --> Dash[Dashboards, alerts, application map, end-to-end transaction view]
 ```
+
+</details>
 ```csharp
 builder.Services.AddOpenTelemetry()
     .WithTracing(t => t.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation())
@@ -111,6 +135,10 @@ builder.Services.AddOpenTelemetry()
     .UseAzureMonitor();   // verify current package and method names
 ```
 **5. One request across services.**
+![Animated diagram: 6. How it works](../images/03-04-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant C as Client
@@ -127,6 +155,8 @@ sequenceDiagram
     A-->>C: 201
     Note over A,D: one trace identifier joins every span, every log line and the exception
 ```
+
+</details>
 The practical payoff: a support ticket carries one identifier, and one query returns the whole story. Put the trace identifier in the error response and in every log line.
 
 **6. What to log, and what not to.**
@@ -138,6 +168,10 @@ The practical payoff: a support ticket carries one identifier, and one query ret
 | Exceptions once, at the boundary that handles them | The same exception logged at four levels on the way up |
 
 **7. Configuration and secrets with no credentials.**
+![Animated diagram: 6. How it works](../images/03-04-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     App2[Application with a managed identity] --> AC[Azure App Configuration]
@@ -148,9 +182,15 @@ flowchart LR
     KV --> Sec[Secrets, certificates, keys]
     AC --> Refresh[Sentinel key change triggers a refresh without restart]
 ```
+
+</details>
 Use labels for environments so one store serves all of them. Use a sentinel key so a single change signals the application to reload, instead of polling every key. Cache aggressively: configuration providers that call out on every read become a dependency on the hot path.
 
 **8. Feature flags, used properly.**
+![Animated diagram: 6. How it works](../images/03-04-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     F[New behaviour behind a flag] --> R[Release: deploy with the flag off]
@@ -160,6 +200,8 @@ flowchart TD
     Full --> Clean[Remove the flag and the old branch within an agreed window]
     P -->|problem| Off[Turn off: no redeployment, seconds to recover]
 ```
+
+</details>
 Flags separate *deploy* from *release*, which is what makes a rollback instant. The discipline that is always missed: **remove the flag afterwards.** A codebase with a hundred stale flags has a hundred untested combinations.
 
 ## 7. Need and when to use it
@@ -204,6 +246,10 @@ Flags separate *deploy* from *release*, which is what makes a rollback instant. 
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: a service that behaves well under failure.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/03-04-8.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     User --> FD[Front Door] --> API[ASP.NET Core service]
@@ -218,6 +264,8 @@ flowchart TB
     AI2 --> Al[Alerts: error rate, latency at the 95th percentile, dependency failures, breaker opens]
     AI2 --> Map[Application map and end-to-end transactions]
 ```
+
+</details>
 Patterns: *one shared service-defaults library* that wires resilience, telemetry, health and configuration identically in every service; *retry owned by exactly one layer*; *trace identifier surfaced to the user*; *deploy separated from release by flags*; *alerts on symptoms users feel, not on every exception*.
 
 ## 11. Well-Architected view

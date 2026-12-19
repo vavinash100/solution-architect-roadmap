@@ -46,6 +46,10 @@ They coexist well: EF Core for the transactional domain, Dapper for the handful 
 
 ## 6. How it works
 **1. The unit of work.**
+![Animated diagram: 6. How it works](../images/03-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant H as Request handler
@@ -63,7 +67,13 @@ sequenceDiagram
     DB-->>Ctx: rows affected
     Note over Ctx: scope ends with the request, context disposed
 ```
+
+</details>
 **2. N+1, the single most common fault.**
+![Animated diagram: 6. How it works](../images/03-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph Bad[N+1: one query becomes 101]
@@ -74,6 +84,8 @@ flowchart TB
         G1[SELECT order id, order date, customer name with a join] --> G2[One round trip, only the columns the view needs]
     end
 ```
+
+</details>
 ```csharp
 // Slow: loads whole entities, tracks them, and fetches customers one at a time
 var orders = await db.Orders.Where(o => o.Status == Status.Open).ToListAsync();
@@ -87,6 +99,10 @@ var rows = await db.Orders
     .ToListAsync();
 ```
 **3. Choosing how to read.**
+![Animated diagram: 6. How it works](../images/03-03-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     Q[A read is needed] --> A{Will the result be modified and saved?}
@@ -98,7 +114,13 @@ flowchart TD
     C -->|yes| D[Consider Dapper or a raw SQL query, and read the execution plan]
     C -->|no| Done[Keep LINQ]
 ```
+
+</details>
 **4. Transient faults against a cloud database.**
+![Animated diagram: 6. How it works](../images/03-03-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant App
@@ -113,6 +135,8 @@ sequenceDiagram
     ES-->>App: result
     Note over ES,SQL: without this, the caller sees an exception and the request fails
 ```
+
+</details>
 ```csharp
 builder.Services.AddDbContext<AppDb>(o =>
     o.UseSqlServer(cs, sql => sql.EnableRetryOnFailure()));   // verify the current option names
@@ -120,6 +144,10 @@ builder.Services.AddDbContext<AppDb>(o =>
 Two caveats an architect should state out loud: with retries enabled, **you cannot start your own ambient transaction without using the execution strategy explicitly**, because a retry would replay only part of it; and a retried `SaveChanges` must be safe to repeat, which is what idempotency and concurrency tokens are for ([System Design 14](../05%20System%20Design%20Concepts/14-Idempotency-and-Retries.md)).
 
 **5. Concurrency.**
+![Animated diagram: 6. How it works](../images/03-03-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U1[User A reads the row, version 7] --> E1[Edits]
@@ -128,9 +156,15 @@ flowchart LR
     E2 --> S2[Saves: WHERE version = 7, zero rows affected]
     S2 --> X[DbUpdateConcurrencyException: decide to reload, merge or tell the user]
 ```
+
+</details>
 Add a row-version or concurrency token to anything two users or two workers can edit. Without it, the last write silently wins and the first user's change disappears with no error anywhere.
 
 **6. Migrations: three strategies.**
+![Animated diagram: 6. How it works](../images/03-03-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     M[Schema change needed] --> Q{Who applies it?}
@@ -139,6 +173,8 @@ flowchart TD
     Q -->|a database team from a reviewed script| A3[Generate an idempotent SQL script from the migration and hand it over]
     A2 & A3 --> E[Expand and contract for zero-downtime: add the new column, deploy code that writes both, backfill, deploy code that reads the new one, then drop the old]
 ```
+
+</details>
 The expand-and-contract sequence is what makes a rolling deployment safe: at every step the old and new versions of the application must both work against the current schema.
 
 **7. Connections and pooling.** The provider pools connections per connection string, so opening a context is cheap and holding one open for a long time is not. Use `DbContext` pooling where the context has no per-instance state (verify current guidance), prefer a managed identity over a password in the connection string, keep the pool size in mind when autoscaling (instances multiply connections, and the database has a limit), and never hold a connection across an outbound HTTP call.
@@ -186,6 +222,10 @@ The expand-and-contract sequence is what makes a rolling deployment safe: at eve
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: transactional service with reporting.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/03-03-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     API[ASP.NET Core API] --> UC[Use case: one unit of work per request]
@@ -199,6 +239,8 @@ flowchart TB
     Cache -.miss.-> Ctx
     Mig[Pipeline migration stage with schema credentials] --> SQL
 ```
+
+</details>
 Patterns: *one unit of work per request*; *projections for reads, entities for writes*; *transactional outbox so a message is never lost or sent for a rolled-back transaction* ([System Design 15](../05%20System%20Design%20Concepts/15-Workflows-Sagas-and-Outbox.md)); *read replica for reporting*; *cache-aside for hot lookups*; *migrations as a separate deployment stage*.
 
 ## 11. Well-Architected view
