@@ -1,0 +1,142 @@
+# 17 Security and trust boundaries
+
+> Information reflects December 2026. Azure first. Deep dives live in the Auth And Security, API Design and DevSecOps topics.
+
+## 1. Title and learning goals
+You will be able to:
+- Draw trust boundaries and say what must be verified at each crossing.
+- Apply least privilege, defence in depth and zero trust.
+- Place authentication, authorisation, secrets and audit in the design.
+
+## 2. Level path
+- **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[04 Networking](04-Networking-and-the-Request-Path.md), [06 Application architecture](06-Application-Architecture-and-Boundaries.md). Next: [Auth And Security 01](../07%20Auth%20And%20Security/01-Hashing-Encryption-and-Key-Management.md).
+
+## 4. Why
+[From source] Security is a design property, not a late patch. Each boundary (internet to edge, edge to app, app to data, app to third party) is where attackers probe. **[Added]** Breaches commonly come from over-privileged identities, leaked secrets and missing authorisation checks rather than from exotic cryptography flaws.
+
+## 5. What it is
+**Plain language.** A trust boundary is a line where data passes between parts that do not trust each other equally.
+**Analogy.** Airport security: check at each zone, and staff only get access to areas they need.
+**Technical definition.** *Authentication* proves who you are; *authorisation* decides what you may do; *least privilege* grants only needed rights; *defence in depth* layers controls; *zero trust* verifies explicitly and assumes breach.
+
+## 6. How it works
+1. Draw the data-flow diagram and mark boundaries.
+2. At each crossing: authenticate, authorise, validate input, encrypt in transit, log.
+3. Identities: users via OIDC (Entra ID), services via managed identities; avoid shared secrets.
+4. Data: classify, encrypt at rest, restrict by network and role.
+5. Threat model with STRIDE; list top risks; assign controls and owners.
+
+```mermaid
+flowchart LR
+    Internet -->|WAF, TLS| Edge[Edge]
+    Edge -->|JWT validated| API[API]
+    API -->|managed identity| DB[(Database)]
+    API -->|signed, allow-listed| Ext[Third-party API]
+    subgraph TrustZone1[Public zone]
+      Internet
+    end
+    subgraph TrustZone2[Private zone]
+      API
+      DB
+    end
+```
+*Every arrow crossing a zone needs authentication, authorisation and logging.*
+
+## 7. Need and when to use it
+**Use** from day one on every system; deepen with data sensitivity.
+**Do not** treat the internal network as trusted, or rely on one control (a WAF) for everything.
+
+## 8. Alternatives comparison
+
+| Capability | Azure | AWS | GCP | Other / open-source |
+|---|---|---|---|---|
+| Identity | Microsoft Entra ID | IAM, IAM Identity Center, Cognito | Cloud Identity, IAM | Keycloak, Auth0, Okta |
+| Workload identity | Managed identities | IAM roles | Workload identity / service accounts | SPIFFE/SPIRE |
+| Secrets and keys | Key Vault, Managed HSM | Secrets Manager, KMS | Secret Manager, Cloud KMS | HashiCorp Vault |
+| Edge protection | Front Door WAF, DDoS Protection | WAF, Shield | Cloud Armor | ModSecurity, Cloudflare |
+| Posture and threat detection | Defender for Cloud, Microsoft Sentinel | Security Hub, GuardDuty | Security Command Center | Wazuh, Falco |
+
+## 9. How to use it (hands-on, Azure first)
+1. Give the app a managed identity and grant a role on the database (no password):
+```bash
+az containerapp identity assign -g rg-demo-weu -n ca-orders --system-assigned
+az role assignment create --assignee <principal-id> --role "Key Vault Secrets User" \
+  --scope /subscriptions/<sub-id>/resourceGroups/rg-demo-weu/providers/Microsoft.KeyVault/vaults/kv-demo
+```
+2. Store secrets in Key Vault with RBAC authorisation; reference them from Container Apps.
+3. Enable Defender for Cloud plans appropriate to your resources (check current plan names).
+4. Apply Azure Policy: deny public network access for storage and databases.
+5. Threat-model the checkout flow using the Microsoft Threat Modeling Tool or a whiteboard with STRIDE.
+- AWS: IAM roles for tasks + Secrets Manager. GCP: service accounts with Workload Identity.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    U[User] -->|OIDC login| Entra[Entra ID]
+    U --> FD[Front Door WAF]
+    FD --> APIM[APIM: validate JWT, rate limit]
+    APIM --> App[App: authorise per resource]
+    App -->|managed identity| KV[Key Vault]
+    App -->|private endpoint| SQL[(SQL)]
+    App --> LA[Log Analytics: audit trail]
+```
+*Identity at the front, managed identity behind, private data path, audit at the side.*
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Security incidents are outages; plan recovery from compromise. |
+| Security | The pillar: identity, network, data, detection. |
+| Cost optimization | Fix early; breaches and rework cost more. |
+| Operational excellence | Automate policy and secret rotation. |
+| Performance efficiency | Edge filtering saves origin capacity. |
+
+## 12. Security, governance and cost
+- Governance: Azure Policy, management groups, RBAC reviews, privileged identity management (PIM).
+- Compliance mapping (ISO 27001, SOC 2, GDPR) belongs in design records.
+- Cost: Defender plans, WAF, Sentinel ingestion. Check current pricing; scope plans to risk.
+
+## 13. Common pitfalls and anti-patterns
+- Authentication without authorisation (IDOR/BOLA).
+- Secrets in code or pipelines.
+- Wildcard roles; `Owner` for apps.
+- Public databases "temporarily".
+- Logging tokens or personal data.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** friction for users vs protection; central control vs team autonomy.
+**Ask:** What data is most sensitive? Who are the attackers? What regulations apply? Who approves exceptions?
+**Checklist:**
+- [ ] Trust boundaries drawn.
+- [ ] Identity strategy for users and workloads.
+- [ ] Secrets managed and rotated.
+- [ ] Least-privilege roles reviewed.
+- [ ] Logging and alerting on security events.
+
+## 15. Glossary
+- **Trust boundary.** **AuthN / AuthZ.** **Least privilege.** **Defence in depth.** **Zero trust.**
+- **STRIDE:** Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.
+- **Managed identity.** **RBAC.** **WAF.**
+
+## 16. Self-check questions and an exercise
+1. Authentication vs authorisation?
+2. Why prefer managed identities?
+3. Name one control at each of three boundaries.
+4. What does STRIDE help you find?
+
+**Exercise.** Mark trust boundaries on the ticketing diagram and list one threat per boundary.
+
+**Answers.** 1) Who you are vs what you may do. 2) No stored secret to leak or rotate. 3) Edge: WAF; API: JWT validation; data: private endpoint. 4) Categories of threats per element. Exercise sample: client→edge (bot abuse), edge→API (token forgery), API→DB (over-privileged role).
+
+## 17. Further reading
+- Microsoft Learn: Zero Trust guidance; Azure security best practices (verify URLs).
+- OWASP: Top 10, ASVS (owasp.org).
+- NIST SP 800-207 Zero Trust Architecture.
+
+## 18. Gaps identified and filled
+**[From source]** Security page (PDF 17): trust boundaries, identity, data protection.
+**[Added]** Workload identity, policy governance, STRIDE, tooling map, pitfalls.
+**Verify:** Defender plan names; cross-topic links.
