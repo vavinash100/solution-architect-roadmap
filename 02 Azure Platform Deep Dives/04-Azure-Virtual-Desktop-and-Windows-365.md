@@ -46,6 +46,10 @@ Both are built on the same underlying platform; the difference is provisioning a
 
 ## 6. How it works
 **1. AVD architecture.**
+![Animated diagram: 6. How it works](../images/02-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U[Users on Windows, Mac, iOS, Android, browser] --> CP[AVD control plane: Microsoft managed, no gateway to run]
@@ -64,9 +68,15 @@ flowchart TB
     HP -.image updates.-> IMG[Azure Compute Gallery image]
     HP -.policy and apps.-> INT[Intune or Configuration Manager]
 ```
+
+</details>
 The control plane, the broker and the gateway are Microsoft-managed: you do not build connection brokers as in classic VDI. You own the session hosts, the image, the profiles and the network.
 
 **2. How a user connects.**
+![Animated diagram: 6. How it works](../images/02-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     actor U as User
@@ -84,9 +94,15 @@ sequenceDiagram
     H->>H: attach the FSLogix profile container
     H-->>U: desktop or published application appears
 ```
+
+</details>
 Session hosts need **no inbound internet ports**: they make an outbound connection to the service, which is a strong security property and a common exam point.
 
 **3. Choosing between them.**
+![Animated diagram: 6. How it works](../images/02-04-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Who needs a cloud desktop?] --> Q1{Predictable, dedicated, always-on use per person?}
@@ -101,9 +117,15 @@ flowchart TD
     S --> Q5{GPU, custom networking or deep on-premises integration?}
     Q5 -->|yes| AVDG[AVD with GPU-capable sizes]
 ```
+
+</details>
 Many enterprises run both: Windows 365 for people who need a device-like, always-available PC, AVD for shared, bursty or specialised workloads.
 
 **4. Pooled versus personal.**
+![Animated diagram: 6. How it works](../images/02-04-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Pooled
@@ -118,9 +140,15 @@ flowchart LR
         D2[Host for Bob] --> B[Bob only]
     end
 ```
+
+</details>
 Pooled is cheaper and needs profile containers plus careful application compatibility. Personal is simpler, keeps local state, and costs roughly one VM per user, which is where Windows 365 often wins on simplicity.
 
 **5. Image and application lifecycle.**
+![Animated diagram: 6. How it works](../images/02-04-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Base[Marketplace base image: Windows multi-session with Microsoft 365 Apps] --> Cust[Customise: agents, line-of-business apps, settings]
@@ -131,7 +159,13 @@ flowchart LR
     Apps[App attach or MSIX packages] -.layered at sign-in.-> Deploy
     Intune[Intune policy and application deployment] -.-> Deploy
 ```
+
+</details>
 **6. Cost control.**
+![Animated diagram: 6. How it works](../images/02-04-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     C[AVD cost levers] --> L1[Multi-session: more users per VM]
@@ -142,6 +176,8 @@ flowchart TD
     C --> L6[Azure Hybrid Benefit where applicable: verify]
     C --> L7[Profile storage tier matched to IOPS need]
 ```
+
+</details>
 The single biggest lever is not running hosts nobody is using. The second is user density per host, which profiling decides, not guesswork.
 
 ## 7. Need and when to use it
@@ -184,6 +220,10 @@ The single biggest lever is not running hosts nobody is using. The second is use
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: regulated enterprise with mixed users.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/02-04-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Staff[Full-time staff] --> W365[Windows 365 Enterprise Cloud PCs]
@@ -198,6 +238,8 @@ flowchart TB
     All[All desktops] --> Intune[Intune policy, Defender for Endpoint]
     Pool -.images.-> Gal[Azure Compute Gallery, replicated to two regions]
 ```
+
+</details>
 Patterns: *segment by user profile, not by product*; *hub-and-spoke with ExpressRoute for line-of-business access*; *image as code with a gallery and drain-mode updates*; *profiles on premium file storage sized by IOPS per user*; *Conditional Access as the security perimeter*; *scaling plans as the primary cost control*.
 
 ## 11. Well-Architected view

@@ -44,6 +44,10 @@ Flex Consumption adds the two things Consumption lacked: virtual-network integra
 
 ## 6. How it works
 **1. Choosing a hosting plan.**
+![Animated diagram: 6. How it works](../images/02-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[New function app] --> Q1{Must it reach private resources over a virtual network?}
@@ -58,7 +62,13 @@ flowchart TD
     S --> Q5{Shipping as a container beside other microservices?}
     Q5 -->|yes| CA[Container Apps hosting]
 ```
+
+</details>
 **2. How scaling actually works.**
+![Animated diagram: 6. How it works](../images/02-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Src[Trigger source: queue depth, event lag, HTTP requests] --> SC[Scale controller]
@@ -68,9 +78,15 @@ flowchart LR
     SC -.no work for a while.-> Zero[Scale to zero on Consumption, Flex and Container Apps]
     I1 --> Note[Each instance runs many concurrent executions, so instances are not requests]
 ```
+
+</details>
 Flex Consumption scales **per function** rather than per app, so a busy HTTP function does not drag a quiet timer function with it.
 
 **3. Cold start, and what to do about it.**
+![Animated diagram: 6. How it works](../images/02-03-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     R[Request arrives] --> W{Warm instance available?}
@@ -82,9 +98,15 @@ flowchart TD
     C4 --> C5[Execute function]
     C5 --> Slow[Hundreds of milliseconds to several seconds]
 ```
+
+</details>
 Levers, cheapest first: trim dependencies and package size; avoid heavy work in startup; use a compiled or isolated worker model suited to the language; set Flex Consumption always-ready instances or Premium pre-warmed instances; keep connections in static clients rather than creating them per invocation.
 
 **4. Triggers and bindings in one picture.**
+![Animated diagram: 6. How it works](../images/02-03-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Q[Service Bus queue] -->|trigger| F[Function]
@@ -94,9 +116,15 @@ flowchart LR
     T[Timer schedule] -->|trigger| F2[Nightly function]
     H[HTTP request] -->|trigger| F3[API function]
 ```
+
+</details>
 Bindings remove boilerplate but hide retry and batching behaviour: know the trigger's own semantics (Service Bus peek-lock, Event Hubs checkpointing, Blob polling versus Event Grid for blobs) before relying on them.
 
 **5. Durable Functions: how replay works.**
+![Animated diagram: 6. How it works](../images/02-03-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant O as Orchestrator
@@ -111,9 +139,15 @@ sequenceDiagram
     H->>O: replay again, both results known
     O->>O: finish and return
 ```
+
+</details>
 Because the orchestrator is replayed, its code must be **deterministic**: no `DateTime.Now`, no random numbers, no direct I/O, no unordered parallelism. Use the durable context's equivalents instead.
 
 **6. The five orchestration patterns.**
+![Animated diagram: 6. How it works](../images/02-03-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph P1[1 Function chaining]
@@ -141,6 +175,8 @@ flowchart TB
         H2 -->|timed out| H4[Escalate or cancel]
     end
 ```
+
+</details>
 A sixth, **aggregator**, uses durable entities to collect events into a single stateful object, for example a running total per device.
 
 ## 7. Need and when to use it
@@ -189,6 +225,10 @@ az functionapp create --name <app-name> --resource-group <rg> \
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: document intake pipeline.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/02-03-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Up[User uploads a document] --> Blob[(Blob Storage)]
@@ -206,6 +246,8 @@ flowchart TB
     A4 --> SB[Service Bus: downstream systems]
     Orch -.status endpoint.-> Client[Client polls the async HTTP API]
 ```
+
+</details>
 Patterns: *async HTTP API with 202 and a status URL*; *fan-out, fan-in for per-page work*; *human interaction with a timeout*; *claim check* so large files stay in Blob and only pointers move; *idempotent activities* because at-least-once delivery means retries ([System Design 14](../05%20System%20Design%20Concepts/14-Idempotency-and-Retries.md)).
 
 ## 11. Well-Architected view
