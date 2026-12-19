@@ -1,0 +1,116 @@
+# 04 Authentication, authorisation and API security
+
+> Information reflects December 2026. Azure first. Sources: pages 6–7 and carousel. Deepens with [Auth And Security](../07%20Auth%20And%20Security/README.md).
+
+## 1. Title and learning goals
+- Authenticate callers and authorise per object.
+- Recognise BOLA, mass assignment and SSRF and prevent them.
+- Apply limits, validation and safe defaults.
+
+## 2. Level path
+- **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[02 Errors](02-Status-Codes-and-Errors.md); [System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md).
+
+## 4. Why
+[From source] APIs expose business logic directly; the common failures are missing object-level checks, over-trusting input and unbounded use. **[Added]** OWASP's API Security Top 10 lists these as leading causes.
+
+## 5. What it is
+**Plain language.** Prove who the caller is, check that they may touch this specific thing, and refuse unsafe input.
+**Technical definition.** *BOLA* (broken object-level authorisation): the caller accesses another user's object by changing an id. *Mass assignment*: binding client JSON directly to internal fields (`isAdmin`). *SSRF*: the server fetches an attacker-chosen URL, reaching internal resources.
+
+## 6. How it works
+1. Authenticate with OAuth 2.0/OIDC bearer tokens (short-lived); 401 on missing/invalid.
+2. Authorise every request at object level: `order.ownerId == token.sub` (or policy); 403/404 otherwise.
+3. Use explicit DTOs with allow-listed fields; ignore or reject unknown fields.
+4. Validate input (type, length, range, format); reject early; parameterise queries.
+5. SSRF: allow-list destinations, block private ranges and metadata endpoints, disable redirects, resolve then validate IPs.
+6. Rate limit by identity and cost class; return 429.
+7. Return minimal data (field-level authorisation); never expose secrets.
+
+```mermaid
+flowchart LR
+    R[Request + token] --> AN{Token valid?}
+    AN -->|no| X1[401]
+    AN -->|yes| OB{Owns object / policy allows?}
+    OB -->|no| X2[403/404]
+    OB -->|yes| IN{Input valid, fields allow-listed?}
+    IN -->|no| X3[400/422]
+    IN -->|yes| H[Handle]
+```
+
+## 7. Need and when to use it
+Every endpoint. Higher rigor for money, personal data and admin actions.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other |
+|---|---|---|---|---|
+| Token validation at edge | APIM `validate-jwt` | API Gateway JWT authoriser / Cognito | API Gateway/Apigee | Envoy, Kong |
+| Identity provider | Entra ID, Entra External ID (verify naming) | Cognito | Identity Platform | Auth0, Keycloak |
+| Fine-grained authz | App code + policy engines (OPA), Azure RBAC for control plane | Verified Permissions (Cedar) | IAM Conditions | OPA, OpenFGA |
+| Egress control (SSRF) | Azure Firewall FQDN rules, NSG | Network Firewall | Cloud NGFW | proxy allow-lists |
+
+## 9. How to use it (hands-on, Azure first)
+1. Register the API in Entra ID, define scopes (`orders.read`).
+2. APIM `validate-jwt` (see Microservices 02).
+3. Object-level check in code:
+```csharp
+var order = await db.Orders.FindAsync(id);
+if (order is null || order.OwnerId != User.FindFirst("oid")?.Value) return Results.NotFound();
+```
+4. DTO allow-list: `record CreateOrderRequest(string SeatId)`; never bind entities.
+5. Test with authorisation matrix: user A requests user B's ids; expect 404/403.
+6. For URL-fetch features, route through an egress proxy with allow-list.
+- AWS: Cognito + Verified Permissions. GCP: Identity Platform.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    U --> FD[Front Door WAF] --> APIM[APIM: JWT, limits, schema]
+    APIM --> API[API: object-level authz + DTOs]
+    API --> Proxy[Egress proxy allow-list] --> Ext[Allowed external hosts]
+    API --> SQL[(SQL)]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Rate limits protect capacity. |
+| Security | Core. |
+| Cost | Avoids abuse cost. |
+| Operations | Security tests in CI; audit logs. |
+| Performance | Edge validation saves origin work. |
+
+## 12. Security, governance and cost
+Short token lifetimes; rotate keys; audit access to sensitive objects; keep an API inventory (shadow APIs). Check current pricing for WAF/APIM tiers.
+
+## 13. Common pitfalls and anti-patterns
+- Authentication without object checks (BOLA).
+- Binding JSON to entities.
+- Predictable ids as only protection.
+- Verbose errors.
+- Unauthenticated internal endpoints "because internal".
+- API keys as sole authentication.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** security friction vs developer experience. **Ask:** Data sensitivity? Third-party consumers? Tenancy model? **Checklist:** [ ] scopes [ ] object-level tests [ ] DTOs [ ] SSRF controls [ ] limits [ ] inventory.
+
+## 15. Glossary
+BOLA/IDOR; mass assignment; SSRF; OAuth scope; JWT; least privilege; allow-list.
+
+## 16. Self-check questions and an exercise
+1. What is BOLA?
+2. Why use DTOs?
+3. How do you stop SSRF?
+**Exercise.** Review `GET /invoices/{id}` for flaws.
+**Answers.** 1) Accessing others' objects via ids. 2) To control which fields a client may set. 3) Allow-list destinations, block private ranges, egress proxy. Exercise: check ownership/tenant, return minimal fields, rate limit, audit.
+
+## 17. Further reading
+- OWASP API Security Top 10 (owasp.org/API-Security).
+- Microsoft Learn: Protect APIs with Entra ID in API Management (verify).
+
+## 18. Gaps identified and filled
+**[From source]** Pages 6–7 (401/403/429, BOLA, mass assignment, SSRF). **[Added]** Policy engines, egress control, test matrix.
+
+**See also:** [DotNET on Azure 02](../03%20DotNET%20on%20Azure/02-ASP-NET-Core-Application-Architecture.md) for protecting an ASP.NET Core API with Entra ID.
