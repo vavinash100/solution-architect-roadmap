@@ -108,6 +108,10 @@ An **in-memory data grid (IMDG)** keeps data in the RAM of a cluster of machines
 
 ## 6. How it works
 **1. Cache-aside (most common).**
+![Animated diagram: 6. How it works](../images/01-16-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant App
@@ -123,6 +127,8 @@ sequenceDiagram
         App->>Cache: SET product:42 with TTL
     end
 ```
+
+</details>
 **2. Caching patterns.**
 | Pattern | How | Good for | Risk |
 |---|---|---|---|
@@ -134,6 +140,10 @@ sequenceDiagram
 | Distributed lock / rate limiter | Atomic counters and expiries | Throttling, coordination | Clock and failover edge cases |
 
 **3. How a data grid scales.**
+![Animated diagram: 6. How it works](../images/01-16-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     App1[App instance] --> Router[Client hashes key to a shard]
@@ -142,9 +152,15 @@ flowchart LR
     Router --> N2[Node 2: shards C, D + replica of A]
     Router --> N3[Node 3: shards E, F + replica of D]
 ```
+
+</details>
 Keys are hashed to partitions; each partition has a primary and replicas; if a node fails a replica is promoted.
 
 **4. How to pick the right Azure service quickly.**
+![Animated diagram: 6. How it works](../images/01-16-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     N[Need] --> A{Run code?}
@@ -165,6 +181,8 @@ flowchart TD
     M -->|reliable commands| P[Service Bus]
     M -->|live to browsers| Q[SignalR or Web PubSub]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Use this document** when a service name is unfamiliar, when mapping an Azure design to AWS or GCP, and when revising before an interview. **Use an in-memory grid** for hot read-mostly data, session state, rate limiting, leaderboards and as a fast shared layer; **avoid** it as the only copy of important data, for large cold datasets (cost), or when the database is already fast enough and simpler.
@@ -192,6 +210,10 @@ flowchart TD
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: product catalogue with cache.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-16-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U[Users] --> FD[Front Door CDN cache for images and static pages]
@@ -200,6 +222,8 @@ flowchart LR
     API --> DB[(Cosmos DB or SQL)]
     DB -->|change feed or events| Inv[Cache invalidation worker] --> R
 ```
+
+</details>
 Patterns: *cache-aside with TTL plus event-driven invalidation*, *multi-layer caching (CDN, app, database)*, *stampede protection*, *graceful degradation*.
 
 ## 11. Well-Architected view

@@ -60,6 +60,10 @@ An **initiative** (policy set) bundles definitions so you assign one thing, not 
 
 ## 6. How it works
 **1. How a deployment is actually processed.**
+![Animated diagram: 6. How it works](../images/01-17-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant Dev as Pipeline or CLI
@@ -81,9 +85,15 @@ sequenceDiagram
         ARM-->>Dev: deployment result, idempotent on resubmission
     end
 ```
+
+</details>
 When a deployment fails with a policy error, the message names the assignment and definition: that is where to look, not in the template.
 
 **2. Scope inheritance.**
+![Animated diagram: 6. How it works](../images/01-17-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Root[Tenant root management group: deny disallowed regions, require tags] --> Plat[Platform management group]
@@ -99,9 +109,15 @@ flowchart TB
     S1 --> RG1[Resource group: payroll-prod]
     RG1 --> R1[Resources]
 ```
+
+</details>
 Everything assigned at the root reaches every resource. Design the tree by *policy difference*, not by org chart: two business units with identical rules do not need separate management groups.
 
 **3. Rolling out a policy without breaking production.**
+![Animated diagram: 6. How it works](../images/01-17-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     W[Write definition] --> T[Test at a sandbox scope with effect Audit]
@@ -114,6 +130,8 @@ flowchart LR
     R --> X[Expand scope upward, one tier at a time]
     X --> Mon[Monitor the compliance dashboard and exemption expiries]
 ```
+
+</details>
 Never assign a new `Deny` at the tenant root first. The order above is the difference between governance and an outage.
 
 **4. A policy definition, read line by line.**
@@ -140,6 +158,10 @@ Never assign a new `Deny` at the tenant root first. The order above is the diffe
 `mode` of `Indexed` evaluates only resource types that support tags and location, which avoids false failures on types that have neither; `All` evaluates everything including resource groups. The `global` exclusion matters because some resource types report that location.
 
 **5. Designing the RBAC model.**
+![Animated diagram: 6. How it works](../images/01-17-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Who needs access?] --> G[Assign to Entra ID groups, never to individuals]
@@ -154,6 +176,8 @@ flowchart TD
     Role -->|no| Custom[Custom role: start from the built-in JSON, remove actions, set assignableScopes narrowly]
     Built & Custom --> Rev[Access reviews on a schedule]
 ```
+
+</details>
 **6. Tags, locks and the things people forget.**
 | Control | What it does | Watch out for |
 |---|---|---|
@@ -219,6 +243,10 @@ az policy assignment create --name allowed-locations \
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: enterprise landing zone governance.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-17-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Root[Tenant root: allowed regions, required tags, no classic resources] --> Plat[Platform]
@@ -235,6 +263,8 @@ flowchart TB
     Vend --> Steps[Applies: policy inheritance, RBAC groups, networking peering, budget, tags]
     PIM[PIM for all privileged roles] -.-> Corp & Onl & Plat
 ```
+
+</details>
 Patterns: *policy-driven landing zones*, *subscription vending*, *central logging enforced by policy rather than by request*, *groups not individuals*, *eligible not standing access*, *exemptions with expiry as the pressure valve*, *Resource Graph as the single source of inventory truth*.
 
 ## 11. Well-Architected view
