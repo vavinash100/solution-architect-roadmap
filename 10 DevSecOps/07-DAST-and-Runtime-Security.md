@@ -1,0 +1,102 @@
+# 07 DAST and runtime security (shift right)
+
+> Information reflects December 2026. Source: page 11 (OWASP ZAP); runtime items **[Added]**.
+
+## 1. Title and learning goals
+- Run dynamic scans against a running app safely.
+- Add runtime protection and detection.
+- Close the loop with incident response.
+
+## 2. Level path
+- **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[06 SAST and SCA](06-SAST-and-Software-Composition-Analysis.md), [Auth And Security 05](../07%20Auth%20And%20Security/05-Web-Attack-Vectors-and-Defences.md).
+
+## 4. Why
+[From source] Some flaws only appear when the app runs (misconfiguration, auth flows, headers). **[Added]** Runtime visibility catches what pre-release tests miss.
+
+## 5. What it is
+**Plain language.** DAST attacks a running copy like a hacker would; runtime security watches production for attacks.
+**Technical definition.** *DAST* (for example OWASP ZAP) crawls and probes HTTP endpoints. *RASP/WAF/CWPP/SIEM* provide runtime defence and detection.
+
+## 6. How it works
+1. Deploy to an isolated staging environment with test data.
+2. Run ZAP baseline (passive, quick) on every PR/deploy; full active scan nightly.
+3. Provide authentication context so protected routes are tested.
+4. Fail the build on agreed risk levels; triage false positives.
+5. In production: WAF, Defender for Cloud, Sentinel analytics, alerts and playbooks.
+
+```mermaid
+flowchart LR
+    Deploy[Staging deploy] --> ZAP[ZAP baseline/active scan] --> Report[SARIF/HTML report] --> Gate{High findings?}
+    Gate -->|yes| Block
+    Gate -->|no| Prod[Prod] --> Mon[WAF + Defender + Sentinel] --> IR[Incident response]
+```
+
+## 7. Need and when to use it
+Web apps and APIs. **Never scan** systems without permission; do not run active scans against production without a plan.
+
+## 8. Alternatives comparison
+| Capability | Azure / GitHub | AWS | GCP | Other |
+|---|---|---|---|---|
+| DAST | ZAP (Action), Azure Load/Chaos not DAST | Inspector (limited), partners | Web Security Scanner | ZAP, Burp, Nuclei |
+| Runtime protection | Defender for Containers/App Service, Front Door WAF | GuardDuty, WAF | Security Command Center, Cloud Armor | Falco |
+| SIEM/SOAR | Microsoft Sentinel | Security Lake, Detective | Chronicle (Google SecOps) | Splunk, Elastic |
+
+## 9. How to use it (hands-on, Azure first)
+1. ZAP baseline in Actions:
+```yaml
+- name: ZAP baseline
+  uses: zaproxy/action-baseline@v0.12.0   # verify current version
+  with: { target: 'https://staging.example.com', fail_action: true }
+```
+2. For APIs: `zap-api-scan.py -t openapi.json -f openapi`.
+3. Enable Defender for Cloud plans for your workload types; send logs to Sentinel; create an analytic rule for repeated 401/403 bursts.
+4. Write a runbook: detect, contain, eradicate, recover, review.
+- AWS: GuardDuty + WAF. GCP: Web Security Scanner + Cloud Armor.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Pipeline --> Stg[Staging] --> ZAP
+    Prod --> FD[Front Door WAF] --> LA[Log Analytics] --> Sentinel --> Playbook[Logic App playbook: block IP, notify]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Scans can load systems; isolate. |
+| Security | Core. |
+| Cost | Sentinel ingestion; scope logs. |
+| Operations | Runbooks, on-call. |
+| Performance | Schedule scans off-peak. |
+
+## 12. Security, governance and cost
+Written authorisation for scans; synthetic test data only; retention of security logs per policy. Check current pricing for Defender and Sentinel.
+
+## 13. Common pitfalls and anti-patterns
+- Unauthenticated scans that never reach protected areas.
+- Active scans on production.
+- Ignoring alerts, no playbooks.
+- Treating DAST as complete coverage.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** depth vs duration; log volume vs cost. **Ask:** SOC capacity? Regulated logging requirements? **Checklist:** [ ] authenticated DAST [ ] gates [ ] WAF [ ] detection rules [ ] runbook.
+
+## 15. Glossary
+DAST; ZAP; WAF; SIEM; SOAR; CWPP; RASP; incident response; playbook; SARIF.
+
+## 16. Self-check questions and an exercise
+1. DAST vs SAST?
+2. Why give ZAP credentials?
+3. Name two runtime controls.
+**Exercise.** Create an alert for credential stuffing.
+**Answers.** 1) Black-box on running app vs source analysis. 2) To reach authenticated functionality. 3) WAF and SIEM detection. Exercise: KQL on sign-in failures per IP/user over 10 minutes with threshold.
+
+## 17. Further reading
+- zaproxy.org documentation.
+- Microsoft Learn: Microsoft Sentinel documentation (verify).
+
+## 18. Gaps identified and filled
+**[From source]** Page 11. **[Added]** Runtime/shift-right, SIEM playbook, authorisation.
