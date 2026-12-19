@@ -49,6 +49,10 @@ The **Blazor Web App** template supports static and interactive rendering in one
 
 ## 6. How it works
 **1. The Aspire app model.**
+![Animated diagram: 6. How it works](../images/03-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     AH[App host project: the app model in code] --> PG[(PostgreSQL container)]
@@ -63,6 +67,8 @@ flowchart TB
     AH --> Dash[Dashboard: logs, traces, metrics, environment]
     SD[Service defaults project] -.referenced by every service.-> API & Web & Wk
 ```
+
+</details>
 ```csharp
 var builder = DistributedApplication.CreateBuilder(args);
 
@@ -80,6 +86,10 @@ builder.Build().Run();   // verify API names against the current Aspire version
 The important mechanic is `WithReference`: it injects the connection information and registers the name for service discovery, so the consuming code asks for `https+http://catalog` instead of a hard-coded address. Nobody edits a connection string, and nobody has a different one.
 
 **2. What one command replaces.**
+![Animated diagram: 6. How it works](../images/03-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Before[Without an app model]
@@ -89,9 +99,15 @@ flowchart LR
         A1[One run command] --> A2[Everything starts, wired, with a dashboard]
     end
 ```
+
+</details>
 The real value is not the typing saved: it is that the system's composition is in version control and cannot drift from the README.
 
 **3. Where Aspire stops and production begins.**
+![Animated diagram: 6. How it works](../images/03-05-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Dev[Development: app host runs everything locally] --> Man[Aspire publishes a manifest describing services and resources]
@@ -101,9 +117,15 @@ flowchart LR
     Gen -->|Containers| DC[Docker Compose]
     ACA & K8s & DC --> Real[Production infrastructure that your platform team still owns: networking, identity, policy, scaling, cost]
 ```
+
+</details>
 Treat generated infrastructure as a starting point to be reviewed and brought under your own infrastructure-as-code discipline, not as the final article ([Cloud 07](../01%20Cloud%20Architecture%20Foundations/07-Infrastructure-as-Code-Bicep-and-Terraform.md)).
 
 **4. Service defaults: the part worth copying even without Aspire.**
+![Animated diagram: 6. How it works](../images/03-05-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     SD2[ServiceDefaults project] --> T1[OpenTelemetry traces, metrics and logs]
@@ -112,9 +134,15 @@ flowchart TB
     SD2 --> T4[Service discovery configuration]
     T1 & T2 & T3 & T4 --> Every[Every service calls one method and inherits all of it]
 ```
+
+</details>
 This pattern is the answer to 'why does each of our twelve services do observability differently?'. You can build the same shared library by hand; Aspire simply makes it the default.
 
 **5. Choosing a Blazor render mode.**
+![Animated diagram: 6. How it works](../images/03-05-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[A page or component] --> Q1{Does it need interactivity at all?}
@@ -127,7 +155,13 @@ flowchart TD
     Q4 -->|no| AU[Interactive Auto: server first, then WebAssembly on later visits]
     Q4 -->|yes| WA
 ```
+
+</details>
 **6. What each mode costs at run time.**
+![Animated diagram: 6. How it works](../images/03-05-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph IServer[Interactive Server]
@@ -140,6 +174,8 @@ flowchart TB
         A1[Server for the first visit] --> A2[WebAssembly downloads in the background] --> A3[Later visits run client-side] --> A4[Both models must work, so both must be built and tested]
     end
 ```
+
+</details>
 The trade-off to state plainly in a design review: **Interactive Server trades scale and latency sensitivity for simplicity**; **Interactive WebAssembly trades first-load time and an extra API surface for scale and offline capability**; **Interactive Auto gets most of both and costs you two execution models to support.**
 
 **7. Where Blazor fits against the alternatives.**
@@ -199,6 +235,10 @@ Blazor's argument is one language and shared models across the stack. It is a we
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: an Aspire-composed system with a Blazor front end.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/03-05-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph Dev[Development time]
@@ -219,6 +259,8 @@ flowchart TB
     end
     Dev -.manifest, reviewed and merged into the platform's Bicep.-> Prod
 ```
+
+</details>
 Patterns: *app model as the single source of composition truth*; *service defaults as a shared library*; *static rendering by default with interactive islands*; *the generated manifest as a draft, not the deployment*; *logical service names instead of addresses everywhere*.
 
 ## 11. Well-Architected view
