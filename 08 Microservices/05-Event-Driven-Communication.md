@@ -27,6 +27,10 @@
 3. Consumers process idempotently and may emit further events.
 4. Schemas are versioned (add optional fields; never repurpose); use CloudEvents envelope.
 
+![Animated diagram: 6. How it works](../images/08-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     O[Orders] -->|OrderConfirmed| B{{Broker}}
@@ -34,6 +38,8 @@ flowchart LR
     B --> N[Notifications]
     B --> A[Analytics]
 ```
+
+</details>
 *Producer unaware of consumers.*
 
 ## 7. Need and when to use it
@@ -59,6 +65,10 @@ flowchart LR
 - AWS: EventBridge bus + rules. GCP: Pub/Sub topic + subscriptions.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/08-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Orders --> SB{{Service Bus topic: orders.v1}}
@@ -66,6 +76,8 @@ flowchart TB
     SB --> S2[Sub: email] --> Mail
     SB --> S3[Sub: analytics] --> EH[Event Hubs] --> Lake[(Data lake)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

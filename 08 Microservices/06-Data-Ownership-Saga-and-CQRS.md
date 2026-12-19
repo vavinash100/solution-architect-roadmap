@@ -26,12 +26,18 @@
 3. Read model: consume events and maintain a denormalised view (for example `OrderSummary` in Cosmos DB or Azure AI Search).
 4. Accept eventual consistency in views; show "processing" states.
 
+![Animated diagram: 6. How it works](../images/08-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Cmd[Command] --> W[Orders write model] -->|events| B{{Broker}}
     B --> R[(Read model: OrderSummary)]
     Q[Query] --> R
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Use** CQRS when reads and writes differ greatly or need cross-service joins. **Avoid** CQRS for simple CRUD; avoid sagas where one database transaction suffices.
@@ -51,6 +57,10 @@ flowchart LR
 - AWS: Step Functions + DynamoDB Streams. GCP: Workflows + Firestore.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/08-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Orders --> OD[(Orders DB)]
@@ -60,6 +70,8 @@ flowchart TB
     SB --> Proj[Projector] --> RM[(Cosmos read model)]
     API[BFF / query API] --> RM
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

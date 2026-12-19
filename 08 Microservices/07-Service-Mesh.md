@@ -27,6 +27,10 @@
 3. Policies: retries, timeouts, outlier detection, traffic split (canary), authorisation by identity.
 4. Proxies export metrics and traces.
 
+![Animated diagram: 6. How it works](../images/08-07-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph PodA[Orders pod]
@@ -39,6 +43,8 @@ flowchart LR
     CP[Control plane: Istio / Linkerd] -.config, certs.-> EA
     CP -.config, certs.-> EB
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Use** with many services needing uniform mTLS, observability and traffic control, plus a platform team. **Avoid** for a handful of services; simpler options: Dapr, library resilience, Container Apps built-ins.
@@ -66,6 +72,10 @@ spec: { mtls: { mode: STRICT } }
 - AWS: VPC Lattice or Istio on EKS. GCP: Cloud Service Mesh.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/08-07-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     IG[Ingress gateway] --> O[Orders + sidecar]
@@ -73,6 +83,8 @@ flowchart TB
     O -->|mTLS| I[Inventory + sidecar]
     Obs[Prometheus / Grafana] --- O
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

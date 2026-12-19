@@ -26,12 +26,18 @@
 3. On duplicate key: skip and return the earlier result.
 4. Expire keys after the maximum redelivery/retry window.
 
+![Animated diagram: 6. How it works](../images/08-08-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     M[Message id=42] --> C{Key in store?}
     C -->|no| H[Handle + insert key, one transaction]
     C -->|yes| S[Skip / return stored result]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Use** for any handler with side effects (payments, emails, stock changes). **Skip** for naturally idempotent updates (PUT whole resource).
@@ -54,12 +60,18 @@ CREATE TABLE inbox (message_id UNIQUEIDENTIFIER PRIMARY KEY, processed_at DATETI
 - AWS: DynamoDB conditional put. GCP: Firestore transactions.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/08-08-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     SB{{Service Bus}} --> W[Worker]
     W --> DB[(Service DB: inbox + business tables)]
     W --> Ext[Email provider: provider idempotency key]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
