@@ -1,0 +1,102 @@
+# 03 Advanced retrieval, evaluation and optimisation
+
+> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+
+## 1. Title and learning goals
+- Apply query rewriting, reranking, multi-query and HyDE.
+- Measure retrieval and answer quality.
+- Diagnose RAG failures.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[02 Chunking and vector databases](02-Chunking-Embeddings-and-Vector-Databases.md).
+
+## 4. Why
+[From source] Notes cover advanced retrieval, optimisation, evaluation metrics and failure analysis. **[Added]** Without measurement, RAG tuning is guesswork.
+
+## 5. What it is
+**Plain language.** Techniques to find better passages and ways to prove the answers are good.
+**Technical definition.** *Query rewriting*, *multi-query*, *HyDE* (hypothetical document embeddings), *parent-child retrieval*, *MMR* (diversity), *cross-encoder reranking*, *contextual compression*. Metrics: retrieval (recall@K, precision@K, MRR, nDCG), generation (faithfulness/groundedness, answer relevance, correctness).
+
+## 6. How it works
+```mermaid
+flowchart LR
+    Q[Question] --> RW[Rewrite / expand] --> H[Hybrid search top 50] --> RR[Cross-encoder rerank top 5] --> Ctx[Compress + order] --> LLM --> Ans[Answer + citations]
+```
+Failure analysis:
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Right doc not retrieved | Chunking/embedding/query mismatch | Hybrid, rewrite, smaller chunks |
+| Right doc retrieved, wrong answer | Prompt or too much noise | Rerank, compress, instruct |
+| Invented answer | Weak grounding | Require citations, 'not found' path |
+| Stale answer | Index not refreshed | Incremental ingestion |
+
+## 7. Need and when to use it
+Add techniques only when evaluation shows a specific failure. **Avoid** stacking all techniques by default (latency and cost).
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Reranking | AI Search semantic ranker, Foundry rerank models (verify) | Bedrock rerank, Cohere | Vertex ranking API | bge-reranker, Cohere Rerank |
+| Evaluation | Foundry evaluations | Bedrock evaluations | Vertex evaluation | RAGAS, TruLens, DeepEval (verify) |
+| Tracing | App Insights + OpenTelemetry | CloudWatch/X-Ray | Cloud Trace | Langfuse, LangSmith |
+
+Use the evaluation tool integrated with your model platform; keep the golden dataset portable.
+
+## 9. How to use it (hands-on, Azure first)
+1. Build a golden set: 50 questions with expected source passages and reference answers.
+2. Compute recall@5 for retrieval variants (baseline, hybrid, +rerank).
+3. Score answers for groundedness with an LLM judge validated on 20 human-labelled samples.
+4. Change one variable at a time; record results.
+5. Add the best variant to CI.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Gold[Golden set] --> Eval[Offline eval] --> Report[Recall, groundedness, latency, cost]
+    Prod[Production logs + feedback] --> Gold
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Regression tests protect quality. |
+| Security | Test with prompt-injection documents. |
+| Cost Optimization | Rerank/rewrite add latency and cost: justify with metrics. |
+| Operational Excellence | Dashboards for quality. |
+| Performance Efficiency | Cache embeddings and frequent queries. |
+
+## 12. Security, governance and cost
+Do not log full personal content; secure the evaluation data; test access-control leaks (user A must not retrieve user B's documents).
+
+## 13. Common pitfalls and anti-patterns
+- Judging by demos.
+- LLM judge not validated.
+- Optimising average only (check hard queries).
+- Changing several things at once.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** quality vs latency vs cost. **Stakeholder questions:** What accuracy is required, what are the consequences of wrong answers? **Checklist:** [ ] golden set [ ] metrics [ ] ablation [ ] regression gate [ ] feedback loop.
+
+## 15. Glossary
+- HyDE; MMR; reranker; cross-encoder; recall@K; MRR; nDCG; faithfulness; groundedness; ablation.
+
+## 16. Self-check questions and an exercise
+1. What does a reranker add?
+2. How measure faithfulness?
+3. When use multi-query?
+
+**Exercise.** Design an ablation of baseline, hybrid and reranking.
+
+**Answers.** 1) A more accurate second-stage relevance score. 2) Check each claim is supported by retrieved context. 3) Ambiguous questions with varied wording. Exercise: same golden set, three configurations, compare recall@5, groundedness, p95 latency.
+
+## 17. Further reading
+- RAGAS documentation (verify)
+- Azure AI Search relevance docs (verify)
+
+## 18. Gaps identified and filled
+**[From source]** advanced retrieval, optimisation, evaluation. **[Added]** failure table, ablation process.
+
+**See also:** [06 Types of RAG systems](06-Types-of-RAG-Systems.md).

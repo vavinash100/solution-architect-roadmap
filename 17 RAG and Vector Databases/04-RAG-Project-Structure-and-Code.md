@@ -1,0 +1,112 @@
+# 04 RAG project structure and code walkthrough
+
+> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+
+## 1. Title and learning goals
+- Organise a RAG project into modules.
+- Understand each module's role: loader, chunker, embeddings, vector store, LLM, config.
+- Run it locally and plan a cloud deployment.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[01–02 RAG](01-RAG-Fundamentals-and-Pipeline.md); [Engineering Fundamentals 01 Python](../04%20Engineering%20Fundamentals/01-Python-for-Cloud-and-AI-Engineers.md).
+
+## 4. Why
+[From source] The notes provide a project layout (config/settings.py, data/documents, loaders, chunking, embeddings, vector store, LLM, main.py), requirements.txt and a .env file, with Ollama as a local LLM option. **[Added]** Production structure, tests and deployment.
+
+## 5. What it is
+**Plain language.** A tidy folder layout where each file does one job, so the project can be tested and changed.
+**Technical definition.** Layered modules with configuration from environment variables, dependency injection of the model and store, and a thin entry point.
+
+## 6. How it works
+```text
+rag-project/
+  config/settings.py      # reads .env
+  data/documents/         # source files
+  src/loader.py           # PDF/TXT/DOCX loading
+  src/chunker.py          # splitting
+  src/embeddings.py       # embedding model wrapper
+  src/vector_store.py     # Chroma/FAISS wrapper with metadata filter
+  src/llm.py              # OpenAI / Ollama / Azure wrapper
+  src/pipeline.py         # ingest() and ask()
+  main.py                 # CLI entry
+  tests/  requirements.txt  .env.example  Dockerfile
+```
+```mermaid
+flowchart LR
+    main --> pipeline --> loader & chunker & embeddings & vstore[vector_store] & llm
+    config[settings + .env] -.-> pipeline
+```
+Flow: ingest() loads → chunks → embeds → stores; ask(q) retrieves → builds prompt → calls LLM → prints answer and sources.
+
+## 7. Need and when to use it
+Use this layout for prototypes and small services; move to a framework or managed service when scale or governance demands. **Avoid** committing `.env`.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Local LLM | Azure AI Foundry Local (verify) | n/a | n/a | Ollama, llama.cpp |
+| Hosting | Container Apps, App Service | ECS/Fargate, Lambda | Cloud Run | Docker Compose |
+| Config/secrets | Key Vault, App Configuration | Secrets Manager, Parameter Store | Secret Manager | .env (local only), Vault |
+
+Prototype locally (Ollama + Chroma), then swap `llm.py` and `vector_store.py` implementations for managed services without touching the pipeline.
+
+## 9. How to use it (hands-on, Azure first)
+1. `python -m venv .venv`, install pinned `requirements.txt`.
+2. Copy `.env.example` to `.env` (placeholders such as `LLM_PROVIDER=ollama`, `OLLAMA_BASE_URL=http://localhost:11434`; never commit real keys).
+3. Place documents in `data/documents/`; run `python main.py ingest`, then `python main.py ask "What is the refund policy?"`.
+4. Containerise (Dockerfile) and deploy to Azure Container Apps; use managed identity and Key Vault instead of `.env`.
+```python
+# config/settings.py (sketch)
+import os
+LLM_PROVIDER = os.getenv('LLM_PROVIDER', 'ollama')
+CHUNK_SIZE = int(os.getenv('CHUNK_SIZE', '500'))
+```
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Dev[Local: Ollama + Chroma] -->|swap adapters| Prod[Cloud: Foundry + AI Search]
+    Prod --> CI[CI: tests + eval] --> Deploy[Container Apps]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Health endpoint; retries around LLM calls. |
+| Security | Secrets outside the repo; pinned dependencies. |
+| Cost Optimization | Cache embeddings; pick model size deliberately. |
+| Operational Excellence | Tests for loaders/chunkers; structured logs. |
+| Performance Efficiency | Batch ingestion. |
+
+## 12. Security, governance and cost
+`.gitignore` for `.env` and data; scan dependencies; do not index sensitive files by accident (allow-list folders).
+
+## 13. Common pitfalls and anti-patterns
+- Business logic in main.py.
+- Hard-coded model names.
+- Unpinned requirements.
+- No tests for chunking.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** speed of prototype vs maintainability. **Stakeholder questions:** Who will operate it? Where do secrets live? **Checklist:** [ ] adapters [ ] tests [ ] pinned deps [ ] secrets [ ] container.
+
+## 15. Glossary
+- Module; adapter; dependency injection; `.env`; requirements.txt; Ollama; virtual environment.
+
+## 16. Self-check questions and an exercise
+1. Why wrap the vector store in a module?
+2. Where should secrets live in production?
+3. What does ingest() do?
+
+**Exercise.** Add a `delete_document(source)` function and describe the tests.
+
+**Answers.** 1) Swap implementations without changing the pipeline. 2) Key Vault with managed identity. 3) Load, chunk, embed and store documents. Exercise: delete by metadata filter; test that queries no longer return the document.
+
+## 17. Further reading
+- Chroma documentation; Ollama documentation (verify)
+
+## 18. Gaps identified and filled
+**[From source]** layout and module roles. **[Added]** adapters, deployment, security.

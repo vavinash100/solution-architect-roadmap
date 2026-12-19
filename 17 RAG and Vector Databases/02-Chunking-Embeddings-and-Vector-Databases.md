@@ -1,0 +1,105 @@
+# 02 Chunking, embeddings and vector databases
+
+> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+
+## 1. Title and learning goals
+- Choose a chunking strategy.
+- Explain embeddings, similarity metrics and ANN indexes.
+- Select a vector store.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[01 RAG fundamentals](01-RAG-Fundamentals-and-Pipeline.md); [System Design 08 indexing](../05%20System%20Design%20Concepts/08-Indexing-and-Connection-Pooling.md).
+
+## 4. Why
+[From source] Notes cover chunking strategies, embedding models, vector DBs (Chroma, FAISS, others) and metadata. **[Added]** Retrieval quality is mostly decided by chunking and embeddings, not the LLM.
+
+## 5. What it is
+**Plain language.** Cut documents into sensible pieces, turn each into a list of numbers capturing meaning, and store them for similarity search.
+**Technical definition.** *Chunking* (fixed-size with overlap, recursive/heading-aware, semantic); *embedding* vectors (hundreds to thousands of dimensions); similarity: cosine, dot product, Euclidean; *ANN* (approximate nearest neighbour) indexes: HNSW, IVF, product quantisation.
+
+## 6. How it works
+1. Parse documents (tables and headings preserved).
+2. Chunk (for example 300–800 tokens with 10–20% overlap; tune on your data).
+3. Embed with one model for both documents and queries.
+4. Store vector + text + metadata (source, page, ACL, date).
+5. Search with filters; hybrid (BM25 + vector) and rerank.
+
+```mermaid
+flowchart LR
+    Doc[Document] --> Parse --> Chunk[Chunk + overlap] --> Emb[Embedding model] --> Idx[(HNSW index + metadata)]
+    Q[Query] --> Emb2[Same embedding model] --> Idx --> Hits[Top-K + scores]
+```
+Changing the embedding model means re-embedding everything.
+
+## 7. Need and when to use it
+Vector search for semantic queries; keep keyword search for exact IDs/codes. **Avoid** huge dimensions or fine chunking without evidence they help.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Vector DB | Azure AI Search, Cosmos DB vector search, PostgreSQL pgvector | OpenSearch, Aurora pgvector, MemoryDB | Vertex Vector Search, AlloyDB, BigQuery vector | Chroma, FAISS, Qdrant, Weaviate, Milvus, Pinecone |
+| Hybrid search | AI Search (BM25 + vector + semantic ranker) | OpenSearch hybrid | Vertex AI Search | Elasticsearch |
+| Document parsing | Document Intelligence | Textract | Document AI | Unstructured, PyMuPDF |
+
+Use the store closest to your operational data (pgvector if already on PostgreSQL); a dedicated service when you need hybrid, filtering and scale. Chroma/FAISS are good for prototypes.
+
+## 9. How to use it (hands-on, Azure first)
+1. Prototype locally: Chroma + sentence-transformers.
+```python
+import chromadb
+c = chromadb.Client(); col = c.create_collection('docs')
+col.add(ids=['1'], documents=['Refunds within 30 days'], metadatas=[{'source':'policy.pdf'}])
+print(col.query(query_texts=['return window'], n_results=3))
+```
+2. Production: Azure AI Search index with `vectorSearch` HNSW profile and filterable `groups` field (verify schema version).
+3. Compare chunk sizes by measuring recall@K on your question set.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Src[Sources] --> Pipe[Ingestion: parse, chunk, embed] --> Store[(AI Search)]
+    Store --> Hybrid[Hybrid + filter + rerank] --> Ctx[Context builder]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Replicas and zone redundancy; re-index runbook. |
+| Security | Private endpoint; document-level security. |
+| Cost Optimization | Index size and replicas drive cost; vector compression (check pricing). |
+| Operational Excellence | Index versioning; blue/green re-index. |
+| Performance Efficiency | HNSW parameters trade recall for speed. |
+
+## 12. Security, governance and cost
+Embeddings can leak information about source text: protect the index like the documents; deletion must remove vectors.
+
+## 13. Common pitfalls and anti-patterns
+- Different embedding models for docs and queries.
+- Splitting mid-table or mid-sentence.
+- No metadata filters.
+- Never re-indexing after document updates.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** recall vs latency vs cost. **Stakeholder questions:** Data volume, update rate, filtering needs, language mix? **Checklist:** [ ] chunk test [ ] metadata [ ] hybrid [ ] re-index plan [ ] deletion process.
+
+## 15. Glossary
+- Chunk; overlap; embedding; cosine similarity; ANN; HNSW; IVF; hybrid search; BM25; reranker; recall@K.
+
+## 16. Self-check questions and an exercise
+1. Why overlap chunks?
+2. Cosine vs dot product?
+3. Why hybrid search?
+
+**Exercise.** Pick a chunking approach for a 200-page product manual with tables.
+
+**Answers.** 1) Preserves context at boundaries. 2) Cosine ignores magnitude; equal for normalised vectors. 3) Combines exact keyword and semantic matches. Exercise: heading-aware splitting, keep tables intact, attach section title as metadata.
+
+## 17. Further reading
+- pgvector README
+- Azure AI Search vector search docs (verify)
+
+## 18. Gaps identified and filled
+**[From source]** chunking, embeddings, Chroma. **[Added]** ANN, hybrid, store selection, deletion.
