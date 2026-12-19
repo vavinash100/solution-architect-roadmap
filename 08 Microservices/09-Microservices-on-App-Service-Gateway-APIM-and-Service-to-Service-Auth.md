@@ -95,6 +95,10 @@ The rest of this document builds exactly this, one layer at a time.
 
 **Layers for a multi-region version of this system (pick one global option, not both):**
 
+![Animated diagram: 5. What it is](../images/08-09-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     U[Users] --> G{Global entry}
@@ -108,6 +112,8 @@ flowchart TB
     R2 --> A2[App Services in region 2: platform balances instances]
     A1 -.only for VMs or AKS.-> LB1[Internal Load Balancer]
 ```
+
+</details>
 
 **Multi-region caveats:** the **data** must follow the traffic. Per-region App Services need a plan for the database (geo-replication or multi-region writes), for Service Bus (paired namespaces or geo-recovery), and for Entra app registrations (global, no change needed). Managed identities are per resource, so create each regional app's identity and role assignments in code. Test failover, because DNS caching, health probes and warm-up all affect recovery time ([System Design 16](../05%20System%20Design%20Concepts/16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md)).
 
@@ -128,6 +134,10 @@ flowchart TB
 *Figure: how a caller gets a token from Entra ID and how the target validates it.*
 
 **1. The target architecture.** Seven services on three App Service plans. Only the gateway chain is reachable from the internet.
+
+![Animated diagram: 6. How it works](../images/08-09-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart TB
@@ -160,7 +170,13 @@ flowchart TB
     ENTRA -.issues tokens.-> ORD
 ```
 
+</details>
+
 **1b. The same design with Front Door Premium as the edge.** Front Door reaches APIM (or an app) through a private endpoint that it creates and you **approve**.
+
+![Animated diagram: 6. How it works](../images/08-09-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart TB
@@ -175,9 +191,15 @@ flowchart TB
     ENTRA[Microsoft Entra ID] -.issues tokens.-> APIM
 ```
 
+</details>
+
 The east-west part (managed identity and app roles) is **identical**, because the edge only decides how traffic *enters*.
 
 **2. East-west authentication, step by step** (`orders-api` calls `inventory-api`). **No secret is stored anywhere.**
+
+![Animated diagram: 6. How it works](../images/08-09-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 sequenceDiagram
@@ -192,9 +214,15 @@ sequenceDiagram
     I-->>O: 6. 200 OK or 403 Forbidden
 ```
 
+</details>
+
 Steps 1 to 3 happen inside the Azure SDK, which also caches the token. Step 5 is **your** responsibility: the platform proves who the caller is, the service decides what that caller may do.
 
 **3. Which credential for which hop.**
+
+![Animated diagram: 6. How it works](../images/08-09-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart TD
@@ -210,7 +238,13 @@ flowchart TD
     OBO --> NET
 ```
 
+</details>
+
 **4. Three independent locks on every service.** An attacker must defeat all three.
+
+![Animated diagram: 6. How it works](../images/08-09-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -219,6 +253,8 @@ flowchart LR
     I --> A[Lock 3 Authorisation: code checks the roles claim and business rules]
     A --> OK[Business logic runs]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Choose the shape from your real needs, not from the maximum design.**
@@ -462,6 +498,10 @@ az afd origin create -g $RG --profile-name fd-shop --origin-group-name og-apim -
 
 **Combined flow for one request: "place order".**
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/08-09-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant C as Client app
@@ -481,6 +521,8 @@ sequenceDiagram
     O-->>M: 9. 202 Accepted
     M-->>C: 10. 202 Accepted
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
