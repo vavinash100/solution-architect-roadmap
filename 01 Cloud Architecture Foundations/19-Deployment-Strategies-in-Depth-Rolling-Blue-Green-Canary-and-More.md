@@ -76,6 +76,10 @@ Good teams make rollback **cheap** (blue-green, slots, flags) and still keep rol
 ## 6. How it works
 **1. Recreate versus rolling.**
 
+![Animated diagram: 6. How it works](../images/01-19-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph REC[Recreate: downtime window]
@@ -86,7 +90,13 @@ flowchart LR
     end
 ```
 
+</details>
+
 **2. Blue-green.**
+
+![Animated diagram: 6. How it works](../images/01-19-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -97,7 +107,13 @@ flowchart LR
     B -.kept for rollback.-> RB[Switch back if metrics worsen]
 ```
 
+</details>
+
 **3. Canary with automatic gates.**
+
+![Animated diagram: 6. How it works](../images/01-19-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart TD
@@ -111,7 +127,13 @@ flowchart TD
     C3 -->|no| RB
 ```
 
+</details>
+
 **4. Shadow release.**
+
+![Animated diagram: 6. How it works](../images/01-19-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -122,7 +144,13 @@ flowchart LR
     V2 --> CMP[Compare results and performance offline]
 ```
 
+</details>
+
 **5. Ring-based rollout with flags.**
+
+![Animated diagram: 6. How it works](../images/01-19-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -135,7 +163,13 @@ flowchart LR
     R2 -->|problem| OFF
 ```
 
+</details>
+
 **6. Choosing a strategy.**
+
+![Animated diagram: 6. How it works](../images/01-19-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart TD
@@ -152,7 +186,13 @@ flowchart TD
     FF -->|no| DONE[Done]
 ```
 
+</details>
+
 **7. How it maps to Azure services.**
+
+![Animated diagram: 6. How it works](../images/01-19-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart TB
@@ -179,6 +219,8 @@ flowchart TB
     FEAT --- ACA
     FEAT --- AKS
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Choose with this table, then check the data layer.**
@@ -347,6 +389,10 @@ Use a **percentage** or **targeting** filter for gradual exposure and delete the
 
 **Expand and contract (parallel change) example: rename column `Phone` to `PhoneNumber`.**
 
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-19-8.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     E1[Step 1 Expand: add PhoneNumber, keep Phone] --> E2[Step 2: deploy code that writes both and reads PhoneNumber with fallback to Phone]
@@ -355,9 +401,15 @@ flowchart LR
     E4 --> E5[Step 5 Contract: drop Phone after the rollback window]
 ```
 
+</details>
+
 At **every step** both the old and the new application version work, so rolling, canary and rollback are all safe. The destructive step comes last, after the rollback window has expired. Use the same idea for API contracts (add fields before removing old ones) and for message schemas ([Microservices 05](../08%20Microservices/05-Event-Driven-Communication.md)).
 
 **Pipeline gates, in order.**
+
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-19-9.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -370,6 +422,8 @@ flowchart LR
     OBS -->|no| RBK[Automatic rollback]
     FULL --> CL[Cleanup: retire old version, remove flag]
 ```
+
+</details>
 
 **What to measure during a canary.**
 
