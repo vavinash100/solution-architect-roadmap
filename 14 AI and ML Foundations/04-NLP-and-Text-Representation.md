@@ -26,10 +26,16 @@
 3. Model: classifier, sequence model, or transformer.
 4. Evaluate: accuracy/F1, or BLEU/ROUGE for generation.
 
+![Animated diagram: 6. How it works](../images/14-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Raw[Raw text] --> Pre[Tokenise + clean] --> Rep[TF-IDF / embeddings] --> Model[Classifier / transformer] --> Out[Label / summary / answer]
 ```
+
+</details>
 Attention lets each token weigh other tokens: scores = softmax(QKᵀ/√d)·V.
 
 ## 7. Need and when to use it
@@ -55,10 +61,16 @@ Azure: call Azure AI Language sentiment endpoint with a managed identity (verify
 
 ## 10. Architecture patterns and a reference scenario
 Support-ticket triage:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/14-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Tk[Ticket] --> Lang[Language service: language, entities, sentiment] --> Cls[Classifier] --> Queue[Route to team]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

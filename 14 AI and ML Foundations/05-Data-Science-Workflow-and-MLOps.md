@@ -21,12 +21,18 @@
 **Technical definition.** *MLOps*: data and model versioning, automated training pipelines, model registry, staged deployment (shadow, canary), monitoring for data drift, concept drift and performance, and retraining triggers.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/14-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Code[Git: code + config] --> CI[CI: tests, lint] --> Pipe[Training pipeline] --> Reg[(Model registry)] --> Stage[Staging endpoint] --> Prod[Production endpoint]
     Prod --> Mon[Monitor: drift, latency, quality] -->|trigger| Pipe
     Data[(Versioned data)] --> Pipe
 ```
+
+</details>
 1. Package training as a pipeline (components with inputs/outputs).
 2. Register each model with metrics and lineage.
 3. Gate promotion on evaluation thresholds.
@@ -59,11 +65,17 @@ def predict(x: list[float]): return {'score': float(model.predict_proba([x])[0][
 4. Schedule a retraining pipeline.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/14-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Users --> APIM[API Management] --> Svc[Model API on Container Apps] --> Feat[(Feature store / DB)]
     Svc --> AI[App Insights + drift jobs]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

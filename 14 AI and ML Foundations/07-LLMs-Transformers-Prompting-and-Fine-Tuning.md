@@ -27,11 +27,17 @@
 4. Output distribution; decoding (temperature, top-p, max tokens) selects the next token.
 5. Loop until stop.
 
+![Animated diagram: 6. How it works](../images/14-07-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     T[Text] --> Tok[Tokenise] --> Emb[Embed] --> Blocks[Transformer blocks: attention + FFN] --> Logits --> Dec[Decode: temperature/top-p] --> Next[Next token]
     Next -->|append| Tok
 ```
+
+</details>
 Adaptation choices:
 | Need | Use |
 |---|---|
@@ -63,6 +69,10 @@ resp = client.chat.completions.create(model=DEPLOYMENT, temperature=0.2, max_tok
 ```
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/14-07-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Q[Question] --> Router{Simple?}
@@ -70,6 +80,8 @@ flowchart TB
     Router -->|no| Large[Large model + RAG context]
     Small & Large --> Check[Output validation] --> A[Answer]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

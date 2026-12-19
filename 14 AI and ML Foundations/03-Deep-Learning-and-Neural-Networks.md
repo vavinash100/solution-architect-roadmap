@@ -27,11 +27,17 @@
 4. Update weights: `w ← w − η·∇L`.
 5. Repeat over epochs and mini-batches; regularise (dropout, weight decay, early stopping).
 
+![Animated diagram: 6. How it works](../images/14-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     X[Input] --> L1[Hidden layer 1] --> L2[Hidden layer 2] --> Y[Output] --> Loss[Loss]
     Loss -->|backpropagation: gradients| L2 --> L1
 ```
+
+</details>
 Activations: ReLU (default hidden), sigmoid (binary output), softmax (multi-class), tanh.
 
 ## 7. Need and when to use it
@@ -54,11 +60,17 @@ GPU availability and quotas vary by region and provider: check current capacity 
 - AWS/GCP: equivalent training jobs.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/14-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Data[(Labelled data in Blob)] --> Job[Training job on GPU cluster scale-to-zero] --> Reg[(Model registry)] --> Ep[Online endpoint autoscale] --> App
     Job --> Track[MLflow metrics]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

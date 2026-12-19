@@ -28,11 +28,17 @@
 | Diffusion | Learn to remove noise step by step | Images, video | Slow sampling |
 | Autoregressive transformer | Predict next token | Text, code | Hallucination |
 
+![Animated diagram: 6. How it works](../images/14-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Noise[Noise] --> D1[Denoise step] --> D2[Denoise step] --> Img[Image]
     Prompt[Text prompt] -.guides.-> D1 & D2
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use generative AI for drafting, summarising, search, code assistance, content variation. **Avoid** for decisions needing guaranteed accuracy without review.
@@ -54,11 +60,17 @@ Choose by model catalogue, data residency, enterprise controls and price (check 
 - AWS: Bedrock playground. GCP: Vertex AI Studio.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/14-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     User --> App --> GW[AI gateway: auth, quotas, logging] --> M1[Model A] & M2[Model B]
     GW --> Filter[Content safety]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

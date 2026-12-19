@@ -29,11 +29,17 @@ None. Next: [02 ML algorithms and evaluation](02-ML-Algorithms-and-Model-Evaluat
 5. Train and tune models; evaluate on held-out data.
 6. Deploy; monitor for drift; retrain.
 
+![Animated diagram: 6. How it works](../images/14-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     P[Define problem + metric] --> D[Collect data] --> C[Clean + preprocess] --> E[EDA + features] --> T[Train + tune] --> V[Evaluate] --> Dep[Deploy] --> M[Monitor + retrain]
     M --> D
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use ML when rules are too complex to write, data exists, and an error rate is tolerable. **Do not** use ML for exact, rule-based logic (tax calculation), without data, or when you cannot explain or audit the decision but must.
@@ -57,11 +63,17 @@ Use ML when rules are too complex to write, data exists, and an error rate is to
 
 ## 10. Architecture patterns and a reference scenario
 Reference scenario: churn prediction.
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/14-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Src[(CRM + billing data)] --> ETL[Pipeline: clean + features] --> Train[Train + evaluate] --> Reg[(Model registry)] --> Ep[Online endpoint] --> App[Retention app]
     Ep --> Mon[Monitoring: drift, accuracy] --> ETL
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

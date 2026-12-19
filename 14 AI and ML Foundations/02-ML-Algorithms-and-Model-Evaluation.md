@@ -27,6 +27,10 @@
 4. Evaluate with the right metric: regression (MAE, RMSE, R²); classification (precision, recall, F1, ROC-AUC, confusion matrix).
 5. Regularise (L1/L2) if overfitting; address imbalance (class weights, resampling).
 
+![Animated diagram: 6. How it works](../images/14-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     T{Target type?} -->|number| R[Regression: linear, ridge, GBM]
@@ -34,6 +38,8 @@ flowchart TD
     T -->|no label| U[Clustering / PCA]
     R & C --> M[Metric + cross-validation]
 ```
+
+</details>
 Precision = TP/(TP+FP); recall = TP/(TP+FN); F1 = harmonic mean of both.
 
 ## 7. Need and when to use it
@@ -62,12 +68,18 @@ Run in an Azure ML notebook; log metrics with `mlflow.log_metric`.
 
 ## 10. Architecture patterns and a reference scenario
 Fraud detection where positives are rare:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/14-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Tx[Transactions] --> F[Features] --> M[Model: gradient boosting + class weights] --> S[Risk score] --> Rule{Score > threshold?}
     Rule -->|yes| Review[Manual review] 
     Rule -->|no| Pass[Approve]
 ```
+
+</details>
 Threshold chosen from the precision/recall trade-off, not default 0.5.
 
 ## 11. Well-Architected view
