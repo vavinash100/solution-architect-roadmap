@@ -64,6 +64,10 @@ Microsoft recommends **enabling password hash synchronisation whatever method yo
 
 ## 6. How it works
 **1. The hybrid identity picture.**
+![Animated diagram: 6. How it works](../images/01-18-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph OnPrem[On-premises]
@@ -83,7 +87,13 @@ flowchart TB
     Entra -.PTA: ask the agent.-> PTA --> AD
     Entra -.Federation: redirect.-> ADFS --> AD
 ```
+
+</details>
 **2. Choosing the synchronisation engine.**
+![Animated diagram: 6. How it works](../images/01-18-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Need to synchronise AD to Entra ID] --> Q1{Do you need advanced sync rules, or AD FS configuration from the same tool?}
@@ -95,7 +105,13 @@ flowchart TD
     Q3 -->|no| CL
     CL --> Note[Cloud sync is the strategic direction: verify retirement dates for Connect Sync on Microsoft Learn]
 ```
+
+</details>
 **3. Choosing the authentication method.**
+![Animated diagram: 6. How it works](../images/01-18-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     A[Who should validate passwords?] --> Q1{Do you have a hard requirement that passwords are never validated in the cloud?}
@@ -106,7 +122,13 @@ flowchart TD
     PTA --> Also[Also enable PHS as a fallback and for premium features]
     FED --> Also
 ```
+
+</details>
 **4. What happens when the datacentre is unreachable.**
+![Animated diagram: 6. How it works](../images/01-18-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Out[On-premises outage] --> P1{Method?}
@@ -115,9 +137,15 @@ flowchart LR
     P1 -->|Federation without PHS| Fail2[Cloud sign-in fails: the federation service is unreachable]
     P1 -->|PTA or federation with PHS enabled| Fallback[Switch to cloud authentication and keep working]
 ```
+
+</details>
 This diagram is the single strongest argument for enabling password hash synchronisation even when it is not your primary method.
 
 **5. Guests and customers.**
+![Animated diagram: 6. How it works](../images/01-18-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph Yours[Your tenant]
@@ -133,7 +161,13 @@ flowchart TB
     Customer[Consumer] -->|sign-up or social login| Ext[External ID customer tenant]
     Ext --> App
 ```
+
+</details>
 **6. Device identity and Conditional Access.**
+![Animated diagram: 6. How it works](../images/01-18-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     Dev[Device] --> T{Ownership and state}
@@ -145,7 +179,13 @@ flowchart TD
     CAx --> Allow[Grant: require compliant device and multi-factor authentication]
     CAx --> Block[Block or require more, by risk, location and application]
 ```
+
+</details>
 **7. A migration order that works.**
+![Animated diagram: 6. How it works](../images/01-18-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     S1[1 Inventory: forests, UPN suffixes, duplicate and orphaned accounts] --> S2[2 Clean up before syncing, not after]
@@ -155,6 +195,8 @@ flowchart LR
     S5 --> S6[6 Retire the federation farm once no user depends on it]
     S6 --> S7[7 Move devices to hybrid join, then to Entra join for new builds]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Use cloud sync** for new deployments, mergers with disconnected forests, and anywhere you do not need advanced sync rules; **use Connect Sync** where those features or specific device scenarios still require it, and keep it current. **Use password hash synchronisation** as the default, and enable it even when PTA or federation is primary. **Use pass-through authentication** when policy demands on-premises validation but you do not need federation's extra capability. **Use federation** only for requirements the cloud genuinely cannot meet, and plan its retirement. **Use B2B** for partners, not shared accounts; **use External ID** for customers, never your corporate tenant. **Avoid** creating accounts for partners in your own directory, synchronising service and privileged accounts to the cloud without thought, and leaving guests without an expiry.
@@ -196,6 +238,10 @@ flowchart LR
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: enterprise with a legacy forest and partners.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-18-8.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph DC[Datacentre]
@@ -213,6 +259,8 @@ flowchart TB
     E --> Gov[Access reviews and lifecycle workflows for joiners, movers and leavers]
     AD -.excluded from sync.-> Priv[On-premises privileged accounts and service accounts]
 ```
+
+</details>
 Patterns: *cloud authentication as the default with on-premises as the source of records*; *separate tenants for employees and customers*; *guests through access packages, never ad-hoc invitations*; *privileged accounts not synchronised*; *Conditional Access as the enforcement point*; *device compliance as a signal, not an afterthought*.
 
 ## 11. Well-Architected view
