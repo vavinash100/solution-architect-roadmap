@@ -45,6 +45,10 @@ Identity is the control plane of a cloud estate: it decides who may do what, and
 
 ## 6. How it works
 **1. How an application gets a token and reaches a resource.**
+![Animated diagram: 6. How it works](../images/01-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     actor U as User
@@ -62,7 +66,13 @@ sequenceDiagram
     API->>API: validate issuer, audience, expiry, scopes or app roles
     API-->>App: result
 ```
+
+</details>
 **2. Managed identity: the same picture with no secret anywhere.**
+![Animated diagram: 6. How it works](../images/01-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant W as Workload: App Service, Container App, VM, Function
@@ -77,9 +87,15 @@ sequenceDiagram
     KV->>KV: check the Azure RBAC role assignment for this identity
     KV-->>W: secret value
 ```
+
+</details>
 Nothing is stored, nothing is rotated by hand, and nothing leaks in a configuration file. **System-assigned** identities are created and deleted with the resource, which suits a single workload; **user-assigned** identities are independent objects that several resources can share, which suits a fleet and avoids re-granting roles on every redeployment.
 
 **3. Workload identity federation, for pipelines and Kubernetes.**
+![Animated diagram: 6. How it works](../images/01-04-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     GH[GitHub Actions run] -->|OIDC token with subject claim for the repo, branch or environment| E[Entra ID]
@@ -89,9 +105,15 @@ flowchart LR
     T --> Az[Deploy to Azure with RBAC permissions]
     K8s[Kubernetes service account] -->|projected token| E
 ```
+
+</details>
 This is how a deployment pipeline stops holding a client secret. Scope the federated credential narrowly, to a specific repository and environment, because the subject claim is the whole security boundary.
 
 **4. Designing Conditional Access.** Think in terms of a small number of policies that compose, not one policy per request.
+![Animated diagram: 6. How it works](../images/01-04-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Sign-in attempt] --> P0[Baseline: block legacy authentication for everyone]
@@ -103,9 +125,15 @@ flowchart TD
     P5 --> P6[Locations: block countries where you have no staff, as a cheap signal]
     P6 --> BG[Break-glass accounts excluded from all of the above, alerted on use]
 ```
+
+</details>
 Rules for staying out of trouble: always exclude the break-glass accounts; use report-only mode first and read the sign-in logs; have a named owner; and keep an emergency procedure for disabling a policy, because a bad Conditional Access policy can lock out the people who would fix it.
 
 **5. Privileged access.**
+![Animated diagram: 6. How it works](../images/01-04-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Person[Administrator] --> Grp[Role-assignable group]
@@ -115,9 +143,15 @@ flowchart LR
     Role --> Audit[Audit log and alert]
     Act -.alternative for the highest risk.-> PAW[Privileged access workstation]
 ```
+
+</details>
 Apply it to both Entra ID roles (Global Administrator and friends) and Azure RBAC roles (Owner, Contributor on production). Standing privilege is the thing you are removing.
 
 **6. Entra ID roles versus Azure RBAC, once more, because it is the most common confusion.**
+![Animated diagram: 6. How it works](../images/01-04-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph Dir[Directory plane: Entra ID roles]
@@ -130,6 +164,8 @@ flowchart TB
     end
     Dir -.a Global Administrator can elevate to User Access Administrator at root scope: audit and alert on this.-> Res
 ```
+
+</details>
 **7. Application and consent hygiene.** Every enterprise application a user consents to can read something. Set user consent to a restricted set, require an admin consent workflow, review consented permissions regularly, and watch for applications with application-level Microsoft Graph permissions, which act without a user and are a favoured persistence mechanism in real attacks.
 
 ## 7. Need and when to use it
@@ -181,6 +217,10 @@ az role assignment create --assignee-object-id <identity-object-id> \
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: a secretless enterprise estate.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-04-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     People[Employees] --> Grp[Entra ID groups, dynamic where possible]
@@ -196,6 +236,8 @@ flowchart TB
     All[Everything] --> Logs[Sign-in and audit logs to Log Analytics and Sentinel]
     BG[Two break-glass accounts, excluded and alerted] -.-> Portal
 ```
+
+</details>
 Patterns: *no secrets anywhere*; *groups not individuals*; *eligible not standing*; *Conditional Access as the perimeter*; *identity-based connections for data services*; *sign-in logs as a security telemetry source*; *break-glass as the recovery path*.
 
 ## 11. Well-Architected view

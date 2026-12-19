@@ -20,10 +20,16 @@ Compute choice decides operations effort, scaling behaviour, cost shape and how 
 **Transport analogy (novice).** *Virtual machines* are owning a car: total freedom, you service it. *App Service* is a leased car with servicing included. *Container Apps* is a taxi fleet: you say where to go, the fleet scales. *AKS* is running the taxi company. *Functions* is a hire bike for one short trip. *Batch* is chartering a convoy for one big job.
 
 **The spectrum.**
+![Animated diagram: 5. What it is](../images/01-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     VM[Virtual machines: most control, most effort] --> VMSS[Scale sets] --> AKS[AKS: Kubernetes you operate] --> CA[Container Apps: serverless containers] --> AS[App Service: managed web hosting] --> FN[Functions: event-driven code, least effort]
 ```
+
+</details>
 **The options.**
 | Service | Unit | You manage | You do not manage | Scales to zero |
 |---|---|---|---|---|
@@ -44,6 +50,10 @@ flowchart LR
 
 ## 6. How it works
 **1. The decision flow, with the questions that actually decide it.**
+![Animated diagram: 6. How it works](../images/01-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[Workload] --> Q1{Does it need OS control, a specific kernel, or software that must be installed on the host?}
@@ -60,9 +70,15 @@ flowchart TD
     Q6 -->|no| CAb[Container Apps]
     Q6 -->|yes, and several teams share the platform| AKSb
 ```
+
+</details>
 The honest test for AKS is the second question, not the first: a cluster needs upgrades, node pools, networking, add-ons and a team that owns them at 3 a.m.
 
 **2. Resilience inside a region.**
+![Animated diagram: 6. How it works](../images/01-05-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph Region[One Azure region]
@@ -79,6 +95,8 @@ flowchart TB
     LB[Load balancer or platform ingress] --> I1 & I2 & I3
     Note[Zone-redundant: survives the loss of one datacentre]
 ```
+
+</details>
 | Mechanism | Protects against | Notes |
 |---|---|---|
 | Availability zones | Loss of a datacentre in the region | The modern default; needs at least two instances and zone-redundant dependencies |
@@ -89,6 +107,10 @@ flowchart TB
 A single VM, however large, has no zone protection. If an architecture diagram shows one box per tier, that is the first thing to challenge.
 
 **3. Scaling: three different models.**
+![Animated diagram: 6. How it works](../images/01-05-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph A[Metric-based autoscale]
@@ -101,9 +123,15 @@ flowchart LR
         R[Concurrent requests per instance] --> Add3[Add instances]
     end
 ```
+
+</details>
 Metric-based scaling reacts after the load has arrived, so set the threshold below the pain point and allow for instance start time. Event-driven scaling reacts to the backlog, which is usually a better signal. Always set a maximum: unbounded autoscale turns a traffic spike or a retry storm into an invoice.
 
 **4. Patching and who owns it.**
+![Animated diagram: 6. How it works](../images/01-05-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     V[Virtual machines] --> Y1[You own OS patching: Azure Update Manager, maintenance windows, reboot policy]
@@ -111,6 +139,8 @@ flowchart TD
     C2[Container Apps and App Service] --> Y3[Microsoft owns the platform, you own the base image or runtime version]
     F[Functions] --> Y4[Microsoft owns almost everything, you own the language version]
 ```
+
+</details>
 The migration from infrastructure to platform services is largely a transfer of patching obligation. Make that explicit in the design, because it changes the operations budget.
 
 **5. Cost levers by service.**
@@ -126,6 +156,10 @@ The migration from infrastructure to platform services is largely a transfer of 
 | Ephemeral OS disks | Stateless scale-set and AKS nodes |
 
 **6. Migration paths between options.**
+![Animated diagram: 6. How it works](../images/01-05-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     VMm[Virtual machines] -->|containerise| CAm[Container Apps]
@@ -135,6 +169,8 @@ flowchart LR
     AKSm -->|cluster overhead exceeds benefit| CAm
     FNm[Functions] -->|outgrows the model: long-running, stateful| CAm
 ```
+
+</details>
 Movement in both directions is normal. Design for it by keeping configuration out of the host, state out of the instance, and the build output a container image where you can.
 
 ## 7. Need and when to use it
@@ -185,6 +221,10 @@ az monitor autoscale create -g rg-app --resource vmss-web --resource-type Micros
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: mixed estate after a migration.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-05-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Users --> FD[Front Door with WAF]
@@ -199,6 +239,8 @@ flowchart TB
     Events[Blob and Event Grid events] --> Fn2[Functions on Flex Consumption]
     All[All compute] -.managed identity.-> KV[(Key Vault)]
 ```
+
+</details>
 Patterns: *platform services by default, virtual machines by exception*; *zone redundancy everywhere that matters*; *queue between the API and the worker so scaling is decoupled*; *spot for interruptible batch*; *one identity model across every compute type*; *a documented exit path for each component*.
 
 ## 11. Well-Architected view

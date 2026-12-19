@@ -40,6 +40,10 @@ Networking is the hardest Azure layer to change after the fact: an overlapping a
 
 ## 6. How it works
 **1. Address planning, the decision you cannot undo cheaply.**
+![Animated diagram: 6. How it works](../images/01-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Org[Organisation range, for example 10.0.0.0/8, agreed with the on-premises network team] --> R1[Region 1: 10.0.0.0/12]
@@ -54,9 +58,15 @@ flowchart TB
     W1 --> Sn3[snet-data 10.1.2.0/24]
     W1 --> Sn4[snet-pe 10.1.3.0/24 for private endpoints]
 ```
+
+</details>
 Rules that save projects: register every range in one place before anyone deploys; never reuse a range that on-premises or a likely acquisition uses; allocate per workload in blocks, not one subnet at a time; leave at least as much space unallocated as you allocate; size subnets for the peak, because resizing a subnet with resources in it is painful.
 
 **2. Segmentation with NSGs and ASGs.**
+![Animated diagram: 6. How it works](../images/01-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Int[Internet] -->|allow 443 only| Web[snet-web, ASG: asg-web]
@@ -65,9 +75,15 @@ flowchart LR
     Data -.deny all inbound from internet.-> X[Blocked]
     Mgmt[Bastion subnet] -->|RDP and SSH| Web & App
 ```
+
+</details>
 Using application security groups instead of IP ranges means the rule reads 'allow asg-app to asg-data on 1433' and keeps working when addresses change. NSG rules are stateful, evaluated lowest priority number first, and default rules allow VNet-to-VNet traffic and deny inbound internet: most mistakes come from adding a broad allow rule at a low priority number that silently overrides the specific ones below it.
 
 **3. Forcing traffic through inspection.**
+![Animated diagram: 6. How it works](../images/01-03-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Spoke[Spoke VNet]
@@ -78,9 +94,15 @@ flowchart LR
     FW --> OnP[On-premises via gateway]
     FW --> Other[Another spoke: peering is not transitive, so the hub routes]
 ```
+
+</details>
 Two points that catch people out: **peering is not transitive**, so spoke-to-spoke traffic needs the hub firewall or Route Server; and a UDR sending everything to the firewall also captures traffic to platform services unless you add specific routes or use private endpoints.
 
 **4. Private access to platform services, and why DNS decides it.**
+![Animated diagram: 6. How it works](../images/01-03-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant VM as Workload
@@ -99,6 +121,8 @@ sequenceDiagram
         VM->>SQL: traffic leaves over the internet, and the firewall may block it
     end
 ```
+
+</details>
 This is the single most common private-networking fault: the endpoint exists, the zone is missing or not linked to the VNet, and everything still appears to work because the public path is open.
 
 **Private endpoint or service endpoint?**
@@ -112,6 +136,10 @@ This is the single most common private-networking fault: the endpoint exists, th
 | Use when | Anything sensitive, anything reached from on-premises | Simple cases where the public endpoint may remain but should be restricted |
 
 **5. Hub-and-spoke, and when Virtual WAN is better.**
+![Animated diagram: 6. How it works](../images/01-03-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph Hub[Hub VNet]
@@ -127,6 +155,8 @@ flowchart TB
     OnPrem -->|VPN as backup path| GW
     S1 & S2 & S3 -.private endpoints in a dedicated subnet.-> PaaS[(Platform services)]
 ```
+
+</details>
 | | Hub-and-spoke you build | Azure Virtual WAN |
 |---|---|---|
 | You manage | Peering, route tables, firewall, gateways | A managed hub; Azure handles much of the routing |
@@ -143,6 +173,10 @@ flowchart TB
 | Virtual WAN | Managed hub aggregating all of the above | Many sites |
 
 **7. Outbound traffic, the thing nobody designs.**
+![Animated diagram: 6. How it works](../images/01-03-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Priv[Private resources with no public IP] --> Q{How do they reach the internet?}
@@ -151,6 +185,8 @@ flowchart LR
     Q -->|Load balancer outbound rules| LB[Older pattern, watch port exhaustion]
     Q -->|Default outbound access| Dep[Being retired for new deployments: do not rely on it, verify current status]
 ```
+
+</details>
 Ask early which public IPs your partners must allow-list, because that decides whether you need a NAT gateway with reserved addresses.
 
 **8. Observing the network.**
@@ -215,6 +251,10 @@ Create both directions: a one-way peering is a classic half-working state.
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: regulated workload, no public data endpoints.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-03-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Users[Users] --> FD[Front Door with WAF]
@@ -230,6 +270,8 @@ flowchart TB
     Hub --> Res[DNS Private Resolver: forwards on-premises queries for privatelink zones]
     Hub --> Bas[Bastion for administration]
 ```
+
+</details>
 Patterns: *hub-and-spoke with central egress inspection*; *dedicated private endpoint subnet per workload*; *private DNS zones linked to every VNet that must resolve them, with a resolver for on-premises*; *perimeter subnet for the application gateway*; *no public IPs on workload network interfaces*; *NAT gateway with reserved addresses for partner allow-lists*.
 
 ## 11. Well-Architected view

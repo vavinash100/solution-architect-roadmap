@@ -27,12 +27,18 @@ Without guardrails each team invents its own network, security and naming, produ
 4. Subscription vending: automated creation of new subscriptions with baseline policy and network.
 5. Central logging (Log Analytics) and security (Defender for Cloud).
 
+![Animated diagram: 6. How it works](../images/01-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Root[Tenant root MG] --> Plat[Platform MG] & LZ[Landing zones MG] & Sand[Sandbox MG]
     Plat --> Conn[Connectivity sub: hub network] & Ident[Identity sub] & Mgmt[Management sub: logs]
     LZ --> Corp[Corp MG: private apps] & Online[Online MG: internet apps]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use from the second workload onward or for any regulated organisation. A small team can start with a simplified version.
@@ -56,10 +62,16 @@ az policy assignment create --name allowed-locations --scope /providers/Microsof
 - AWS: Control Tower. GCP: org policies.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Dev[App team] -->|request| Vend[Subscription vending pipeline] --> New[New sub: policies, network peering, logging, RBAC]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

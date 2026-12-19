@@ -32,11 +32,17 @@ Shared responsibility: the provider secures the physical layer and host; you alw
 | OS and patching | You | Provider | Provider |
 | Physical datacentre | Provider | Provider | Provider |
 
+![Animated diagram: 6. How it works](../images/01-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     T[Entra tenant] --> MG[Management groups] --> Sub[Subscriptions] --> RG[Resource groups] --> R[Resources]
     R --> Reg[Region] --> AZ[Availability zones]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Foundation for all work. Choose the highest-level service that meets requirements (SaaS > PaaS > IaaS) to reduce your operational duty.
@@ -61,11 +67,17 @@ Tag resources: `--tags owner=<name> env=learn`. Set a budget alert before experi
 - AWS: `aws sts get-caller-identity`. GCP: `gcloud config list`.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Prod[Prod subscription] --> RG1[rg-app-prod-weu]
     NonProd[Non-prod subscription] --> RG2[rg-app-dev-weu]
 ```
+
+</details>
 Separate production and non-production subscriptions for blast-radius and cost clarity.
 
 ## 11. Well-Architected view
