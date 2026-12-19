@@ -21,6 +21,10 @@
 **Technical definition.** *Gateway* (auth, quotas, routing), *orchestrator* (prompt, tools, flow), *LLM service* (hosted/self-hosted, streaming), *memory* (conversation/session, long-term), *vector DB*, *tools/APIs*, *cache* (exact and semantic), *guardrails*, *observability*, *evaluation*.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/20-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     C[Client] --> GW[API gateway: auth, rate limit]
@@ -34,6 +38,8 @@ flowchart TB
     Orch --> Obs[Tracing + metrics]
     Cache[(Semantic cache)] -.-> Orch
 ```
+
+</details>
 Fault tolerance: timeouts, retries with backoff, circuit breaker, model fallback, queue for long jobs, idempotent tool calls ([System Design 14](../05%20System%20Design%20Concepts/14-Idempotency-and-Retries.md), [16](../05%20System%20Design%20Concepts/16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md)).
 
 ## 7. Need and when to use it
@@ -58,12 +64,18 @@ Centralise model access in a gateway so keys, quotas, logging and fallback are c
 
 ## 10. Architecture patterns and a reference scenario
 Reference: enterprise assistant.
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/20-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Users --> FD[Front Door + WAF] --> APIM --> App[Orchestrator on Container Apps]
     App --> AIS[(AI Search)] & Cosmos[(Memory)] & Foundry[Models: primary + fallback]
     App --> Tools[Line-of-business APIs via MCP]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -21,12 +21,18 @@
 **Technical definition.** Data ingestion and validation → feature engineering/feature store → training pipeline → evaluation → registry → serving (batch/online/stream/edge) → monitoring → feedback and retraining.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/20-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Src[(Sources)] --> Ing[Ingest + validate] --> FS[(Feature store)] --> Train[Training pipeline] --> Eval[Validation + evaluation] --> Reg[(Registry)]
     Reg --> Batch[Batch scoring] & Online[Online API] & Edge[Edge device]
     Online --> Mon[Monitoring + feedback] --> Ing
 ```
+
+</details>
 Serving patterns:
 | Pattern | Use | Latency |
 |---|---|---|
@@ -56,12 +62,18 @@ Pick the cloud that holds the data; use managed endpoints unless you need custom
 5. Load-test the endpoint; set autoscaling and a rate limit.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/20-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Client --> APIM --> EP[Model endpoint autoscale] --> Cache[(Redis cache)]
     EP --> Feat[(Online features)]
     EP --> Log[(Prediction log)] --> Drift[Drift + quality jobs] --> Retrain[Retrain trigger]
 ```
+
+</details>
 Scenario: product recommendations, precomputed nightly with online re-ranking.
 
 ## 11. Well-Architected view

@@ -21,12 +21,18 @@
 **Technical definition.** Policy enforcement layers: *input guardrails* (prompt-injection and jailbreak detection, PII redaction, topic limits), *output guardrails* (toxicity, PII, groundedness, format/schema validation), *action guardrails* (tool allow-list, approvals).
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/20-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U[User input] --> In[Input guardrails: injection, PII, topic] -->|allowed| LLM[LLM + tools] --> Out[Output guardrails: safety, PII, schema, groundedness] -->|pass| R[Response]
     In -->|blocked| Rej[Safe refusal + log]
     Out -->|fail| Fix[Retry / redact / refuse]
 ```
+
+</details>
 1. Define policies with owners (what is blocked, what is allowed).
 2. Implement checks: rules/regex, classifiers, LLM-as-judge, managed content-safety services.
 3. Order for latency: cheap rules first, heavy checks after.
@@ -58,6 +64,10 @@ def check_input(text):
 5. Build a red-team test set; track block rate, false positives, false negatives.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/20-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     App --> GR[Guardrail service]
@@ -65,6 +75,8 @@ flowchart TB
     GR --> Cls[Classifiers / Content Safety]
     GR --> Log[(Decision log)] --> Dash[Dashboard + review]
 ```
+
+</details>
 Scenario: banking assistant redacts account numbers and refuses investment advice.
 
 ## 11. Well-Architected view

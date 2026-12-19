@@ -29,10 +29,16 @@
 6. Operate: observability, evaluation, rollout, cost controls.
 7. Trade-offs: quality vs latency vs cost.
 
+![Animated diagram: 6. How it works](../images/20-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Req[Requirements] --> Est[Estimate load + tokens] --> HLD[High-level design] --> Deep[Deep dives] --> Scale[Scale + reliability] --> Sec[Security + cost] --> Trade[Trade-offs]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use for interviews, design reviews and RFP responses. **Avoid** jumping to tools before requirements.
@@ -55,11 +61,17 @@ For each: write requirements, a token/cost estimate (variables only, no prices),
 
 ## 10. Architecture patterns and a reference scenario
 Document Q&A at scale:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/20-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Up[Upload] --> Q[Queue] --> Wk[Workers: parse, chunk, embed] --> VDB[(Sharded vector index)]
     User --> API --> Auth[ACL filter] --> VDB --> Rerank --> LLM --> User
 ```
+
+</details>
 Bottlenecks: embedding throughput, index size, LLM concurrency limits.
 
 ## 11. Well-Architected view
