@@ -27,11 +27,17 @@
 4. Store vector + text + metadata (source, page, ACL, date).
 5. Search with filters; hybrid (BM25 + vector) and rerank.
 
+![Animated diagram: 6. How it works](../images/17-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Doc[Document] --> Parse --> Chunk[Chunk + overlap] --> Emb[Embedding model] --> Idx[(HNSW index + metadata)]
     Q[Query] --> Emb2[Same embedding model] --> Idx --> Hits[Top-K + scores]
 ```
+
+</details>
 Changing the embedding model means re-embedding everything.
 
 ## 7. Need and when to use it
@@ -58,11 +64,17 @@ print(col.query(query_texts=['return window'], n_results=3))
 3. Compare chunk sizes by measuring recall@K on your question set.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/17-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Src[Sources] --> Pipe[Ingestion: parse, chunk, embed] --> Store[(AI Search)]
     Store --> Hybrid[Hybrid + filter + rerank] --> Ctx[Context builder]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

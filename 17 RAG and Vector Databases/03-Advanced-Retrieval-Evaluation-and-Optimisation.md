@@ -21,10 +21,16 @@
 **Technical definition.** *Query rewriting*, *multi-query*, *HyDE* (hypothetical document embeddings), *parent-child retrieval*, *MMR* (diversity), *cross-encoder reranking*, *contextual compression*. Metrics: retrieval (recall@K, precision@K, MRR, nDCG), generation (faithfulness/groundedness, answer relevance, correctness).
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/17-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Q[Question] --> RW[Rewrite / expand] --> H[Hybrid search top 50] --> RR[Cross-encoder rerank top 5] --> Ctx[Compress + order] --> LLM --> Ans[Answer + citations]
 ```
+
+</details>
 Failure analysis:
 | Symptom | Likely cause | Fix |
 |---|---|---|
@@ -53,11 +59,17 @@ Use the evaluation tool integrated with your model platform; keep the golden dat
 5. Add the best variant to CI.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/17-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Gold[Golden set] --> Eval[Offline eval] --> Report[Recall, groundedness, latency, cost]
     Prod[Production logs + feedback] --> Gold
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

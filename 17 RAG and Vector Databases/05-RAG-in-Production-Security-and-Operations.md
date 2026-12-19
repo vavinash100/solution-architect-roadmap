@@ -21,12 +21,18 @@
 **Technical definition.** Access control at retrieval, prompt-injection defences, PII handling, caching, rate limiting, observability, index lifecycle and cost governance.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/17-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U[User] --> Auth[Entra ID] --> API[RAG API: rate limit, input guardrail] --> Ret[Retrieval with ACL filter]
     Ret --> LLM[LLM] --> Out[Output guardrail: PII, groundedness] --> U
     API --> Obs[Tracing + metrics + feedback]
 ```
+
+</details>
 1. Authenticate the user; derive groups.
 2. Filter retrieval by groups/tenant.
 3. Wrap retrieved text as data, not instructions.
@@ -54,6 +60,10 @@ Pick the gateway that centralises auth, quotas and logging for all model calls.
 5. Test: user A cannot retrieve user B's content (automated).
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/17-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     TenantA --> API
@@ -61,6 +71,8 @@ flowchart TB
     API -->|tenant filter| Idx[(Shared index)]
     API -.strict isolation.-> IdxB[(Dedicated index)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

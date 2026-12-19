@@ -58,6 +58,10 @@ Teams hear 'we need Agentic RAG' or 'let us try CRAG' without a problem statemen
 
 ## 6. How it works
 **1. Standard RAG and where each family plugs in.**
+![Animated diagram: 6. How it works](../images/17-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Q[User question] --> RW[Rewrite with history: Conversational]
@@ -71,7 +75,13 @@ flowchart LR
     LLM -.new facts.-> MEM[(Memory)] -.recall.-> RW
     FB[User feedback] -.REFEED, RL-RAG.-> RT
 ```
+
+</details>
 **2. Corrective RAG (CRAG) in detail.**
+![Animated diagram: 6. How it works](../images/17-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     Q[Question] --> R[Retrieve chunks]
@@ -83,7 +93,13 @@ flowchart TD
     B --> G
     W --> G
 ```
+
+</details>
 **3. Agentic and adaptive RAG: the system chooses the route.**
+![Animated diagram: 6. How it works](../images/17-06-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     Q[Question] --> C{Router: how hard is it?}
@@ -95,7 +111,13 @@ flowchart TD
     L -->|enough| F[Synthesise answer with citations]
     S --> F
 ```
+
+</details>
 **4. Multi-hop and chain-of-retrieval.**
+![Animated diagram: 6. How it works](../images/17-06-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant U as User
@@ -112,7 +134,13 @@ sequenceDiagram
     O->>L: compose answer with both sources
     L-->>U: Jane Doe manages Team Alpha, which built X (citations)
 ```
+
+</details>
 **5. Hybrid with fusion.**
+![Animated diagram: 6. How it works](../images/17-06-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Q[Query] --> K[Keyword search BM25]
@@ -122,7 +150,13 @@ flowchart LR
     F --> RR[Cross-encoder reranker]
     RR --> T[Top chunks to LLM]
 ```
+
+</details>
 **6. Hierarchical RAG.**
+![Animated diagram: 6. How it works](../images/17-06-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Q[Query] --> D[Find best documents or summaries]
@@ -130,6 +164,8 @@ flowchart LR
     S --> C[Find best chunks inside sections]
     C --> LLM[Generate with parent context]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 **Start with the problem, then add the cheapest fix.**
@@ -152,6 +188,10 @@ flowchart LR
 **Avoid** agentic or RL variants until you have an evaluation set proving that simple hybrid + rerank + citations fails. More moving parts mean more cost, latency and failure modes.
 
 **Decision flow.**
+![Animated diagram: 7. Need and when to use it](../images/17-06-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[RAG answers are not good enough] --> E{Do you have a test set and metrics?}
@@ -163,6 +203,8 @@ flowchart TD
     P -->|too slow or costly| AD[Adaptive routing, sparse selection, caching]
     P -->|new data shapes| X[Multimodal or federated]
 ```
+
+</details>
 
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
@@ -190,6 +232,10 @@ flowchart TD
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: policy assistant for a bank.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/17-06-8.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U[Employee] --> R[Rewrite using chat memory]
@@ -203,6 +249,8 @@ flowchart LR
     CHK -->|fails| R2[Retry once or say I do not know]
     CHK -->|passes| ANS[Answer with sources]
 ```
+
+</details>
 Patterns: *router + specialised pipelines*, *retrieve-grade-generate-check*, *cache hot questions*, *evaluation in CI*, *feedback logging to improve rerankers*.
 
 ## 11. Well-Architected view

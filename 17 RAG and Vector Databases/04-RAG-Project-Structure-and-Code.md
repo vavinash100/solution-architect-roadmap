@@ -34,11 +34,17 @@ rag-project/
   main.py                 # CLI entry
   tests/  requirements.txt  .env.example  Dockerfile
 ```
+![Animated diagram: 6. How it works](../images/17-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     main --> pipeline --> loader & chunker & embeddings & vstore[vector_store] & llm
     config[settings + .env] -.-> pipeline
 ```
+
+</details>
 Flow: ingest() loads → chunks → embeds → stores; ask(q) retrieves → builds prompt → calls LLM → prints answer and sources.
 
 ## 7. Need and when to use it
@@ -66,11 +72,17 @@ CHUNK_SIZE = int(os.getenv('CHUNK_SIZE', '500'))
 ```
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/17-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Dev[Local: Ollama + Chroma] -->|swap adapters| Prod[Cloud: Foundry + AI Search]
     Prod --> CI[CI: tests + eval] --> Deploy[Container Apps]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

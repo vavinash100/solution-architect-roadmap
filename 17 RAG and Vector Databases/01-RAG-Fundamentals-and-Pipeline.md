@@ -24,6 +24,10 @@
 [From source] eight steps:
 1. Load documents. 2. Split into chunks. 3. Embed each chunk. 4. Store vectors with metadata. 5. Embed the user query. 6. Search top-K similar chunks. 7. Combine chunks and query in a prompt. 8. LLM generates the answer.
 
+![Animated diagram: 6. How it works](../images/17-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Index
@@ -34,6 +38,8 @@ flowchart LR
     end
     V --> R
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use for private, large or changing knowledge and when citations matter. **Avoid** when a structured query answers exactly, or the corpus fits entirely in the prompt cheaply.
@@ -59,6 +65,10 @@ prompt = f"Answer only from the context. Say 'not found' otherwise.\nContext:\n{
 ```
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/17-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Blob[(Blob docs)] --> Ing[Ingestion job] --> Search[(AI Search)]
@@ -66,6 +76,8 @@ flowchart TB
     API --> LLM[Model endpoint]
     API --> Log[Logs: query, chunk IDs]
 ```
+
+</details>
 Scenario: HR policy assistant with per-department access.
 
 ## 11. Well-Architected view
