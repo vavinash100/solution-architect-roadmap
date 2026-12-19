@@ -1,0 +1,101 @@
+# 04 Natural language processing and text representation
+
+> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+
+## 1. Title and learning goals
+- Preprocess text and convert it to numbers.
+- Compare bag-of-words, TF-IDF and embeddings.
+- Trace the path from RNNs to attention.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[03 Deep learning](03-Deep-Learning-and-Neural-Networks.md).
+
+## 4. Why
+[From source] NLP notes cover preprocessing, TF-IDF, Word2Vec/GloVe, n-grams, RNN/LSTM and attention. **[Added]** These are the stepping stones to embeddings and LLMs used in RAG.
+
+## 5. What it is
+**Plain language.** Turning human language into something a computer can compare and learn from.
+**Technical definition.** *Tokenisation*, *stemming/lemmatisation*, *stop-word removal*; representations: *bag-of-words*, *TF-IDF* (term frequency × inverse document frequency), *word embeddings* (dense vectors, Word2Vec, GloVe), *contextual embeddings* (transformers).
+
+## 6. How it works
+1. Clean text: lowercase, remove noise, tokenise.
+2. Represent: sparse (BoW, TF-IDF) or dense (embeddings).
+3. Model: classifier, sequence model, or transformer.
+4. Evaluate: accuracy/F1, or BLEU/ROUGE for generation.
+
+```mermaid
+flowchart LR
+    Raw[Raw text] --> Pre[Tokenise + clean] --> Rep[TF-IDF / embeddings] --> Model[Classifier / transformer] --> Out[Label / summary / answer]
+```
+Attention lets each token weigh other tokens: scores = softmax(QKᵀ/√d)·V.
+
+## 7. Need and when to use it
+Classic NLP (TF-IDF + logistic regression) for simple classification with little data; transformers/APIs for semantics. **Avoid** training language models from scratch.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Language APIs | Azure AI Language | Amazon Comprehend | Natural Language API | spaCy, NLTK |
+| Embeddings | Azure OpenAI/Foundry embeddings | Titan embeddings, Bedrock | Vertex text embeddings | sentence-transformers |
+| Search | Azure AI Search | OpenSearch | Vertex AI Search | Elasticsearch |
+
+Use managed language services for sentiment, entities and translation; use embeddings for semantic search.
+
+## 9. How to use it (hands-on, Azure first)
+```python
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+vec = TfidfVectorizer(stop_words='english')
+clf = LogisticRegression(max_iter=1000).fit(vec.fit_transform(train_texts), train_labels)
+```
+Azure: call Azure AI Language sentiment endpoint with a managed identity (verify SDK name).
+
+## 10. Architecture patterns and a reference scenario
+Support-ticket triage:
+```mermaid
+flowchart LR
+    Tk[Ticket] --> Lang[Language service: language, entities, sentiment] --> Cls[Classifier] --> Queue[Route to team]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Fallback if API is unavailable. |
+| Security | Redact personal data before sending text to services. |
+| Cost Optimization | API calls are priced per unit (check pricing); cache. |
+| Operational Excellence | Monitor class drift. |
+| Performance Efficiency | Batch processing. |
+
+## 12. Security, governance and cost
+Text often contains personal data: redact, set retention, choose region.
+
+## 13. Common pitfalls and anti-patterns
+- Removing stop words that carry meaning (negation).
+- Stemming errors.
+- Ignoring multilingual needs.
+- Evaluating on training vocabulary only.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** classic vs transformer: cost vs accuracy. **Stakeholder questions:** Languages, volume, accuracy needed, data sensitivity? **Checklist:** [ ] language coverage [ ] redaction [ ] metric [ ] fallback.
+
+## 15. Glossary
+- Token; stemming; lemmatisation; n-gram; TF-IDF; Word2Vec; embedding; attention; BLEU; ROUGE.
+
+## 16. Self-check questions and an exercise
+1. TF-IDF vs embeddings?
+2. Why did attention replace RNNs for long text?
+3. Stemming vs lemmatisation?
+
+**Exercise.** Explain why 'bank' needs contextual embeddings.
+
+**Answers.** 1) Sparse counts vs dense semantic vectors. 2) Parallel computation and direct long-range links. 3) Rule-based chopping vs dictionary base form. Exercise: same word, different meanings (river bank vs money bank); static vectors give one meaning.
+
+## 17. Further reading
+- Jurafsky & Martin, Speech and Language Processing (verify)
+- spaCy docs
+
+## 18. Gaps identified and filled
+**[From source]** NLP topics. **[Added]** managed services, privacy, evaluation.

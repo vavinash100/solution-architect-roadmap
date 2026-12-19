@@ -1,0 +1,101 @@
+# 06 Generative AI models and types
+
+> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+
+## 1. Title and learning goals
+- Describe GANs, VAEs, diffusion, autoregressive and multimodal models.
+- Match model type to use case.
+- List risks: ethics, copyright, hallucination.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[03 Deep learning](03-Deep-Learning-and-Neural-Networks.md).
+
+## 4. Why
+[From source] The 50-page notes cover history, model types, applications, limitations, GAN/diffusion/transformer architectures and ethics. **[Added]** Architects must select between hosted models, open models and bespoke training.
+
+## 5. What it is
+**Plain language.** Systems that create new text, images, audio, video or code that resemble their training data.
+**Technical definition.** *Autoregressive* (predict next token: GPT, Llama), *diffusion* (denoise noise into an image), *GAN* (generator vs discriminator), *VAE* (latent space), *multimodal* (text+image+audio).
+
+## 6. How it works
+| Model | Idea | Typical use | Weakness |
+|---|---|---|---|
+| GAN | Generator and discriminator compete | Image synthesis | Training instability, mode collapse |
+| VAE | Encode to latent space, decode | Variation, anomaly detection | Blurrier output |
+| Diffusion | Learn to remove noise step by step | Images, video | Slow sampling |
+| Autoregressive transformer | Predict next token | Text, code | Hallucination |
+
+```mermaid
+flowchart LR
+    Noise[Noise] --> D1[Denoise step] --> D2[Denoise step] --> Img[Image]
+    Prompt[Text prompt] -.guides.-> D1 & D2
+```
+
+## 7. Need and when to use it
+Use generative AI for drafting, summarising, search, code assistance, content variation. **Avoid** for decisions needing guaranteed accuracy without review.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Hosted LLM/multimodal | Microsoft Foundry models | Amazon Bedrock | Vertex AI (Gemini) | Open models via Hugging Face |
+| Image generation | Foundry image models (verify availability) | Bedrock image models | Imagen on Vertex | Stable Diffusion |
+| Speech | Azure AI Speech | Polly, Transcribe | Speech-to-Text/TTS | Whisper |
+
+Choose by model catalogue, data residency, enterprise controls and price (check current pricing).
+
+## 9. How to use it (hands-on, Azure first)
+1. In Foundry, deploy a chat model; test in the playground.
+2. Call through the SDK with Entra ID auth.
+3. Add content filters; log prompts without personal data.
+4. Compare two models on your own test prompts.
+- AWS: Bedrock playground. GCP: Vertex AI Studio.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart LR
+    User --> App --> GW[AI gateway: auth, quotas, logging] --> M1[Model A] & M2[Model B]
+    GW --> Filter[Content safety]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Fallback model; retry on throttling. |
+| Security | Filters, data protection, access control. |
+| Cost Optimization | Token cost, caching, smaller models for simple tasks. |
+| Operational Excellence | Prompt versioning and evaluation. |
+| Performance Efficiency | Streaming responses; right model size. |
+
+## 12. Security, governance and cost
+Copyright and licence of training data/outputs; watermarking and provenance for generated media; privacy; misuse policy.
+
+## 13. Common pitfalls and anti-patterns
+- Treating output as fact.
+- No human review for high-impact content.
+- Ignoring model licence terms.
+- Sending sensitive data to unapproved services.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** quality vs cost vs control. **Stakeholder questions:** Which content is allowed? Who is accountable for output? **Checklist:** [ ] use-case risk rating [ ] filters [ ] review step [ ] licence check.
+
+## 15. Glossary
+- GAN; VAE; diffusion; autoregressive; latent space; multimodal; hallucination; mode collapse; watermark.
+
+## 16. Self-check questions and an exercise
+1. How do GANs train?
+2. Why can diffusion models be slow?
+3. What is mode collapse?
+
+**Exercise.** Choose a model type for generating product images and list two risks.
+
+**Answers.** 1) Generator and discriminator in a minimax game. 2) Many denoising steps. 3) Generator outputs limited variety. Exercise: diffusion; risks: copyright similarity, brand-unsafe images.
+
+## 17. Further reading
+- Hugging Face diffusion course (verify)
+- Microsoft Responsible AI Standard (verify)
+
+## 18. Gaps identified and filled
+**[From source]** model families and ethics. **[Added]** gateway pattern, selection guidance, licences.
