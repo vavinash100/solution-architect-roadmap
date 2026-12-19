@@ -27,11 +27,17 @@ A design nobody understands cannot be built, reviewed or maintained. **[Added]**
 4. Analyse trade-offs against quality attributes; document risks and assumptions.
 5. Review with stakeholders; keep documents in the repository.
 
+![Animated diagram: 6. How it works](../images/01-12-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Req[Requirements + constraints] --> C4[C4 diagrams] --> ADR[ADRs] --> Rev[Stakeholder review] --> Build[Delivery]
     Rev -->|feedback| Req
 ```
+
+</details>
 
 ADR template:
 ```
@@ -57,16 +63,26 @@ Use for any shared or long-lived system; scale detail to risk. Skip heavy docume
 ## 9. How to use it (hands-on)
 1. Create `docs/adr/0001-record-architecture-decisions.md` in your repo.
 2. Draw a Mermaid context diagram:
+![Animated diagram: 9. How to use it hands-on](../images/01-12-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Customer((Customer)) --> Sys[Ticketing system] --> Pay[Payment provider]
     Staff((Staff)) --> Sys
 ```
+
+</details>
 3. Write 3 quality attribute scenarios, e.g. "Under 10,000 concurrent users, 95% of searches return in under 500 ms".
 4. Hold a 30-minute review; capture actions.
 
 ## 10. Architecture patterns and a reference scenario
 Stakeholder map: executives (cost, risk, time), product (features), security (controls), operations (supportability), developers (clarity).
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-12-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Arch[Solution Architect] --> Exec[Exec: cost + risk summary]
@@ -74,6 +90,8 @@ flowchart TB
     Arch --> Ops[Ops: runbooks, SLOs]
     Arch --> Dev[Developers: ADRs, C4]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 Documentation supports Operational Excellence; ADRs record trade-offs across all pillars.

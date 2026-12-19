@@ -30,12 +30,18 @@ DR strategies, from cheapest to fastest:
 | Warm standby | Scaled-down copy | minutes | medium |
 | Active-active | Both serve traffic | seconds–minutes | highest |
 
+![Animated diagram: 6. How it works](../images/01-11-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Users --> FD[Front Door] --> R1[Region A: active]
     FD -.failover.-> R2[Region B: warm standby]
     DB1[(Primary DB)] -->|geo-replication| DB2[(Secondary DB)]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Review every significant design against the pillars; pick DR by business RTO/RPO, not by default.
@@ -58,6 +64,10 @@ Review every significant design against the pillars; pick DR by business RTO/RPO
 
 ## 10. Architecture patterns and a reference scenario
 Ticketing system: RTO 15 min, RPO 1 min → warm standby with geo-replicated database and traffic routing.
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-11-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     subgraph A[Region A]
@@ -68,6 +78,8 @@ flowchart TB
     end
     DBA -->|async replication| DBB
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Key questions |

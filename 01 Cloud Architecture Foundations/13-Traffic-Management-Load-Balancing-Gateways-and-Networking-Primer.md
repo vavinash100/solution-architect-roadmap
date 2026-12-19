@@ -45,6 +45,10 @@ Every internet-facing system needs something between users and servers, and Azur
 *Figure: a starting-point chooser for Traffic Manager, Load Balancer, Front Door, Application Gateway and APIM.*
 
 **1. Where each sits in a request path.**
+![Animated diagram: 6. How it works](../images/01-13-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     User[User browser or app] --> DNS[DNS: Traffic Manager optional]
@@ -56,9 +60,15 @@ flowchart LR
     ILB --> VMs[VMs or AKS nodes]
     AG --> AKS[AKS pods via ingress]
 ```
+
+</details>
 Microsoft's guidance: Front Door and Application Gateway are Layer 7 web balancers; Load Balancer is Layer 4; Traffic Manager is DNS-based and cannot fail over as fast as Front Door because clients and resolvers cache DNS answers.
 
 **2. How DNS-based routing (Traffic Manager) differs from proxy-based (Front Door).**
+![Animated diagram: 6. How it works](../images/01-13-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant U as User
@@ -72,6 +82,12 @@ sequenceDiagram
     U->>E: connects DIRECTLY to the endpoint
     Note over T,E: Traffic Manager is not in the data path, so a failover takes effect only after cached answers expire
 ```
+
+</details>
+![Animated diagram: 6. How it works](../images/01-13-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant U as User
@@ -84,7 +100,13 @@ sequenceDiagram
     F-->>U: response (cached if allowed)
     Note over F,O: Front Door sits in the data path, so unhealthy origins are skipped within seconds to minutes (verify probe settings)
 ```
+
+</details>
 **3. Decision flowchart (start here).**
+![Animated diagram: 6. How it works](../images/01-13-4.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TD
     S[What traffic?] --> Q1{HTTP or HTTPS web or API traffic?}
@@ -104,7 +126,13 @@ flowchart TD
     Q7 -->|yes| COMBO[Front Door then Application Gateway]
     Q7 -->|no| FDONLY[Front Door direct to app]
 ```
+
+</details>
 **4. Common combinations (Microsoft guidance).**
+![Animated diagram: 6. How it works](../images/01-13-5.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     A[Global web app on PaaS] --> A1[Front Door to App Service or Container Apps]
@@ -113,7 +141,13 @@ flowchart LR
     D[Public API product] --> D1[Front Door to API Management to backends]
     E[Non web global TCP app] --> E1[Traffic Manager to regional Load Balancers]
 ```
+
+</details>
 **5. Reverse proxy vs gateway vs balancer: what a request experiences.**
+![Animated diagram: 6. How it works](../images/01-13-6.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C[Client] --> RP[Reverse proxy: TLS end, hide servers]
@@ -123,6 +157,8 @@ flowchart LR
     LBx --> S2[Instance 2]
     LBx --> S3[Instance 3 unhealthy: skipped]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 | Service | Use when | Do not use when |
@@ -167,6 +203,10 @@ flowchart LR
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario A: global e-commerce.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-13-7.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Users[Users worldwide] --> FD[Front Door: WAF, CDN, TLS, health probes]
@@ -179,7 +219,13 @@ flowchart TB
     EUAKS --> DB[(Primary database with geo replica)]
     USAKS --> DB
 ```
+
+</details>
 **Reference scenario B: hub-and-spoke network.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-13-8.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Internet --> FW[Azure Firewall in hub VNet]
@@ -194,6 +240,8 @@ flowchart TB
     Hub <-->|peering| S2[Spoke 2 VNet: data 10.2.0.0/16]
     S1 -->|Private Endpoint| PaaS[(Storage, SQL)]
 ```
+
+</details>
 Patterns: *edge-to-origin* (Front Door → regional gateway), *gateway offloading*, *gateway routing*, *backend for frontend*, *hub-and-spoke*, *private-only PaaS with Private Link*, *active-active multi-region*, *DNS failover as a cheap fallback*.
 
 **Part B: networking primer (novice first).**
@@ -201,6 +249,10 @@ Patterns: *edge-to-origin* (Front Door → regional gateway), *gateway offloadin
 **B1. What a network is.** Devices talk using IP addresses (like house numbers). **CIDR** writes a block of addresses: `10.10.1.0/24` means addresses 10.10.1.0 to 10.10.1.255 (the number after / says how many leading bits are fixed; smaller number = bigger block). Private ranges (RFC 1918): `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`. Plan address space so networks you may connect never overlap.
 
 **B2. VNet, subnet and the packet journey.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-13-9.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph VNet[VNet 10.10.0.0/16: your private network in Azure]
@@ -218,6 +270,8 @@ flowchart LR
     VM1 --> NSGa{NSG on app subnet} --> VM2
     VM2 --> NSGd{NSG on data subnet} --> DB
 ```
+
+</details>
 - **VNet** = your isolated private network. **Subnet** = a slice of it, used to group and control resources.
 - **NSG (network security group)** = a list of allow/deny rules by source, destination, port, protocol; evaluated by priority number (lowest first). Default: deny inbound from the internet, allow VNet-internal traffic.
 - **Route table / UDR (user-defined route)** = where packets go next; use it to force traffic through a firewall.
@@ -234,6 +288,10 @@ flowchart LR
 | Admin access without public IPs | Azure Bastion | Systems Manager Session Manager | IAP TCP forwarding |
 
 **B4. DNS: the internet's phone book.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-13-10.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     participant B as Browser
@@ -248,6 +306,8 @@ sequenceDiagram
     Auth-->>S: A record 203.0.113.10, TTL 300s
     S-->>B: 203.0.113.10 (cached for TTL)
 ```
+
+</details>
 | Record | Meaning |
 |---|---|
 | A / AAAA | Name → IPv4 / IPv6 address |
@@ -268,6 +328,10 @@ sequenceDiagram
 **B6. TLS in one paragraph.** TLS encrypts traffic. **TLS termination** = the gateway decrypts, inspects (WAF can only inspect decrypted traffic), then re-encrypts to the backend (*end-to-end TLS*). Certificates live in Key Vault; automate renewal.
 
 **B7. Putting the primer together: what happens when a customer opens the shop.**
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-13-11.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 sequenceDiagram
     actor C as Customer
@@ -286,6 +350,8 @@ sequenceDiagram
     P-->>A: data
     A-->>C: response back through the same path
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
