@@ -27,11 +27,17 @@ Non-compliance means fines, lost customers and blocked launches. Architecture de
 4. Provider compliance offerings (audit reports) cover the provider's part; you evidence yours.
 5. Continuous compliance: policy, Defender for Cloud regulatory dashboards, audits.
 
+![Animated diagram: 6. How it works](../images/12-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Reg[Regulation] --> Req[Requirements] --> Ctl[Controls: policy, keys, RBAC, logs] --> Evid[Evidence: reports, audit logs] --> Audit[Audit]
     Audit -->|findings| Req
 ```
+
+</details>
 
 ## 7. Need and when to use it
 At design start for regulated data; retrofitting is expensive.
@@ -55,12 +61,18 @@ At design start for regulated data; retrofitting is expensive.
 
 ## 10. Architecture patterns and a reference scenario
 EU customer data stays in EU:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/12-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     EU[EU users] --> FD[Front Door] --> AppEU[App in EU region] --> DBEU[(DB EU, CMK)]
     Policy[Policy: allowed regions = EU] -.enforces.-> AppEU & DBEU
     Log[(Central logs, EU workspace)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

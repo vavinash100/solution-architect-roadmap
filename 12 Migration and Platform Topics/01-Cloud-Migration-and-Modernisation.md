@@ -28,12 +28,18 @@ Most real Solution Architect work is moving or modernising existing systems, whi
 5. Migrate (replicate, test, cut over), with rollback plan.
 6. Optimise after migration (rightsize, modernise, FinOps).
 
+![Animated diagram: 6. How it works](../images/12-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Disc[Discover] --> Asm[Assess] --> Dec{Strategy}
     Dec --> Rehost & Replat[Replatform] & Refac[Refactor] & Retire & Retain
     Rehost & Replat & Refac --> Wave[Waves] --> Cut[Cutover] --> Opt[Optimise]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Rehost when deadlines dominate (datacentre exit); replatform for quick wins; refactor where business value justifies. **Avoid** refactoring everything first.
@@ -56,6 +62,10 @@ Rehost when deadlines dominate (datacentre exit); replatform for quick wins; ref
 
 ## 10. Architecture patterns and a reference scenario
 Strangler fig for a legacy monolith:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/12-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Users --> Facade[API gateway / proxy]
@@ -63,6 +73,8 @@ flowchart LR
     Facade -->|new routes| New[New services]
     Mono -.data sync.-> NewDB[(New DB)]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

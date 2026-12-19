@@ -27,11 +27,17 @@ Kubernetes is the common container platform; architects must know its capabiliti
 4. Services give stable names; ingress routes external traffic.
 5. Autoscalers add pods (HPA/KEDA) and nodes (cluster autoscaler).
 
+![Animated diagram: 6. How it works](../images/12-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Dev[kubectl / GitOps] --> API[API server] --> Ctl[Controllers] --> Sch[Scheduler] --> Node1[Node: pods] & Node2[Node: pods]
     Ing[Ingress] --> Svc[Service] --> Node1 & Node2
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Use for many services, custom operators, portability, multi-team platforms. **Not** for one or two small apps (see Container Apps).
@@ -56,6 +62,10 @@ Deployment sketch: set resource requests/limits, readiness and liveness probes, 
 - AWS: `eksctl create cluster`. GCP: `gcloud container clusters create-auto`.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/12-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Git[Git: manifests] --> Flux --> AKS[(AKS cluster)]
@@ -63,6 +73,8 @@ flowchart LR
     AKS -->|workload identity| KV[Key Vault]
     AKS --> Mon[Container insights / Prometheus]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
