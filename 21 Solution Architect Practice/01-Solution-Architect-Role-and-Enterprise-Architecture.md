@@ -22,11 +22,17 @@ Knowing where your work sits between strategy and delivery explains who you must
 
 ## 6. How it works
 TOGAF ADM phases: Preliminary → A Architecture Vision → B Business Architecture → C Information Systems (data, application) → D Technology Architecture → E Opportunities and Solutions → F Migration Planning → G Implementation Governance → H Architecture Change Management, with Requirements Management at the centre.
+![Animated diagram: 6. How it works](../images/21-01-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     P[Preliminary] --> A[A Vision] --> B[B Business] --> C[C Info systems] --> D[D Technology] --> E[E Opportunities] --> F[F Migration planning] --> G[G Implementation governance] --> H[H Change management] --> A
     Req((Requirements)) -.centre.-> A & B & C & D & E & F & G & H
 ```
+
+</details>
 Solution architect daily work: clarify requirements, assess options, model the solution, write ADRs, review designs, support delivery teams, manage risks, communicate to stakeholders.
 
 ## 7. Need and when to use it
@@ -48,6 +54,10 @@ Use the provider's adoption framework for cloud programmes and TOGAF vocabulary 
 4. Record each principle's exception process.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/21-01-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Strat[Business strategy] --> EA[Enterprise architecture: principles, roadmap]
@@ -55,6 +65,8 @@ flowchart TB
     SA --> Dev[Delivery teams]
     Dev -->|feedback| SA --> EA
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

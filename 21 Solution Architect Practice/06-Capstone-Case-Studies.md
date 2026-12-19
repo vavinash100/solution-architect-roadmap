@@ -30,10 +30,16 @@ Pack contents:
 6. Cost drivers and TCO outline (no invented prices).
 7. Risks, assumptions, open questions.
 
+![Animated diagram: 6. How it works](../images/21-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Brief --> Req[Requirements] --> Ctx[C4 context] --> Cont[C4 containers] --> ADR[ADRs] --> WAF[WAF + security + cost] --> Review[Peer review]
 ```
+
+</details>
 **Case A: Retailer modernisation.** 200 stores, on-prem ERP and POS, e-commerce on a monolith, peak seasonal traffic x10. Goals: online scalability, nightly analytics, exit the datacentre in 18 months. Topics: migration ([Migration 01](../12%20Migration%20and%20Platform%20Topics/01-Cloud-Migration-and-Modernisation.md)), landing zone, integration, data platform, hybrid connectivity, DR.
 **Case B: Regulated document assistant.** A healthcare provider wants a RAG assistant over clinical guidelines and internal policies; data must stay in-region; staff only see documents they may access. Topics: RAG, guardrails, compliance ([Migration 02](../12%20Migration%20and%20Platform%20Topics/02-Compliance-Privacy-and-Data-Residency.md)), Zero Trust, AI security, LLMOps.
 **Case C: B2B SaaS analytics product.** 3,000 customers, tiered pricing, per-tenant dashboards, enterprise customers require dedicated data and customer-managed keys. Topics: multi-tenancy, data platform, API design, observability, FinOps, platform engineering.
@@ -62,6 +68,10 @@ For each case:
 
 ## 10. Architecture patterns and a reference scenario
 Case B reference sketch:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/21-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Staff --> Entra[Entra ID + Conditional Access] --> App[Assistant app in-region]
@@ -69,6 +79,8 @@ flowchart TB
     App --> Guard[Guardrails + audit log]
     Docs[(Document store, CMK)] --> Ingest --> Search
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

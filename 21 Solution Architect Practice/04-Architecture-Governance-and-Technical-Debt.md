@@ -21,6 +21,10 @@ Without governance, designs drift; with too much, delivery stalls. Architects ba
 **Technical definition.** *ARB*, *principles and standards*, *ADRs*, *fitness functions* (automated checks of architectural properties), *policy as code*, *technical debt* (deliberate/inadvertent, prudent/reckless).
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/21-04-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Team[Team proposes design + ADR] --> Self{Within standards?}
@@ -28,6 +32,8 @@ flowchart LR
     Self -->|no| ARB[ARB review: risk-based] --> Dec[Decision + conditions] --> Go
     Go --> Fit[Automated fitness functions + policy] --> Drift[Drift report]
 ```
+
+</details>
 1. Publish principles and approved patterns (paved roads).
 2. Risk-based review: only high-impact/novel designs go to the ARB.
 3. Decisions recorded as ADRs; exceptions have owner and expiry.
@@ -53,11 +59,17 @@ Prefer automated guardrails over manual gates wherever the rule can be coded.
 4. Create a technical-debt register (item, impact, cost to fix, trigger) and review quarterly.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/21-04-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Princ[Principles + standards] --> Tpl[Templates / paved roads] --> Teams
     Teams --> CI[CI fitness functions + policy] --> Dash[Compliance dashboard] --> ARB[ARB focuses on exceptions]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

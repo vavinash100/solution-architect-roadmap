@@ -34,12 +34,18 @@ Suggested path (verify codes):
 | Multi-cloud | AWS Solutions Architect Associate/Professional; Google Professional Cloud Architect | AWS folder |
 | Enterprise | TOGAF Foundation/Certified | Practice 01 |
 
+![Animated diagram: 6. How it works](../images/21-05-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     AZ900[AZ-900] --> AZ104[AZ-104] --> AZ305[AZ-305] --> SC100[SC-100 / specialty]
     AZ104 --> AZ400[AZ-400]
     AZ305 -.optional.-> AWS[AWS SAA] & GCP[GCP PCA]
 ```
+
+</details>
 
 ## 7. Need and when to use it
 Take exams after hands-on practice in the matching folder. **Avoid** collecting certificates without projects.
@@ -60,10 +66,16 @@ With Microsoft experience, start at AZ-104/AZ-305; add AWS/GCP associate level t
 4. Use official practice assessments; keep a gap log.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/21-05-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Study[Roadmap folder] --> Lab[Hands-on lab] --> Pack[Architecture pack in portfolio] --> Exam[Exam] --> Real[Real project]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

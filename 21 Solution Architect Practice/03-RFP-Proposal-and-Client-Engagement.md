@@ -21,10 +21,16 @@ Pre-sales and consulting architects win or lose work on clarity of scope, honest
 **Technical definition.** *RFP/RFI/RFQ*; *SOW* (statement of work); *assumptions*, *constraints*, *dependencies*; commercial models: fixed price, time and materials, capped T&M, managed service; *SLA*/*SLO* commitments.
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/21-03-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     RFP[RFP received] --> Qual[Qualify: bid / no-bid] --> Disc[Discovery + clarifying questions] --> Sol[Solution design + estimate] --> Prop[Proposal + SOW] --> Rev[Peer + risk review] --> Sub[Submit] --> Neg[Negotiate]
 ```
+
+</details>
 1. Bid/no-bid: fit, capability, risk, margin.
 2. Extract requirements into a traceability matrix (requirement → design element → test).
 3. Ask clarifying questions in writing.
@@ -53,11 +59,17 @@ Use the provider's reference architectures to speed credible designs; state when
 5. Compute composite SLA: multiply component availabilities (for example two 99.9% in series ≈ 99.8%).
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/21-03-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Cust[Customer needs] --> Matrix[Requirements matrix] --> Design[Solution + ADRs] --> Est[Estimate + risks] --> SOW[SOW + assumptions]
     SOW -->|change request process| Delivery
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

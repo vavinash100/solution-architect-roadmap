@@ -22,10 +22,16 @@ Architect interviews test judgement, communication and breadth. Preparation usin
 
 ## 6. How it works
 45-minute design structure:
+![Animated diagram: 6. How it works](../images/21-07-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     C[5 min clarify] --> E[5 min estimate] --> H[10 min high-level design] --> D[15 min deep dives] --> R[5 min risks + security + cost] --> T[5 min trade-offs + questions]
 ```
+
+</details>
 Questions to practise:
 1. Why PaaS over IaaS for this workload?
 2. How would you achieve 99.95% availability and what would it cost to reach 99.99%?
@@ -55,10 +61,16 @@ Use Azure services in answers but state the AWS/GCP equivalent when relevant.
 4. Prepare questions to ask the interviewer: team structure, decision process, success measures.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/21-07-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Q[Question] --> A1[Clarify] --> A2[Options] --> A3[Decide + justify] --> A4[Risks + validation] --> A5[Business impact]
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |

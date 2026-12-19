@@ -21,12 +21,18 @@ Executives approve money, not diagrams. Solution architects supply the cost and 
 **Technical definition.** *TCO*: build + run + support + licences + training + exit over 3–5 years. *NPV/ROI/payback*: financial measures. *Estimation*: analogy, bottom-up, parametric; three-point (optimistic, likely, pessimistic; PERT mean = (O + 4M + P)/6).
 
 ## 6. How it works
+![Animated diagram: 6. How it works](../images/21-02-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     Opt[Options A/B/C] --> Cost[Cost drivers + assumptions] --> TCO[TCO range per option]
     Opt --> Ben[Benefits + risks] --> Score[Weighted comparison]
     TCO --> Score --> Rec[Recommendation + decision request]
 ```
+
+</details>
 1. Define options including 'do nothing'.
 2. List cost drivers (compute hours, storage, licences, people, migration, training, support, exit).
 3. Get current prices from the provider calculators at estimation time: do not hard-code.
@@ -54,11 +60,17 @@ Model on one cloud first, then re-price alternatives; keep assumptions identical
 5. Present a one-page summary: options, TCO range, benefits, risks, recommendation.
 
 ## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/21-02-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart TB
     Inputs[Usage + assumptions] --> Model[Cost model] --> Range[Low / likely / high]
     Range --> Sens[Sensitivity: top 3 drivers] --> Decision
 ```
+
+</details>
 
 ## 11. Well-Architected view
 | Pillar | Effect |
