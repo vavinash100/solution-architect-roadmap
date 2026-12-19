@@ -1,0 +1,101 @@
+# 07 Solution Architect interview preparation
+
+> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Not legal, financial or career advice; verify exam codes and framework versions.
+
+## 1. Title and learning goals
+- Answer scenario, behavioural and design questions as an architect.
+- Structure a 45-minute architecture design interview.
+- Explain trade-offs in business language.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[Capstones 06](06-Capstone-Case-Studies.md); [AI Systems Design 03](../20%20AI%20Systems%20Design%20and%20Guardrails/03-System-Design-Interview-for-AI-Apps.md).
+
+## 4. Why
+Architect interviews test judgement, communication and breadth. Preparation using the same structure as real engagements helps.
+
+## 5. What it is
+**Plain language.** Practice for explaining designs, justifying choices and handling challenges.
+**Technical definition.** Three types: system design (whiteboard), scenario/trade-off questions, behavioural (STAR: situation, task, action, result).
+
+## 6. How it works
+45-minute design structure:
+```mermaid
+flowchart LR
+    C[5 min clarify] --> E[5 min estimate] --> H[10 min high-level design] --> D[15 min deep dives] --> R[5 min risks + security + cost] --> T[5 min trade-offs + questions]
+```
+Questions to practise:
+1. Why PaaS over IaaS for this workload?
+2. How would you achieve 99.95% availability and what would it cost to reach 99.99%?
+3. Monolith or microservices for a 5-person team?
+4. How do you secure service-to-service calls?
+5. Describe a design decision you reversed and why.
+6. How do you handle a stakeholder demanding a technology you think wrong?
+7. How do you decide build vs buy?
+8. How would you migrate a critical system with minimal downtime?
+
+## 7. Need and when to use it
+Use two to four weeks before interviews; repeat weekly. **Avoid** memorised answers.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Mock practice | Peers, mentors | Peers | Peers | Interview platforms (verify) |
+| Reference material | Azure Architecture Center | AWS Architecture Center | Cloud Architecture Center | System design books |
+| Self-review | Record and review | same | same | same |
+
+Use Azure services in answers but state the AWS/GCP equivalent when relevant.
+
+## 9. How to use it (hands-on, Azure first)
+1. Prepare a 2-minute project story in STAR form for three projects.
+2. Do one timed design (use case A/B/C) per week.
+3. For each answer state: assumptions, alternatives, decision, trade-off, risk, how you would validate.
+4. Prepare questions to ask the interviewer: team structure, decision process, success measures.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Q[Question] --> A1[Clarify] --> A2[Options] --> A3[Decide + justify] --> A4[Risks + validation] --> A5[Business impact]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Mention failure modes and recovery. |
+| Security | Mention security by default. |
+| Cost Optimization | Mention cost drivers. |
+| Operational Excellence | Mention how you would operate it. |
+| Performance Efficiency | Mention performance targets. |
+
+## 12. Security, governance and cost
+Do not disclose confidential details from current or past employers.
+
+## 13. Common pitfalls and anti-patterns
+- Naming services without reasons.
+- No numbers.
+- Ignoring people and process issues.
+- Arguing instead of exploring stakeholder concerns.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** depth vs breadth; confidence vs humility. **Stakeholder questions:** What does this role decide? How are architects measured here? **Checklist:** [ ] story bank [ ] design framework [ ] trade-off phrasing [ ] questions for them.
+
+## 15. Glossary
+- STAR; whiteboard design; trade-off; assumption; build vs buy; availability target.
+
+## 16. Self-check questions and an exercise
+1. How do you phrase a trade-off to an executive?
+2. What does 99.95% availability permit in downtime per month?
+3. How answer 'why not Kubernetes'?
+
+**Exercise.** Record yourself answering question 2 in three minutes.
+
+**Answers.** 1) Lead with the outcome and risk: 'Option A is faster but costs more to operate; we recommend B because...'. 2) About 0.05% of ~43,200 minutes ≈ 21.6 minutes per 30-day month. 3) Team size, need for Kubernetes APIs, operations burden; Container Apps meets requirements with less effort. Exercise: include dependencies' composite SLA and redundancy cost.
+
+## 17. Further reading
+- The roadmap documents; Azure Architecture Center
+- 'Designing Data-Intensive Applications' (book)
+
+## 18. Gaps identified and filled
+**[Added]** whole document.

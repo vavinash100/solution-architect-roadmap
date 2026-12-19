@@ -1,0 +1,100 @@
+# 03 RFPs, proposals and client engagement
+
+> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Not legal, financial or career advice; verify exam codes and framework versions.
+
+## 1. Title and learning goals
+- Analyse an RFP and write a solution response.
+- Run discovery workshops and manage requirements.
+- Define scope, assumptions, risks and commercial models.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[02 Business case](02-Business-Case-TCO-and-Estimation.md); [Cloud 12](../01%20Cloud%20Architecture%20Foundations/12-Architecture-Documentation-and-Stakeholder-Skills.md).
+
+## 4. Why
+Pre-sales and consulting architects win or lose work on clarity of scope, honesty about assumptions and credibility of the design.
+
+## 5. What it is
+**Plain language.** Understanding what a customer needs, proposing a solution, and agreeing what will and will not be delivered.
+**Technical definition.** *RFP/RFI/RFQ*; *SOW* (statement of work); *assumptions*, *constraints*, *dependencies*; commercial models: fixed price, time and materials, capped T&M, managed service; *SLA*/*SLO* commitments.
+
+## 6. How it works
+```mermaid
+flowchart LR
+    RFP[RFP received] --> Qual[Qualify: bid / no-bid] --> Disc[Discovery + clarifying questions] --> Sol[Solution design + estimate] --> Prop[Proposal + SOW] --> Rev[Peer + risk review] --> Sub[Submit] --> Neg[Negotiate]
+```
+1. Bid/no-bid: fit, capability, risk, margin.
+2. Extract requirements into a traceability matrix (requirement → design element → test).
+3. Ask clarifying questions in writing.
+4. Design options with a recommended one; state assumptions explicitly.
+5. Estimate with ranges, risks and contingencies.
+6. Peer review (security, delivery, commercial).
+7. Submit; manage change requests after award.
+
+## 7. Need and when to use it
+Use for any formal engagement. **Avoid** committing to fixed price on unclear scope without discovery, or promising SLAs the design cannot meet (compute composite SLA first).
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Partner programmes/programmes | Microsoft partner resources (verify) | AWS Partner Network | Google Cloud Partner Advantage | Independent consulting |
+| Reference architectures | Azure Architecture Center | AWS Architecture Center | Cloud Architecture Center | Industry accelerators |
+| Requirements tools | Azure DevOps/GitHub Projects, Jira | same | same | Confluence, Notion |
+
+Use the provider's reference architectures to speed credible designs; state when you deviate and why.
+
+## 9. How to use it (hands-on, Azure first)
+1. Build a requirements matrix with ID, source, priority (MoSCoW), type (functional/non-functional), acceptance criteria.
+2. Prepare 15 discovery questions (users, volumes, SLAs, data residency, integrations, constraints, timeline, budget).
+3. Draft the solution section: context diagram, container diagram, key decisions, risks.
+4. Write the assumption list and exclusions.
+5. Compute composite SLA: multiply component availabilities (for example two 99.9% in series ≈ 99.8%).
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Cust[Customer needs] --> Matrix[Requirements matrix] --> Design[Solution + ADRs] --> Est[Estimate + risks] --> SOW[SOW + assumptions]
+    SOW -->|change request process| Delivery
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Availability promises backed by design and tested DR. |
+| Security | Security requirements traced to controls. |
+| Cost Optimization | Cost model transparent; run costs separated from build. |
+| Operational Excellence | Operating model and handover defined. |
+| Performance Efficiency | Performance targets and test approach. |
+
+## 12. Security, governance and cost
+Protect customer confidential information; contract terms on data processing, IP and liability go through legal.
+
+## 13. Common pitfalls and anti-patterns
+- Accepting requirements as given without challenge.
+- Unstated assumptions.
+- Over-promising SLAs.
+- No change control.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** win probability vs delivery risk; fixed price vs flexibility. **Stakeholder questions:** What outcome does the customer value? What is out of scope? **Checklist:** [ ] bid decision [ ] requirement matrix [ ] assumptions [ ] SLA maths [ ] review done.
+
+## 15. Glossary
+- RFP; RFI; SOW; MoSCoW; traceability matrix; assumption; change request; SLA; fixed price; T&M.
+
+## 16. Self-check questions and an exercise
+1. What goes in a SOW?
+2. Why list assumptions?
+3. How compute availability of serial components?
+
+**Exercise.** Write five clarifying questions for an RFP stating 'highly available, secure, cheap'.
+
+**Answers.** 1) Scope, deliverables, timeline, responsibilities, acceptance, assumptions, commercial terms. 2) They define when scope or price changes. 3) Multiply availabilities. Exercise: target availability and RTO/RPO? data classification? peak users? budget range? existing systems/integrations?
+
+## 17. Further reading
+- Microsoft partner and Azure Architecture Center resources (verify)
+- PMI/BABOK guides for requirements (verify)
+
+## 18. Gaps identified and filled
+**[Added]** whole document.

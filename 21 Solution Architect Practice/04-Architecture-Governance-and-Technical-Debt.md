@@ -1,0 +1,100 @@
+# 04 Architecture governance and technical debt
+
+> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Not legal, financial or career advice; verify exam codes and framework versions.
+
+## 1. Title and learning goals
+- Run an architecture review board (ARB) that helps rather than blocks.
+- Use ADRs, fitness functions and standards.
+- Manage technical debt deliberately.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[01 Role and EA](01-Solution-Architect-Role-and-Enterprise-Architecture.md); [Cloud 02 landing zones](../01%20Cloud%20Architecture%20Foundations/02-Azure-Landing-Zones-and-Governance.md).
+
+## 4. Why
+Without governance, designs drift; with too much, delivery stalls. Architects balance both.
+
+## 5. What it is
+**Plain language.** Light rules and reviews that keep many teams building compatible, safe systems; plus a plan for shortcuts taken.
+**Technical definition.** *ARB*, *principles and standards*, *ADRs*, *fitness functions* (automated checks of architectural properties), *policy as code*, *technical debt* (deliberate/inadvertent, prudent/reckless).
+
+## 6. How it works
+```mermaid
+flowchart LR
+    Team[Team proposes design + ADR] --> Self{Within standards?}
+    Self -->|yes| Go[Proceed: lightweight review]
+    Self -->|no| ARB[ARB review: risk-based] --> Dec[Decision + conditions] --> Go
+    Go --> Fit[Automated fitness functions + policy] --> Drift[Drift report]
+```
+1. Publish principles and approved patterns (paved roads).
+2. Risk-based review: only high-impact/novel designs go to the ARB.
+3. Decisions recorded as ADRs; exceptions have owner and expiry.
+4. Automate checks: Azure Policy, dependency rules, performance tests, security scans.
+5. Track technical debt in the backlog with cost of delay; schedule repayment.
+
+## 7. Need and when to use it
+Use for organisations with several teams or regulated systems. **Avoid** reviews that gate every change or occur after build completion.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Policy as code | Azure Policy, Bicep/Terraform checks | Config, SCPs, CloudFormation Guard | Org Policy, Policy Controller | OPA, Conftest, Checkov |
+| Architecture checks | ArchUnit/NetArchTest in CI | same | same | ArchUnit, dependency-cruiser |
+| Debt tracking | Azure Boards/GitHub Issues, SonarQube | same | same | Jira, SonarQube |
+
+Prefer automated guardrails over manual gates wherever the rule can be coded.
+
+## 9. How to use it (hands-on, Azure first)
+1. Set an ADR template and repository folder; require an ADR for decisions affecting more than one team.
+2. Define 5 standards with rationale and automated checks (for example 'no public storage', 'all services emit traces').
+3. Add an ARB schedule: weekly 45 minutes, pre-read, risk criteria for entry.
+4. Create a technical-debt register (item, impact, cost to fix, trigger) and review quarterly.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Princ[Principles + standards] --> Tpl[Templates / paved roads] --> Teams
+    Teams --> CI[CI fitness functions + policy] --> Dash[Compliance dashboard] --> ARB[ARB focuses on exceptions]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Reliability standards enforced consistently. |
+| Security | Security baselines as policy. |
+| Cost Optimization | Cost guardrails (tags, budgets). |
+| Operational Excellence | Core: operating model. |
+| Performance Efficiency | Performance budgets as tests. |
+
+## 12. Security, governance and cost
+Exceptions are logged with owner, risk and expiry; audits use the decision log.
+
+## 13. Common pitfalls and anti-patterns
+- ARB as bottleneck.
+- Standards without rationale.
+- Debt hidden from stakeholders.
+- Governance after the fact.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** autonomy vs consistency. **Stakeholder questions:** What are the high-risk decisions? Which rules can be automated? **Checklist:** [ ] principles [ ] ADRs [ ] risk-based ARB [ ] automated checks [ ] debt register.
+
+## 15. Glossary
+- ARB; ADR; fitness function; policy as code; technical debt; paved road; exception; drift.
+
+## 16. Self-check questions and an exercise
+1. What is a fitness function?
+2. How keep an ARB lightweight?
+3. Deliberate vs inadvertent debt?
+
+**Exercise.** Define entry criteria for ARB review.
+
+**Answers.** 1) An automated check that an architectural characteristic holds. 2) Risk-based entry, pre-reads, time-boxed decisions, automated checks. 3) Chosen knowingly for speed vs created by lack of knowledge. Exercise: new data store, external exposure, personal data, spend above threshold, novel pattern.
+
+## 17. Further reading
+- 'Building Evolutionary Architectures' (book)
+- Team Topologies (book)
+
+## 18. Gaps identified and filled
+**[Added]** whole document.

@@ -1,0 +1,106 @@
+# 05 Azure certifications and career roadmap
+
+> Information reflects December 2026. **[Added]** topic. Certification names, codes and prerequisites change often (exams are retired and replaced): verify every item on Microsoft Learn before booking. Not career advice. Information reflects December 2026.
+
+## 1. Title and learning goals
+- Map certifications to this roadmap.
+- Plan a sequence for a Microsoft-background learner targeting Solution Architect.
+- Use hands-on projects as evidence.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+None.
+
+## 4. Why
+Certifications structure learning and signal knowledge; for a solution architect they complement real design experience.
+
+## 5. What it is
+**Plain language.** A suggested exam path that matches the study folders.
+**Technical definition.** Role-based Microsoft certifications (Fundamentals, Associate, Expert, Specialty), plus optional AWS/GCP architect certifications and TOGAF for enterprise architecture.
+
+## 6. How it works
+Suggested path (verify codes):
+| Stage | Certification (verify) | Matches roadmap |
+|---|---|---|
+| Foundation | AZ-900 Azure Fundamentals | Cloud Foundations 01–02 |
+| Admin core | AZ-104 Azure Administrator | Cloud 03–10 |
+| Architect | AZ-305 Azure Solutions Architect Expert | System Design, Cloud 11–12, Data and Integration |
+| Security | AZ-500, SC-100 Cybersecurity Architect | Auth, DevSecOps, Zero Trust |
+| AI | AI-900, AI-102 or successors | AI folders |
+| Data | DP-600/DP-700 (Fabric) or successors | Data Platform |
+| DevOps | AZ-400 | Cloud 07–08, Platform |
+| Multi-cloud | AWS Solutions Architect Associate/Professional; Google Professional Cloud Architect | AWS folder |
+| Enterprise | TOGAF Foundation/Certified | Practice 01 |
+
+```mermaid
+flowchart LR
+    AZ900[AZ-900] --> AZ104[AZ-104] --> AZ305[AZ-305] --> SC100[SC-100 / specialty]
+    AZ104 --> AZ400[AZ-400]
+    AZ305 -.optional.-> AWS[AWS SAA] & GCP[GCP PCA]
+```
+
+## 7. Need and when to use it
+Take exams after hands-on practice in the matching folder. **Avoid** collecting certificates without projects.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Architect certification | AZ-305 | AWS Solutions Architect Associate/Professional | Professional Cloud Architect | TOGAF |
+| Learning platform | Microsoft Learn | AWS Skill Builder | Google Cloud Skills Boost | Pluralsight, A Cloud Guru (verify) |
+| Practice | Learn sandboxes, free account | Free tier | Free tier | Home lab |
+
+With Microsoft experience, start at AZ-104/AZ-305; add AWS/GCP associate level to speak credibly about alternatives.
+
+## 9. How to use it (hands-on, Azure first)
+1. Check each exam's skills outline on Microsoft Learn; map to roadmap documents.
+2. Schedule study blocks from the hours in each README.
+3. Build a portfolio: three architecture packs (C4 + ADRs + WAF review) from the capstones.
+4. Use official practice assessments; keep a gap log.
+
+## 10. Architecture patterns and a reference scenario
+```mermaid
+flowchart TB
+    Study[Roadmap folder] --> Lab[Hands-on lab] --> Pack[Architecture pack in portfolio] --> Exam[Exam] --> Real[Real project]
+```
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Plan study buffer. |
+| Security | Never share exam content or use dumps. |
+| Cost Optimization | Exam fees and time are a cost: plan (check current fees). |
+| Operational Excellence | Weekly review habit. |
+| Performance Efficiency | Spaced repetition. |
+
+## 12. Security, governance and cost
+Exam integrity rules; do not use cheating material.
+
+## 13. Common pitfalls and anti-patterns
+- Exam dumps.
+- Studying only the exam outline, not building.
+- Ignoring retirement dates.
+- No portfolio.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** breadth vs depth. **Stakeholder questions:** Which employers value which certifications? What is the timeline? **Checklist:** [ ] target role [ ] exam list verified [ ] study calendar [ ] portfolio.
+
+## 15. Glossary
+- Fundamentals; Associate; Expert; Specialty; skills outline; renewal; portfolio.
+
+## 16. Self-check questions and an exercise
+1. Which exam suits the Azure Solutions Architect Expert?
+2. Why build a portfolio?
+3. How verify a current exam code?
+
+**Exercise.** Create a 6-month study plan from the READMEs.
+
+**Answers.** 1) AZ-305 (verify prerequisites). 2) Demonstrates applied skill. 3) Microsoft Learn certification pages. Exercise: month 1 cloud foundations, 2 system design, 3 security, 4 data/AI, 5 practice exams, 6 capstone and exam.
+
+## 17. Further reading
+- learn.microsoft.com/credentials (verify)
+- aws.amazon.com/certification (verify)
+
+## 18. Gaps identified and filled
+**[Added]** whole document; marked for verification because exams change.
