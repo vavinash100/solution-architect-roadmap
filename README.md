@@ -2,7 +2,7 @@
 
 **A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 156 documents, about 520 study hours and 470+ diagrams. AWS and GCP equivalents are in every topic.**
 
-**Author:** Avinash Vadagaynava  |  **Information reflects:** December 2026  |  **License:** [MIT](LICENSE)
+**Author:** Avinash Vadagaynavar  |  **Information reflects:** December 2026  |  **License:** [MIT](LICENSE)
 
 ---
 
