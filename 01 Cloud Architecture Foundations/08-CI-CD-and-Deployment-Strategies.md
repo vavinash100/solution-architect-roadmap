@@ -83,6 +83,53 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthroughs: a release goes wrong
+
+**Scenario 1: a canary release raises the error rate.**
+1. The new version (v2) is deployed to 5% of traffic while 95% stays on v1.
+2. Monitoring compares v2 with v1 for 10 minutes: HTTP 5xx rate, p95 latency, a business metric such as checkout success.
+3. v2 shows 4% errors against 0.2% for v1. The **automated gate** fails.
+4. **Rollback:** route 100% back to v1 (change the traffic weight, or swap the slot back). Users saw errors for at most 5% of requests for a few minutes.
+5. Afterwards: keep v2 out of production, reproduce in staging, fix, redeploy.
+
+**Scenario 2: a blue-green swap and the database.** Green (v2) is ready and you swap traffic. Then you notice v2 needs a database column that v1 does not know about, or the migration dropped a column v1 still uses. Rolling traffic back is easy; rolling the database back is not. **Rule: expand, then contract.** Release 1 adds the new column (v1 ignores it); release 2 starts using it; only a later release removes the old column once nothing reads it. Every schema change must be compatible with the version before and after it.
+
+**Scenario 3: the pipeline itself fails.**
+- A step fails after deploying to staging: the pipeline stops, production is untouched; fix and re-run.
+- Deployment succeeds but the **health check fails**: the release should not move traffic (a slot swap should be blocked until the warm-up probe passes).
+- A flaky test blocks every release: quarantine it, fix it within a deadline; do not teach people to click "re-run until green".
+
+**Scenario 4: a bad release was missed and found hours later.** Roll back first, investigate second. Keep the previous artefact versions available and have a one-command or one-click rollback that has been practised.
+
+![Animated diagram: Animated diagram: canary with automatic rollback](../images/01-08-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+sequenceDiagram
+    participant D as Pipeline
+    participant R as Traffic router
+    participant V1 as v1 stable
+    participant V2 as v2 canary
+    participant M as Monitoring
+    D->>V2: deploy v2
+    D->>R: send 5 percent to v2
+    R->>V1: 95 percent of requests
+    R->>V2: 5 percent of requests
+    M->>D: v2 error rate 4 percent, v1 0.2 percent
+    D->>R: gate failed: 100 percent back to v1
+    D->>V2: remove v2
+```
+
+</details>
+
+| Strategy | Rollback speed | Main risk | Use when |
+|---|---|---|---|
+| Rolling | Medium: redeploy previous version gradually | Mixed versions run together | Stateless services, backwards-compatible changes |
+| Blue-green | Fast: switch back | Double capacity cost; database compatibility | Need instant rollback |
+| Canary | Fast: weight to 0 | Needs good metrics and traffic | Risky changes, large user base |
+| Feature flag | Instant: turn the flag off | Flag debt, untested combinations | Decouple deploy from release |
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

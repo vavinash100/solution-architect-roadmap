@@ -81,6 +81,52 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthroughs: when infrastructure as code goes wrong
+
+**Scenario 1: someone changed a resource by hand (drift).**
+1. The IaC says a storage account allows only private access. During an incident an engineer enables public access in the portal to "test something" and forgets.
+2. The next pipeline run shows a **plan** that wants to change the setting back, or a scheduled drift check (`what-if` for Bicep, `terraform plan` for Terraform) reports a difference.
+3. **What to do:** decide which side is right. If the manual change was a mistake, re-apply the code. If it was needed, put the change into the code through a pull request, then apply. Prevent repeats with Azure Policy (deny public access) and by limiting who can change production in the portal.
+
+**Scenario 2: the apply fails halfway.** A deployment creates a virtual network, a subnet and a private endpoint, and fails on the third step because the subnet name is wrong.
+- **Bicep/ARM:** deployments are declarative and incremental: fix the template and **run it again**; resources already created are left as they are. Use the deployment's error details to see which resource failed.
+- **Terraform:** state records what was created. Fix the code and run `apply` again; Terraform only creates what is missing. Do not delete the state to "start over": that orphans real resources.
+- Lesson: always run plan or what-if first and review it; keep changes small so a failure is easy to understand.
+
+**Scenario 3: the Terraform state is locked or lost.**
+- *Locked* (a pipeline crashed while holding the lock on the remote state): confirm nobody else is running, then use the backend's unlock command. Never force an unlock while another run may be active.
+- *Lost or corrupted:* restore from the state storage's versioning or soft delete (enable both on the storage container from the start). As a last resort, rebuild with `terraform import`, which is slow, so avoid getting there.
+
+**Scenario 4: a secret leaked into code or state.** State files can contain secret values. Store state in a private, encrypted backend with tight access; keep secrets in Key Vault and reference them; if one leaked, **rotate it first**, then clean up.
+
+**Scenario 5: a change would destroy a database.** The plan shows `-/+ destroy and then create replacement` for a production database because a property forces replacement. Stop. Use lifecycle protections (`prevent_destroy` in Terraform, resource locks in Azure), and plan a migration instead.
+
+![Animated diagram: Animated diagram: safe infrastructure change flow](../images/01-07-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+    PR["Pull request with IaC change"] --> V["Validate and lint"]
+    V --> P["Plan or what-if"]
+    P --> R{"Review: any destroy or replace?"}
+    R -->|"yes"| S["Stop, redesign, take backup"]
+    R -->|"no"| A["Apply to test, then production"]
+    A --> D["Scheduled drift check"]
+    D -->|"drift found"| F["Fix code or revert change"]
+```
+
+</details>
+
+| Failure | Signal | Action |
+|---|---|---|
+| Drift | Plan shows unexpected diff | Decide source of truth, fix through a pull request |
+| Partial apply | Deployment error on one resource | Fix and re-run, do not delete state |
+| State locked | "Error acquiring the state lock" | Verify no run is active, then unlock |
+| State lost | Plan wants to create everything | Restore from versioned storage, else import |
+| Secret in state | Scanner alert | Rotate, restrict state access |
+| Destructive plan | `destroy` in plan output | Stop, add locks, plan a migration |
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

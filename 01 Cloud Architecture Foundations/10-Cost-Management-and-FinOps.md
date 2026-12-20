@@ -69,6 +69,46 @@ flowchart TB
 </details>
 Dev environments auto-shut down outside working hours.
 
+### Worked failure walkthroughs: cost surprises
+
+**Scenario 1: the bill doubled this month.**
+1. Open Cost analysis, group by **service name**, then **resource group**, then **resource**, and compare to last month. Result: a Log Analytics workspace ingestion jumped.
+2. Find the cause: a debug logging level was left on after an incident.
+3. **Action:** reduce the log level, add a daily ingestion cap or an alert, set retention by table. Record it in the review.
+4. **Prevent:** a budget with alerts at, for example, 50%, 80% and 100% of the monthly figure, and an anomaly alert.
+
+**Scenario 2: forgotten resources.** A test environment ran all month. Find with tags (`environment`, `owner`, `expiry`), Advisor recommendations and idle-resource queries. Fix: auto-shutdown for dev VMs, expiry tags with a clean-up job, policy that requires `owner` and `costcenter` tags.
+
+**Scenario 3: a reservation or savings plan was bought for the wrong size.** Usage fell after the purchase and the commitment is under-used. Prevention: commit only to a stable baseline (for example 60–70% of steady usage), review utilisation monthly, and check current exchange or cancellation rules before buying (rules change: verify). Do not commit before right-sizing.
+
+**Scenario 4: autoscale runaway.** A bug or an attack makes the app scale to its maximum for days. Prevention: set a sensible maximum instance count, alert when the count stays at maximum, protect with rate limits and WAF.
+
+![Animated diagram: Animated diagram: cost investigation loop](../images/01-10-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+    A["Budget alert or anomaly"] --> B["Cost analysis: by service, group, resource"]
+    B --> C["Find the change that caused it"]
+    C --> D{"Waste or real growth?"}
+    D -->|"waste"| E["Fix: shut down, right-size, reduce logging"]
+    D -->|"real growth"| F["Forecast, optimise, or re-price"]
+    E --> G["Tag owner, add guardrail policy"]
+    F --> G
+```
+
+</details>
+
+| Cause | Where to look | Typical fix |
+|---|---|---|
+| Idle or oversized compute | Advisor, utilisation metrics | Right-size, schedule shutdown, use auto-scale |
+| Log or metric ingestion | Workspace usage | Filter, sample, shorter retention |
+| Data egress | Network cost lines | Keep traffic in region, use CDN, review architecture |
+| Orphan disks, IPs, snapshots | Resource lists with no owner | Delete after confirming, add expiry tags |
+| Over-provisioned databases | DTU or vCore utilisation | Scale down, serverless where suitable |
+Check current pricing before any estimate: prices and discount rules change.
+
 ## 11. Well-Architected view
 Cost Optimization is a pillar itself; trade-offs with reliability (redundancy costs) and performance (headroom).
 

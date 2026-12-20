@@ -80,6 +80,56 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: from alert to root cause
+
+**Scenario.** At 14:02 an alert fires: "Checkout API failed requests above 5% for 5 minutes". You have Application Insights (traces), Log Analytics (logs) and Azure Monitor metrics.
+
+**Investigation, step by step**
+1. **Scope it.** Is it everyone or some users? Open the application map or failures blade: which operation and which dependency show the failures? Result: `POST /checkout` is failing and its dependency `payments-api` shows slow calls.
+2. **Pick one failed request** and open its end-to-end transaction trace (follow the operation id across services). You see the call to Payments took 29 s and timed out.
+3. **Look at the dependency.** Payments metrics show database CPU at 100% starting 13:55.
+4. **Correlate with change.** The activity log shows a deployment to Payments at 13:52. Strong suspect.
+5. **Act.** Roll back the Payments release (see [deployment strategies](08-CI-CD-and-Deployment-Strategies.md)). Confirm the failure rate falls and the alert resolves.
+6. **Afterwards.** Write a short post-incident review: what was detected and how fast, what was missing (for example a database CPU alert), and the follow-up tasks.
+
+**A KQL starting point (verify table names for your setup).**
+```kusto
+requests
+| where timestamp > ago(30m)
+| summarize failed = countif(success == false), total = count() by bin(timestamp, 5m), name
+| extend failureRate = todouble(failed) / total
+| order by timestamp desc
+```
+
+![Animated diagram: Animated diagram: alert to root cause](../images/01-09-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart TD
+    A["Alert: failed requests above 5 percent"] --> B["Scope: which operation, which users"]
+    B --> C["Open a failed trace across services"]
+    C --> D["Find the slow or failing dependency"]
+    D --> E["Check dependency metrics and recent changes"]
+    E --> F{"Recent deployment?"}
+    F -->|"yes"| G["Roll back"]
+    F -->|"no"| H["Scale or fix the resource, escalate"]
+    G --> I["Confirm recovery, write review"]
+    H --> I
+```
+
+</details>
+
+**When monitoring itself fails**
+
+| Problem | Effect | Fix |
+|---|---|---|
+| No alert fired | Users report the incident first | Alert on symptoms users feel (failures, latency), not only on CPU |
+| Alert storm | Real signal hidden | Group alerts, set thresholds from data, use action groups with severity levels |
+| No correlation ids | Cannot follow a request across services | Propagate trace context (W3C `traceparent`); use Application Insights or OpenTelemetry |
+| Logs too expensive | Pressure to turn logging off | Sample traces, filter noisy logs, set retention per table |
+| Telemetry lost during the outage | Blind when needed most | Send to a workspace in a different failure domain; keep platform metrics as backup |
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
