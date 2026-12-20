@@ -81,6 +81,48 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: a region outage and a bad release
+
+**Scenario 1: the primary region becomes unavailable.** Targets agreed with the business: RTO 1 hour, RPO 15 minutes.
+1. **Prepared in advance:** a warm standby in the paired or chosen secondary region, database replication, infrastructure defined as code (see [IaC](07-Infrastructure-as-Code-Bicep-and-Terraform.md)), a written runbook with named owners.
+2. **Detect:** Azure Service Health alert plus failed synthetic probes. The incident lead declares disaster.
+3. **Fail over:** promote the database replica; scale the standby to production size; make sure Front Door or Traffic Manager routes to it.
+4. **Validate:** run a smoke test; check queues, secrets and identity in the new region.
+5. **Communicate:** status page, internal channel.
+6. **Afterwards:** fail back in a planned window; write a post-incident review; update the runbook.
+
+**Scenario 2: a bad release raises errors.** Detect through alerts on error rate and latency after deployment → roll back (swap the slot back, or redeploy the previous version) → investigate in staging. Prevention: canary or blue-green deployment, health-gated rollout (see [CI/CD and deployment strategies](08-CI-CD-and-Deployment-Strategies.md)).
+
+**Scenario 3: accidental deletion or data corruption.** Replication copies the mistake to the replica, so DR failover does not help. Use point-in-time restore or backups to a **new** resource, validate, then switch. Protect with resource locks, soft delete and purge protection, and immutable backups.
+
+| Failure | RTO and RPO driver | Mitigation |
+|---|---|---|
+| Single VM or instance | Minutes | Scale sets, health probes |
+| Datacentre (zone) | Minutes | Zone-redundant services |
+| Region | Chosen strategy (backup, pilot light, warm, active-active) | Replication, failover runbook, game day |
+| Human error or corruption | Restore time | Backups, soft delete, locks, change control |
+| Bad deployment | Rollback time | Canary, slots, automated rollback |
+
+![Animated diagram: Animated diagram: disaster decision flow](../images/01-11-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart TD
+    A["Alert: users failing"] --> B{"Region platform issue?"}
+    B -->|"yes"| C["Declare disaster"]
+    B -->|"no, bad release"| R["Roll back release"]
+    C --> D["Promote database replica"]
+    D --> E["Route traffic to secondary"]
+    E --> F["Smoke test"]
+    F --> G["Communicate and monitor"]
+    R --> G
+```
+
+</details>
+
+**Practise:** schedule a game day, time each step, and record actual RTO and RPO against the targets.
+
 ## 11. Well-Architected view
 | Pillar | Key questions |
 |---|---|
