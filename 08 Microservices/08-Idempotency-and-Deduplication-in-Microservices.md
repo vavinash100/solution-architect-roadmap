@@ -73,6 +73,63 @@ flowchart LR
 
 </details>
 
+### Worked failure walkthrough: the double charge that did not happen
+
+**Scenario.** A mobile app sends `POST /payments` for 50.00. The request reaches the server and the card is charged, but the response is lost because the phone's connection drops. The app sees a timeout and retries. Without idempotency the customer pays twice.
+
+**With an idempotency key**
+1. The app generates a unique key (a GUID) **once per user action** and sends it as `Idempotency-Key: 7c9e...` on every attempt of that action.
+2. Server receives attempt 1: inserts a row `(key, request hash, status = InProgress)` in a table with a **unique constraint on the key**. The insert succeeds, so it proceeds to charge the card, then saves the response and sets `status = Completed`.
+3. Attempt 2 (the retry) arrives with the same key. The insert hits the unique constraint, so the server reads the stored record and **returns the saved response** (same status code and body). No second charge.
+
+![Animated diagram: Animated diagram: retry with idempotency key](../images/08-08-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as "Payments API"
+    participant T as "Idempotency table"
+    participant G as "Card gateway"
+    C->>S: "POST payment, key K"
+    S->>T: "insert K, InProgress"
+    S->>G: "charge 50.00"
+    G-->>S: ok
+    S->>T: "store response, Completed"
+    S--xC: "response lost"
+    C->>S: "retry POST payment, key K"
+    S->>T: "key K exists, Completed"
+    S-->>C: "same saved response, no new charge"
+```
+
+</details>
+
+**Edge cases and what to do**
+
+| Case | What happens | Correct behaviour |
+|---|---|---|
+| Retry arrives while the first is still running | Row is `InProgress` | Return 409 Conflict (or wait briefly), client retries later |
+| Same key, **different** body | Client bug or misuse | Return 422 and do not process |
+| Server crashes after charging but before saving the response | Row stays `InProgress` | Pass the key to the gateway too (most payment gateways accept an idempotency key), so a repeat call returns the earlier result; a recovery job reconciles stale `InProgress` rows |
+| Key expires | Old key reused later | Keep keys for a defined window (for example 24 hours); reject keys older than that |
+| Message consumer receives the same message twice | Duplicate side effects | Table `ProcessedMessages(messageId)`; insert and handle in the **same transaction** as the business change |
+| Operation naturally idempotent (`PUT` replacing a resource, `DELETE`) | Safe to repeat | No key required, but still return consistent results |
+
+**SQL sketch.**
+```sql
+CREATE TABLE IdempotencyKeys (
+  KeyValue    nvarchar(100) PRIMARY KEY,
+  RequestHash char(64)      NOT NULL,
+  Status      tinyint       NOT NULL,        -- 0 InProgress, 1 Completed
+  ResponseJson nvarchar(max) NULL,
+  CreatedAt   datetime2     NOT NULL DEFAULT sysutcdatetime()
+);
+-- INSERT fails with a duplicate-key error if the key exists: that is the signal to replay.
+```
+
+**Rule of thumb.** Retries are only safe on idempotent operations. Make `POST` operations idempotent with a key *before* you add retries, or the retry policy becomes a double-charge generator.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

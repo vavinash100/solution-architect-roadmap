@@ -92,6 +92,67 @@ sequenceDiagram
 
 </details>
 
+### Worked failure walkthrough: Payments gets slow during a sale
+
+**Setup.** Checkout (Orders service) calls Payments. Payments' database starts to slow down; calls go from 200 ms to 25 s. Nothing is "down", which is the dangerous case.
+
+**Settings used in this example (illustrative, tune from your own data).** Timeout 2 s; at most 2 retries with jittered backoff, only for idempotent calls; breaker opens when 50% of at least 20 calls in a 30 s window fail or are slow; stays open 15 s; bulkhead of 20 concurrent Payments calls.
+
+**What happens, step by step**
+1. **t = 0 s.** Payments slows. Each Orders request waits for its 2 s timeout, then fails.
+2. **t = 0–10 s.** Without protection, 200 requests per second would each hold a thread for 25 s, Orders runs out of threads, and *Orders* stops answering even for browsing. With protection, the **bulkhead** caps Payments calls at 20 at once, so the other threads still serve the catalogue.
+3. **t = 10 s.** Failure ratio passes 50% over 20+ calls. The breaker **opens**. Calls now fail in microseconds instead of 2 s, and Payments receives no traffic, so it can recover.
+4. **While open (15 s).** Orders runs the **fallback**. A payment *cannot be faked*, so the fallback is a business decision: accept the order as `PendingPayment`, store the charge command in a queue (with an idempotency key), and tell the customer "we will confirm by email". For a read call (for example "show recommendations") the fallback is a cached or default list.
+5. **t = 25 s.** The breaker goes **half-open** and lets 1–3 probe calls through. If they succeed, it closes. If any fail, it re-opens for another 15 s.
+6. **Recovery.** Payments recovers; the queued charges are processed with their idempotency keys, so a charge that had actually succeeded before the timeout is not applied twice. Orders moves `PendingPayment` orders to `Paid` or sends "payment failed, please retry".
+
+![Animated diagram: Animated diagram: breaker states during the incident](../images/08-04-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+stateDiagram-v2
+    [*] --> Closed
+    Closed --> Open : failure ratio over 50 percent in window
+    Open --> HalfOpen : after 15 s cool-down
+    HalfOpen --> Closed : probe calls succeed
+    HalfOpen --> Open : a probe fails
+    Closed : Closed - calls pass, failures counted
+    Open : Open - fail fast, run fallback
+    HalfOpen : Half-open - few probe calls
+```
+
+</details>
+
+**.NET sketch (verify package version).**
+```csharp
+builder.Services.AddHttpClient<PaymentsClient>(c => c.BaseAddress = new("https://payments.internal"))
+    .AddStandardResilienceHandler(o =>
+    {
+        o.AttemptTimeout.Timeout = TimeSpan.FromSeconds(2);
+        o.Retry.MaxRetryAttempts = 2;                 // only safe because charge has an idempotency key
+        o.CircuitBreaker.FailureRatio = 0.5;
+        o.CircuitBreaker.MinimumThroughput = 20;
+        o.CircuitBreaker.SamplingDuration = TimeSpan.FromSeconds(30);
+        o.CircuitBreaker.BreakDuration = TimeSpan.FromSeconds(15);
+    });
+// in the caller: catch BrokenCircuitException / TimeoutRejectedException and run the business fallback
+```
+
+**Failure table: what to do**
+
+| Situation | Symptom | Right response | Wrong response |
+|---|---|---|---|
+| Dependency slow, not failing | Threads pile up, latency rises | Timeout plus slow-call ratio in the breaker; bulkhead | Raise the timeout |
+| Breaker flaps open and closed every few seconds | Alert noise, uneven user experience | Raise minimum throughput, lengthen break, use a longer sampling window | Remove the breaker |
+| Fallback cannot be correct (money, stock) | Users see errors | Accept and queue the work, show a pending state, reconcile later | Return fake success |
+| Retries multiply load | Dependency never recovers | Retry only idempotent calls, jitter, retry budget, retries in **one** layer only | Retry in client, SDK and gateway |
+| One tenant's bad calls open the breaker for all | Healthy tenants blocked | Breaker per dependency *and* partition (tenant or region) where it matters | One global breaker |
+| 4xx errors counted as failures | Breaker opens on bad input | Count only 5xx, timeouts and network errors | Count everything |
+| Breaker open for a long time | Pending orders grow | Alert on open state; run the manual runbook: check Payments health, drain the queue after recovery | Wait and hope |
+
+**Test it (chaos exercise).** In staging, make Payments return 500 for 60 s. Expected: Orders p95 latency stays flat, a breaker-open metric fires, orders become `PendingPayment`, and after Payments is restored they all settle with no double charge.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

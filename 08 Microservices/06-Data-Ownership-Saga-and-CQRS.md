@@ -73,6 +73,99 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthroughs: the order saga
+
+**Setup.** Placing an order takes three local transactions in three services: **1** Inventory reserves stock, **2** Payments charges the card, **3** Shipping books a courier. There is no cross-service database transaction, so each step has a *compensation* (an action that undoes it): release stock, refund, cancel booking.
+
+| Step | Action | Compensation |
+|---|---|---|
+| 1 | Reserve stock | Release stock |
+| 2 | Charge payment | Refund payment |
+| 3 | Create shipment | Cancel shipment |
+
+**Scenario A: payment is declined (business failure).**
+1. Stock reserved (step 1 done).
+2. Payments answers "declined". This is a normal business outcome, not an outage: **do not retry**.
+3. Saga runs compensation for step 1: release stock.
+4. Order becomes `Cancelled: payment declined`. The customer is told.
+
+**Scenario B: shipping is down after the card was charged.**
+1. Steps 1 and 2 succeeded.
+2. Shipping times out. The saga **retries** with backoff (3 tries over a few minutes), because a timeout is a *technical* failure and may clear.
+3. Still failing. The saga gives up and compensates in **reverse order**: refund (step 2), then release stock (step 1).
+4. Order becomes `Cancelled: could not ship`. The customer receives the refund notification.
+
+![Animated diagram: Animated diagram: order saga with failed shipping](../images/08-06-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+sequenceDiagram
+    participant S as "Saga orchestrator"
+    participant I as Inventory
+    participant P as Payments
+    participant H as Shipping
+    S->>I: "1 reserve stock"
+    I-->>S: ok
+    S->>P: "2 charge card"
+    P-->>S: ok
+    S->>H: "3 create shipment"
+    H--xS: "timeout, retry 3 times, still failing"
+    Note over S: "Compensate in reverse order"
+    S->>P: "refund payment"
+    P-->>S: refunded
+    S->>I: "release stock"
+    I-->>S: released
+    Note over S: "Order cancelled: could not ship"
+```
+
+</details>
+
+**Scenario C: a compensation fails (the refund call errors).**
+1. Compensations must be **idempotent and retried until they succeed**, because the saga has already committed to undoing the order.
+2. Retry the refund with backoff for hours if needed.
+3. If it still fails, put the saga in `NeedsAttention`, raise an alert and create a manual task for support. Never silently drop it.
+
+**Scenario D: the orchestrator crashes mid-saga.** A durable orchestrator (Durable Functions, Temporal, MassTransit saga state machine) stores state after each step. When the host restarts, it **resumes** from the last recorded step. Steps must therefore be idempotent, because a step may run twice (for example the charge was sent but the "ok" was not recorded).
+
+**Scenario E: a step never answers.** Give every saga a **deadline**. When it passes (for example 30 minutes), mark the saga timed out and start compensation, or escalate. Without a deadline, stock stays reserved forever.
+
+**Durable Functions sketch (C#, verify API).**
+```csharp
+[Function("OrderSaga")]
+public static async Task Run([OrchestrationTrigger] TaskOrchestrationContext ctx)
+{
+    var o = ctx.GetInput<Order>();
+    var done = new Stack<string>();                      // compensations to run, newest first
+    try
+    {
+        await ctx.CallActivityAsync("ReserveStock", o);     done.Push("ReleaseStock");
+        await ctx.CallActivityAsync("ChargePayment", o);    done.Push("RefundPayment");
+        await ctx.CallActivityAsync("CreateShipment", o,
+            new TaskOptions(new TaskRetryOptions(new RetryPolicy(3, TimeSpan.FromSeconds(30)))));
+    }
+    catch (TaskFailedException)
+    {
+        while (done.Count > 0)
+            await ctx.CallActivityAsync(done.Pop(), o,
+                new TaskOptions(new TaskRetryOptions(new RetryPolicy(10, TimeSpan.FromMinutes(1)))));
+        await ctx.CallActivityAsync("MarkCancelled", o);
+    }
+}
+```
+
+**Rules to remember**
+
+| Rule | Why |
+|---|---|
+| Separate *business* failures (declined) from *technical* failures (timeout) | Business failures compensate at once; technical ones are retried first |
+| Compensate in reverse order | Later steps may depend on earlier ones |
+| Every step and every compensation is idempotent | Messages and restarts cause repeats |
+| Compensation is *semantic*, not a rollback | A sent email cannot be unsent: send a correction |
+| Persist saga state; set a deadline | Crash recovery and no stuck orders |
+| Expose a "pending" state to users | They see `Processing`, not a wrong final answer |
+| Monitor sagas by state and age | Alert on `NeedsAttention` and on sagas older than the deadline |
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

@@ -79,6 +79,50 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthroughs: events go wrong
+
+**Scenario 1: a poison message blocks an order consumer (Azure Service Bus).**
+1. `OrderPlaced` arrives with a field the consumer cannot parse (for example a new enum value).
+2. The consumer throws. With peek-lock, the message lock expires and the message is **redelivered**. The delivery count rises each time.
+3. When the count reaches the queue's *max delivery count* (default 10, verify), Service Bus moves the message to the **dead-letter queue** (DLQ), so the main queue flows again.
+4. **What you do:** an alert fires on DLQ depth above 0. Read the message and its dead-letter reason, fix the consumer (or the producer), deploy, then **resubmit** the message to the main queue. Messages are not lost, but they *are* parked until you act.
+
+![Animated diagram: Animated diagram: poison message to dead-letter queue](../images/08-05-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+    P["Producer"] --> Q["Orders queue"]
+    Q --> C["Consumer"]
+    C -->|"throws, lock expires"| Q
+    Q -->|"delivery count reaches max"| D["Dead-letter queue"]
+    D --> A["Alert on DLQ depth"]
+    A --> F["Fix code, then resubmit"]
+    F --> Q
+```
+
+</details>
+
+**Scenario 2: the consumer is down for two hours.** Messages wait in the queue or topic subscription (until time-to-live expires). When the consumer returns it processes the backlog. Watch for: a flood that overloads the database (use a concurrency limit and scale out on queue length, for example with KEDA on Container Apps), and messages that expired (set time-to-live longer than your longest outage, and decide whether expired messages go to the DLQ).
+
+**Scenario 3: duplicates.** Brokers guarantee *at-least-once* delivery. A consumer that crashed after doing the work but before completing the message sees it again. Keep a `ProcessedMessages` table (message id as unique key) and skip repeats. Service Bus duplicate detection can drop duplicates **at the sender** inside a time window, but does not replace consumer idempotency.
+
+**Scenario 4: out-of-order events.** `OrderCancelled` arrives before `OrderPlaced`. Options: Service Bus **sessions** (ordering per session id, for example per order id); carry a version number and ignore events older than the stored version; or park early events briefly and retry.
+
+**Scenario 5: the event contract changes.** A producer renames a field and consumers break. Make changes backward compatible (add optional fields, never reuse or remove), version event types (`OrderPlaced.v2`), and keep the old version until all consumers move. Test with consumer-driven contract tests.
+
+**Scenario 6: Event Grid delivery fails.** Event Grid retries with backoff for a limited time, then drops the event or writes it to a **dead-letter destination** (a Storage container) if you configured one. Always configure it; otherwise failed events vanish after the retry window (verify current retry limits).
+
+| Failure | Detect | Immediate action | Long-term fix |
+|---|---|---|---|
+| Poison message | DLQ depth alert | Inspect, fix, resubmit | Schema validation, contract tests |
+| Consumer outage | Queue age and depth | Scale out, restart | Autoscale on queue length, health probes |
+| Duplicate | Rare double side effects | Dedupe table | Idempotent handlers |
+| Out of order | State errors | Sessions or versioning | Design events as facts with versions |
+| Lost event | Missing downstream data | Reconcile from source | Outbox pattern |
+| Broker outage | Publish errors | Outbox buffers; fail over to paired namespace if geo-DR enabled (verify) | Geo-disaster recovery, runbook |
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
