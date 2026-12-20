@@ -112,20 +112,20 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant A as "Orders API"
-    participant D as "Orders DB"
-    participant R as "Outbox relay"
-    participant B as "Service Bus"
-    A->>D: "one transaction: insert order and outbox row"
+    participant A as Orders API
+    participant D as Orders DB
+    participant R as Outbox relay
+    participant B as Service Bus
+    A->>D: one transaction: insert order and outbox row
     D-->>A: committed
-    R->>D: "read unsent rows"
-    R->>B: "publish OrderPlaced"
+    R->>D: read unsent rows
+    R->>B: publish OrderPlaced
     B-->>R: accepted
-    Note over R: "crash before marking sent"
-    R->>D: "restart: read unsent rows again"
-    R->>B: "publish OrderPlaced again (duplicate)"
-    Note over B: "consumer ignores duplicate using message id"
-    R->>D: "mark row sent"
+    Note over A,B: crash before marking sent
+    R->>D: restart: read unsent rows again
+    R->>B: publish OrderPlaced again (duplicate)
+    Note over R,B: consumer ignores duplicate using message id
+    R->>D: mark row sent
 ```
 
 </details>
