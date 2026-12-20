@@ -75,6 +75,45 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthroughs: finding and handling problems in a running system
+
+**Scenario 1: a DAST scan finds a missing authorisation check.**
+1. The dynamic scan against the staging site (never production without approval) logs in as user A and requests `/orders/1002`, which belongs to user B. It receives the data: an **insecure direct object reference**.
+2. **Fix:** check ownership on the server for every request (`order.CustomerId == currentUser.Id`), return 404 or 403 otherwise. Add an automated test with two users.
+3. Re-run the scan; the finding disappears. Add the test to the pipeline so it cannot return.
+
+**Scenario 2: a runtime alert fires.** Defender for Cloud or a similar tool raises "suspicious process in container". Response outline:
+1. **Contain:** isolate the workload (network policy deny, scale to zero, or cordon the node), preserve evidence (snapshot, logs).
+2. **Investigate:** what ran, from which image, with which identity, what did it reach.
+3. **Eradicate and recover:** rebuild from a clean image, rotate credentials the workload could access, redeploy.
+4. **Learn:** fix the entry point, add detection, update the runbook.
+
+**Scenario 3: a WAF rule blocks legitimate users (false positive).** Check the WAF log for the rule id and the request. Run the rule in detection mode, add a narrow exclusion for that parameter or path, re-enable prevention mode. Do not disable the whole rule set.
+
+**Scenario 4: a scan crashes the staging system or floods data.** Scans send unusual input. Use a dedicated test environment with disposable data, set scan rate limits, and avoid destructive endpoints (or provide test-only accounts).
+
+![Animated diagram: Animated diagram: runtime incident response](../images/10-07-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+    A["Runtime alert"] --> B["Contain: isolate workload, keep evidence"]
+    B --> C["Investigate: process, identity, network"]
+    C --> D["Eradicate: rebuild clean, rotate secrets"]
+    D --> E["Recover: redeploy and monitor"]
+    E --> F["Review: fix cause, add detection"]
+```
+
+</details>
+
+| Situation | First action | Do not |
+|---|---|---|
+| DAST finding on staging | Reproduce, fix, add regression test | Ignore because "it is only staging" |
+| Suspected compromise | Contain and preserve evidence | Delete everything immediately |
+| WAF false positive | Narrow exclusion | Turn the WAF off |
+| Leaked credential | Rotate | Only delete the commit |
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

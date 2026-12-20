@@ -74,6 +74,47 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthroughs: the scanner finds something
+
+**Scenario 1: a vulnerable dependency is found (software composition analysis).**
+1. The pipeline's SCA scan on a pull request reports `lib-x 2.3.1` has a **critical** known vulnerability, fixed in 2.3.4.
+2. **Triage questions:** Is the vulnerable function actually used (reachability)? Is the service internet-facing? Is there a known exploit? Is a fix available?
+3. **Action:** upgrade to 2.3.4, run tests, merge. If no fixed version exists: mitigate (configuration, WAF rule, feature off), record an accepted risk with an owner and an expiry date, and watch for a fix.
+4. The build **fails** on critical and high findings with a fix available; lower severities create tickets with due dates by severity.
+
+**Scenario 2: a transitive dependency.** The vulnerable package is not in your manifest but is pulled in by another library. Use the dependency tree to find the parent, upgrade the parent, or pin and override the transitive version if compatible.
+
+**Scenario 3: SAST (code scan) reports a SQL injection.** The finding points to a line that concatenates user input into a query. Fix by using parameterised queries; add a unit test with a malicious input; re-scan. If you believe it is a false positive, document why (for example the input is a constant) and suppress that rule on that line with a comment and reviewer approval, not globally.
+
+**Scenario 4: a secret is found in the repository.** Treat the secret as compromised the moment it was pushed. **Rotate it first**, then remove it from code and consider cleaning history; add secret scanning and push protection.
+
+**Scenario 5: too many findings, the team ignores them.** Start with a baseline: fail only on *new* critical and high issues in the changed code, work down the old backlog in planned sprints, tune noisy rules.
+
+![Animated diagram: Animated diagram: triage of a scanner finding](../images/10-06-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart TD
+    A["Scanner finding"] --> B{"Real and reachable?"}
+    B -->|"no, false positive"| C["Document and suppress narrowly"]
+    B -->|"yes"| D{"Fix available?"}
+    D -->|"yes"| E["Upgrade or patch, test, merge"]
+    D -->|"no"| F["Mitigate and record risk with owner and expiry"]
+    E --> G["Re-scan, close ticket"]
+    F --> G
+    C --> G
+```
+
+</details>
+
+| Finding | Typical action | Deadline guide (set your own policy) |
+|---|---|---|
+| Critical, exploitable, internet-facing | Fix or mitigate immediately | Days |
+| High | Fix in the current sprint | Weeks |
+| Medium | Backlog with owner | Quarter |
+| Low or informational | Track, fix opportunistically | Best effort |
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
