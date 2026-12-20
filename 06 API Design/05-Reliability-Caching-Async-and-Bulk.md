@@ -76,6 +76,58 @@ flowchart LR
 
 </details>
 
+### Worked failure walkthroughs: caching, async work and bulk calls
+
+**Scenario 1: cache stampede.** A popular product page is cached for 5 minutes. When the entry expires, 2,000 concurrent requests all miss and all hit the database, which slows or falls over.
+- **Fix:** let only one request rebuild the value (a lock or "single flight"), add random jitter to expiry times, or use *stale-while-revalidate* (serve the old value while one request refreshes it).
+
+**Scenario 2: the cache is down.** Redis becomes unreachable.
+- **Fix:** treat the cache as optional. Catch the error, read from the database, log it, and protect the database with a rate limit or breaker. Do not let a cache outage become an application outage.
+
+**Scenario 3: stale data after an update.** The price changed but users still see the old one. Decide per data type: short time-to-live for prices, explicit invalidation on change, or versioned keys.
+
+**Scenario 4: a long job behind an API.** Generating a report takes 2 minutes and the client times out at 30 s.
+1. `POST /reports` returns **202 Accepted** with a `Location: /reports/42` status URL.
+2. The work runs on a queue consumer.
+3. The client polls `GET /reports/42` (`status: running`, then `succeeded` with a result link) or receives a webhook.
+4. If the worker crashes, the message returns to the queue and another worker retries; the job id makes the retry idempotent.
+
+![Animated diagram: Animated diagram: asynchronous request reply](../images/06-05-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant A as API
+    participant Q as Queue
+    participant W as Worker
+    C->>A: "POST /reports"
+    A->>Q: "enqueue job 42"
+    A-->>C: "202 Accepted, status URL"
+    Q->>W: "job 42"
+    W-->>Q: "worker crashes, message returns"
+    Q->>W: "redelivered to another worker"
+    C->>A: "GET /reports/42"
+    A-->>C: "status running"
+    W->>A: "job 42 done"
+    C->>A: "GET /reports/42"
+    A-->>C: "succeeded, result link"
+```
+
+</details>
+
+**Scenario 5: a bulk request partly fails.** A client sends 100 items; 3 are invalid.
+- **Do not** fail all 100 or pretend all succeeded. Return per-item results (for example HTTP 207 Multi-Status, or 200 with a results array of `{id, status, error}`), make items independently retryable, and let the client resend only the failed ones. Use an idempotency key per item or per batch.
+
+| Failure | Response |
+|---|---|
+| Cache stampede | Single flight, jitter, stale-while-revalidate |
+| Cache outage | Fall back to source, protect it |
+| Slow operation | 202 plus status endpoint or webhook |
+| Partial bulk failure | Per-item results, retry only failures |
+| Client retries a slow call | Idempotency key |
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
