@@ -76,6 +76,51 @@ flowchart LR
 
 </details>
 
+### Worked failure walkthroughs: a migration cutover
+
+**Scenario.** Migrate an on-premises order system (web app plus SQL Server) to Azure over a weekend, using database replication and a DNS switch.
+
+**Plan with failure points**
+1. **Before cutover:** replicate the database to Azure (for example with Azure Database Migration Service or log shipping, verify the tool for your source), lower DNS time-to-live to a few minutes, freeze changes, take a backup, agree the **rollback deadline** (the point after which rolling back loses data).
+2. **Cutover:** stop writes on-premises, let replication catch up to zero lag, promote the Azure database, point the app, switch DNS.
+3. **Validate:** smoke tests, a few real orders, check integrations (payment gateway, email, file shares).
+4. **Decision point:** go or no-go, using criteria written in advance.
+
+**What can fail and what to do**
+
+| Failure | When found | Action |
+|---|---|---|
+| Replication lag will not reach zero | During cutover | Extend the window or abort before switching writes |
+| An integration still points to the old IP (firewall rule missing) | Validation | Fix the rule; if not fixable inside the window, roll back |
+| Performance much worse in Azure (latency to an on-premises dependency) | Validation | Check chatty calls to the old data centre; add caching or move the dependency; roll back if business impact |
+| Data mismatch (row counts, checksums differ) | Validation | Stop; compare, fix, or roll back |
+| Problem found two days later | After rollback deadline | You cannot simply go back: fix forward, or replay changes from Azure to on-premises if you planned reverse replication |
+
+**Rollback plan.** Keep the on-premises system intact and read-only for an agreed period. Before the rollback deadline: switch DNS back and re-enable writes on-premises. After it: roll forward. Rehearse the whole cutover in a test run and time each step.
+
+![Animated diagram: Animated diagram: cutover with go or no-go](../images/12-01-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart TD
+    A["Replicate database to Azure"] --> B["Freeze changes and stop writes"]
+    B --> C["Replication lag is zero?"]
+    C -->|"no"| X["Abort, keep on-premises live"]
+    C -->|"yes"| D["Promote Azure database, switch DNS"]
+    D --> E["Smoke tests and integration checks"]
+    E --> F{"Go or no-go"}
+    F -->|"go"| G["Keep old system read-only for agreed period"]
+    F -->|"no-go before deadline"| H["Switch DNS back, re-enable on-premises writes"]
+```
+
+</details>
+
+**Common migration failures**
+- Underestimated dependencies: run dependency discovery and ask each owning team; do not trust old diagrams.
+- Licences or hardware assumptions found late.
+- Cutover attempted in one big step for a large estate: use waves, starting with low-risk systems.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

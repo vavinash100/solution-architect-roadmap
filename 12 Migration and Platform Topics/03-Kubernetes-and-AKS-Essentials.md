@@ -76,6 +76,50 @@ flowchart LR
 
 </details>
 
+### Worked failure walkthroughs: things that break in AKS
+
+**Scenario 1: a pod is stuck in `CrashLoopBackOff`.**
+1. `kubectl get pods`: status `CrashLoopBackOff`, restarts climbing.
+2. `kubectl logs <pod> --previous` shows the last crashed run: `Cannot connect to database: connection refused`.
+3. `kubectl describe pod <pod>` shows the environment variable for the connection string comes from a secret that has the wrong key.
+4. Fix the secret or deployment, apply, watch `kubectl rollout status`.
+- Other common causes: out-of-memory kill (`OOMKilled` in `describe`: raise the memory limit or fix the leak), failing liveness probe (probe too strict or app slow to start: add a startup probe), missing config.
+
+**Scenario 2: a pod stays `Pending`.** `kubectl describe pod` events say `Insufficient cpu` or `0/3 nodes are available`. Causes: requests larger than any node has free, node selectors or taints that no node matches, or no capacity. Fix: lower requests to realistic values, add nodes (cluster autoscaler), or correct the scheduling rules.
+
+**Scenario 3: `ImagePullBackOff`.** Wrong image tag, or the cluster cannot pull from Azure Container Registry. Check the image name; check that the cluster's kubelet identity has the AcrPull role on the registry.
+
+**Scenario 4: a bad rollout.** A new image passes the readiness probe incorrectly and users see errors. `kubectl rollout undo deployment/<name>` restores the previous ReplicaSet. Prevent with correct readiness probes, `maxUnavailable: 0` for critical services, and a canary step.
+
+**Scenario 5: a node fails or is upgraded.** Kubernetes reschedules pods to other nodes. To avoid downtime run at least 2–3 replicas spread over nodes and zones, and set a **PodDisruptionBudget** so voluntary drains (upgrades) never remove too many at once.
+
+![Animated diagram: Animated diagram: triage of a failing pod](../images/12-03-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart TD
+    A["Pod not healthy"] --> B{"Status"}
+    B -->|"Pending"| C["describe: resources, taints, quotas"]
+    B -->|"ImagePullBackOff"| D["check image name and registry permission"]
+    B -->|"CrashLoopBackOff"| E["logs previous: config, dependency, OOM"]
+    B -->|"Running but not Ready"| F["probe settings, app startup"]
+    C --> G["Fix and re-apply"]
+    D --> G
+    E --> G
+    F --> G
+```
+
+</details>
+
+| Command | Use |
+|---|---|
+| `kubectl get pods -o wide` | Where pods run and their state |
+| `kubectl describe pod X` | Events: scheduling, pulls, probe failures |
+| `kubectl logs X --previous` | Output of the last crashed container |
+| `kubectl rollout undo deployment/X` | Roll back a bad release |
+| `kubectl top pod` | Current CPU and memory (needs metrics) |
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
