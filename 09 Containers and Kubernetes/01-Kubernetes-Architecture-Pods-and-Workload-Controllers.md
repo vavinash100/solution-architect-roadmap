@@ -90,6 +90,50 @@ flowchart LR
 </details>
 Rolling update replaces pods gradually (`maxSurge`, `maxUnavailable`); `Recreate` stops all first (downtime).
 
+### Worked failure walkthroughs: how Kubernetes heals itself and where it cannot
+
+**Scenario 1: a container process crashes.** The kubelet restarts the container in the same pod (exponential backoff if it keeps crashing). If the **liveness probe** fails (the app is running but stuck), the kubelet also restarts it. If the **readiness probe** fails, the pod is removed from the Service endpoints so it receives no traffic but is not restarted.
+
+**Scenario 2: a node dies.**
+1. The node stops reporting; after a grace period the control plane marks it `NotReady`.
+2. Pods on that node are evicted. A **Deployment** or ReplicaSet notices fewer replicas than desired and creates new pods on healthy nodes.
+3. Users may see errors for requests sent to the dead pods until endpoints update, so apps need retries and at least 2–3 replicas.
+4. A **StatefulSet** pod (for example a database) with a disk waits until its volume can attach elsewhere: zone-aware storage and replication matter.
+
+**Scenario 3: you deploy a broken version.** A Deployment rolls out gradually. If new pods never become Ready, the rollout stalls and old pods keep serving (with a sensible `maxUnavailable`). Run `kubectl rollout undo` to go back. Without readiness probes Kubernetes would send traffic to broken pods, so probes are essential.
+
+**Scenario 4: resource pressure.** A pod using more memory than its limit is killed (`OOMKilled`). A node running out of memory evicts pods, lowest priority and those exceeding requests first. Set realistic **requests and limits**; requests drive scheduling, limits cap usage.
+
+![Animated diagram: Animated diagram: node failure recovery](../images/09-01-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+sequenceDiagram
+    participant N as Node A
+    participant C as Control plane
+    participant D as Deployment controller
+    participant M as Node B
+    N--xC: node stops reporting
+    C->>C: mark NotReady after grace period
+    C->>D: pods on Node A are lost
+    D->>C: create replacement pods
+    C->>M: schedule new pods on Node B
+    M-->>C: pods Ready, added to Service
+```
+
+</details>
+
+| Failure | Kubernetes response | What you must provide |
+|---|---|---|
+| Container crash | Restart with backoff | Logs, correct exit behaviour |
+| Stuck app | Liveness probe restart | Meaningful liveness endpoint |
+| Not ready | Removed from Service | Readiness probe |
+| Node loss | Reschedule via controllers | Several replicas, anti-affinity across nodes and zones |
+| Bad release | Rollout stalls | Readiness probes, rollback command |
+| Voluntary disruption (upgrade) | Respects PodDisruptionBudget | Define the budget |
+| Whole cluster or region loss | None | Multi-region design, backups, IaC to rebuild |
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
