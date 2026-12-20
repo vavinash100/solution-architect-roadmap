@@ -89,18 +89,18 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     participant C as Client
-    participant S as "Payments API"
-    participant T as "Idempotency table"
-    participant G as "Card gateway"
-    C->>S: "POST payment, key K"
-    S->>T: "insert K, InProgress"
-    S->>G: "charge 50.00"
+    participant S as Payments API
+    participant T as Idempotency table
+    participant G as Card gateway
+    C->>S: POST payment, key K
+    S->>T: insert K, InProgress
+    S->>G: charge 50.00
     G-->>S: ok
-    S->>T: "store response, Completed"
-    S--xC: "response lost"
-    C->>S: "retry POST payment, key K"
-    S->>T: "key K exists, Completed"
-    S-->>C: "same saved response, no new charge"
+    S->>T: store response, Completed
+    S--xC: response lost
+    C->>S: retry POST payment, key K
+    S->>T: key K exists, Completed
+    S-->>C: same saved response, no new charge
 ```
 
 </details>

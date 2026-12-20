@@ -101,22 +101,22 @@ flowchart TB
 
 ```mermaid
 sequenceDiagram
-    participant S as "Saga orchestrator"
+    participant S as Saga orchestrator
     participant I as Inventory
     participant P as Payments
     participant H as Shipping
-    S->>I: "1 reserve stock"
+    S->>I: 1 reserve stock
     I-->>S: ok
-    S->>P: "2 charge card"
+    S->>P: 2 charge card
     P-->>S: ok
-    S->>H: "3 create shipment"
-    H--xS: "timeout, retry 3 times, still failing"
-    Note over S: "Compensate in reverse order"
-    S->>P: "refund payment"
+    S->>H: 3 create shipment
+    H--xS: timeout, retry 3 times, still failing
+    Note over S,H: Compensate in reverse order
+    S->>P: refund payment
     P-->>S: refunded
-    S->>I: "release stock"
+    S->>I: release stock
     I-->>S: released
-    Note over S: "Order cancelled: could not ship"
+    Note over S,H: Order cancelled: could not ship
 ```
 
 </details>
