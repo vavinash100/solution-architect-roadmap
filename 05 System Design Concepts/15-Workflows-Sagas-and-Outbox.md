@@ -98,6 +98,60 @@ sequenceDiagram
 </details>
 *Orchestration keeps the process visible in one place.*
 
+### Worked failure walkthroughs: saga recovery and the outbox
+
+**1. The dual-write problem (why the outbox exists).** Orders saves the order to its database, then publishes `OrderPlaced` to Service Bus. The two are separate systems, so one can succeed without the other.
+1. Database commit succeeds, the process crashes before publishing. The order exists but nobody hears about it: payment is never requested. This is a **lost event**.
+2. Reverse order (publish first, then commit fails): a message announces an order that does not exist. This is a **phantom event**.
+
+**Fix: transactional outbox.** In the *same local transaction* write the order row **and** a row in an `Outbox` table. A separate relay reads unsent rows, publishes them, then marks them sent.
+
+![Animated diagram: Animated diagram: outbox relay with a crash](../images/05-15-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+sequenceDiagram
+    participant A as "Orders API"
+    participant D as "Orders DB"
+    participant R as "Outbox relay"
+    participant B as "Service Bus"
+    A->>D: "one transaction: insert order and outbox row"
+    D-->>A: committed
+    R->>D: "read unsent rows"
+    R->>B: "publish OrderPlaced"
+    B-->>R: accepted
+    Note over R: "crash before marking sent"
+    R->>D: "restart: read unsent rows again"
+    R->>B: "publish OrderPlaced again (duplicate)"
+    Note over B: "consumer ignores duplicate using message id"
+    R->>D: "mark row sent"
+```
+
+</details>
+
+2. **Relay crashes after publishing but before marking sent.** On restart it publishes the same row again. This is a **duplicate**, which is acceptable because the outbox guarantees *at-least-once* delivery. Consumers must dedupe by message id (see [Idempotency and retries](14-Idempotency-and-Retries.md)).
+3. **Broker is down for an hour.** Rows pile up in the table; the relay retries with backoff; nothing is lost. Alert when the oldest unsent row is older than a threshold.
+4. **Poison row (cannot be serialised).** Move it to an error status after N attempts and alert, so it does not block the rows behind it.
+
+**2. Saga recovery rules (what to do when a step fails)**
+
+| What failed | Kind | Action |
+|---|---|---|
+| Step returns a business "no" (declined, out of stock) | Business | Compensate previous steps now; end saga as cancelled |
+| Step times out or returns 5xx | Technical | Retry with backoff and jitter up to a limit, then compensate |
+| Compensation fails | Technical | Retry until it succeeds; after a long limit, `NeedsAttention` and human task |
+| Orchestrator or host crashes | Infrastructure | Resume from persisted state; steps must be idempotent |
+| Message delivered twice | Messaging | Ignore using processed-message table or idempotency key |
+| Message arrives out of order | Messaging | Check saga state; discard stale events or use sessions for ordering |
+| No reply ever | Liveness | Deadline timer, then timeout path |
+
+**3. Choreography versus orchestration failure behaviour.**
+- *Orchestration* (a central coordinator): the failure path is in one place, easy to see and monitor, but the coordinator must be highly available.
+- *Choreography* (services react to events): no central point, but compensation logic is spread out and "why is order 42 stuck?" needs distributed tracing. Use correlation ids on every event.
+
+**Practical test.** Kill the orchestrator process between "charge" and "create shipment". Expected: after restart the saga continues at "create shipment" and no second charge occurs.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

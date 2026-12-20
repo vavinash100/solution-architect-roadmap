@@ -96,6 +96,55 @@ flowchart TB
 </details>
 *Warm standby with a degrade-gracefully path.*
 
+### Worked failure walkthroughs: dependency failure and region failure
+
+**Scenario 1: a dependency is slow (breaker plus fallback).** See the full timeline in [Microservices 04](../08%20Microservices/04-Circuit-Breaker-and-Bulkheads.md). In short: timeout → bulkhead caps concurrency → breaker opens on failure ratio → fallback returns cached or queued results → half-open probes → recovery.
+
+**Scenario 2: the whole region fails (disaster recovery).** The business requirement is RTO 30 minutes and RPO 5 minutes (recovery time objective: how long you can be down; recovery point objective: how much data you can lose).
+1. **Detect.** Azure Service Health and your own synthetic probes show the primary region failing. Decision-maker declares a disaster (do not auto-fail-over on a blip).
+2. **Traffic.** Azure Front Door or Traffic Manager health probes already stop sending users to the dead region; the secondary region serves them.
+3. **Data.** Promote the database replica: Azure SQL *failover group* or Cosmos DB multi-region writes/automatic failover. Because replication is asynchronous, the last few seconds of writes may be lost: that is the RPO you accepted.
+4. **Dependencies.** Confirm secrets (Key Vault in the secondary region), DNS, queues and identity work from the secondary.
+5. **Verify** with a smoke test, then communicate status.
+6. **Fail back** later in a planned window, after the primary is healthy and data is re-synchronised.
+
+![Animated diagram: Animated diagram: region failover](../images/05-16-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+    U["Users"] --> FD["Front Door with health probes"]
+    FD -->|"normal"| R1["Region 1 app"]
+    FD -.->|"after failure"| R2["Region 2 app"]
+    R1 --> DB1[("Primary database")]
+    DB1 -.->|"async replication"| DB2[("Secondary database")]
+    R2 -.->|"after promotion"| DB2
+```
+
+</details>
+
+**Choosing a DR strategy**
+
+| Strategy | Typical RTO | Cost | Use when |
+|---|---|---|---|
+| Backup and restore | Hours | Lowest | Internal tools, tolerable downtime |
+| Pilot light (data replicated, compute off) | Tens of minutes to hours | Low | Moderate criticality |
+| Warm standby (small copy running) | Minutes | Medium | Customer-facing apps |
+| Active-active (both serve) | Near zero | Highest | Critical systems; needs data conflict design |
+
+**Failure table**
+
+| Failure | Detection | Action |
+|---|---|---|
+| Dependency slow | p95 latency, breaker metric | Breaker, fallback, scale the dependency |
+| Zone failure | Platform health | Zone-redundant services keep running; check capacity |
+| Region failure | Health probes, Service Health | Declare DR, promote replica, follow runbook |
+| Bad deployment | Error rate after release | Roll back or swap slot; see [deployment strategies](../01%20Cloud%20Architecture%20Foundations/19-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md) |
+| Data corruption | Integrity checks, user reports | Point-in-time restore to a new database, validate, switch |
+
+**Test it.** Run a game day twice a year: simulate regional failure in a non-production copy, time the real RTO, record RPO, fix the runbook. An untested DR plan is a hope, not a plan.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

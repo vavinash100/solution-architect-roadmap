@@ -95,6 +95,44 @@ flowchart TB
 </details>
 *Durable decoupling after commit; failures are visible.*
 
+### Worked failure walkthroughs: queues under stress
+
+**Scenario 1: the backlog grows.** A queue receives 500 messages/s but the consumer handles 300/s. Queue depth and *message age* rise. What to do: (1) confirm with metrics (depth rising, oldest message age); (2) scale consumers out (on Container Apps use KEDA with a Service Bus queue-length scaler; on Functions the platform scales for you); (3) check that the **downstream** (database, API) can take more load, or you only move the bottleneck; (4) if the load is a temporary spike, accept the delay; if permanent, increase capacity.
+
+**Scenario 2: backpressure.** If producers can outrun consumers forever, the queue becomes a hidden outage. Set a maximum queue size or time-to-live, and when the queue is too deep make producers slow down or reject new work with a clear response (for example HTTP 429 or 503 with `Retry-After`).
+
+**Scenario 3: poison message.** One bad message fails repeatedly, wasting capacity. After the maximum delivery count it moves to the dead-letter queue; alert on its depth and resubmit after the fix (full steps in [Microservices 05](../08%20Microservices/05-Event-Driven-Communication.md)).
+
+**Scenario 4: queue versus pub/sub failure behaviour.**
+- *Queue* (competing consumers): each message goes to **one** worker; a failed worker's message is redelivered to another.
+- *Topic with subscriptions* (pub/sub): each subscriber has its **own** copy and its own backlog and dead-letter queue, so one slow subscriber does not stop the others.
+
+![Animated diagram: Animated diagram: consumer scaling on queue depth](../images/05-12-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+    P["Producers"] --> Q["Queue"]
+    Q --> W1["Worker 1"]
+    Q --> W2["Worker 2"]
+    Q -.->|"depth over threshold"| K["Autoscaler KEDA"]
+    K -.->|"add workers"| W3["Worker 3 and more"]
+    Q --> W3
+    W1 --> DB[("Database: the real limit")]
+    W2 --> DB
+    W3 --> DB
+```
+
+</details>
+
+| Symptom | Likely cause | First action |
+|---|---|---|
+| Depth rising, workers idle | Consumers stuck or not receiving | Check connection, locks, errors |
+| Depth rising, workers busy | Not enough capacity | Scale out, check downstream limits |
+| Same messages processed repeatedly | Handler fails after side effects, lock expires | Make idempotent, increase lock duration, fix the bug |
+| Messages disappear | Time-to-live expired | Lengthen TTL or enable dead-lettering on expiry |
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

@@ -100,6 +100,47 @@ flowchart LR
 </details>
 *Keys at every boundary where a retry or redelivery can happen.*
 
+### Worked failure walkthroughs: retries that help and retries that hurt
+
+**Scenario 1: a retry storm (three layers, three retries each).**
+1. A browser calls an API gateway, which calls Orders, which calls Payments. Each layer retries 3 times on failure.
+2. Payments becomes slow. One user click creates up to 3 × 3 × 3 = **27** calls to Payments, and every other user is doing the same.
+3. Payments cannot recover because the retries keep it overloaded: a *metastable failure*.
+4. **Fix.** Retry in **one** layer only (usually the closest to the failing call); add exponential backoff **with jitter**; use a **retry budget** (for example retries may add at most 10% extra traffic); combine with a [circuit breaker](16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md) so retries stop when the dependency is clearly unhealthy.
+
+**Scenario 2: a timeout on a non-idempotent call.** The request may have succeeded. Retrying a `POST` without an idempotency key can duplicate the effect. Either add the key (see [Microservices 08](../08%20Microservices/08-Idempotency-and-Deduplication-in-Microservices.md)) or do not retry and show "check status".
+
+**Scenario 3: the dependency says "slow down".** HTTP 429 or 503 with a `Retry-After` header means wait *at least* that long. Honouring it keeps you out of the penalty box. Ignoring it makes throttling worse.
+
+**Which errors to retry**
+
+| Response | Retry? | Why |
+|---|---|---|
+| Network error, connection reset, timeout | Yes if the operation is idempotent | Often transient |
+| 408, 429, 502, 503, 504 | Yes, with backoff and `Retry-After` | Transient or overload |
+| 500 | Carefully, a few times | Could be a bug that never clears |
+| 400, 401, 403, 404, 409, 422 | **No** | The request itself is wrong; retrying cannot help |
+
+**Backoff example.** Waits of about 0.2 s, 0.4 s, 0.8 s, each randomised by ±50% (jitter) so thousands of clients do not retry at the same instant. Stop after a maximum attempts or a total time (for example 10 s), then return a clear error or run a fallback.
+
+![Animated diagram: Animated diagram: retry storm versus controlled retry](../images/05-14-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Bad["Retries at every layer"]
+        B1["Browser x3"] --> B2["Gateway x3"] --> B3["Orders x3"] --> B4["Payments overloaded: 27 calls per click"]
+    end
+    subgraph Good["One retry layer plus breaker"]
+        G1["Browser: no retry"] --> G2["Gateway: no retry"] --> G3["Orders: 2 retries, jitter, budget, breaker"] --> G4["Payments protected"]
+    end
+```
+
+</details>
+
+**What to do when retries are exhausted.** Do not just throw. Choose: return a degraded result; queue the work for later (with an idempotency key); or tell the user the truth ("we could not complete this, you have not been charged") and give a way to check status.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
