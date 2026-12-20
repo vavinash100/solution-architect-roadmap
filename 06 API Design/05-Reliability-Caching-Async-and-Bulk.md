@@ -102,17 +102,17 @@ sequenceDiagram
     participant A as API
     participant Q as Queue
     participant W as Worker
-    C->>A: "POST /reports"
-    A->>Q: "enqueue job 42"
-    A-->>C: "202 Accepted, status URL"
-    Q->>W: "job 42"
-    W-->>Q: "worker crashes, message returns"
-    Q->>W: "redelivered to another worker"
-    C->>A: "GET /reports/42"
-    A-->>C: "status running"
-    W->>A: "job 42 done"
-    C->>A: "GET /reports/42"
-    A-->>C: "succeeded, result link"
+    C->>A: POST /reports
+    A->>Q: enqueue job 42
+    A-->>C: 202 Accepted, status URL
+    Q->>W: job 42
+    W-->>Q: worker crashes, message returns
+    Q->>W: redelivered to another worker
+    C->>A: GET /reports/42
+    A-->>C: status running
+    W->>A: job 42 done
+    C->>A: GET /reports/42
+    A-->>C: succeeded, result link
 ```
 
 </details>
