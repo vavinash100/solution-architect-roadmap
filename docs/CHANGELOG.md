@@ -2,6 +2,14 @@
 
 History of additions and the facts verified against public documentation. Information reflects **December 2026**.
 
+## Four new documents, 26 December 2026
+| Topic | Where |
+|---|---|
+| Azure API Management deep dive | Azure Platform Deep Dives 05 |
+| Testing strategy | DevSecOps 09 |
+| When to use AI | AI Solution Architecture 07 |
+| Multi-region architecture | Cloud Foundations 21 |
+
 ## Dated-fact corrections, 26 December 2026
 | Correction | Where |
 |---|---|
