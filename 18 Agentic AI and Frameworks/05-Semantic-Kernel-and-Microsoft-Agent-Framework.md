@@ -93,7 +93,7 @@ var kernel = builder.Build();
 |---|---|
 | Microsoft Agent Framework is the successor to Semantic Kernel and AutoGen | Microsoft developer blogs and Learn overview |
 | Agent Framework reached release candidate for .NET and Python in February 2026 | Microsoft devblog |
-| Agent Framework reached version 1.0 in April 2026 | Reported by a community article: confirm on Microsoft's site |
+| Agent Framework reached version 1.0 in April 2026 | [Microsoft devblog, 3 April 2026](https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/) |
 | Semantic Kernel continues to receive critical bug and security fixes; most new features go to Agent Framework | Microsoft devblog FAQ (stated support horizon: verify) |
 
 ## 8. Alternatives comparison
@@ -201,6 +201,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 - **[Added]** Whole topic: Semantic Kernel was not covered before.
 - **[Added]** Explicit successor status so readers do not start new projects on a maintenance-direction SDK without checking.
-- Not verified here: exact current package names and versions, Agent Framework 1.0 date, and the stated Semantic Kernel support horizon. Marked "verify".
+- Not verified here: exact current package names and versions, and the stated Semantic Kernel support horizon. Marked "verify".
 
 **Self-review checklist:** 18 sections present ☑ diagrams labelled ☑ acronyms defined ☑ no prices or limits invented ☑ no secrets in examples ☑ unverified links marked "verify" ☑ date stated (December 2026) ☑
