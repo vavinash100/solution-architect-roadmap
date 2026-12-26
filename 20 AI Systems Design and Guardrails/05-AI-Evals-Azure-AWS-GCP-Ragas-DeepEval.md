@@ -226,6 +226,7 @@ flowchart TB
 - AWS: Amazon Bedrock Evaluations page and the "Evaluate models or RAG systems using Amazon Bedrock Evaluations" blog post: verify.
 - Google Cloud: Gen AI evaluation service overview in the Vertex AI documentation: verify.
 - Ragas documentation and DeepEval documentation: verify.
+- Next: [Testing AI agents with evals](06-Testing-AI-Agents-with-Evals.md) covers what to test, graders, trials and release gates.
 - Related here: [RAG types](../17%20RAG%20and%20Vector%20Databases/README.md), [AI guardrails](04-AI-Guardrails-Architecture-and-Implementation.md), [Securing AI agents](../15%20AI%20Security/07-Securing-AI-Agents.md).
 
 ## 18. Gaps identified and filled
