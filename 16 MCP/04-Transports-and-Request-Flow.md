@@ -21,42 +21,92 @@
 **Technical definition.** *stdio*: client launches the server as a subprocess; JSON-RPC over stdin/stdout. *Streamable HTTP*: single MCP endpoint; POST requests, optional SSE streaming for responses. The old HTTP+SSE transport is deprecated.
 
 ## 6. How it works
-**Older flow (spec 2024-11-05 to 2025-11-25, as on the cards):**
-1. `initialize` (versions, capabilities) → response → `notifications/initialized`.
-2. `tools/list` → tool definitions.
-3. `tools/call` → result.
-Streamable HTTP could return an `Mcp-Session-Id` and keep a GET stream.
+### 6.1 The one picture
+![Animated: MCP 2026-07-28: why the load balancer got simple](../images/16-04-1.svg)
 
-**Current flow (2026-07-28):**
-1. No required handshake or session id. Each request includes `MCP-Protocol-Version`, and `_meta` with protocol version and client capabilities.
-2. Servers implement `server/discover` to advertise versions, capabilities and identity.
-3. Streamable HTTP POST requests carry headers `Mcp-Method` (and `Mcp-Name` for `tools/call`, `resources/read`, `prompts/get`) so gateways can route without parsing bodies.
-4. Version mismatch returns HTTP 400 with an unsupported-version error.
-5. If a server needs state, it mints an explicit handle from a tool and the model passes it back. Opaque state handles must never act as authentication.
-6. The GET stream endpoint and SSE resumability were removed.
-```
+### 6.2 What changed in 2026-07-28
+| Topic | Before (2025-11-25 and earlier) | Now (2026-07-28) |
+|---|---|---|
+| Start of a conversation | `initialize` then `notifications/initialized` | No handshake; each request carries version and capabilities in `_meta` |
+| Sessions | `Mcp-Session-Id` header | Removed. Servers return explicit handles that are passed as tool arguments |
+| Discovering a server | Initialize response | `server/discover` (servers MUST implement it; clients MAY call it) |
+| Server asks the client something | Server-initiated request over a stream | Multi Round-Trip Requests (MRTR): an `input_required` result, then a retry |
+| Change notifications | HTTP GET stream, `resources/subscribe` | One `subscriptions/listen` request with opt-in notification types |
+| Broken stream | Resume with `Last-Event-ID` | Not resumable: send the request again with a new id |
+| Routing | Gateway had to read the body | `Mcp-Method` and `Mcp-Name` headers |
+| Results | No type field | `resultType`: `complete` or `input_required` |
+| Long-running work | Experimental tasks in core | `io.modelcontextprotocol/tasks` extension (`tasks/get`, `tasks/update`) |
+| Removed | | `ping`, `logging/setLevel`, `notifications/roots/list_changed` |
+| Deprecated (at least 12 months) | | Roots, Sampling, Logging, Dynamic Client Registration, old HTTP+SSE transport |
+
+### 6.3 Anatomy of one request
+```http
 POST /mcp HTTP/1.1
+Host: mcp.example.com
+Content-Type: application/json
+Accept: application/json, text/event-stream
+Authorization: Bearer <access-token>
 MCP-Protocol-Version: 2026-07-28
 Mcp-Method: tools/call
-Mcp-Name: search_orders
+Mcp-Name: get_order_status
+
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": {
+    "name": "get_order_status",
+    "arguments": { "orderId": "A-1001" },
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {} } } }
 ```
+The server replies with one JSON object, or with an SSE stream that belongs to this request only (progress messages, then the final result). Closing that stream cancels the request.
 
-![Animated diagram: 6. How it works](../images/16-04-1.svg)
+| Error | Meaning | What the client does |
+|---|---|---|
+| 400, code `-32022` | Unsupported protocol version (body lists `supported`) | Pick a supported version and retry |
+| 400, code `-32020` | Headers do not match the body | Fix the client; refresh `tools/list` if a custom header changed |
+| 400, code `-32021` | A required client capability is missing | Declare it, or do not call that tool |
+| 404, code `-32601` | Method not found | Check the server version and features |
+| 401 / 403 | Token missing or invalid / not enough scope | See [06 MCP security](06-MCP-Security.md) |
 
-<details><summary>Diagram source (Mermaid)</summary>
+### 6.4 MRTR: when the server needs an answer
+![Animated: MRTR: how a server now asks a question](../images/16-04-3.svg)
 
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant S as Server
-    Note over C,S: 2026-07-28 (stateless)
-    C->>S: server/discover
-    S-->>C: versions, capabilities
-    C->>S: POST tools/call (version + capabilities in _meta)
-    S-->>C: result (JSON or SSE stream)
+1. The client calls a tool. The server cannot finish without more input.
+2. It returns `resultType: "input_required"` with `inputRequests` (for example an elicitation form) and optionally `requestState`.
+3. The client collects the answer and **retries the original request** with a new `id`, adding `inputResponses` and echoing `requestState` unchanged.
+4. Any server instance can finish, because everything it needs is in the retry.
+
+```json
+{ "jsonrpc": "2.0", "id": 1, "result": {
+  "resultType": "input_required",
+  "inputRequests": { "confirm": { "method": "elicitation/create", "params": {
+      "mode": "form", "message": "Delete branch feature/x?",
+      "requestedSchema": { "type": "object", "properties": { "ok": { "type": "boolean" } }, "required": ["ok"] } } } },
+  "requestState": "<opaque, integrity-protected value>" } }
 ```
+**Security rule:** `requestState` passes through the client, so treat it as attacker input. Protect it (HMAC or authenticated encryption), bind it to the user and the original request, give it a short expiry, and enforce single use on the server for one-time actions.
 
-</details>
+### 6.5 Old and new together
+![Animated: Old meets new: the fallback that keeps you working](../images/16-04-4.svg)
+
+| Client | Server | Result |
+|---|---|---|
+| Modern | Modern | Works |
+| Modern | Legacy | Fails |
+| Dual-era | Legacy or modern | Works (falls back when needed) |
+| Legacy | Dual-era | Works |
+| Legacy | Modern only | Fails: legacy clients cannot fall forward |
+
+### 6.6 Migration checklist
+1. List every client and server, with the spec version each one speaks.
+2. Upgrade **servers first to dual-era**, so old and new clients both work.
+3. Delete session storage and sticky-routing rules; turn any needed state into explicit handles (bound to the user, with expiry).
+4. Implement `server/discover`, add `resultType`, `ttlMs` and `cacheScope`.
+5. Replace server-initiated sampling, elicitation and roots calls with MRTR; plan an exit from Roots, Sampling and Logging.
+6. Replace GET streams and `resources/subscribe` with `subscriptions/listen`.
+7. Update gateways: allow the new headers, route on `Mcp-Method` and `Mcp-Name`, turn off response buffering for SSE.
+8. Upgrade SDKs (Tier 1 SDKs for TypeScript, Python, Go and C# support this version) and pin versions.
+9. Test the compatibility matrix above, then retire legacy support when logs show no legacy clients.
 
 ## 7. Need and when to use it
 stdio: local, single-user tools (file system, dev tools). Streamable HTTP: shared, remote or enterprise servers.
@@ -71,25 +121,22 @@ stdio: local, single-user tools (file system, dev tools). Streamable HTTP: share
 ## 9. How to use it (hands-on, Azure first)
 1. Local: configure the host with a command to start the server (stdio).
 2. Remote: deploy the server to Container Apps with HTTPS ingress, min replicas 2.
-3. Put APIM in front, route on `Mcp-Method`/`Mcp-Name` headers for policies (verify support).
+3. Put APIM in front and apply policies using the `Mcp-Method`/`Mcp-Name` headers (check that your APIM tier and MCP feature support this spec version).
 4. Test with MCP Inspector against both spec versions if you support both.
 5. Never write non-protocol output to stdout in stdio servers (logs go to stderr).
 - AWS/GCP: same container hosting.
 
 ## 10. Architecture patterns and a reference scenario
-![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-04-2.svg)
+![Animated: Running remote MCP servers at scale](../images/16-04-2.svg)
 
-<details><summary>Diagram source (Mermaid)</summary>
-
-```mermaid
-flowchart TB
-    Client --> FD[Front Door] --> APIM[APIM policies by Mcp-Method] --> LB[Round-robin LB]
-    LB --> I1[Server instance 1]
-    LB --> I2[Server instance 2]
-    I1 & I2 --> Store[(Shared state only if explicit handles)]
-```
-
-</details>
+### Worked failure walkthrough: the stream dies in the middle of a refund
+| Step | What happens | What to do |
+|---|---|---|
+| 1 | Client calls `refund_order`; the server starts work and streams progress | Include a client-generated idempotency key as a tool argument |
+| 2 | A proxy times out and the stream breaks | The request is lost: streams cannot be resumed. Closing the stream also signals cancellation, which may arrive too late |
+| 3 | Client sends the same call again with a new JSON-RPC id | Same idempotency key |
+| 4 | Server finds the key already completed | Return the stored result; do not refund twice |
+| 5 | Prevent the repeat | Send keep-alive comments, disable proxy buffering, move long work to the Tasks extension |
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -33,21 +33,21 @@ Threats and controls:
 | Context over-sharing | Server returns too much data | Minimal results, field filtering |
 | Local server risk | stdio server runs with user rights | Sandbox/container, least file access |
 | Token passthrough | Forwarding client token to other APIs | Never pass through; exchange for audience-specific tokens |
-Remote servers: authorisation follows OAuth 2.1-style flows; servers act as OAuth resource servers (check current authorisation spec). Do not accept opaque state handles as authentication.
+Do not accept state handles or `requestState` as proof of identity.
 
-![Animated diagram: 6. How it works](../images/16-06-1.svg)
+### How authorisation works (spec 2026-07-28) [Added]
+![Animated: MCP sign-in: how a client gets a token (OAuth 2.1)](../images/16-06-1.svg)
 
-<details><summary>Diagram source (Mermaid)</summary>
+| Rule | Who | Why |
+|---|---|---|
+| Publish Protected Resource Metadata (RFC 9728) | Server (MUST) | Tells the client which authorization server to use |
+| Use PKCE and send `resource=<server URL>` | Client | Token is bound to this one server |
+| Check the `iss` value in the sign-in response | Client (MUST when present) | Stops mix-up attacks between authorization servers |
+| Accept only tokens issued for this server; never forward them | Server (MUST) | No token passthrough |
+| Answer 403 `insufficient_scope` with the needed scopes | Server (SHOULD) | Step-up consent with least privilege |
+| Register with a Client ID Metadata Document or pre-registration | Client | Dynamic Client Registration is now deprecated |
 
-```mermaid
-flowchart LR
-    U[User] --> H[Host: consent UI] -->|OAuth token, audience=server| S[MCP server]
-    S -->|OBO token, audience=API| API[Backend API]
-    S --> V[Validate input + authorise per tool]
-    H -.allow-list.-> Cat[Approved server catalogue]
-```
-
-</details>
+Store client credentials per issuer and do not reuse them with a different authorization server. stdio servers take credentials from the environment instead of this flow. Check which of these features your identity provider supports before you promise them (verify for Microsoft Entra ID, especially Client ID Metadata Documents).
 
 ## 7. Need and when to use it
 Every MCP deployment, especially remote and third-party servers.
@@ -70,19 +70,7 @@ Every MCP deployment, especially remote and third-party servers.
 - AWS/GCP: equivalent identity and gateway controls.
 
 ## 10. Architecture patterns and a reference scenario
-![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-06-2.svg)
-
-<details><summary>Diagram source (Mermaid)</summary>
-
-```mermaid
-flowchart TB
-    Host --> APIM[APIM: JWT, limits, IP filter] --> MCP[MCP server: validate + authorise]
-    MCP -->|OBO| API[Backend]
-    APIM --> Sentinel[Sentinel: anomaly alerts]
-    Reg[API Center: approved servers] -.governs.-> Host
-```
-
-</details>
+![Animated: Three attacks and where each one is stopped](../images/16-06-2.svg)
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -28,18 +28,7 @@
 5. Test with MCP Inspector; add unit tests for handlers.
 6. Deploy and register in a catalogue.
 
-![Animated diagram: 6. How it works](../images/16-05-1.svg)
-
-<details><summary>Diagram source (Mermaid)</summary>
-
-```mermaid
-flowchart LR
-    Dev[Define tools + schemas] --> Impl[Implement handlers: validate, authorise, call API]
-    Impl --> Test[Inspector + unit tests]
-    Test --> Deploy[Container Apps / APIM] --> Cat[API Center registry]
-```
-
-</details>
+![Animated: Building a server: five moves](../images/16-05-1.svg)
 
 ## 7. Need and when to use it
 Build a server when you own a capability that agents need. **Reuse APIM's REST-to-MCP feature** when a REST API already exists. **Avoid** wrapping databases directly.
@@ -53,36 +42,31 @@ Build a server when you own a capability that agents need. **Reuse APIM's REST-t
 | Registry | Azure API Center | n/a | n/a | MCP registry (verify) |
 
 ## 9. How to use it (hands-on, Azure first)
-1. TypeScript sketch (verify against current SDK):
-```ts
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { z } from "zod";
-const server = new McpServer({ name: "orders", version: "1.0.0" });
-server.tool("get_order_status", "Get status of one order (read-only).",
-  { orderId: z.string().regex(/^[A-Z0-9-]{6,20}$/) },
-  async ({ orderId }) => ({ content: [{ type: "text", text: JSON.stringify(await ordersApi.status(orderId)) }] }));
-// connect a transport (stdio or Streamable HTTP) per SDK docs
+1. Python SDK v2 (speaks 2026-07-28; `FastMCP` from v1 is now `MCPServer`). Sketch: check against the current SDK documentation (verify).
+```python
+from mcp.server import MCPServer
+
+mcp = MCPServer("orders")
+
+@mcp.tool()
+def get_order_status(order_id: str) -> dict:
+    """Get the status of one order by id. Read-only."""
+    # validate the id and authorise the signed-in user before calling the API
+    return orders_api.status(order_id)   # your existing service code
+
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http")
 ```
-2. Test: `npx @modelcontextprotocol/inspector node build/index.js`.
+TypeScript v2 ships as separate `@modelcontextprotocol/server` and `@modelcontextprotocol/client` packages (verify).
+
+2. Test with MCP Inspector: `npx @modelcontextprotocol/inspector` (verify that your Inspector version supports 2026-07-28).
 3. APIM path: portal → APIs → MCP Servers → Create → "Expose an API as an MCP server", choose operations, add policies (auth, rate limit).
 4. Deploy container to Container Apps; protect with Entra ID; restrict network.
 5. Register in API Center.
 - AWS: Lambda with HTTP function URL behind auth. GCP: Cloud Run with IAM.
 
 ## 10. Architecture patterns and a reference scenario
-![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-05-2.svg)
-
-<details><summary>Diagram source (Mermaid)</summary>
-
-```mermaid
-flowchart TB
-    Agent --> APIM[APIM MCP server: auth, limits]
-    APIM --> OrdersAPI[Orders REST API]
-    Agent --> Custom[Custom MCP server on Container Apps] --> DB[(Read replica)]
-    APIM --> AC[API Center catalogue]
-```
-
-</details>
+![Animated: Two ways to get an MCP server on Azure](../images/16-05-2.svg)
 
 ## 11. Well-Architected view
 | Pillar | Effect |
