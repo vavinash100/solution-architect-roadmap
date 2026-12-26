@@ -33,8 +33,6 @@ You do not need prior architecture experience. Every document starts at novice l
 5. Write one **architecture decision record** per document ([Cloud 12](01%20Cloud%20Architecture%20Foundations/12-Architecture-Documentation-and-Stakeholder-Skills.md)) to practise the architect's craft.
 6. Finish with the **capstones** ([Practice 06](21%20Solution%20Architect%20Practice/06-Capstone-Case-Studies.md)), which you can start in parallel from step 3.
 
-**Prefer one file?** [`00 Consolidated Reading Pack`](00%20Consolidated%20Reading%20Pack) holds a single Word document (with diagrams as pictures and clickable contents) with every note in reading order.
-
 ## The roadmap
 | Step | Folder | Docs | Hours |
 |---|---|---|---|
@@ -66,7 +64,6 @@ Dependencies: Cloud 01 → everything; System Design → Microservices and Data/
 ## Repository layout
 ```text
 .
-├── 00 Consolidated Reading Pack/   one Word file with everything in reading order
 ├── 01 ... 22 .../                  learning steps, each with README.md and numbered documents
 ├── docs/                           changelog, sources and corrections, open gaps
 ├── CONTRIBUTING.md  CODE_OF_CONDUCT.md  LICENSE  CITATION.cff
