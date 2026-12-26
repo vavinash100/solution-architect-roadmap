@@ -25,30 +25,21 @@
 2. Client discovers server capabilities.
 3. Model proposes a tool call; host applies policy and consent.
 4. Client sends a JSON-RPC request; server replies with result or error.
-Example request (spec 2026-07-28 style: each request carries protocol version and capabilities in `_meta`; verify exact fields):
+Example request (spec 2026-07-28: every request carries its protocol version and client capabilities in `_meta`):
 ```json
 { "jsonrpc": "2.0", "id": 7, "method": "tools/call",
-  "params": { "name": "search_orders", "arguments": { "status": "paid" } } }
+  "params": {
+    "name": "search_orders",
+    "arguments": { "status": "unpaid" },
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": { "name": "support-agent", "version": "1.0.0" },
+      "io.modelcontextprotocol/clientCapabilities": {}
+    } } }
 ```
 **Source difference.** Cards describe an `initialize` handshake followed by `tools/list`. The 2026-07-28 revision removed protocol-level sessions and the required handshake; servers advertise versions and capabilities through `server/discover`, and every request carries the protocol version. Earlier spec versions (2025-03-26 to 2025-11-25) still use initialise, so clients must handle both.
 
-![Animated diagram: 6. How it works](../images/16-02-1.svg)
-
-<details><summary>Diagram source (Mermaid)</summary>
-
-```mermaid
-flowchart LR
-    subgraph Host[AI application: host]
-      LLM[Model]
-      C1[Client 1]
-      C2[Client 2]
-    end
-    C1 <-->|JSON-RPC| S1[Server: Orders]
-    C2 <-->|JSON-RPC| S2[Server: Files]
-    LLM <--> C1 & C2
-```
-
-</details>
+![Animated: Host, client, server: who talks to whom](../images/16-02-1.svg)
 
 ## 7. Need and when to use it
 Understand before designing servers or choosing gateways. A gateway sits between clients and servers; it does not change the model.
@@ -67,26 +58,7 @@ Understand before designing servers or choosing gateways. A gateway sits between
 - AWS/GCP: same protocol.
 
 ## 10. Architecture patterns and a reference scenario
-![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-02-2.svg)
-
-<details><summary>Diagram source (Mermaid)</summary>
-
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant H as Host + Model
-    participant C as Client
-    participant S as Server
-    U->>H: "Show unpaid orders"
-    H->>H: model proposes tool call
-    H->>U: consent / policy check
-    H->>C: call search_orders
-    C->>S: tools/call
-    S-->>C: result
-    C-->>H: result into context
-```
-
-</details>
+![Animated: One tool call, end to end](../images/16-02-2.svg)
 
 ## 11. Well-Architected view
 | Pillar | Effect |

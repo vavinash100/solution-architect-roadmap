@@ -36,21 +36,12 @@
 | Resource | App | Docs, schemas | Data leakage |
 | Prompt | User | Summarise this PR | Prompt injection via arguments |
 
-![Animated diagram: 6. How it works](../images/16-03-1.svg)
+![Animated: Tools, resources, prompts: who is in control?](../images/16-03-1.svg)
 
-<details><summary>Diagram source (Mermaid)</summary>
-
-```mermaid
-flowchart LR
-    S[MCP server] --> T[Tools: actions]
-    S --> R[Resources: data by URI]
-    S --> P[Prompts: templates]
-    M[Model] --> T
-    A[App] --> R
-    U[User] --> P
-```
-
-</details>
+**New in spec 2026-07-28 [Added]**
+- List results and `resources/read` carry `ttlMs` (how long the client may cache) and `cacheScope` (`public` or `private`, whether shared intermediaries may cache).
+- Tool `inputSchema` and `outputSchema` accept any JSON Schema 2020-12 keywords. Limit schema depth and never fetch remote `$ref` blindly.
+- A tool parameter marked `x-mcp-header` is copied into an `Mcp-Param-{Name}` HTTP header so a gateway can route or apply policy on it (for example by region). Do not mark secrets or personal data: headers are often logged.
 
 ## 7. Need and when to use it
 Tools for actions or queries needing arguments; resources for stable reference data; prompts for repeatable workflows. **Avoid** huge tool lists; keep tool count focused.
@@ -73,19 +64,7 @@ Tools for actions or queries needing arguments; resources for stable reference d
 - AWS/GCP: same JSON definitions.
 
 ## 10. Architecture patterns and a reference scenario
-![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-03-2.svg)
-
-<details><summary>Diagram source (Mermaid)</summary>
-
-```mermaid
-flowchart TB
-    Server[Orders MCP server] --> T1[tool: get_order_status read-only]
-    Server --> T2[tool: refund_order destructive, approval]
-    Server --> R1[resource: orders://schema]
-    Server --> P1[prompt: summarise-open-orders]
-```
-
-</details>
+![Animated: Designing safe tools: split by risk](../images/16-03-2.svg)
 
 ## 11. Well-Architected view
 | Pillar | Effect |

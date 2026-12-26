@@ -27,27 +27,7 @@
 3. The model decides to call a tool; the host asks the user/policy; the client sends the request; the server executes and returns a result.
 4. The result goes back into the model's context.
 
-![Animated diagram: 6. How it works](../images/16-01-1.svg)
-
-<details><summary>Diagram source (Mermaid)</summary>
-
-```mermaid
-flowchart LR
-    subgraph Before[N × M custom connectors]
-      A1[App 1] --- S1[Tool A]
-      A1 --- S2[Tool B]
-      A2[App 2] --- S1
-      A2 --- S2
-    end
-    subgraph After[N + M with MCP]
-      B1[App 1] --- P((MCP))
-      B2[App 2] --- P
-      P --- T1[Tool A]
-      P --- T2[Tool B]
-    end
-```
-
-</details>
+![Animated: Why MCP exists: N × M connectors become N + M](../images/16-01-1.svg)
 
 ## 7. Need and when to use it
 Use MCP when several AI clients need the same tools, or when you want a governed tool layer. **Prefer a plain API call** when a single app needs a single stable integration and no model-chosen tool use.
@@ -65,20 +45,7 @@ Use MCP when several AI clients need the same tools, or when you want a governed
 - AWS/GCP: host your server on Lambda/Cloud Run.
 
 ## 10. Architecture patterns and a reference scenario
-![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-01-2.svg)
-
-<details><summary>Diagram source (Mermaid)</summary>
-
-```mermaid
-flowchart TB
-    IDE[AI app: host + clients] --> GW[APIM: MCP gateway]
-    GW --> S1[Orders MCP server]
-    GW --> S2[Docs MCP server]
-    S1 --> API[Orders API]
-    GW --> Log[(Audit + metrics)]
-```
-
-</details>
+![Animated: Where MCP sits in an enterprise](../images/16-01-2.svg)
 
 ## 11. Well-Architected view
 | Pillar | Effect |
