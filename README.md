@@ -1,6 +1,6 @@
 # Solution Architect Learning Roadmap
 
-**A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 170 documents, about 563 study hours and 470+ diagrams. AWS and GCP equivalents are in every topic.**
+**A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 182 documents, about 596 study hours and 540+ diagrams. AWS and GCP equivalents are in every topic.**
 
 **Author:** Avinash Vadagaynava  |  **Information reflects:** December 2026  |  **License:** [MIT](LICENSE)
 
@@ -19,7 +19,7 @@ You do not need prior architecture experience. Every document starts at novice l
 |---|---|
 | **Azure first, cloud neutral** | Each topic has an alternatives table: Azure, AWS, GCP and other, with guidance on when another option is the better choice |
 | **One teaching structure** | Every document has the same **18 sections**: goals, level path, prerequisites, why, what, how it works (with diagram), when to use it, alternatives, hands-on, patterns and a reference scenario, Well-Architected view, security and cost, pitfalls, decision lens, glossary, self-check questions with answers, further reading and gaps |
-| **Visual** | 470+ Mermaid diagrams (flows, sequences, decision trees) that render directly on GitHub |
+| **Visual** | 540+ animated diagrams that explain each flow step by step, with Mermaid source in the documents |
 | **Honest about facts** | Content is tagged `[From source]` or `[Added]`. Prices and limits are never quoted ("check current pricing"). Links and commands that were not verified are marked **verify** |
 | **Architect decisions, not just features** | Each document ends with a Solution Architect decision lens: trade-offs, questions to ask and what to check |
 | **Hands-on** | Azure CLI, Bicep, C#, Python, YAML and policy examples with placeholders only. No secrets or real credentials |
@@ -57,7 +57,7 @@ You do not need prior architecture experience. Every document starts at novice l
 | 19 | [19 AI Solution Architecture](19%20AI%20Solution%20Architecture/README.md) | 7 | 22 |
 | 20 | [20 AI Systems Design and Guardrails](20%20AI%20Systems%20Design%20and%20Guardrails/README.md) | 5 | 19 |
 | 21 | [21 Solution Architect Practice](21%20Solution%20Architect%20Practice/README.md): role, business case, RFPs, governance, certifications, capstones | 8 | 29 |
-| 22 | [22 AI Interview Preparation](22%20AI%20Interview%20Preparation/README.md) | 4 | 12 |
+| 22 | [22 AI Interview Preparation](22%20AI%20Interview%20Preparation/README.md) | 16 | 45 |
 
 Dependencies: Cloud 01 → everything; System Design → Microservices and Data/Integration; API Design + Auth → Microservices and DevSecOps; AI and ML Foundations → RAG → Agentic AI → AI Solution Architecture; AI Security + MCP → Agentic AI security; Capstones (Practice 06) are best started in parallel from step 3 onward.
 
