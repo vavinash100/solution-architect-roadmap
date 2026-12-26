@@ -96,7 +96,7 @@ Architects are expected to recognise 150+ service names and place each in one se
 **AI**
 | Azure service | In plain words | Use when | AWS | GCP |
 |---|---|---|---|---|
-| Azure AI Foundry | Platform for models, agents, evaluation | Build AI apps ([AI tool map](../19%20AI%20Solution%20Architecture/04-Modern-AI-Ecosystem-Tool-Map.md)) | Bedrock | Vertex AI |
+| Microsoft Foundry | Platform for models, agents, evaluation | Build AI apps ([AI tool map](../19%20AI%20Solution%20Architecture/04-Modern-AI-Ecosystem-Tool-Map.md)) | Bedrock | Vertex AI |
 | Azure OpenAI | OpenAI models on Azure | Enterprise LLM use | Bedrock | Vertex AI |
 | Content Safety | Filter harmful content and attacks | Guardrails | Bedrock Guardrails | Model Armor (verify) |
 | Document Intelligence | Extract data from documents | OCR, forms | Textract | Document AI |
@@ -104,7 +104,7 @@ Architects are expected to recognise 150+ service names and place each in one se
 **In-memory data grids (interpretation of 'DataGrid').**
 An **in-memory data grid (IMDG)** keeps data in the RAM of a cluster of machines, partitioned (split) and replicated (copied) for speed and resilience. It gives microsecond to low-millisecond reads, shared state across app instances, and sometimes compute on the data. Products: Redis (Azure Managed Redis), Hazelcast, Apache Ignite, Infinispan (Red Hat Data Grid), Oracle Coherence. **Caching** is the most common use; IMDGs go further as a fast primary store for sessions, leaderboards and counters.
 
-**Redis service status [web-checked earlier in this project]:** Azure Cache for Redis Basic, Standard and Premium tiers retire on 30 September 2028 and are replaced by Azure Managed Redis; plan new designs on Managed Redis (verify tier names and features).
+**Redis service status [web-checked, December 2026]:** Azure Cache for Redis is retiring. The Enterprise and Enterprise Flash tiers retire first, on 31 March 2027; Basic, Standard and Premium retire on 30 September 2028 ([retirement FAQ](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq)). Azure Managed Redis replaces them; plan new designs on Managed Redis (verify tier names and features).
 
 ## 6. How it works
 **1. Cache-aside (most common).**
@@ -262,7 +262,7 @@ Do not cache secrets or sensitive personal data without need and expiry; isolate
 
 **Exercise.** Without looking, write the Azure service, AWS equivalent and GCP equivalent for twenty capabilities of your choice, then check against this table and list your misses.
 
-**Answers.** 1) A cluster that keeps partitioned and replicated data in RAM for very fast shared access; databases persist and query durable data. 2) App checks the cache; on miss it reads the database and stores the result with a TTL; later reads hit the cache. 3) Azure Managed Redis (plan by 30 Sep 2028). 4) SignalR Service or Web PubSub. 5) Event Hubs: telemetry stream; Event Grid: reactions to events; Service Bus: reliable commands. 6) Many requests hit the database at once when a popular key expires. Exercise: aim for 16 of 20 correct.
+**Answers.** 1) A cluster that keeps partitioned and replicated data in RAM for very fast shared access; databases persist and query durable data. 2) App checks the cache; on miss it reads the database and stores the result with a TTL; later reads hit the cache. 3) Azure Managed Redis (plan by 30 Sep 2028; Enterprise tiers by 31 Mar 2027). 4) SignalR Service or Web PubSub. 5) Event Hubs: telemetry stream; Event Grid: reactions to events; Service Bus: reliable commands. 6) Many requests hit the database at once when a popular key expires. Exercise: aim for 16 of 20 correct.
 
 ## 17. Further reading
 - learn.microsoft.com/azure/redis (verify), Azure Architecture Center: Cache-aside pattern (verify)
