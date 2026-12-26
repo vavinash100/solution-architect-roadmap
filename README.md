@@ -1,6 +1,6 @@
 # Solution Architect Learning Roadmap
 
-**A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 166 documents, about 548 study hours and 470+ diagrams. AWS and GCP equivalents are in every topic.**
+**A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 170 documents, about 563 study hours and 470+ diagrams. AWS and GCP equivalents are in every topic.**
 
 **Author:** Avinash Vadagaynava  |  **Information reflects:** December 2026  |  **License:** [MIT](LICENSE)
 
@@ -36,8 +36,8 @@ You do not need prior architecture experience. Every document starts at novice l
 ## The roadmap
 | Step | Folder | Docs | Hours |
 |---|---|---|---|
-| 1 | [01 Cloud Architecture Foundations](01%20Cloud%20Architecture%20Foundations/README.md) | 20 | 75.5 |
-| 2 | [02 Azure Platform Deep Dives](02%20Azure%20Platform%20Deep%20Dives/README.md): SQL, Cosmos DB, Functions, AVD | 4 | 19 |
+| 1 | [01 Cloud Architecture Foundations](01%20Cloud%20Architecture%20Foundations/README.md) | 21 | 80.5 |
+| 2 | [02 Azure Platform Deep Dives](02%20Azure%20Platform%20Deep%20Dives/README.md): SQL, Cosmos DB, Functions, AVD, API Management | 5 | 23 |
 | 3 | [03 DotNET on Azure](03%20DotNET%20on%20Azure/README.md): platform, ASP.NET Core, EF Core, resilience, Aspire and Blazor | 5 | 24 |
 | 4 | [04 Engineering Fundamentals](04%20Engineering%20Fundamentals/README.md): Git, Python, SQL, DSA, front end with React and Angular | 8 | 31 |
 | 5 | [05 System Design Concepts](05%20System%20Design%20Concepts/README.md) | 23 | 73 |
@@ -45,7 +45,7 @@ You do not need prior architecture experience. Every document starts at novice l
 | 7 | [07 Auth And Security](07%20Auth%20And%20Security/README.md) | 9 | 28 |
 | 8 | [08 Microservices](08%20Microservices/README.md) | 8 | 17 |
 | 9 | [09 Containers and Kubernetes](09%20Containers%20and%20Kubernetes/README.md) | 2 | 8 |
-| 10 | [10 DevSecOps](10%20DevSecOps/README.md) | 8 | 22 |
+| 10 | [10 DevSecOps](10%20DevSecOps/README.md) | 9 | 25 |
 | 11 | [11 Data and Integration Architecture](11%20Data%20and%20Integration%20Architecture/README.md) | 8 | 28 |
 | 12 | [12 Migration and Platform Topics](12%20Migration%20and%20Platform%20Topics/README.md) | 3 | 10 |
 | 13 | [13 AWS for Solution Architects](13%20AWS%20for%20Solution%20Architects/README.md) | 3 | 11 |
@@ -54,7 +54,7 @@ You do not need prior architecture experience. Every document starts at novice l
 | 16 | [16 MCP](16%20MCP/README.md) | 7 | 17.5 |
 | 17 | [17 RAG and Vector Databases](17%20RAG%20and%20Vector%20Databases/README.md) | 6 | 20 |
 | 18 | [18 Agentic AI and Frameworks](18%20Agentic%20AI%20and%20Frameworks/README.md) | 5 | 18 |
-| 19 | [19 AI Solution Architecture](19%20AI%20Solution%20Architecture/README.md) | 6 | 19 |
+| 19 | [19 AI Solution Architecture](19%20AI%20Solution%20Architecture/README.md) | 7 | 22 |
 | 20 | [20 AI Systems Design and Guardrails](20%20AI%20Systems%20Design%20and%20Guardrails/README.md) | 5 | 19 |
 | 21 | [21 Solution Architect Practice](21%20Solution%20Architect%20Practice/README.md): role, business case, RFPs, governance, certifications, capstones | 8 | 29 |
 | 22 | [22 AI Interview Preparation](22%20AI%20Interview%20Preparation/README.md) | 4 | 12 |
