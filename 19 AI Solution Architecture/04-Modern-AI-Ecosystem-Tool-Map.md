@@ -30,7 +30,7 @@ The AI tool landscape changes monthly; names go stale, layers do not. An archite
 | AI Security | Guardrails: filter inputs/outputs, detect injection, PII, jailbreaks | NVIDIA NeMo Guardrails, Guardrails AI, Microsoft Presidio, Lakera Guard, Prompt Security, Protect AI, Azure AI Content Safety, AWS Bedrock Guardrails |
 | Observability | Trace, evaluate and monitor LLM calls and agents | LangSmith, Langfuse, Arize Phoenix, Weights & Biases Weave, TruLens, Ragas, Promptfoo, Helicone |
 | Memory | Remember across turns and sessions | Mem0, Zep, Letta, LangGraph memory, Redis, PostgreSQL, Neo4j, Chroma |
-| AI Agent | Build and host agents on a platform SDK | OpenAI Agents SDK, LangChain Agents, PydanticAI, Semantic Kernel, Google ADK, AWS Bedrock Agents, Azure AI Foundry Agent Service |
+| AI Agent | Build and host agents on a platform SDK | OpenAI Agents SDK, LangChain Agents, PydanticAI, Semantic Kernel, Google ADK, AWS Bedrock Agents, Microsoft Foundry Agent Service |
 | Automation | Run workflows and schedules around AI steps | n8n, Zapier, Make, Microsoft Power Automate, Temporal, Apache Airflow, Prefect, Kestra, Pipedream |
 | Vector database | Store and search embeddings | Pinecone, Weaviate, Qdrant, Milvus, Chroma, pgvector, Elasticsearch, Redis, MongoDB Atlas Vector Search |
 
@@ -78,7 +78,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     subgraph Azure
-        AF[Azure AI Foundry: models + Agent Service] --- AS[Azure AI Search] --- CS[Azure AI Content Safety] --- AM[Azure Monitor + Application Insights]
+        AF[Microsoft Foundry: models + Agent Service] --- AS[Azure AI Search] --- CS[Azure AI Content Safety] --- AM[Azure Monitor + Application Insights]
     end
     subgraph AWS
         BR[Bedrock: models + Agents + Guardrails] --- KB[Knowledge Bases + OpenSearch] --- CW[CloudWatch]
@@ -102,7 +102,7 @@ flowchart LR
 ```mermaid
 flowchart TD
     S[Need] --> Q1{Mostly Microsoft estate?}
-    Q1 -->|yes| MS[Azure AI Foundry + Azure AI Search + Semantic Kernel or Agent Framework + Content Safety + App Insights]
+    Q1 -->|yes| MS[Microsoft Foundry + Azure AI Search + Semantic Kernel or Agent Framework + Content Safety + App Insights]
     Q1 -->|no| Q2{Mostly AWS?}
     Q2 -->|yes| AW[Bedrock + Knowledge Bases + Strands + Guardrails + CloudWatch]
     Q2 -->|no| Q3{Mostly GCP?}
@@ -115,8 +115,8 @@ flowchart TD
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| LLM access | Azure AI Foundry models (Azure OpenAI and partner models, verify catalogue) | Amazon Bedrock | Vertex AI Model Garden | OpenAI and Anthropic APIs, Hugging Face, Ollama, vLLM self-hosted |
-| Agent frameworks and runtimes | Semantic Kernel, Microsoft Agent Framework, AutoGen lineage, Azure AI Foundry Agent Service | Strands Agents, Bedrock Agents, AgentCore (verify) | Agent Development Kit (ADK), Vertex AI Agent Builder | LangGraph, CrewAI, LlamaIndex Workflows, PydanticAI, OpenAI Agents SDK |
+| LLM access | Microsoft Foundry models (Azure OpenAI and partner models, verify catalogue) | Amazon Bedrock | Vertex AI Model Garden | OpenAI and Anthropic APIs, Hugging Face, Ollama, vLLM self-hosted |
+| Agent frameworks and runtimes | Semantic Kernel, Microsoft Agent Framework, AutoGen lineage, Microsoft Foundry Agent Service | Strands Agents, Bedrock Agents, AgentCore (verify) | Agent Development Kit (ADK), Vertex AI Agent Builder | LangGraph, CrewAI, LlamaIndex Workflows, PydanticAI, OpenAI Agents SDK |
 | RAG and search | Azure AI Search, Document Intelligence, Foundry IQ (verify) | Bedrock Knowledge Bases, OpenSearch, Kendra (verify) | Vertex AI Search, RAG Engine (verify) | LangChain, LlamaIndex, Haystack, DSPy, RAGFlow, GraphRAG |
 | Embeddings | Azure OpenAI embeddings | Titan Embeddings, Cohere on Bedrock | Vertex AI embeddings | Voyage AI, Cohere Embed, BGE, Sentence Transformers |
 | Vector database | Azure AI Search, Cosmos DB vector search, PostgreSQL pgvector, Azure Managed Redis | OpenSearch Serverless, Aurora/RDS pgvector, MemoryDB, S3 Vectors (verify) | Vertex AI Vector Search, AlloyDB/Cloud SQL pgvector, Memorystore | Pinecone, Weaviate, Qdrant, Milvus, Chroma, Elasticsearch, MongoDB Atlas |
@@ -130,7 +130,7 @@ flowchart TD
 
 ## 9. How to use it (hands-on, Azure first)
 1. **Map your use case to layers:** for a document Q&A bot, write one line per layer (model, embedding, vector store, orchestrator, guardrails, observability) and name the managed service and the open-source alternative.
-2. **Minimal Azure build:** Azure AI Foundry project with a chat model and embedding model deployment (placeholders `<resource>`, `<deployment>`), Azure AI Search index with vector field, a small Python app using Semantic Kernel or direct SDK calls.
+2. **Minimal Azure build:** Microsoft Foundry project with a chat model and embedding model deployment (placeholders `<resource>`, `<deployment>`), Azure AI Search index with vector field, a small Python app using Semantic Kernel or direct SDK calls.
 3. **Add guardrails:** call Azure AI Content Safety (or Prompt Shields) on input and output; test with a prompt-injection sample and a PII sample.
 4. **Add observability:** emit OpenTelemetry traces to Application Insights; or run Langfuse locally in Docker (verify image/compose file) and compare the trace view.
 5. **Add memory:** store conversation summaries per user id in Cosmos DB or Redis with a time-to-live; test deletion on request (privacy).
@@ -199,7 +199,7 @@ Treat every tool and MCP server as code that can act: allow-list, least privileg
 **Answers.** 1) LLM, embedding + vector store (if grounded), orchestration, guardrails, observability; memory and MCP optional. 2) It is a product serving different jobs: cache and session store vs vector index. 3) Modest data volume already in PostgreSQL, wanting one system, transactions and simple operations. 4) Debugging, cost and quality baselines all need traces; retrofitting is painful. 5) Frameworks are libraries you host (LangGraph, CrewAI); platforms are vendor-run agent runtimes (Bedrock Agents, Foundry Agent Service). 6) Evaluation/test data, identity and access control, data governance (Purview), cost management, model gateway. Exercise: see reference scenario; risks: injection, data leakage, stale index.
 
 ## 17. Further reading
-- Microsoft: Azure AI Foundry, Azure AI Search and Content Safety documentation (learn.microsoft.com, verify)
+- Microsoft: Microsoft Foundry, Azure AI Search and Content Safety documentation (learn.microsoft.com, verify)
 - Model Context Protocol (modelcontextprotocol.io)
 - OWASP Top 10 for LLM Applications (genai.owasp.org)
 - NIST AI Risk Management Framework (nist.gov/itl/ai-risk-management-framework)

@@ -160,14 +160,14 @@ flowchart LR
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
 | AI coding assistants and agents | GitHub Copilot (including agent features, verify), Visual Studio and VS Code integration | Kiro, Amazon Q Developer (named in the AWS AI-DLC material) | Gemini Code Assist (verify) | Claude Code, Cursor, JetBrains AI, Cline (verify) |
-| Model and prompt lifecycle | Azure AI Foundry (prompt and model management, evaluation, tracing), Azure Machine Learning MLOps | SageMaker (MLOps), Bedrock evaluations | Vertex AI (pipelines, model registry, evaluation) | MLflow, Weights & Biases, Langfuse, DVC |
+| Model and prompt lifecycle | Microsoft Foundry (prompt and model management, evaluation, tracing), Azure Machine Learning MLOps | SageMaker (MLOps), Bedrock evaluations | Vertex AI (pipelines, model registry, evaluation) | MLflow, Weights & Biases, Langfuse, DVC |
 | Evaluation and red teaming | Foundry evaluations, AI red teaming tools (PyRIT, verify), Content Safety | Bedrock evaluations and Guardrails | Vertex AI evaluation services, Model Armor (verify) | promptfoo, Ragas, garak, NeMo Guardrails |
 | Responsible AI governance | Microsoft Responsible AI Standard, Purview, Foundry content filters, model cards | SageMaker Model Cards, Clarify, Bedrock Guardrails | Vertex Model Cards (verify), Explainable AI | NIST AI RMF, ISO/IEC 42001 (verify), Fairlearn |
 | Data lineage and quality | Microsoft Purview, Fabric | Glue Data Catalog, DataZone (verify) | Dataplex | OpenLineage, Great Expectations, Marquez |
 | Delivery pipeline | GitHub Actions, Azure Pipelines, Bicep/Terraform | CodePipeline, CDK | Cloud Build, Cloud Deploy | GitLab CI, Argo CD |
 | Persistent context for AI agents | Repository files such as markdown plans and architecture decision records, agent instruction files | Kiro specs and steering files (verify) | Repository files | Any repository with ADRs and requirement docs |
 
-**Choose Azure** where GitHub, Azure AI Foundry and Azure ML already hold your code, models and governance. **Choose AWS** if you want to follow AI-DLC as AWS defines it with Kiro or Amazon Q Developer and run models on Bedrock/SageMaker. **Choose GCP** where Vertex AI is the model platform. The *methods* (evaluation sets, review gates, persistent context in the repo) are tool-independent.
+**Choose Azure** where GitHub, Microsoft Foundry and Azure ML already hold your code, models and governance. **Choose AWS** if you want to follow AI-DLC as AWS defines it with Kiro or Amazon Q Developer and run models on Bedrock/SageMaker. **Choose GCP** where Vertex AI is the model platform. The *methods* (evaluation sets, review gates, persistent context in the repo) are tool-independent.
 
 ## 9. How to use it (hands-on, Azure first)
 **Part A (build an AI feature the lifecycle way).**

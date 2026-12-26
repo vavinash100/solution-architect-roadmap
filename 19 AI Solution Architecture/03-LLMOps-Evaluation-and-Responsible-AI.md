@@ -85,7 +85,7 @@ flowchart TB
 | Performance | Latency percentiles tracked. |
 
 ## 12. Security, governance and cost
-Privacy: minimise personal data in prompts and logs; retention limits; user transparency; regulation such as the EU AI Act may apply depending on use (verify applicability and dates).
+Privacy: minimise personal data in prompts and logs; retention limits; user transparency; regulation such as the EU AI Act may apply depending on use: high-risk obligations apply from 2 December 2027 for stand-alone systems and 2 August 2028 for those embedded in products ([European Parliament](https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-omnibus-on-ai)). Confirm applicability with legal advisers.
 
 ## 13. Common pitfalls and anti-patterns
 - Shipping on "it looked good in demos".
