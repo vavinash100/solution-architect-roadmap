@@ -2,6 +2,17 @@
 
 History of additions and the facts verified against public documentation. Information reflects **December 2026**.
 
+## Dated-fact corrections, 26 December 2026
+| Correction | Where |
+|---|---|
+| Certification path updated: SC-500 for AZ-500, AI-103 for AI-102, AI-901 for AI-900, AI-200 for AZ-204 | Solution Architect Practice 05 |
+| Managed NGINX on AKS is out of Azure support; Gateway API is the path | Cloud 13, Microservices 08/02, Containers 09/02 |
+| Functions in-process support ended; Linux Consumption retires 30 September 2028; sample now uses .NET 10 | Azure Deep Dives 03 |
+| Redis Enterprise tiers retire first (31 March 2027) | Cloud 16, System Design 02 |
+| EU AI Act high-risk dates moved to December 2027 and August 2028 | AI Security 02, AI Solution Architecture 03 |
+| Agent Framework 1.0 now cited from Microsoft | Agentic AI 05 |
+| Azure AI Foundry renamed to Microsoft Foundry | AI Solution Architecture 04 and 05, Cloud 16, RAG 04 |
+
 ## Added in the latest round (14 December 2026)
 | Request | Where |
 |---|---|
