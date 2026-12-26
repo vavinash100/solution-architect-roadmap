@@ -141,7 +141,7 @@ flowchart TB
     FD --> APIM[API Management]
     APIM --> AKS[AKS: browse service]
     APIM --> AKS2[AKS: checkout service]
-    AKS --> CACHE[(Azure Cache for Redis)]
+    AKS --> CACHE[(Azure Managed Redis)]
     AKS --> DB[(Azure SQL Database)]
     AKS2 --> DB
     AKS -.telemetry.-> AI[Application Insights]
