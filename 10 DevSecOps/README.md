@@ -12,9 +12,10 @@
 | 06 | [SAST and SCA](06-SAST-and-Software-Composition-Analysis.md) | 9–10 | 3 h |
 | 07 | [DAST and runtime security](07-DAST-and-Runtime-Security.md) | 11 | 3 h |
 | 08 | [Secure SDLC (SSDLC) and NIST SSDF](08-Secure-SDLC-and-NIST-SSDF.md) | added from your later notes | 3 h |
+| 09 | [Testing strategy: levels, pipeline gates, contract and load tests](09-Testing-Strategy.md) | added | 3 h |
 
-Total about 22 hours.
+Total about 25 hours.
 
 **Source corrections:** page 12 YAML `on: [pusb, pull_request]` should be `push`. OWASP Top 10:2025 names were checked on owasp.org. The gitleaks pre-commit `rev` pinned in the source (`v8.30.1`) could not be verified; check the releases page.
 
-**Status:** Written 8 of 8.
+**Status:** Written 9 of 9.
