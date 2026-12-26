@@ -1,6 +1,6 @@
 # Solution Architect Learning Roadmap
 
-**A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 162 documents, about 535 study hours and 470+ diagrams. AWS and GCP equivalents are in every topic.**
+**A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 166 documents, about 548 study hours and 470+ diagrams. AWS and GCP equivalents are in every topic.**
 
 **Author:** Avinash Vadagaynava  |  **Information reflects:** December 2026  |  **License:** [MIT](LICENSE)
 
@@ -41,7 +41,7 @@ You do not need prior architecture experience. Every document starts at novice l
 | 1 | [01 Cloud Architecture Foundations](01%20Cloud%20Architecture%20Foundations/README.md) | 20 | 75.5 |
 | 2 | [02 Azure Platform Deep Dives](02%20Azure%20Platform%20Deep%20Dives/README.md): SQL, Cosmos DB, Functions, AVD | 4 | 19 |
 | 3 | [03 DotNET on Azure](03%20DotNET%20on%20Azure/README.md): platform, ASP.NET Core, EF Core, resilience, Aspire and Blazor | 5 | 24 |
-| 4 | [04 Engineering Fundamentals](04%20Engineering%20Fundamentals/README.md): Git, Python, SQL, DSA | 4 | 18 |
+| 4 | [04 Engineering Fundamentals](04%20Engineering%20Fundamentals/README.md): Git, Python, SQL, DSA, front end with React and Angular | 8 | 31 |
 | 5 | [05 System Design Concepts](05%20System%20Design%20Concepts/README.md) | 23 | 73 |
 | 6 | [06 API Design](06%20API%20Design/README.md) | 9 | 22 |
 | 7 | [07 Auth And Security](07%20Auth%20And%20Security/README.md) | 9 | 28 |
