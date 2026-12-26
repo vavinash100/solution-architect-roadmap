@@ -50,7 +50,7 @@ flowchart LR
 |---|---|---|---|---|
 | Managed API gateway | API Management (tiers incl. v2) | API Gateway | API Gateway, Apigee | Kong, Tyk |
 | Edge L7 + WAF | Front Door, Application Gateway | CloudFront/ALB + WAF | Cloud Armor + LB | NGINX |
-| Kubernetes ingress/gateway | Application Gateway for Containers, AKS app routing (NGINX; verify retirement status) | ALB controller | GKE Gateway | Envoy Gateway, YARP |
+| Kubernetes ingress/gateway | Application Gateway for Containers, AKS app routing (Gateway API; managed NGINX support ended November 2026) | ALB controller | GKE Gateway | Envoy Gateway, YARP |
 
 **Choose APIM** for developer portal, products, policy richness; **Front Door** for global edge; **YARP** for lightweight .NET reverse proxy.
 
@@ -119,7 +119,7 @@ Gateway; reverse proxy; BFF (backend for frontend); policy; aggregation; ingress
 - Microsoft Learn: API gateway pattern; Gateway Offloading/Routing (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Gateway card 2/10. **[Added]** Policy sample, bypass protection, BFF, product comparison. **Verify:** AKS app routing status, APIM tiers.
+**[From source]** Gateway card 2/10. **[Added]** Policy sample, bypass protection, BFF, product comparison. **Verify:** APIM tiers.
 
 **See also:** [Cloud 13: Front Door vs Application Gateway vs API Management vs Load Balancer vs Traffic Manager](../01%20Cloud%20Architecture%20Foundations/13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md).
 
