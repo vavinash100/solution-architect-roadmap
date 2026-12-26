@@ -46,9 +46,11 @@ ClusterIP + Ingress for web apps; LoadBalancer for non-HTTP services. HPA for va
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Ingress | Application Gateway for Containers, NGINX/ingress addons | AWS Load Balancer Controller (ALB) | GKE Gateway/Ingress | NGINX, Traefik, Envoy |
+| Ingress | Application Gateway for Containers, application routing (Gateway API) | AWS Load Balancer Controller (ALB) | GKE Gateway/Ingress | NGINX, Traefik, Envoy |
 | Secrets | Key Vault CSI driver, workload identity | Secrets Manager CSI | Secret Manager CSI | External Secrets, Vault |
 | Autoscaling | HPA, KEDA add-on, cluster autoscaler, node auto-provisioning (verify) | HPA, Karpenter, CA | HPA, GKE Autopilot | KEDA |
+
+> **AKS ingress, December 2026.** The community ingress-nginx project was retired in March 2026, and Azure support for the managed NGINX in the AKS application routing add-on ended in November 2026. For new designs use the Kubernetes Gateway API, through the [application routing Gateway API implementation](https://learn.microsoft.com/azure/aks/app-routing-gateway-api) or Application Gateway for Containers, and plan a migration for clusters still on NGINX. The `Ingress` YAML below still shows the Kubernetes API shape, but it needs a supported controller.
 
 Use the cloud's native ingress integration for TLS and WAF; keep secrets in the cloud vault, not in manifests.
 
