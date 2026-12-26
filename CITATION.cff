@@ -7,5 +7,5 @@ authors:
     given-names: Avinash
 date-released: 2026-12-19
 license: MIT
-abstract: "A structured learning path of 159 documents covering cloud, system design, security, microservices, data and AI architecture, with Azure first and AWS and GCP equivalents."
+abstract: "A structured learning path of 162 documents covering cloud, system design, security, microservices, data and AI architecture, with Azure first and AWS and GCP equivalents."
 keywords: [solution architect, azure, system design, microservices, ai architecture, learning roadmap]
