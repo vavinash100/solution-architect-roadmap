@@ -1,6 +1,6 @@
 # Solution Architect Learning Roadmap
 
-**A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 158 documents, about 526 study hours and 470+ diagrams. AWS and GCP equivalents are in every topic.**
+**A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 159 documents, about 529 study hours and 470+ diagrams. AWS and GCP equivalents are in every topic.**
 
 **Author:** Avinash Vadagaynava  |  **Information reflects:** December 2026  |  **License:** [MIT](LICENSE)
 
@@ -56,7 +56,7 @@ You do not need prior architecture experience. Every document starts at novice l
 | 16 | [16 MCP](16%20MCP/README.md) | 7 | 17.5 |
 | 17 | [17 RAG and Vector Databases](17%20RAG%20and%20Vector%20Databases/README.md) | 6 | 20 |
 | 18 | [18 Agentic AI and Frameworks](18%20Agentic%20AI%20and%20Frameworks/README.md) | 5 | 18 |
-| 19 | [19 AI Solution Architecture](19%20AI%20Solution%20Architecture/README.md) | 5 | 16 |
+| 19 | [19 AI Solution Architecture](19%20AI%20Solution%20Architecture/README.md) | 6 | 19 |
 | 20 | [20 AI Systems Design and Guardrails](20%20AI%20Systems%20Design%20and%20Guardrails/README.md) | 5 | 19 |
 | 21 | [21 Solution Architect Practice](21%20Solution%20Architect%20Practice/README.md): role, business case, RFPs, governance, certifications, capstones | 8 | 29 |
 | 22 | [22 AI Interview Preparation](22%20AI%20Interview%20Preparation/README.md) | 4 | 12 |
