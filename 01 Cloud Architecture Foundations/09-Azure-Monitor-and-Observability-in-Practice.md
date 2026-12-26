@@ -53,6 +53,8 @@ Every production workload. Central workspace per environment/region by policy.
 | Security analytics | Sentinel | Security Lake | Chronicle | Splunk |
 
 ## 9. How to use it (hands-on, Azure first)
+
+> **Update, December 2026:** for new ASP.NET Core apps Microsoft now recommends the Microsoft OpenTelemetry Distro (`Microsoft.OpenTelemetry`). Existing `UseAzureMonitor()` setups keep working. See [Logging, OpenTelemetry and tools](../01%20Cloud%20Architecture%20Foundations/20-Logging-OpenTelemetry-and-Observability-Tooling.md).
 ```bash
 az monitor log-analytics workspace create -g rg-ops -n law-prod-weu
 az monitor diagnostic-settings create --name to-law --resource <resource-id> --workspace <workspace-id> --logs '[{"categoryGroup":"allLogs","enabled":true}]'

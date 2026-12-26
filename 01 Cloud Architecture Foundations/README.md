@@ -23,9 +23,10 @@
 | 17 | [Azure governance: management groups, Policy, RBAC and ARM internals](17-Azure-Governance-Policy-RBAC-and-ARM-Internals.md) | 5 h |
 | 18 | [Hybrid and external identity: Entra Connect, B2B, External ID, devices](18-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md) | 5 h |
 | 19 | [Deployment strategies in depth: rolling, blue-green, canary, A/B, shadow, rings, flags](19-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md) | 4 h |
+| 20 | [Logging, OpenTelemetry and observability tools](20-Logging-OpenTelemetry-and-Observability-Tooling.md) | 4 h |
 
-Total about 71.5 hours. Suggested order: 01 → 02 → 04 → 03 → 05 → 06 → 07 → 08 → 19 (deployment strategies in depth) → 09 → 10 → 11 → 12, then 13 (traffic and networking) → 14 (messaging) → 15 (Container Apps) with 16 (quick reference) as a lookup page. Do 01 first, before System Design.
+Total about 75.5 hours. Suggested order: 01 → 02 → 04 → 03 → 05 → 06 → 07 → 08 → 19 (deployment strategies in depth) → 09 → 20 (logging and OpenTelemetry) → 10 → 11 → 12, then 13 (traffic and networking) → 14 (messaging) → 15 (Container Apps) with 16 (quick reference) as a lookup page. Do 01 first, before System Design.
 
 **December 2026 depth rewrite:** documents 03 (networking), 04 (identity), 05 (compute) and 06 (storage and data) were rewritten from summaries to full-depth documents; their study times are now 5 hours each.
 
-**Status:** Written 18 of 18. CLI flags, API versions and links marked "verify" were not checked against live documentation.
+**Status:** Written 20 of 20. CLI flags, API versions and links marked "verify" were not checked against live documentation.
