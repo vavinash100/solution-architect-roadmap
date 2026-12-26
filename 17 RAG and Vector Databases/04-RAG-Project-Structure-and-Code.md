@@ -53,7 +53,7 @@ Use this layout for prototypes and small services; move to a framework or manage
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Local LLM | Azure AI Foundry Local (verify) | n/a | n/a | Ollama, llama.cpp |
+| Local LLM | Foundry Local (verify) | n/a | n/a | Ollama, llama.cpp |
 | Hosting | Container Apps, App Service | ECS/Fargate, Lambda | Cloud Run | Docker Compose |
 | Config/secrets | Key Vault, App Configuration | Secrets Manager, Parameter Store | Secret Manager | .env (local only), Vault |
 
