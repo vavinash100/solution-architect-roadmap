@@ -9,7 +9,8 @@
 | 03 | [LLMOps, evaluation and responsible AI](03-LLMOps-Evaluation-and-Responsible-AI.md) | 3 h |
 | 04 | [The modern AI ecosystem: tool map](04-Modern-AI-Ecosystem-Tool-Map.md) | 3 h |
 | 05 | [AIDLC: the AI development lifecycle](05-AI-Development-Lifecycle-AIDLC.md) | 3 h |
+| 06 | [Microsoft Foundry: the platform for AI apps and agents](06-Microsoft-Foundry-Platform.md) | 3 h |
 
-Total about 16 hours. Study after [AI Security](../15%20AI%20Security/README.md) and [MCP](../16%20MCP/README.md).
+Total about 19 hours. Study after [AI Security](../15%20AI%20Security/README.md) and [MCP](../16%20MCP/README.md).
 
-**Status:** Written 5 of 5.
+**Status:** Written 6 of 6.
