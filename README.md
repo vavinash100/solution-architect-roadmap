@@ -2,7 +2,7 @@
 
 **A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 182 documents, about 596 study hours and 540+ diagrams. AWS and GCP equivalents are in every topic.**
 
-**Author:** Avinash Vadagaynava  |  **Information reflects:** December 2026  |  **License:** [MIT](LICENSE)
+**Author:** Avinash Vadagaynavar  |  **Information reflects:** December 2026  |  **License:** [MIT](LICENSE)
 
 ---
 
@@ -57,7 +57,7 @@ You do not need prior architecture experience. Every document starts at novice l
 | 19 | [19 AI Solution Architecture](19%20AI%20Solution%20Architecture/README.md) | 7 | 22 |
 | 20 | [20 AI Systems Design and Guardrails](20%20AI%20Systems%20Design%20and%20Guardrails/README.md) | 5 | 19 |
 | 21 | [21 Solution Architect Practice](21%20Solution%20Architect%20Practice/README.md): role, business case, RFPs, governance, certifications, capstones | 8 | 29 |
-| 22 | [22 AI Interview Preparation](22%20AI%20Interview%20Preparation/README.md) | 16 | 45 |
+| 22 | [22 Interview Preparation](22%20Interview%20Preparation/README.md) | 16 | 45 |
 
 Dependencies: Cloud 01 → everything; System Design → Microservices and Data/Integration; API Design + Auth → Microservices and DevSecOps; AI and ML Foundations → RAG → Agentic AI → AI Solution Architecture; AI Security + MCP → Agentic AI security; Capstones (Practice 06) are best started in parallel from step 3 onward.
 
@@ -84,4 +84,4 @@ Power Platform and Dataverse, Microsoft 365 and Copilot extensibility, Microsoft
 Corrections, updated facts, new topics and translations are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. Use an issue for a factual correction ("this retired in ...") and a pull request for larger additions.
 
 ## License and citation
-Released under the [MIT License](LICENSE) (c) 2026 Avinash Vadagaynava. If you use it in training material, please credit the author and link back. A [CITATION.cff](CITATION.cff) is provided.
+Released under the [MIT License](LICENSE) (c) 2026 Avinash Vadagaynavar. If you use it in training material, please credit the author and link back. A [CITATION.cff](CITATION.cff) is provided.
