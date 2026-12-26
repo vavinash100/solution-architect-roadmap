@@ -38,6 +38,11 @@ Functions is the default glue of an Azure estate: it reacts to events, runs sche
 | **Dedicated (App Service plan)** | No | Virtual network | Default 30 minutes, unbounded | Runs on Basic, Standard, Premium or Isolated App Service plans; reuse spare capacity; App Service Environment for isolation. Free and Shared tiers are not supported |
 | **Container Apps** | Yes | Virtual network | Default 30 minutes | Containerised functions beside other microservices ([Cloud 15](../01%20Cloud%20Architecture%20Foundations/15-Azure-Container-Apps-Deep-Dive.md)) |
 
+**Two deadlines to act on** ([Microsoft Learn](https://learn.microsoft.com/azure/azure-functions/functions-versions)):
+
+- **.NET in-process model:** support ended on 10 November 2026. Move any remaining in-process app to the isolated worker model.
+- **Linux Consumption plan:** retires on 30 September 2028, and .NET 10 or later already needs a move to Flex Consumption first. Windows Consumption apps are not currently affected.
+
 Flex Consumption adds the two things Consumption lacked: virtual-network integration and a way to reduce cold start without jumping to Premium. One constraint to know: it currently allows one app per plan, and each region in a subscription has a memory ceiling for Flex Consumption instances (verify current numbers).
 
 **Durable Functions.** An extension that lets a function keep state across calls, restarts and waits, using an *orchestrator* function that is replayed from an append-only history. Three function types: **orchestrator** (the workflow, which must be deterministic), **activity** (the unit of work), and **entity** (a small stateful object, like an actor).
@@ -209,7 +214,7 @@ A sixth, **aggregator**, uses durable entities to collect events into a single s
 ```bash
 az functionapp create --name <app-name> --resource-group <rg> \
   --storage-account <storage-account> --flexconsumption-location <region> \
-  --runtime dotnet-isolated --runtime-version 8 \
+  --runtime dotnet-isolated --runtime-version 10 \
   --instance-memory 2048 --maximum-instance-count 100   # verify flags against current CLI
 ```
 2. **Measure cold start** before and after trimming dependencies and moving client creation into a static field.
