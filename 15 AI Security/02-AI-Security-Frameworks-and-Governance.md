@@ -24,7 +24,7 @@
 - **MITRE ATLAS:** adversary tactics and techniques against AI systems.
 - **NIST AI RMF (+ AI 600-1 generative AI profile):** risk management (govern, map, measure, manage).
 - **ISO/IEC 42001:** AI management system standard (certifiable).
-- **EU AI Act:** regulation with risk tiers and obligations (check current application dates).
+- **EU AI Act:** regulation with risk tiers and obligations; after the 2026 Digital Omnibus, high-risk obligations apply from 2 December 2027 for stand-alone systems and 2 August 2028 for those embedded in products ([European Parliament](https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-omnibus-on-ai)).
 
 ## 6. How it works
 | Purpose | Use |
