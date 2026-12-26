@@ -27,9 +27,10 @@ Suggested path (verify codes):
 | Foundation | AZ-900 Azure Fundamentals | Cloud Foundations 01–02 |
 | Admin core | AZ-104 Azure Administrator | Cloud 03–10 |
 | Architect | AZ-305 Azure Solutions Architect Expert | System Design, Cloud 11–12, Data and Integration |
-| Security | AZ-500, SC-100 Cybersecurity Architect | Auth, DevSecOps, Zero Trust |
-| AI | AI-900, AI-102 or successors | AI folders |
+| Security | SC-500 Cloud and AI Security Engineer (replaced AZ-500, retired 31 August 2026), SC-100 Cybersecurity Architect | Auth, DevSecOps, Zero Trust |
+| AI | AI-901 (Azure AI Fundamentals exam, replaced AI-900), AI-103 Azure AI Apps and Agents Developer (replaced AI-102, retired 30 June 2026) | AI folders |
 | Data | DP-600/DP-700 (Fabric) or successors | Data Platform |
+| Developer (optional) | AI-200 Azure AI Cloud Developer (replaced AZ-204, retired 31 July 2026) | DotNET, Cloud 05 and 14–15 |
 | DevOps | AZ-400 | Cloud 07–08, Platform |
 | Multi-cloud | AWS Solutions Architect Associate/Professional; Google Professional Cloud Architect | AWS folder |
 | Enterprise | TOGAF Foundation/Certified | Practice 01 |
@@ -92,7 +93,7 @@ Exam integrity rules; do not use cheating material.
 ## 13. Common pitfalls and anti-patterns
 - Exam dumps.
 - Studying only the exam outline, not building.
-- Ignoring retirement dates.
+- Ignoring retirement dates: AZ-204, AZ-500 and AI-102 all retired in 2026, so older study guides point to exams you can no longer book.
 - No portfolio.
 
 ## 14. Solution Architect decision lens
@@ -111,7 +112,7 @@ Exam integrity rules; do not use cheating material.
 **Answers.** 1) AZ-305 (verify prerequisites). 2) Demonstrates applied skill. 3) Microsoft Learn certification pages. Exercise: month 1 cloud foundations, 2 system design, 3 security, 4 data/AI, 5 practice exams, 6 capstone and exam.
 
 ## 17. Further reading
-- learn.microsoft.com/credentials (verify)
+- [Microsoft Learn: exam and assessment lab retirement](https://learn.microsoft.com/en-us/credentials/support/retired-certification-exams)
 - aws.amazon.com/certification (verify)
 
 ## 18. Gaps identified and filled
