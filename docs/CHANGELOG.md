@@ -5,8 +5,8 @@ History of additions and the facts verified against public documentation. Inform
 ## Scenario interview questions and diagram refresh, 26 December 2026
 | Change | Where |
 |---|---|
-| 61 scenario-based interview questions across the roadmap, in seven documents (written for practice, not collected from real interviews) | AI Interview Preparation 05 to 11 |
-| SOLID, design and architectural pattern scenarios, and case studies for e-commerce, food delivery, cab booking and photo sharing | AI Interview Preparation 12 to 16 |
+| 61 scenario-based interview questions across the roadmap, in seven documents (written for practice, not collected from real interviews) | Interview Preparation 05 to 11 |
+| SOLID, design and architectural pattern scenarios, and case studies for e-commerce, food delivery, cab booking and photo sharing | Interview Preparation 12 to 16 |
 | All earlier diagrams redrawn in the animated story style | images |
 
 ## Four new documents, 26 December 2026
