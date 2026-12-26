@@ -7,6 +7,7 @@ History of additions and the facts verified against public documentation. Inform
 |---|---|
 | 61 scenario-based interview questions across the roadmap, in seven documents (written for practice, not collected from real interviews) | Interview Preparation 05 to 11 |
 | SOLID, design and architectural pattern scenarios, and case studies for e-commerce, food delivery, cab booking and photo sharing | Interview Preparation 12 to 16 |
+| 33 further scenarios for topics not yet covered, and a coverage table | Interview Preparation 17 and 18 |
 | All earlier diagrams redrawn in the animated story style | images |
 
 ## Four new documents, 26 December 2026
