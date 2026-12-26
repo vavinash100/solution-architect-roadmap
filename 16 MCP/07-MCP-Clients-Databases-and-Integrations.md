@@ -21,19 +21,7 @@
 **Technical definition.** An MCP client connects over stdio or Streamable HTTP, discovers capabilities (`tools/list`, `resources/list`; in spec 2026-07-28 `server/discover`), and invokes `tools/call`. Servers wrap data sources: SQL queries, file reads, APIs.
 
 ## 6. How it works
-![Animated diagram: 6. How it works](../images/16-07-1.svg)
-
-<details><summary>Diagram source (Mermaid)</summary>
-
-```mermaid
-flowchart LR
-    App[Agent app / LangGraph] --> Client[MCP client] -->|stdio or HTTP| Srv[MCP server]
-    Srv --> DB[(Database: read-only role)]
-    Srv --> FS[Allow-listed folder]
-    Srv --> API[Business API]
-```
-
-</details>
+![Animated: A client turns server tools into model tools](../images/16-07-1.svg)
 1. Client connects and discovers tools (name, description, JSON schema).
 2. Tools are converted to the model's tool format.
 3. Model chooses a tool; client sends `tools/call` with arguments.
@@ -54,35 +42,27 @@ Use MCP when several apps/agents need the same tool or data connection. **Do not
 Prefer curated, reviewed servers; for databases write a small custom server with fixed, parameterised queries instead of a generic SQL tool.
 
 ## 9. How to use it (hands-on, Azure first)
-1. Minimal client (Python SDK sketch, verify names):
+1. Minimal client (Python SDK v2 sketch for a Streamable HTTP server, verify against current docs):
 ```python
-from mcp import ClientSession, StdioServerParameters
-from mcp.client.stdio import stdio_client
-params = StdioServerParameters(command='python', args=['server.py'])
-async with stdio_client(params) as (r, w):
-    async with ClientSession(r, w) as s:
-        await s.initialize()          # older spec; newer spec may not need it
-        tools = await s.list_tools()
-        out = await s.call_tool('get_order_status', {'orderId': 'A-1001'})
+import asyncio
+from mcp import Client
+
+async def main():
+    async with Client("http://localhost:8000/mcp") as client:
+        tools = await client.list_tools()
+        out = await client.call_tool("get_order_status", {"order_id": "A-1001"})
+        print(out.structured_content)
+
+asyncio.run(main())
 ```
+No `initialize()` call is needed with modern servers. For servers that still use the handshake, the v2 client has a legacy mode (verify).
 2. Database server: create a **read-only** database user limited to specific views; expose named tools (`get_order_status`, `list_recent_orders`) with parameterised SQL.
 3. File-system server: allow-list one folder, read-only, deny path traversal (`..`), cap file size.
 4. Connect through a LangChain/LangGraph MCP adapter or direct HTTP (verify package names).
 5. Log tool calls with user identity.
 
 ## 10. Architecture patterns and a reference scenario
-![Animated diagram: 10. Architecture patterns and a reference scenario](../images/16-07-2.svg)
-
-<details><summary>Diagram source (Mermaid)</summary>
-
-```mermaid
-flowchart TB
-    Agent --> GW[APIM gateway: auth, limits]
-    GW --> M1[Orders MCP server] --> V[(SQL views, read-only)]
-    GW --> M2[Docs MCP server] --> Blob[(Blob container)]
-```
-
-</details>
+![Animated: Exposing data safely](../images/16-07-2.svg)
 Scenario: support agent reads order status through a view-based tool; refunds go through a separate approval-gated tool.
 
 ## 11. Well-Architected view

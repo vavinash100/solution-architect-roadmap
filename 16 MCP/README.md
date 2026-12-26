@@ -16,4 +16,4 @@ Total about 17.5 hours. Related: [AI Security](../15%20AI%20Security/README.md),
 
 **Source differences:** cards show `initialize` then `tools/list`; spec 2026-07-28 removed the required handshake and sessions, added `server/discover`, per-request `_meta`, and `Mcp-Method`/`Mcp-Name` headers. Azure API Management can expose REST APIs as MCP servers (tools only).
 
-**Status:** Written 7 of 7.
+**Status:** Written 7 of 7. Diagrams are animated step by step: follow the numbers. Red means a failure or an attack.
