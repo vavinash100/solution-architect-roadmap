@@ -271,8 +271,8 @@ flowchart TD
 <!-- API Management inbound policy sketch (verify names) -->
 <validate-jwt header-name="Authorization" failed-validation-httpcode="401">
   <openid-config url="https://login.microsoftonline.com/<tenant-id>/v2.0/.well-known/openid-configuration" />
-  <audiences><audience>api://<api-client-id></audience></audiences>
-  <required-claims><claim name="scp" match="any"><value>orders.read</value></claim></required-claims>
+  <audiences><audience><api-client-id></audience></audiences>
+  <required-claims><claim name="scp" match="any" separator=" "><value>orders.read</value></claim></required-claims>
 </validate-jwt>
 ```
 4. **Service to service:** give the calling app a managed identity and call the API with a token for the API's audience; no secrets.
@@ -345,5 +345,7 @@ Validate `iss`, `aud`, `exp`, signature and algorithm (reject `none`); never acc
 ## 18. Gaps identified and filled
 **[From source]** your Auth cards cover sessions vs JWT, OAuth/OIDC and access control (documents 02–03), and the new '8 Authentication Methods' grid (API keys, Basic Auth, Bearer tokens, JWT, OAuth 2.0, OIDC, HMAC, mutual TLS) now forms section 8 of How it works. **[Added]** SSO/SAML, the decision flows, HMAC replay protection (timestamp and nonce), novice analogies and sequence diagrams, cloud mapping. Source nuance: the grid shows 'Bearer tokens' and 'JWT' as separate methods; here a JWT is the *format* and bearer is how it is *carried*, so a JWT access token is both.
 
+
+**Audience note:** version 2.0 access tokens carry the API client ID in `aud`; see [08 Token issuance and access control](08-Token-Issuance-Scopes-Audience-and-API-Access-Control.md) and [09 Protocols compared](09-Auth-Protocols-Compared.md).
 
 **See also:** [Microservices 09 worked example](../08%20Microservices/09-Microservices-on-App-Service-Gateway-APIM-and-Service-to-Service-Auth.md) for managed identity, app roles, APIM and Front Door on App Service.
