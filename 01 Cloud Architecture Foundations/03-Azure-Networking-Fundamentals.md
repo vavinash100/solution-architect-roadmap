@@ -183,10 +183,12 @@ flowchart LR
     Q -->|NAT gateway on the subnet| NAT[Stable outbound IPs, scalable, recommended default]
     Q -->|UDR to Azure Firewall| FWo[Inspected and logged egress with fully qualified domain name rules]
     Q -->|Load balancer outbound rules| LB[Older pattern, watch port exhaustion]
-    Q -->|Default outbound access| Dep[Being retired for new deployments: do not rely on it, verify current status]
+    Q -->|Default outbound access| Dep[Off by default in new VNets since 31 March 2026: do not rely on it]
 ```
 
 </details>
+
+**[Added] Default outbound access, current state (December 2026).** Since 31 March 2026, newly created virtual networks use private subnets by default, so a new virtual machine has no outbound internet access until you configure it (NAT gateway, Azure Firewall through a route, load balancer outbound rules or a public IP). Existing virtual networks were not changed. Source: [Default outbound access in Azure](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access).
 Ask early which public IPs your partners must allow-list, because that decides whether you need a NAT gateway with reserved addresses.
 
 **8. Observing the network.**
