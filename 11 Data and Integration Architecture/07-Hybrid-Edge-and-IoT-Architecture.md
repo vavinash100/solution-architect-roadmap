@@ -1,5 +1,8 @@
 # 07 Hybrid, edge and IoT architecture
 
+**Step 112 of 194** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
+
+
 > Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
@@ -114,3 +117,5 @@ OT networks need segmentation; certificate lifecycle; physical tamper risks; sec
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
 
+---
+**Previous:** [Zero Trust security architecture](06-Zero-Trust-Security-Architecture.md) · **Next:** [Cloud migration and modernisation](../12%20Migration%20and%20Platform%20Topics/01-Cloud-Migration-and-Modernisation.md) · [Learning path](../LEARNING-PATH.md)

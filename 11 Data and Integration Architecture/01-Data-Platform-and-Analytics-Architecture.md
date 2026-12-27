@@ -1,5 +1,8 @@
 # 01 Data platform and analytics architecture
 
+**Step 106 of 194** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
+
+
 > Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
@@ -138,3 +141,6 @@ Classify and mask personal data; separate raw (restricted) from curated; retenti
 
 ## 18. Gaps identified and filled
 **Also covered:** platform architecture, beyond SQL and data science basics.
+
+---
+**Previous:** [Platform engineering and internal developer platforms](08-Platform-Engineering-and-Internal-Developer-Platforms.md) · **Next:** [Streaming and real-time data architecture](02-Streaming-and-Real-Time-Data-Architecture.md) · [Learning path](../LEARNING-PATH.md)

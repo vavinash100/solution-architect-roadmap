@@ -1,5 +1,8 @@
 # 06 Zero Trust security architecture
 
+**Step 111 of 194** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
+
+
 > Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
@@ -118,3 +121,6 @@ Governance: policy exceptions with expiry and owners; metrics (MFA coverage, pri
 
 ## 18. Gaps identified and filled
 **Also covered:** ties the Auth, DevSecOps and Cloud documents into one architecture.
+
+---
+**Previous:** [Multi-tenant SaaS architecture](05-Multi-Tenant-SaaS-Architecture.md) · **Next:** [Hybrid, edge and IoT architecture](07-Hybrid-Edge-and-IoT-Architecture.md) · [Learning path](../LEARNING-PATH.md)

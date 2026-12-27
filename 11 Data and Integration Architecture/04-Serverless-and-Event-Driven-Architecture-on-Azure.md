@@ -1,5 +1,8 @@
 # 04 Serverless and event-driven architecture on Azure
 
+**Step 109 of 194** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
+
+
 > Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
@@ -116,3 +119,6 @@ Function keys are not strong auth: use Entra ID/APIM; least-privilege identities
 ## 18. Gaps identified and filled
 
 **See also:** [Cloud 14 Event Grid, Event Hubs, Service Bus](../01%20Cloud%20Architecture%20Foundations/14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) and [API Design 09 real-time](../06%20API%20Design/09-Real-Time-Communication-Simplex-Duplex-SSE-and-WebSockets.md).
+
+---
+**Previous:** [Integration architecture patterns (iPaaS, ESB, API-led, B2B)](03-Integration-Architecture-Patterns.md) · **Next:** [Multi-tenant SaaS architecture](05-Multi-Tenant-SaaS-Architecture.md) · [Learning path](../LEARNING-PATH.md)
