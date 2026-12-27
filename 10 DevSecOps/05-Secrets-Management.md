@@ -45,7 +45,7 @@ All repositories. Pair detection with elimination (identity-based access).
 ## 8. Alternatives comparison
 | Capability | Azure / GitHub | AWS | GCP | Other |
 |---|---|---|---|---|
-| Scanner | GitHub secret scanning + push protection, Defender for DevOps | Amazon CodeGuru/Macie (verify fit) | Sensitive Data Protection (data, not repos) | gitleaks, TruffleHog, detect-secrets |
+| Scanner | GitHub secret scanning + push protection, Defender for DevOps | Third-party scanner; Amazon Macie for data in S3 | Sensitive Data Protection (data, not repos) | gitleaks, TruffleHog, detect-secrets |
 | Store | Key Vault | Secrets Manager | Secret Manager | Vault |
 | Rotation | Key Vault rotation policies, Event Grid | Secrets Manager rotation | Secret Manager rotation | Vault dynamic secrets |
 

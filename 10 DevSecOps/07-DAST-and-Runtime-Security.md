@@ -40,6 +40,29 @@ flowchart LR
 
 </details>
 
+### In short: security operations with Defender and Sentinel
+| Tool | Question it answers |
+|---|---|
+| **Defender for Cloud** | What is badly configured or exposed, and is a workload under attack? |
+| **Defender XDR** | What is happening across devices, email, identities and apps? |
+| **Microsoft Sentinel** (SIEM and SOAR) | What do all the logs say together, and what should run automatically? |
+
+SIEM collects and connects security logs. SOAR runs response steps. **Incident steps:** prepare, detect, contain, remove, recover, learn. Decide in advance who may disable an account or isolate a server at 3 a.m.
+
+**Example rule (KQL):** many failed sign-ins followed by a success from the same address.
+```kusto
+let failed = SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType != "0"
+  | summarize failures = count(), lastFail = max(TimeGenerated) by IPAddress, UserPrincipalName
+  | where failures >= 10;
+SigninLogs
+| where TimeGenerated > ago(1h) and ResultType == "0"
+| join kind=inner failed on IPAddress, UserPrincipalName
+| where TimeGenerated > lastFail
+| project TimeGenerated, UserPrincipalName, IPAddress, failures
+```
+Collect logs for a reason, because volume is the main cost. Test each rule, and close or tune the ones nobody acts on.
+
 ## 7. Need and when to use it
 Web apps and APIs. **Never scan** systems without permission; do not run active scans against production without a plan.
 

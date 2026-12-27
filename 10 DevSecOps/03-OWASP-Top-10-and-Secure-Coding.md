@@ -53,7 +53,7 @@ Use as design-review and test checklist, training syllabus, and scanner mapping.
 ## 8. Alternatives comparison
 | Capability | Azure / GitHub | AWS | GCP | Other |
 |---|---|---|---|---|
-| Static analysis | CodeQL, Defender for DevOps | CodeGuru Security (verify) | n/a | Semgrep, SonarQube |
+| Static analysis | CodeQL, Defender for DevOps | Amazon Inspector code security (verify) | n/a | Semgrep, SonarQube |
 | Reference standards | OWASP ASVS, MS SDL | same | same | NIST SSDF |
 | Training | Microsoft Learn, GitHub Skills | AWS Skill Builder | Google Cloud Skills | OWASP Juice Shop |
 

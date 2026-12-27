@@ -49,7 +49,7 @@ All software delivery. Start small: secret scanning and dependency scanning, the
 | Capability | Azure / Microsoft | AWS | GCP | Other / open-source |
 |---|---|---|---|---|
 | CI/CD | GitHub Actions, Azure Pipelines | CodePipeline | Cloud Build | GitLab CI |
-| Code security platform | GitHub Advanced Security, Defender for DevOps | CodeGuru Security (verify), Inspector | Security Command Center, Artifact Analysis | SonarQube, Semgrep |
+| Code security platform | GitHub Advanced Security, Defender for DevOps | Amazon Inspector | Security Command Center, Artifact Analysis | SonarQube, Semgrep |
 | Posture and runtime | Defender for Cloud | Security Hub, GuardDuty | Security Command Center | Falco, Wazuh |
 | Vulnerability scoring | CVSS, EPSS, CISA KEV (cross-cloud) | same | same | same |
 
@@ -59,7 +59,7 @@ All software delivery. Start small: secret scanning and dependency scanning, the
 3. Connect the repo to Defender for Cloud DevOps security (verify current onboarding).
 4. Define severity SLAs (for example critical fixes within days; set with the business).
 5. Track metrics: mean time to remediate, open critical findings.
-- AWS: Inspector + CodeGuru. GCP: Artifact Analysis + Cloud Build.
+- AWS: Amazon Inspector. GCP: Artifact Analysis + Cloud Build.
 
 ## 10. Architecture patterns and a reference scenario
 ![Animated diagram: 10. Architecture patterns and a reference scenario](../images/10-01-2.svg)
