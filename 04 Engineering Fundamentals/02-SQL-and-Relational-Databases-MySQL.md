@@ -1,5 +1,8 @@
 # 02 SQL and relational databases (MySQL)
 
+**Step 4 of 194** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 6 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[System Design 07](../05%20System%20Design%20Concepts/07-Data-Modelling-and-Database-Choice.md).
+None. **Later, to go deeper:** [Data modelling and database choice](../05%20System%20Design%20Concepts/07-Data-Modelling-and-Database-Choice.md) (step 28).
 
 ## 4. Why
 SQL-1 covers RDBMS, databases/tables, data types, MySQL architecture, indexes, stored procedures, user privileges, performance and replication. SQL-2 covers SELECT, WHERE, ORDER BY/LIMIT, GROUP BY/HAVING, joins, UNION, subqueries, window functions and CTEs. SQL remains the architect's most-used data language.
@@ -115,3 +118,6 @@ Parameterised queries against SQL injection; separate users for app, admin, read
 
 ## 18. Gaps identified and filled
 **Also covered:** managed-service mapping, security and HA.
+
+---
+**Previous:** [Python for cloud and AI engineers](01-Python-for-Cloud-and-AI-Engineers.md) · **Next:** [Data structures and algorithms for architects](03-Data-Structures-and-Algorithms-for-Architects.md) · [Learning path](../LEARNING-PATH.md)

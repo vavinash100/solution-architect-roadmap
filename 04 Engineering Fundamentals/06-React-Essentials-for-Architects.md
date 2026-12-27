@@ -1,5 +1,8 @@
 # 06 React essentials for full-stack developers and architects
 
+**Step 70 of 194** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 4 h
+
+
 > Information reflects December 2026 (React 19).
 
 ## 1. Title and learning goals
@@ -215,3 +218,6 @@ JSX; component; props; state; hook; effect; context; reconciliation; memoisation
 
 ## 18. Gaps identified and filled
 **Also covered:** this whole document. `OrdersPage` and `AddNote` compiled and rendered once on the server. They were not fully type-checked or run against a real API.
+
+---
+**Previous:** [Front-end foundations: browser, TypeScript, SPA and SSR](05-Front-End-Foundations-for-Architects.md) · **Next:** [Angular essentials](07-Angular-Essentials-for-Architects.md) · [Learning path](../LEARNING-PATH.md)

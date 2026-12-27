@@ -1,5 +1,8 @@
 # 04 Git and collaboration workflows
 
+**Step 2 of 194** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-None. Used by [Cloud 07–08](../01%20Cloud%20Architecture%20Foundations/07-Infrastructure-as-Code-Bicep-and-Terraform.md).
+None. **Later, to go deeper:** [IaC: Bicep and Terraform](../01%20Cloud%20Architecture%20Foundations/07-Infrastructure-as-Code-Bicep-and-Terraform.md) (step 17).
 
 ## 4. Why
 This document covers Git features, setup, workflow, commands, branching/merging, remotes, stash, config, .gitignore, diff, rebase, tags/releases, submodules and workflows. Git is the source of truth for code, infrastructure and documentation (GitOps, ADRs).
@@ -115,3 +118,6 @@ Never commit secrets (rotate if you do; history keeps them); enable secret scann
 
 ## 18. Gaps identified and filled
 **Also covered:** branching strategy, security, CI link.
+
+---
+**Previous:** [Cloud fundamentals and shared responsibility](../01%20Cloud%20Architecture%20Foundations/01-Cloud-Fundamentals-and-Shared-Responsibility.md) · **Next:** [Python for cloud and AI engineers](01-Python-for-Cloud-and-AI-Engineers.md) · [Learning path](../LEARNING-PATH.md)

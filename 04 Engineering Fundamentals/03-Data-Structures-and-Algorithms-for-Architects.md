@@ -1,5 +1,8 @@
 # 03 Data structures and algorithms for architects
 
+**Step 5 of 194** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 5 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -128,3 +131,6 @@ Algorithmic complexity denial-of-service (regex backtracking, hash collisions); 
 
 ## 18. Gaps identified and filled
 **Also covered:** mapping to cloud services, Python example, complexity attacks.
+
+---
+**Previous:** [SQL and relational databases (MySQL)](02-SQL-and-Relational-Databases-MySQL.md) · **Next:** [Requirements and trade-offs](../05%20System%20Design%20Concepts/01-Requirements-and-Trade-offs.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 01 Python for cloud and AI engineers
 
+**Step 3 of 194** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -114,3 +117,6 @@ Pin and scan dependencies; avoid `eval`/`pickle` on untrusted input; never commi
 
 ## 18. Gaps identified and filled
 **Also covered:** Azure SDK usage, environments, security.
+
+---
+**Previous:** [Git and collaboration workflows](04-Git-and-Collaboration-Workflows.md) · **Next:** [SQL and relational databases (MySQL)](02-SQL-and-Relational-Databases-MySQL.md) · [Learning path](../LEARNING-PATH.md)
