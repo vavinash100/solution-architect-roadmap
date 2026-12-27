@@ -1,6 +1,6 @@
 # 07 Service mesh
 
-> Information reflects December 2026. Azure first. Source: card 9/10 (Istio/Linkerd, Envoy sidecar).
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Explain sidecar proxies, control plane and data plane.
@@ -14,7 +14,7 @@
 [03 Discovery and load balancing](03-Service-Discovery-and-Load-Balancing.md); [04 Circuit breaker](04-Circuit-Breaker-and-Bulkheads.md).
 
 ## 4. Why
-[From source] Every service needs encryption, retries, metrics and routing; writing it in each language is repetitive and error-prone. **[Added]** Meshes add operational weight; many teams do not need one.
+Every service needs encryption, retries, metrics and routing; writing it in each language is repetitive and error-prone. Meshes add operational weight; many teams do not need one.
 
 ## 5. What it is
 **Plain language.** A layer that handles service-to-service networking for you, so code does not have to.
@@ -122,4 +122,4 @@ Service mesh; sidecar; Envoy; data plane; control plane; mTLS; ambient mesh.
 - Microsoft Learn: Istio-based service mesh add-on for AKS (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Card 9/10. **[Added]** Sidecarless, when not to use, strict mTLS sample. **Verify:** add-on and App Mesh status.
+**Also covered:** Sidecarless, when not to use, strict mTLS sample. **Verify:** add-on and App Mesh status.

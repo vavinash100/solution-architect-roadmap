@@ -1,6 +1,6 @@
 # 08 Idempotency and de-duplication in microservices
 
-> Information reflects December 2026. Azure first. Source: card 10/10 (idempotency store). Companion to [System Design 14](../05%20System%20Design%20Concepts/14-Idempotency-and-Retries.md); this document focuses on service boundaries.
+> Information reflects December 2026. Azure first. Companion to [System Design 14](../05%20System%20Design%20Concepts/14-Idempotency-and-Retries.md); this document focuses on service boundaries.
 
 ## 1. Title and learning goals
 - Make handlers and consumers safe under redelivery.
@@ -14,7 +14,7 @@
 [05 Events](05-Event-Driven-Communication.md); [06 Saga](06-Data-Ownership-Saga-and-CQRS.md).
 
 ## 4. Why
-[From source] Networks and brokers deliver at least once; duplicates will arrive. **[Added]** Each service must defend itself; you cannot assume callers behave.
+Networks and brokers deliver at least once; duplicates will arrive. Each service must defend itself; you cannot assume callers behave.
 
 ## 5. What it is
 **Plain language.** Processing the same message twice has the same result as once.
@@ -166,4 +166,4 @@ Idempotent; inbox; outbox; idempotency key; exactly-once effect; at-least-once.
 - Microsoft Learn: Service Bus duplicate detection (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Card 10/10. **[Added]** Inbox pattern, Redis caution, tests.
+**Also covered:** Inbox pattern, Redis caution, tests.

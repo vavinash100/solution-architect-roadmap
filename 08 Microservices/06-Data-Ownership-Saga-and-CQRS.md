@@ -1,6 +1,6 @@
 # 06 Data ownership, saga and CQRS
 
-> Information reflects December 2026. Azure first. Source: saga card 8/10; database-per-service and CQRS **[Added]** (probably the missing 5/10 and 7/10 topics).
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Apply database-per-service and avoid shared tables.
@@ -14,7 +14,7 @@
 [05 Events](05-Event-Driven-Communication.md); [System Design 15 Sagas](../05%20System%20Design%20Concepts/15-Workflows-Sagas-and-Outbox.md).
 
 ## 4. Why
-[From source] No single transaction spans services, so failures mid-flow need a recovery plan. **[Added]** Cross-service queries (join orders and customers) cannot use SQL joins any more.
+No single transaction spans services, so failures mid-flow need a recovery plan. Cross-service queries (join orders and customers) cannot use SQL joins any more.
 
 ## 5. What it is
 **Plain language.** Each service keeps its own data; multi-step processes use compensating steps; read-optimised copies answer cross-service questions.
@@ -202,4 +202,4 @@ Database per service; saga; compensation; CQRS; projection; eventual consistency
 - microservices.io patterns: Database per service (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Saga card 8/10. **[Added]** Database-per-service, CQRS, projection rebuild.
+**Also covered:** Database-per-service, CQRS, projection rebuild.

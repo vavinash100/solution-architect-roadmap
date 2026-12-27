@@ -1,6 +1,6 @@
 # 03 Service discovery and load balancing
 
-> Information reflects December 2026. Azure first. Source: card 3/10 (load balancing); discovery **[Added]**.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Explain how a caller finds healthy instances.
@@ -14,7 +14,7 @@
 [02 API Gateway](02-API-Gateway.md); [System Design 03 Load balancing](../05%20System%20Design%20Concepts/03-Scalability-and-Load-Balancing.md).
 
 ## 4. Why
-[From source] Instances start, stop and move; hard-coded addresses break and traffic must be spread. **[Added]** Autoscaling makes instance IPs change constantly.
+Instances start, stop and move; hard-coded addresses break and traffic must be spread. Autoscaling makes instance IPs change constantly.
 
 ## 5. What it is
 **Plain language.** A directory of live service instances plus a way to pick one.
@@ -111,4 +111,4 @@ Service registry; CoreDNS; EndpointSlice; client-side LB; headless service; heal
 - Microsoft Learn: Container Apps networking (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Load-balancing card 3/10. **[Added]** Discovery, gRPC pinning, probes. **Verify:** App Mesh status.
+**Also covered:** Discovery, gRPC pinning, probes. **Verify:** App Mesh status.

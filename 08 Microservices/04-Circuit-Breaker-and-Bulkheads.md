@@ -1,6 +1,6 @@
 # 04 Circuit breaker and bulkheads
 
-> Information reflects December 2026. Azure first. Source: card 4/10 (its diagram mislabels it "Circuit Balancer"; correct name: circuit breaker).
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Stop cascading failure between services.
@@ -14,7 +14,7 @@
 [System Design 16 Resilience](../05%20System%20Design%20Concepts/16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md), [System Design 14 Retries](../05%20System%20Design%20Concepts/14-Idempotency-and-Retries.md).
 
 ## 4. Why
-[From source] When Payments is slow, Orders threads pile up waiting, and then Orders fails too. **[Added]** A "failing fast" service gives users clearer behaviour and lets the dependency recover.
+When Payments is slow, Orders threads pile up waiting, and then Orders fails too. A "failing fast" service gives users clearer behaviour and lets the dependency recover.
 
 ## 5. What it is
 **Plain language.** A switch that stops calling a failing service for a while.
@@ -189,4 +189,4 @@ Circuit breaker; half-open; bulkhead; fallback; timeout; outlier detection.
 - Dapr docs: Resiliency (docs.dapr.io, verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Card 4/10 and diagram typo corrected. **[Added]** Layer order, Dapr sample, fallback guidance.
+**Also covered:** Layer order, Dapr sample, fallback guidance.

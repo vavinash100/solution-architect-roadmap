@@ -1,6 +1,6 @@
 # 02 API Gateway
 
-> Information reflects December 2026. Azure first. Source: microservices card 2/10.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Explain what a gateway does and does not do.
@@ -14,7 +14,7 @@
 [01 Foundations](01-Microservices-Foundations-and-Decomposition.md); [System Design 13 Rate limiting](../05%20System%20Design%20Concepts/13-Backpressure-and-Rate-Limiting.md).
 
 ## 4. Why
-[From source] Clients should not know every service address or implement cross-cutting concerns repeatedly. **[Added]** Without one entry point, each service re-implements auth and limits inconsistently.
+Clients should not know every service address or implement cross-cutting concerns repeatedly. Without one entry point, each service re-implements auth and limits inconsistently.
 
 ## 5. What it is
 **Plain language.** A single front door that receives all client requests and forwards each to the right service.
@@ -119,9 +119,8 @@ Gateway; reverse proxy; BFF (backend for frontend); policy; aggregation; ingress
 - Microsoft Learn: API gateway pattern; Gateway Offloading/Routing (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Gateway card 2/10. **[Added]** Policy sample, bypass protection, BFF, product comparison. **Verify:** APIM tiers.
+**Also covered:** Policy sample, bypass protection, BFF, product comparison. **Verify:** APIM tiers.
 
 **See also:** [Cloud 13: Front Door vs Application Gateway vs API Management vs Load Balancer vs Traffic Manager](../01%20Cloud%20Architecture%20Foundations/13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md).
-
 
 **See also:** [Microservices on App Service with Application Gateway, Front Door, APIM and service-to-service auth](09-Microservices-on-App-Service-Gateway-APIM-and-Service-to-Service-Auth.md) for a worked example.

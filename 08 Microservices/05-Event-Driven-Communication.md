@@ -1,6 +1,6 @@
 # 05 Event-driven communication
 
-> Information reflects December 2026. Azure first. Source: card 6/10.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Tell commands, events and queries apart.
@@ -14,7 +14,7 @@
 [System Design 12 Messaging](../05%20System%20Design%20Concepts/12-Message-Queues-and-Pub-Sub.md); [01 Foundations](01-Microservices-Foundations-and-Decomposition.md).
 
 ## 4. Why
-[From source] Synchronous chains couple services in time: if one is down, callers fail. Events let services react without knowing each other. **[Added]** Events also create an audit trail and let new consumers join without changing the producer.
+Synchronous chains couple services in time: if one is down, callers fail. Events let services react without knowing each other. Events also create an audit trail and let new consumers join without changing the producer.
 
 ## 5. What it is
 **Plain language.** A service announces "something happened", and interested services respond on their own.
@@ -159,4 +159,4 @@ Event; command; CloudEvents; event sourcing; event-carried state transfer; fan-o
 - Microsoft Learn: Event-driven architecture style (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Card 6/10. **[Added]** Event types, CloudEvents, schema rules, service selection.
+**Also covered:** Event types, CloudEvents, schema rules, service selection.

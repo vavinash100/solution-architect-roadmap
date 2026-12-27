@@ -1,6 +1,6 @@
 # 01 Microservices foundations and decomposition
 
-> Information reflects December 2026. Azure first. **[Added]** document: the source cards start at "2/10", so this overview fills the missing cover card.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Define a microservice and judge whether you need one.
@@ -14,7 +14,7 @@
 [System Design 06 Application architecture](../05%20System%20Design%20Concepts/06-Application-Architecture-and-Boundaries.md). Next: [02 API Gateway](02-API-Gateway.md).
 
 ## 4. Why
-Microservices let independent teams ship independently, but add network failure, data consistency and operations cost. **[Added]** Teams that adopt them without a reason end up with a "distributed monolith".
+Microservices let independent teams ship independently, but add network failure, data consistency and operations cost. Teams that adopt them without a reason end up with a "distributed monolith".
 
 ## 5. What it is
 **Plain language.** An application built as small services, each owning one business capability and its data.
@@ -117,6 +117,6 @@ Microservice; bounded context; strangler fig; distributed monolith; contract; se
 - Martin Fowler: Strangler Fig Application (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Series on microservice patterns (cards 2–10 of 10). **[Added]** Overview, decomposition, strangler pattern, platform prerequisites. Missing source cards: 1/10, 5/10, 7/10.
+**Also covered:** Overview, decomposition, strangler pattern, platform prerequisites.
 
 **See also:** [System Design 21 Architectural styles](../05%20System%20Design%20Concepts/21-Architectural-Styles.md) for where microservices sit among the other styles, and [22 Architectural patterns](../05%20System%20Design%20Concepts/22-Architectural-Patterns.md) for Strangler Fig and Anti-Corruption Layer.
