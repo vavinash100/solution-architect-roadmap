@@ -17,8 +17,9 @@ Thank you for helping keep this roadmap accurate. Information reflects **Decembe
 5. Diagrams are **Mermaid** with labelled boxes and arrows. Avoid `;` and parentheses inside flowchart node labels, and preview the diagram on GitHub before you submit.
 6. **No secrets or real credentials** in examples. Use placeholders such as `<tenant-id>`.
 7. Mark links, commands and facts you could not verify with **verify**.
-8. Use relative links, URL-encode spaces as `%20`, and update the folder `README.md` (documents and hours) and the root totals.
-9. **Copyright:** write in your own words. Do not paste copyrighted text, screenshots or slides.
+8. Add a new document to [LEARNING-PATH.md](LEARNING-PATH.md) after everything it needs, and update the step numbers and the Previous and Next links around it.
+9. Use relative links, URL-encode spaces as `%20`, and update the folder `README.md` (documents and hours) and the root totals.
+10. **Copyright:** write in your own words. Do not paste copyrighted text, screenshots or slides.
 
 ## Process
 Open an issue for anything non-trivial, then submit a pull request. One topic per pull request. Describe what changed and give the source for any fact.

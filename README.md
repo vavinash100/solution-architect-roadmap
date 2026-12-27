@@ -26,15 +26,33 @@ You do not need prior architecture experience. Every document starts at novice l
 | **Modern topics** | MCP 2026 specification, agentic AI, AI security, SSDLC and NIST SSDF, .NET 10, Aspire, deployment strategies, Azure service-to-service identity |
 
 ## How to use it
-1. **Start at folder 01 and go in numeric order.** The folder number is the step number. Documents inside a folder are numbered the same way.
-2. Read the **Novice** sections first, then Practitioner, then Architect (each document's section 2 tells you which sections).
-3. Do the **hands-on** section in a sandbox subscription with a budget alert and delete the resources afterwards.
-4. Answer the **self-check questions** before reading the answers.
-5. Write one **architecture decision record** per document ([Cloud 12](01%20Cloud%20Architecture%20Foundations/12-Architecture-Documentation-and-Stakeholder-Skills.md)) to practise the architect's craft.
-6. Finish with the **capstones** ([Practice 06](21%20Solution%20Architect%20Practice/06-Capstone-Case-Studies.md)), which you can start in parallel from step 3.
+1. Open the **[learning path](LEARNING-PATH.md)** and start at step 1, or choose a shorter route (12-week core, AI, or interview).
+2. Follow the **Previous** and **Next** links at the end of each document. The step number is at the top.
+3. Read the **Novice** sections first, then Practitioner, then Architect (section 2 of each document tells you which).
+4. Do the **hands-on** section in a sandbox subscription with a budget alert, and delete the resources afterwards.
+5. Answer the **self-check questions** before reading the answers, and do the **checkpoint** at the end of each stage.
+6. Write one [decision record](templates/architecture-decision-record.md) per stage, and finish with the [capstones](21%20Solution%20Architect%20Practice/06-Capstone-Case-Studies.md).
 
 ## The roadmap
-| Step | Folder | Docs | Hours |
+| Stage | You learn | Steps | Hours |
+|---|---|---|---|
+| [1. Start here](LEARNING-PATH.md#stage-1-start-here) | What an architect works with: the cloud, code, data, HTTP and trade-offs. | 1 to 11 | 35 |
+| [2. Core Azure](LEARNING-PATH.md#stage-2-core-azure) | The Azure building blocks and the rules around them. | 12 to 23 | 44.5 |
+| [3. System design](LEARNING-PATH.md#stage-3-system-design) | How systems stay fast, correct and available as they grow. | 24 to 42 | 61 |
+| [4. APIs, identity and security](LEARNING-PATH.md#stage-4-apis-identity-and-security) | Good APIs, and who may call them. | 43 to 58 | 48 |
+| [5. Building applications](LEARNING-PATH.md#stage-5-building-applications) | Data services, .NET and the front end, seen as an architect. | 59 to 72 | 59 |
+| [6. Integration and microservices](LEARNING-PATH.md#stage-6-integration-and-microservices) | Splitting systems and connecting the parts safely. | 73 to 88 | 54 |
+| [7. Containers, delivery and DevSecOps](LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) | Running and releasing safely. | 89 to 105 | 55 |
+| [8. Data, hybrid, migration and other clouds](LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) | The wider enterprise picture. | 106 to 120 | 51 |
+| [9. AI foundations and RAG](LEARNING-PATH.md#stage-9-ai-foundations-and-rag) | How models work, and how to ground them in your data. | 121 to 141 | 69 |
+| [10. Agents and AI architecture](LEARNING-PATH.md#stage-10-agents-and-ai-architecture) | Tools, agents, MCP, evaluation and running AI in production. | 142 to 165 | 75.5 |
+| [11. Architect practice and capstones](LEARNING-PATH.md#stage-11-architect-practice-and-capstones) | The work around the design: money, people, decisions. | 166 to 174 | 35 |
+| [12. Interview preparation](LEARNING-PATH.md#stage-12-interview-preparation) | Practise explaining and deciding aloud. | 175 to 194 | 60 |
+
+## Library by topic
+The folders group documents by subject, for looking things up. For the reading order, use the learning path.
+
+| # | Folder | Docs | Hours |
 |---|---|---|---|
 | 1 | [01 Cloud Architecture Foundations](01%20Cloud%20Architecture%20Foundations/README.md) | 21 | 80.5 |
 | 2 | [02 Azure Platform Deep Dives](02%20Azure%20Platform%20Deep%20Dives/README.md): SQL, Cosmos DB, Functions, AVD, API Management, Logic Apps, scheduled jobs | 7 | 31 |
@@ -59,12 +77,11 @@ You do not need prior architecture experience. Every document starts at novice l
 | 21 | [21 Solution Architect Practice](21%20Solution%20Architect%20Practice/README.md): role, business case, RFPs, governance, certifications, capstones with worked answers | 11 | 41 |
 | 22 | [22 Interview Preparation](22%20Interview%20Preparation/README.md) | 18 | 53 |
 
-Dependencies: Cloud 01 → everything; System Design → Microservices and Data/Integration; API Design + Auth → Microservices and DevSecOps; AI and ML Foundations → RAG → Agentic AI → AI Solution Architecture; AI Security + MCP → Agentic AI security; Capstones (Practice 06) are best started in parallel from step 3 onward.
-
 ## Repository layout
 ```text
 .
-├── 01 ... 22 .../                  learning steps, each with README.md and numbered documents
+├── LEARNING-PATH.md                reading order: 194 steps, routes and progress checklist
+├── 01 ... 22 .../                  documents by topic, each folder with an index
 ├── templates/                      decision record, design, review, RFP and cost templates
 ├── docs/                           changelog, service changes, sources and corrections, open gaps
 ├── CONTRIBUTING.md  CODE_OF_CONDUCT.md  LICENSE  CITATION.cff
