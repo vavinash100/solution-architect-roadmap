@@ -115,4 +115,4 @@ Function keys are not strong auth: use Entra ID/APIM; least-privilege identities
 
 ## 18. Gaps identified and filled
 
-**See also:** [Cloud 14 Event Grid, Event Hubs, Service Bus](../01%20Cloud%20Architecture%20Foundations/14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) and [API Design 09 real-time](../06%20API%20Design/09-Real-Time-Communication-Simplex-Duplex-SSE-and-WebSockets.md).
+**See also:** [Azure Deep Dives 08 Event Grid, Event Hubs, Service Bus](../02%20Azure%20Platform%20Deep%20Dives/08-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) and [API Design 09 real-time](../06%20API%20Design/09-Real-Time-Communication-Simplex-Duplex-SSE-and-WebSockets.md).

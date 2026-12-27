@@ -75,7 +75,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Says yes and hopes.
 
-**Study:** [21 Solution Architect Practice: RFP Proposal and Client Engagement](../21%20Solution%20Architect%20Practice/03-RFP-Proposal-and-Client-Engagement.md)
+**Study:** [21 Solution Architect Practice: RFP Proposal and Client Engagement](../21%20Solution%20Architect%20Practice/04-RFP-Proposal-and-Client-Engagement.md)
 
 </details>
 
@@ -96,7 +96,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Invents a precise figure.
 
-**Study:** [21 Solution Architect Practice: Business Case TCO and Estimation](../21%20Solution%20Architect%20Practice/02-Business-Case-TCO-and-Estimation.md)
+**Study:** [21 Solution Architect Practice: Business Case TCO and Estimation](../21%20Solution%20Architect%20Practice/03-Business-Case-TCO-and-Estimation.md)
 
 </details>
 
@@ -138,7 +138,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Says the code is messy and needs a rewrite.
 
-**Study:** [21 Solution Architect Practice: Architecture Governance and Technical Debt](../21%20Solution%20Architect%20Practice/04-Architecture-Governance-and-Technical-Debt.md)
+**Study:** [21 Solution Architect Practice: Architecture Governance and Technical Debt](../21%20Solution%20Architect%20Practice/06-Architecture-Governance-and-Technical-Debt.md)
 
 </details>
 
@@ -180,7 +180,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Claims to have no mistakes.
 
-**Study:** [21 Solution Architect Practice: Solution Architect Interview Preparation](../21%20Solution%20Architect%20Practice/07-Solution-Architect-Interview-Preparation.md)
+**Study:** [15 Solution Architect Practice: Solution Architect Interview Preparation](../21%20Solution%20Architect%20Practice/15-Solution-Architect-Interview-Preparation.md)
 
 </details>
 
@@ -201,7 +201,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Compares licence price with developer salaries only.
 
-**Study:** [21 Solution Architect Practice: Business Case TCO and Estimation](../21%20Solution%20Architect%20Practice/02-Business-Case-TCO-and-Estimation.md)
+**Study:** [21 Solution Architect Practice: Business Case TCO and Estimation](../21%20Solution%20Architect%20Practice/03-Business-Case-TCO-and-Estimation.md)
 
 </details>
 

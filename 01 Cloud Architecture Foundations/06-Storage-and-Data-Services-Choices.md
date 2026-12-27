@@ -26,7 +26,7 @@ Storage is where the data lives, where most of the compliance obligations sit an
 | **Data Lake Storage Gen2** | Blob with a hierarchical namespace and POSIX-style access control lists | Analytics at scale, directory operations | Small transactional workloads |
 | **Files** | SMB and NFS shares, mountable | Lift-and-shift of file shares, shared configuration, user profiles | Very high throughput analytics |
 | **Disks** | Block storage attached to one VM (or shared disks) | Operating systems, databases on virtual machines | Sharing between many services |
-| **Queues** | Simple message queue | Basic work backlogs ([14](14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md)) | Ordering, transactions |
+| **Queues** | Simple message queue | Basic work backlogs ([08](../02%20Azure%20Platform%20Deep%20Dives/08-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md)) | Ordering, transactions |
 | **Tables** | Key-value and wide-column | Simple lookups, cheap telemetry | Queries across partitions |
 | **Azure NetApp Files** | High-performance managed NFS and SMB | SAP, HPC, latency-sensitive shares | Low-cost archive |
 
@@ -134,11 +134,11 @@ Account keys are the storage equivalent of a root password: full control, no att
 |---|---|
 | Relational, transactional, familiar SQL | Azure SQL Database, or PostgreSQL and MySQL Flexible Server ([deep dive](../02%20Azure%20Platform%20Deep%20Dives/01-Azure-SQL-Database-and-Managed-Instance-Deep-Dive.md)) |
 | Global, low-latency, schema-flexible, very high throughput | Cosmos DB ([deep dive](../02%20Azure%20Platform%20Deep%20Dives/02-Azure-Cosmos-DB-Deep-Dive.md)) |
-| Caching, sessions, leaderboards, rate limiting | Azure Managed Redis ([16](16-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md)) |
+| Caching, sessions, leaderboards, rate limiting | Azure Managed Redis ([14](14-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md)) |
 | Full-text and vector search, hybrid retrieval | Azure AI Search |
 | Lakehouse, warehouse, business intelligence | Microsoft Fabric; Databricks for heavy Spark |
 | Logs and time series at scale with fast queries | Azure Data Explorer, Log Analytics |
-| Streaming ingestion | Event Hubs ([14](14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md)) |
+| Streaming ingestion | Event Hubs ([08](../02%20Azure%20Platform%20Deep%20Dives/08-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md)) |
 | Graph | Cosmos DB for Gremlin, or a graph product |
 | Archive of records with a retention obligation | Blob with immutability policy and a lifecycle rule |
 

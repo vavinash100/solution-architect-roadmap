@@ -75,7 +75,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Says 'we will use geo-redundancy' with no RPO, RTO or test.
 
-**Study:** [01 Cloud Architecture Foundations: Multi Region Architecture](../01%20Cloud%20Architecture%20Foundations/21-Multi-Region-Architecture.md)
+**Study:** [01 Cloud Architecture Foundations: Multi Region Architecture](../01%20Cloud%20Architecture%20Foundations/19-Multi-Region-Architecture.md)
 
 </details>
 
@@ -138,7 +138,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Picks one broker because the team already knows it.
 
-**Study:** [01 Cloud Architecture Foundations: Azure Messaging and Eventing Event Grid Event Hubs Service Bus](../01%20Cloud%20Architecture%20Foundations/14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md)
+**Study:** [01 Cloud Architecture Foundations: Azure Messaging and Eventing Event Grid Event Hubs Service Bus](../02%20Azure%20Platform%20Deep%20Dives/08-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md)
 
 </details>
 
@@ -180,7 +180,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Says 'blue-green' and ignores the database.
 
-**Study:** [01 Cloud Architecture Foundations: Deployment Strategies in Depth Rolling Blue Green Canary and More](../01%20Cloud%20Architecture%20Foundations/19-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md)
+**Study:** [01 Cloud Architecture Foundations: Deployment Strategies in Depth Rolling Blue Green Canary and More](../01%20Cloud%20Architecture%20Foundations/17-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md)
 
 </details>
 

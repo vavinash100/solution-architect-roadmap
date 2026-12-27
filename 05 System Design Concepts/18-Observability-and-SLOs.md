@@ -63,7 +63,7 @@ flowchart LR
 
 ## 9. How to use it (hands-on, Azure first)
 
-> **Update, December 2026:** for new ASP.NET Core apps Microsoft now recommends the Microsoft OpenTelemetry Distro (`Microsoft.OpenTelemetry`). Existing `UseAzureMonitor()` setups keep working. See [Logging, OpenTelemetry and tools](../01%20Cloud%20Architecture%20Foundations/20-Logging-OpenTelemetry-and-Observability-Tooling.md).
+> **Update, December 2026:** for new ASP.NET Core apps Microsoft now recommends the Microsoft OpenTelemetry Distro (`Microsoft.OpenTelemetry`). Existing `UseAzureMonitor()` setups keep working. See [Logging, OpenTelemetry and tools](../01%20Cloud%20Architecture%20Foundations/18-Logging-OpenTelemetry-and-Observability-Tooling.md).
 1. Create a workspace and Application Insights (workspace-based):
 ```bash
 az monitor log-analytics workspace create -g rg-demo-weu -n log-demo

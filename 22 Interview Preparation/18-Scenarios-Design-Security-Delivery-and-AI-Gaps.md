@@ -374,7 +374,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Retrains on the same data.
 
-**Study:** [15 AI Security: Data Poisoning and Model Supply Chain](../15%20AI%20Security/04-Data-Poisoning-and-Model-Supply-Chain.md)
+**Study:** [20 AI Security: Data Poisoning and Model Supply Chain](../20%20AI%20Security/04-Data-Poisoning-and-Model-Supply-Chain.md)
 
 </details>
 
@@ -394,7 +394,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Says more agents are smarter.
 
-**Study:** [18 Agentic AI and Frameworks: Multi Agent Systems](../18%20Agentic%20AI%20and%20Frameworks/02-Multi-Agent-Systems.md)
+**Study:** [16 Agentic AI and Frameworks: Multi Agent Systems](../16%20Agentic%20AI%20and%20Frameworks/03-Multi-Agent-Systems.md)
 
 </details>
 
@@ -414,7 +414,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Chooses by popularity.
 
-**Study:** [18 Agentic AI and Frameworks: Semantic Kernel and Microsoft Agent Framework](../18%20Agentic%20AI%20and%20Frameworks/05-Semantic-Kernel-and-Microsoft-Agent-Framework.md)
+**Study:** [16 Agentic AI and Frameworks: Semantic Kernel and Microsoft Agent Framework](../16%20Agentic%20AI%20and%20Frameworks/06-Semantic-Kernel-and-Microsoft-Agent-Framework.md)
 
 </details>
 
@@ -434,7 +434,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Wraps the notebook in an API.
 
-**Study:** [19 AI Solution Architecture: AI Development Lifecycle AIDLC](../19%20AI%20Solution%20Architecture/05-AI-Development-Lifecycle-AIDLC.md)
+**Study:** [18 AI Solution Architecture: AI Development Lifecycle AIDLC](../18%20AI%20Solution%20Architecture/05-AI-Development-Lifecycle-AIDLC.md)
 
 </details>
 

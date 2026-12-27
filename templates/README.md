@@ -10,4 +10,4 @@ Copy a file, replace the text in `<angle brackets>` and delete the hints. Short 
 | [RFP response](rfp-response.md) | Answering a request for proposal | As the customer asks |
 | [Cost estimate](cost-estimate.md) | Someone asks "what will it cost?" | 1 to 2 pages |
 
-Worked examples: [Capstone A](../21%20Solution%20Architect%20Practice/09-Capstone-A-Worked-Answer-Retailer-Modernisation.md), [Capstone B](../21%20Solution%20Architect%20Practice/10-Capstone-B-Worked-Answer-Regulated-Document-Assistant.md), [Capstone C](../21%20Solution%20Architect%20Practice/11-Capstone-C-Worked-Answer-B2B-SaaS-Analytics.md).
+Worked examples: [Capstone A](../21%20Solution%20Architect%20Practice/12-Capstone-A-Worked-Answer-Retailer-Modernisation.md), [Capstone B](../21%20Solution%20Architect%20Practice/13-Capstone-B-Worked-Answer-Regulated-Document-Assistant.md), [Capstone C](../21%20Solution%20Architect%20Practice/14-Capstone-C-Worked-Answer-B2B-SaaS-Analytics.md).

@@ -13,9 +13,10 @@
 | 07 | [DAST and runtime security](07-DAST-and-Runtime-Security.md) | 3 h |
 | 08 | [Secure SDLC (SSDLC) and NIST SSDF](08-Secure-SDLC-and-NIST-SSDF.md) | 3 h |
 | 09 | [Testing strategy: levels, pipeline gates, contract and load tests](09-Testing-Strategy.md) | 3 h |
+| 10 | [Security operations: Defender for Cloud, Defender XDR and Sentinel](10-Security-Operations-Defender-and-Sentinel.md) | 3 h |
 
-Total about 25 hours.
+Total about 28 hours.
 
 **Corrections:** a commonly copied YAML line, `on: [pusb, pull_request]`, should read `push`. OWASP Top 10:2025 names were checked on owasp.org. The gitleaks pre-commit `rev` often quoted (`v8.30.1`) could not be verified; check the releases page.
 
-**Status:** Written 9 of 9.
+**Status:** Written 10 of 10.

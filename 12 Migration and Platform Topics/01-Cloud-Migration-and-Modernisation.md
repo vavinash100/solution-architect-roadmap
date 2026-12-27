@@ -156,5 +156,5 @@ Rehost; replatform; refactor; repurchase; retire; retain; wave; cutover; strangl
 - Microsoft Cloud Adoption Framework: Migrate (verify); AWS "6 Rs" paper (verify).
 
 ## 18. Gaps identified and filled
-This document was written to fill a gap in the roadmap.
+**Verify:** product names, features and links change often; check current official documentation.
 

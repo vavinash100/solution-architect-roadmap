@@ -123,5 +123,5 @@ GDPR; DPIA; residency; sovereignty; controller; processor; CMK; HSM; retention; 
 - Microsoft Service Trust Portal; GDPR text (eur-lex.europa.eu); verify links.
 
 ## 18. Gaps identified and filled
-This document was written to fill a gap in the roadmap.
+**Verify:** product names, features and links change often; check current official documentation.
 

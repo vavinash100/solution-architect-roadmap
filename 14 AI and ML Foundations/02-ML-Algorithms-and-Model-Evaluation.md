@@ -86,7 +86,7 @@ Threshold chosen from the precision/recall trade-off, not default 0.5.
 | Pillar | Effect |
 |---|---|
 | Reliability | Validate on fresh data before release. |
-| Security | Guard against adversarial inputs and data poisoning (see [AI Security 04](../15%20AI%20Security/04-Data-Poisoning-and-Model-Supply-Chain.md)). |
+| Security | Guard against adversarial inputs and data poisoning (see [AI Security 04](../20%20AI%20Security/04-Data-Poisoning-and-Model-Supply-Chain.md)). |
 | Cost Optimization | Simpler models cost less to train and serve. |
 | Operational Excellence | Reproducible training runs. |
 | Performance Efficiency | Latency matters for online scoring. |

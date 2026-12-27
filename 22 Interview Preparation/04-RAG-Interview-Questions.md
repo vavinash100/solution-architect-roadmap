@@ -11,7 +11,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[RAG and Vector Databases](../17%20RAG%20and%20Vector%20Databases/README.md).
+[RAG and Vector Databases](../15%20RAG%20and%20Vector%20Databases/README.md).
 
 ## 4. Why
 Interview preparation is usually organised as: RAG introduction and architecture, document ingestion, chunking, embeddings, vector databases, retrieval, prompt design, evaluation, security, privacy, guardrails, monitoring. Interviewers test judgement and trade-offs, not definitions alone; this document turns these into answer frames tied to the roadmap.
@@ -106,7 +106,7 @@ Do not use real company or customer data in practice answers; never share confid
 
 **Exercise.** Pick five questions you missed and write a 5-line answer each, then explain them to someone.
 
-**Answers.** 1) Retrieve external knowledge and give it to the model to ground answers; fresher, private, citable. 2) Test sizes against recall on your questions; respect structure; use overlap. 3) Vectors from different models are not comparable. 4) Dense captures meaning, sparse (BM25) exact terms, hybrid combines. 5) Better retrieval, rerank, citations, instruct to say 'not found', validate output. 6) ACL filtering, injection defences, PII controls, private networking, logging ([RAG 05](../17%20RAG%20and%20Vector%20Databases/05-RAG-in-Production-Security-and-Operations.md)). 7) Re-ingest changed documents, delete vectors by source ID, version the index. 8) recall@K, MRR, groundedness, answer relevance, latency, cost. 9) Poor chunking, wrong embedding model, ambiguous query, missing hybrid or filters. 10) Exact structured lookups, tiny corpora that fit in context, tasks needing no external knowledge.
+**Answers.** 1) Retrieve external knowledge and give it to the model to ground answers; fresher, private, citable. 2) Test sizes against recall on your questions; respect structure; use overlap. 3) Vectors from different models are not comparable. 4) Dense captures meaning, sparse (BM25) exact terms, hybrid combines. 5) Better retrieval, rerank, citations, instruct to say 'not found', validate output. 6) ACL filtering, injection defences, PII controls, private networking, logging ([RAG 05](../15%20RAG%20and%20Vector%20Databases/05-RAG-in-Production-Security-and-Operations.md)). 7) Re-ingest changed documents, delete vectors by source ID, version the index. 8) recall@K, MRR, groundedness, answer relevance, latency, cost. 9) Poor chunking, wrong embedding model, ambiguous query, missing hybrid or filters. 10) Exact structured lookups, tiny corpora that fit in context, tasks needing no external knowledge.
 
 ## 17. Further reading
 - The linked roadmap documents for each topic

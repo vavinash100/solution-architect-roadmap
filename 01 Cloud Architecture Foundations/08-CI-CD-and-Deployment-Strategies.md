@@ -169,4 +169,4 @@ CI; CD; artefact; canary; blue-green; feature flag; rollback; expand/contract; O
 
 ## 18. Gaps identified and filled
 
-**See also:** [Deployment strategies in depth](19-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md) for recreate, A/B, shadow, rings, feature flags and worked examples.
+**See also:** [Deployment strategies in depth](17-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md) for recreate, A/B, shadow, rings, feature flags and worked examples.

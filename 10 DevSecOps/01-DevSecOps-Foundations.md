@@ -11,7 +11,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md), [System Design 19 Deployment](../05%20System%20Design%20Concepts/19-Deployment-Evolution-and-Cost.md). Next: [02 Pipeline and tooling](02-Secure-Pipeline-and-Tooling.md).
+[System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md), [System Design 21 Deployment](../05%20System%20Design%20Concepts/21-Deployment-Evolution-and-Cost.md). Next: [02 Pipeline and tooling](02-Secure-Pipeline-and-Tooling.md).
 
 ## 4. Why
 Security added at the end finds problems when they are most expensive to fix; teams ship faster than separate security reviews can follow. Automation turns security checks into the same fast feedback as unit tests.

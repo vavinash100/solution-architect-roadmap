@@ -175,9 +175,9 @@ flowchart TB
 | Pillar | Effect |
 |---|---|
 | Reliability | Retry/backoff on rate limits; fallback model. |
-| Security | Prompt injection and data leakage controls ([AI Security 06](../15%20AI%20Security/06-OWASP-LLM-Top-10-and-Prompt-Injection.md)). |
+| Security | Prompt injection and data leakage controls ([AI Security 06](../20%20AI%20Security/06-OWASP-LLM-Top-10-and-Prompt-Injection.md)). |
 | Cost Optimization | Tokens are the cost unit: shorten prompts, cache, route (check pricing). |
-| Operational Excellence | Evaluation sets in CI ([AI Solution Architecture 03](../19%20AI%20Solution%20Architecture/03-LLMOps-Evaluation-and-Responsible-AI.md)). |
+| Operational Excellence | Evaluation sets in CI ([AI Solution Architecture 03](../18%20AI%20Solution%20Architecture/03-LLMOps-Evaluation-and-Responsible-AI.md)). |
 | Performance Efficiency | Streaming; smaller models for simple tasks. |
 
 ## 12. Security, governance and cost

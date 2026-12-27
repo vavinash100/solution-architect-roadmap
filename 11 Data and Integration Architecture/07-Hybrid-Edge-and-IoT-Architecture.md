@@ -112,5 +112,5 @@ OT networks need segmentation; certificate lifecycle; physical tamper risks; sec
 - Azure IoT reference architecture (verify)
 
 ## 18. Gaps identified and filled
-This document was written to fill a gap in the roadmap.
+**Verify:** product names, features and links change often; check current official documentation.
 
