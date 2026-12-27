@@ -70,7 +70,7 @@ Each stage has its own folder, and the files inside are numbered in reading orde
 - **Renamed and retired services:** see [docs/SERVICE-CHANGES.md](docs/SERVICE-CHANGES.md).
 - **Prices and limits** are deliberately not stated. Use the official pricing pages and calculators.
 - **AI assistance:** this material was drafted with the help of an AI assistant (Claude by Anthropic) from the author's study notes and public documentation, and curated by the author. Treat it as a well-structured study aid, not as official vendor guidance.
-- **Sources and corrections:** see [docs/SOURCES-AND-CORRECTIONS.md](docs/SOURCES-AND-CORRECTIONS.md). Third-party source material that inspired some topics is **not** redistributed here.
+- **Third-party material:** source material that inspired some topics is **not** redistributed here.
 
 ## Known gaps
 Microsoft Fabric, Power Platform and Microsoft 365 have short introductions, not deep dives. An end-to-end project that grows with the roadmap is planned. See [docs/ROADMAP-AND-GAPS.md](docs/ROADMAP-AND-GAPS.md).
