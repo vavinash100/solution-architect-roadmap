@@ -1,6 +1,6 @@
 # 03 Data structures and algorithms for architects
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Know array, list, stack, queue, tree, graph, heap and hash structures and their costs.
@@ -14,7 +14,7 @@
 [Python 01](01-Python-for-Cloud-and-AI-Engineers.md).
 
 ## 4. Why
-[From source] Notes cover arrays, strings, linked lists, stacks, queues, trees (traversals), graphs, heaps/priority queues, sorting, searching, greedy, dynamic programming, bit manipulation (with Java code). **[Added]** Architects use these ideas to pick indexes, caches, queues and partitioning.
+This document covers arrays, strings, linked lists, stacks, queues, trees (traversals), graphs, heaps/priority queues, sorting, searching, greedy, dynamic programming, bit manipulation (with Java code). Architects use these ideas to pick indexes, caches, queues and partitioning.
 
 ## 5. What it is
 **Plain language.** Ways to organise data and recipes for working with it efficiently.
@@ -127,4 +127,4 @@ Algorithmic complexity denial-of-service (regex backtracking, hash collisions); 
 - Python TimeComplexity wiki page (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** structures and algorithm families (Java examples). **[Added]** mapping to cloud services, Python example, complexity attacks.
+**Also covered:** mapping to cloud services, Python example, complexity attacks.

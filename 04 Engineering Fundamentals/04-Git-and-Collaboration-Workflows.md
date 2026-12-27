@@ -1,6 +1,6 @@
 # 04 Git and collaboration workflows
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Use core Git commands, branching, merging and rebasing.
@@ -14,7 +14,7 @@
 None. Used by [Cloud 07–08](../01%20Cloud%20Architecture%20Foundations/07-Infrastructure-as-Code-Bicep-and-Terraform.md).
 
 ## 4. Why
-[From source] Notes cover Git features, setup, workflow, commands, branching/merging, remotes, stash, config, .gitignore, diff, rebase, tags/releases, submodules and workflows. **[Added]** Git is the source of truth for code, infrastructure and documentation (GitOps, ADRs).
+This document covers Git features, setup, workflow, commands, branching/merging, remotes, stash, config, .gitignore, diff, rebase, tags/releases, submodules and workflows. Git is the source of truth for code, infrastructure and documentation (GitOps, ADRs).
 
 ## 5. What it is
 **Plain language.** A tool that records every change to files so you can compare, undo and collaborate.
@@ -114,4 +114,4 @@ Never commit secrets (rotate if you do; history keeps them); enable secret scann
 - GitHub docs: protected branches (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** commands and workflows. **[Added]** branching strategy, security, CI link.
+**Also covered:** branching strategy, security, CI link.

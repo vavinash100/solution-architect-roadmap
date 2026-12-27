@@ -1,6 +1,6 @@
 # 02 SQL and relational databases (MySQL)
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Write SELECT queries with filters, joins, grouping, subqueries, window functions and CTEs.
@@ -14,7 +14,7 @@
 [System Design 07](../05%20System%20Design%20Concepts/07-Data-Modelling-and-Database-Choice.md).
 
 ## 4. Why
-[From source] SQL-1 covers RDBMS, databases/tables, data types, MySQL architecture, indexes, stored procedures, user privileges, performance and replication. SQL-2 covers SELECT, WHERE, ORDER BY/LIMIT, GROUP BY/HAVING, joins, UNION, subqueries, window functions and CTEs. **[Added]** SQL remains the architect's most-used data language.
+SQL-1 covers RDBMS, databases/tables, data types, MySQL architecture, indexes, stored procedures, user privileges, performance and replication. SQL-2 covers SELECT, WHERE, ORDER BY/LIMIT, GROUP BY/HAVING, joins, UNION, subqueries, window functions and CTEs. SQL remains the architect's most-used data language.
 
 ## 5. What it is
 **Plain language.** The language for asking relational databases questions and changing their data.
@@ -114,4 +114,4 @@ Parameterised queries against SQL injection; separate users for app, admin, read
 - Microsoft Learn: Azure Database for MySQL (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** SQL syntax and MySQL administration. **[Added]** managed-service mapping, security and HA.
+**Also covered:** managed-service mapping, security and HA.

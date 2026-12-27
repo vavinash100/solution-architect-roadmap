@@ -1,6 +1,6 @@
 # 01 Python for cloud and AI engineers
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Use core Python: types, control flow, functions, collections, modules, files, errors.
@@ -14,7 +14,7 @@
 None.
 
 ## 4. Why
-[From source] Notes cover variables, operators, conditions, loops, functions, strings, lists, tuples, sets, dictionaries, modules/packages, file handling and exceptions. **[Added]** Python is the main language for automation, data and AI, so an architect should read and review it fluently.
+This document covers variables, operators, conditions, loops, functions, strings, lists, tuples, sets, dictionaries, modules/packages, file handling and exceptions. Python is the main language for automation, data and AI, so an architect should read and review it fluently.
 
 ## 5. What it is
 **Plain language.** A readable general-purpose programming language.
@@ -113,4 +113,4 @@ Pin and scan dependencies; avoid `eval`/`pickle` on untrusted input; never commi
 - Azure SDK for Python docs (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** language basics. **[Added]** Azure SDK usage, environments, security.
+**Also covered:** Azure SDK usage, environments, security.

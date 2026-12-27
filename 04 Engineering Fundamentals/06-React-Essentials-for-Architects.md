@@ -1,6 +1,6 @@
 # 06 React essentials for full-stack developers and architects
 
-> Information reflects December 2026 (React 19). Tags: **[From source]** and **[Added]**.
+> Information reflects December 2026 (React 19).
 
 ## 1. Title and learning goals
 - Read and write a basic React component with data loading.
@@ -214,4 +214,4 @@ JSX; component; props; state; hook; effect; context; reconciliation; memoisation
 - tanstack.com/query
 
 ## 18. Gaps identified and filled
-**[From source]** Not covered in the notes. **[Added]** this whole document. `OrdersPage` and `AddNote` compiled and rendered once on the server. They were not fully type-checked or run against a real API.
+**Also covered:** this whole document. `OrdersPage` and `AddNote` compiled and rendered once on the server. They were not fully type-checked or run against a real API.

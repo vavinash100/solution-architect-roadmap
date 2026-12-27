@@ -1,6 +1,6 @@
 # 05 Front-end foundations for architects: browser, TypeScript, SPA, SSR and APIs
 
-> Information reflects December 2026. Tags: **[From source]** and **[Added]**.
+> Information reflects December 2026.
 
 ## 1. Title and learning goals
 - Explain what happens between typing a URL and seeing a usable page.
@@ -137,4 +137,4 @@ CDN; CORS; CSR; SSR; SSG; SPA (single-page application); DOM; hydration; bundle.
 - web.dev (performance and Core Web Vitals)
 
 ## 18. Gaps identified and filled
-**[From source]** The notes did not cover the front end. **[Added]** this whole document.
+**Also covered:** this whole document.

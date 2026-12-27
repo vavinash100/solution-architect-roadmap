@@ -1,6 +1,6 @@
 # 07 Angular essentials for full-stack developers and architects
 
-> Information reflects December 2026 (Angular 22). Tags: **[From source]** and **[Added]**.
+> Information reflects December 2026 (Angular 22).
 
 ## 1. Title and learning goals
 - Read a modern Angular component with signals.
@@ -194,4 +194,4 @@ Signal; computed; DI; standalone component; NgModule; zoneless; OnPush; guard; i
 - angular.dev update guide (verify the path for your versions)
 
 ## 18. Gaps identified and filled
-**[From source]** Not covered in the notes. **[Added]** this whole document. The Angular code has not been compiled or run here.
+**Also covered:** this whole document. The Angular code has not been compiled or run here.

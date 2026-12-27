@@ -1,6 +1,6 @@
 # 08 Front-end architecture decisions: sign-in, BFF, performance, accessibility and hosting
 
-> Information reflects December 2026. Azure first. Tags: **[From source]** and **[Added]**.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 Make and defend the front-end decisions that a Solution Architect is asked about.
@@ -131,4 +131,4 @@ BFF; CSRF; CSP (Content Security Policy); XSS (cross-site scripting); PKCE; micr
 - w3.org/WAI/standards-guidelines/wcag
 
 ## 18. Gaps identified and filled
-**[From source]** Not covered. **[Added]** this whole document.
+**Also covered:** this whole document.
