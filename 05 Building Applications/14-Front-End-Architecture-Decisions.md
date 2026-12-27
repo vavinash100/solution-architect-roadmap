@@ -142,9 +142,9 @@ Name an owner for the design system, the browser support list, dependency update
 **Answers.** 1) A session cookie, not tokens. 2) Users would not receive new releases. 3) When teams must release independently and the cost is accepted. **Exercise:** SSR or a light SPA, BFF, step-up authentication before submission, saved drafts, a performance budget on a mid-range phone, WCAG 2.2 AA.
 
 ## 17. Further reading
-- Microsoft Learn: Azure Static Web Apps configuration (verify)
-- web.dev/vitals
-- w3.org/WAI/standards-guidelines/wcag
+- Microsoft Learn: [Azure Static Web Apps configuration](https://learn.microsoft.com/azure/static-web-apps/configuration) (verify)
+- [web.dev/vitals](https://web.dev/vitals)
+- [w3.org/WAI/standards-guidelines/wcag](https://w3.org/WAI/standards-guidelines/wcag)
 
 ## 18. Gaps identified and filled
 **Also covered:** this whole document.

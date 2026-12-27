@@ -152,7 +152,6 @@ Validate tokens and input schemas; hide internal errors; subscription keys alone
 ## 17. Further reading
 - Microsoft Learn: API Management documentation (verify URL).
 - Microsoft Learn: API gateway pattern; Gateway Offloading/Routing (verify).
-
 - [About API gateways](https://learn.microsoft.com/azure/architecture/microservices/design/gateway) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled

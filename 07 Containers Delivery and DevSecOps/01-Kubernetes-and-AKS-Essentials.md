@@ -167,7 +167,7 @@ Pod Security Standards, Azure Policy for Kubernetes, restrict egress, scan image
 
 ## 17. Further reading
 - Next: [AKS in production](05-AKS-in-Production.md)
-- kubernetes.io documentation; Microsoft Learn: AKS baseline architecture (verify).
+- [kubernetes.io](https://kubernetes.io) documentation; Microsoft Learn: AKS baseline architecture (verify).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

@@ -180,8 +180,8 @@ Validate `Origin` for HTTP servers; bind local servers to localhost only; authen
 **Answers.** 1) Local single-user tools. 2) Per-request version/capabilities plus `server/discover`. 3) Let gateways route without parsing bodies. Exercise: remove session storage, use explicit handles, add discover, support old clients during transition.
 
 ## 17. Further reading
-- modelcontextprotocol.io/specification/latest/basic/transports (checked).
-- MCP blog post for release 2026-07-28 (blog.modelcontextprotocol.io, checked).
+- [modelcontextprotocol.io/specification/latest/basic/transports](https://modelcontextprotocol.io/specification/latest/basic/transports) (checked).
+- MCP blog post for release 2026-07-28 ([blog.modelcontextprotocol.io](https://blog.modelcontextprotocol.io), checked).
 
 ## 18. Gaps identified and filled
 **Also covered:** Stateless revision, headers, migration plan.

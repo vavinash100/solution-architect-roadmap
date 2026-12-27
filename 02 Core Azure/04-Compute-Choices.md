@@ -311,9 +311,9 @@ Decide and document who patches what for every compute service, because that lin
 **Answers.** 1) Custom operators or custom resource definitions, a service mesh with traffic policy, and node-level control such as specific GPU drivers or host networking; a multi-team shared platform is a fourth. 2) It has no zone protection and no redundancy: any datacentre or host failure takes the service down. 3) Queue depth or event lag, because it reflects the backlog directly rather than the symptom after the load has arrived. 4) Microsoft for App Service; you for AKS node images and cluster versions, Microsoft for the AKS control plane; you for virtual machines. 5) Low average load with occasional peaks; a mistake when sustained load exhausts the credits and performance collapses. 6) That the instance is stateless and is replaced rather than repaired. 7) Because unbounded scaling converts a traffic spike or a retry storm into cost, and can overwhelm downstream systems. 8) Container images as the deployable, configuration and state outside the host, and infrastructure as code. Exercise: API and worker on Container Apps with request and queue scale rules; nightly report as a Container Apps job or Batch on spot; vendor application on a zone-redundant scale set with Azure Hybrid Benefit; exit paths are container images for the first three and a documented rehost for the vendor application.
 
 ## 17. Further reading
-- Choose an Azure compute service (learn.microsoft.com/azure/architecture/guide/technology-choices/compute-decision-tree, verify)
+- [Choose an Azure compute service](https://learn.microsoft.com/azure/architecture/guide/technology-choices/compute-decision-tree) ([learn.microsoft.com/azure/architecture/guide/technology-choices/compute-decision-tree](https://learn.microsoft.com/azure/architecture/guide/technology-choices/compute-decision-tree), verify)
 - Azure virtual machine sizes and disk types documentation (verify)
-- Availability zones and reliability guides per service (learn.microsoft.com/azure/reliability, verify)
+- Availability zones and reliability guides per service ([learn.microsoft.com/azure/reliability](https://learn.microsoft.com/azure/reliability), verify)
 - Azure Update Manager documentation (verify)
 - AKS baseline architecture in the Azure Architecture Center (verify)
 

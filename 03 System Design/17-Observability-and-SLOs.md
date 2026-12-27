@@ -153,9 +153,9 @@ flowchart TB
 **Answers.** 1) Averages hide slow tails. 2) 0.1% of 43,200 minutes ≈ 43 minutes. 3) The cross-service path and timing of one request. 4) It reflects user impact and speed of budget loss, reducing noise. Exercise: SLI "searches returning within 300 ms", SLO 99% over 28 days.
 
 ## 17. Further reading
-- Google SRE Book, chapter on SLOs (sre.google/sre-book).
-- Microsoft Learn: Azure Monitor and Application Insights OpenTelemetry (verify).
-- opentelemetry.io documentation.
+- Google SRE Book, chapter on SLOs ([sre.google/sre-book](https://sre.google/sre-book)).
+- Microsoft Learn: [Azure Monitor and Application Insights OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-overview) (verify).
+- [opentelemetry.io](https://opentelemetry.io) documentation.
 
 ## 18. Gaps identified and filled
 **Also covered:** Burn-rate alerting, OTel, KQL SLI, cost controls.

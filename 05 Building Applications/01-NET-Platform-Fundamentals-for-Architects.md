@@ -299,10 +299,10 @@ Keep the runtime in support, because an unsupported runtime receives no security
 **Answers.** 1) Every November; LTS releases get three years of patches and STS releases two. 2) .NET 10 is the current LTS to November 2028; .NET 8 and .NET 9 both ended support on 10 November 2026, and .NET 11 followed the November 2026 cadence as the next STS: verify its dates. 3) Modern .NET is cross-platform with a yearly cadence and side-by-side installs; .NET Framework is Windows-only and ended at 4.8, and ASP.NET Web Forms and WCF exist only there. 4) Fast start, low memory and a small image; it costs reflection and runtime code generation, and not every library supports it. 5) In containers where you control the base image, because the embedded runtime then has to be patched by you rather than by rebuilding on a maintained image. 6) The just-in-time compiler produces machine code on first call, and tiered compilation only optimises hot paths after they are hot. 7) Threads blocked waiting on synchronous calls over asynchronous work, so the pool cannot serve new requests; it is usually caused by `.Result` or `.Wait()` on an asynchronous call. 8) Routing traffic through a gateway and replacing the old application one route at a time, so the risky big-bang rewrite is avoided. Exercise: the five on .NET 8 are the priority because they are unpatched now, and moving to .NET 10 is a small step; the three on .NET 10 are compliant and get the annual slot; the four on .NET Framework need assessment by technology, with Web Forms treated as a rewrite and class libraries as quick wins, behind a gateway for the strangler fig; controls are a version inventory with support dates, an annual upgrade slot, SDK pinning, monthly rebuilds and a pipeline check that fails on an out-of-support target framework.
 
 ## 17. Further reading
-- dotnet.microsoft.com/platform/support/policy (web-checked)
-- learn.microsoft.com/dotnet/core/releases-and-support (web-checked)
-- .NET Upgrade Assistant documentation (learn.microsoft.com/dotnet/core/porting, verify)
-- Native AOT deployment documentation (learn.microsoft.com/dotnet/core/deploying/native-aot, verify)
+- [dotnet.microsoft.com/platform/support/policy](https://dotnet.microsoft.com/platform/support/policy) (web-checked)
+- [learn.microsoft.com/dotnet/core/releases-and-support](https://learn.microsoft.com/dotnet/core/releases-and-support) (web-checked)
+- .NET Upgrade Assistant documentation ([learn.microsoft.com/dotnet/core/porting](https://learn.microsoft.com/dotnet/core/porting), verify)
+- Native AOT deployment documentation ([learn.microsoft.com/dotnet/core/deploying/native-aot](https://learn.microsoft.com/dotnet/core/deploying/native-aot), verify)
 - .NET container images on the Microsoft Artifact Registry (verify)
 
 ## 18. Gaps identified and filled

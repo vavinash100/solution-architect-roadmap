@@ -155,8 +155,8 @@ flowchart TB
 
 ## 17. Further reading
 - Microsoft Learn: Azure SQL performance guidance and automatic tuning (verify).
-- Use The Index, Luke (use-the-index-luke.com).
-- PgBouncer documentation (pgbouncer.org, verify).
+- Use The Index, Luke ([use-the-index-luke.com](https://use-the-index-luke.com)).
+- PgBouncer documentation ([pgbouncer.org](https://pgbouncer.org), verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Composite ordering, covering indexes, pool sizing formula, managed poolers, security and anti-patterns.

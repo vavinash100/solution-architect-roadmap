@@ -154,9 +154,8 @@ Log prompts/outputs (redacted); incident process for AI misbehaviour; content po
 **Answers.** 1) User-supplied vs hidden in content the model reads. 2) They can be extracted. 3) Least privilege, approvals, validated tool arguments. Exercise: read-only by default, drafts only, human send, domain allow-list, log.
 
 ## 17. Further reading
-- genai.owasp.org/llm-top-10 (verify).
-- Microsoft Learn: Prompt Shields (learn.microsoft.com/azure/ai-services/openai/concepts/content-filter-prompt-shields).
-
+- [genai.owasp.org/llm-top-10](https://genai.owasp.org/llm-top-10) (verify).
+- Microsoft Learn: Prompt Shields ([learn.microsoft.com/azure/ai-services/openai/concepts/content-filter-prompt-shields](https://learn.microsoft.com/azure/ai-services/openai/concepts/content-filter-prompt-shields)).
 - [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/) and [LLM01: Prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (OWASP, verify).
 
 ## 18. Gaps identified and filled

@@ -166,9 +166,8 @@ Do not use protected attributes unjustifiably; keep audit trail of training data
 **Answers.** 1) Predicting 'no fraud' gives 99% accuracy. 2) Pushes some weights to zero (feature selection). 3) When missing a positive is costly (disease screening). Exercise: precision 8/20 = 0.40; recall 8/10 = 0.80.
 
 ## 17. Further reading
-- scikit-learn user guide (scikit-learn.org)
+- scikit-learn user guide ([scikit-learn.org](https://scikit-learn.org))
 - Microsoft Learn: Responsible AI dashboard (verify)
-
 - [scikit-learn user guide: metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html) (verify).
 
 ## 18. Gaps identified and filled

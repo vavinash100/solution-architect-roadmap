@@ -132,7 +132,6 @@ Who owns the app in two years? What happens if it stops for a day? What data lea
 
 ## 17. Further reading
 - Microsoft Learn: Power Platform adoption guidance (verify); Microsoft Graph documentation (verify)
-
 - [Power Platform landing zones and adoption guidance](https://learn.microsoft.com/power-platform/guidance/adoption/methodology) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

@@ -154,7 +154,7 @@ Classify and mask personal data; separate raw (restricted) from curated; retenti
 **Answers.** 1) Raw flexible files vs modelled structured data; lakehouse combines. 2) Change data capture: stream row changes from a source. 3) Reprocess and audit from raw data. Exercise: fact_orders, dim_customer, dim_product, dim_date.
 
 ## 17. Further reading
-- Microsoft Learn: Fabric documentation (verify)
+- Microsoft Learn: [Fabric documentation](https://learn.microsoft.com/fabric/) (verify)
 - Kimball dimensional modelling (book)
 
 ## 18. Gaps identified and filled

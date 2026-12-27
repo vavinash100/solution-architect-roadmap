@@ -181,8 +181,8 @@ RBAC, Pod Security Standards, image scanning, secrets from Key Vault CSI, no `la
 **Answers.** 1) Interchangeable vs stable identity and storage. 2) Assigns pods to nodes. 3) Readiness gates traffic; liveness restarts a stuck container. Exercise: `kind: Job`, `restartPolicy: OnFailure`, `backoffLimit: 3`.
 
 ## 17. Further reading
-- kubernetes.io/docs/concepts
-- Microsoft Learn: AKS documentation (verify)
+- [kubernetes.io/docs/concepts](https://kubernetes.io/docs/concepts)
+- Microsoft Learn: [AKS documentation](https://learn.microsoft.com/azure/aks/) (verify)
 
 ## 18. Gaps identified and filled
 **Also covered:** probes, security, managed alternatives.

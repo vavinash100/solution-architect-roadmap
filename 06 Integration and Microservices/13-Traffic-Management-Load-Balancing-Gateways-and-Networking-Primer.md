@@ -425,11 +425,11 @@ Lock origins so only the edge can reach them; never expose backend public IPs; v
 **Answers.** 1) Front Door: it proxies traffic and probes origins, while Traffic Manager only changes DNS answers that clients cache. 2) Regional WAF and path routing, AKS ingress, or VNet-scoped TLS while the edge handles global routing and caching. 3) Authentication, authorisation, quotas, transformation, versioning, aggregation, developer portal. 4) A /24 has 256 addresses (Azure reserves 5 per subnet, so 251 usable); a /16 has 65,536. 5) The Private DNS zone is missing or not linked to the VNet. 6) Peering links two VNets only; use hub routing through a firewall or Virtual WAN. 7) Front Door (CDN and edge), roughly. Exercise: Front Door (WAF, CDN) → API Management for partner API and Application Gateway or direct to Container Apps for web; SQL through Private Endpoint with private DNS; VNets 10.0.0.0/16 hub and 10.1.0.0/16, 10.2.0.0/16 spokes; Traffic Manager only if non-HTTP.
 
 ## 17. Further reading
-- learn.microsoft.com/azure/architecture/guide/technology-choices/load-balancing-overview (web-checked)
-- learn.microsoft.com/azure/frontdoor/front-door-lb-with-azure-app-delivery-suite (web-checked)
-- learn.microsoft.com/azure/application-gateway/v1-retirement (web-checked)
-- learn.microsoft.com/azure/virtual-network (verify), learn.microsoft.com/azure/dns (verify), learn.microsoft.com/azure/web-application-firewall (verify)
-- RFC 1918 (private address space), RFC 1035 (DNS)
+- [learn.microsoft.com/azure/architecture/guide/technology-choices/load-balancing-overview](https://learn.microsoft.com/azure/architecture/guide/technology-choices/load-balancing-overview) (web-checked)
+- [learn.microsoft.com/azure/frontdoor/front-door-lb-with-azure-app-delivery-suite](https://learn.microsoft.com/azure/frontdoor/front-door-lb-with-azure-app-delivery-suite) (web-checked)
+- [learn.microsoft.com/azure/application-gateway/v1-retirement](https://learn.microsoft.com/azure/application-gateway/v1-retirement) (web-checked)
+- [learn.microsoft.com/azure/virtual-network](https://learn.microsoft.com/azure/virtual-network) (verify), [learn.microsoft.com/azure/dns](https://learn.microsoft.com/azure/dns) (verify), [learn.microsoft.com/azure/web-application-firewall](https://learn.microsoft.com/azure/web-application-firewall) (verify)
+- [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918) (private address space), [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035) (DNS)
 
 ## 18. Gaps identified and filled
 **Also covered:** the five Azure services and how they combine, decision flowchart, AWS and GCP equivalents, DNS vs proxy failover, networking primer (CIDR, VNet, NSG, routes, DNS, WAF, Private Link, NAT, peering, firewall, TLS), hub-and-spoke, hands-on labs, retirement warnings.

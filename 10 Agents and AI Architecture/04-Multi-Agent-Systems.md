@@ -160,7 +160,6 @@ Prompt injection can spread between agents; validate messages between agents; re
 ## 17. Further reading
 - LangGraph multi-agent docs (verify)
 - Microsoft Agent Framework docs (verify)
-
 - [AI agent orchestration patterns](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled

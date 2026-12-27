@@ -181,7 +181,7 @@ Excessive agency is the main risk ([Securing AI agents](15-Securing-AI-Agents.md
 ## 17. Further reading
 - Anthropic, 'Building effective agents' (verify link)
 - [Anthropic: how we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
-- OWASP Agentic Top 10 (genai.owasp.org)
+- OWASP Agentic Top 10 ([genai.owasp.org](https://genai.owasp.org))
 
 ## 18. Gaps identified and filled
 **Also covered:** patterns, limits, security link, AI agent compared with agentic AI.

@@ -292,9 +292,9 @@ Do not cache secrets or sensitive personal data without need and expiry; isolate
 **Answers.** 1) A cluster that keeps partitioned and replicated data in RAM for very fast shared access; databases persist and query durable data. 2) App checks the cache; on miss it reads the database and stores the result with a TTL; later reads hit the cache. 3) Azure Managed Redis (plan by 30 Sep 2028; Enterprise tiers by 31 Mar 2027). 4) SignalR Service or Web PubSub. 5) Event Hubs: telemetry stream; Event Grid: reactions to events; Service Bus: reliable commands. 6) Many requests hit the database at once when a popular key expires. Exercise: aim for 16 of 20 correct.
 
 ## 17. Further reading
-- learn.microsoft.com/azure/redis (verify), Azure Architecture Center: Cache-aside pattern (verify)
-- learn.microsoft.com/azure/architecture/guide/technology-choices (verify)
-- Redis documentation (redis.io)
+- [learn.microsoft.com/azure/redis](https://learn.microsoft.com/azure/redis) (verify), Azure Architecture Center: [Cache-aside pattern](https://learn.microsoft.com/azure/architecture/patterns/cache-aside) (verify)
+- [learn.microsoft.com/azure/architecture/guide/technology-choices](https://learn.microsoft.com/azure/architecture/guide/technology-choices) (verify)
+- Redis documentation ([redis.io](https://redis.io))
 
 ## 18. Gaps identified and filled
 **Also covered:** a categorised Azure/AWS/GCP quick reference, in-memory data grid concept and caching patterns, Redis retirement note, service-picking flowchart, and a self-test.

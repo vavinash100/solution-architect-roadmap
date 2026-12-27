@@ -146,7 +146,6 @@ Protect customer confidential information; contract terms on data processing, IP
 ## 17. Further reading
 - Microsoft partner and Azure Architecture Center resources (verify)
 - PMI/BABOK guides for requirements (verify)
-
 - [Templates in this repository](../templates/README.md): RFP response and cost estimate.
 
 ## 18. Gaps identified and filled

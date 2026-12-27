@@ -173,7 +173,6 @@ Embeddings can leak information about source text: protect the index like the do
 ## 17. Further reading
 - pgvector README
 - Azure AI Search vector search docs (verify)
-
 - [Vector search in Azure AI Search](https://learn.microsoft.com/azure/search/vector-search-overview) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

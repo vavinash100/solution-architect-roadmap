@@ -216,7 +216,7 @@ Ask: where does the same word mean two things? Which part gives the business its
 ## 17. Further reading
 - Eric Evans, *Domain-Driven Design* (2003); Vaughn Vernon, *Implementing Domain-Driven Design* (2013)
 - Alberto Brandolini, *Introducing EventStorming*
-- Microsoft Learn: domain analysis for microservices (verify link)
+- Microsoft Learn: [domain analysis for microservices](https://learn.microsoft.com/azure/architecture/microservices/model/domain-analysis) (verify link)
 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.

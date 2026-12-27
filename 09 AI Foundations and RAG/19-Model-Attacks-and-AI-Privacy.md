@@ -152,8 +152,7 @@ Data protection impact assessments; honour deletion requests (hard once in weigh
 
 ## 17. Further reading
 - NIST AI 100-2 adversarial machine learning taxonomy (verify).
-- OWASP LLM02 Sensitive Information Disclosure (genai.owasp.org).
-
+- OWASP LLM02 Sensitive Information Disclosure ([genai.owasp.org](https://genai.owasp.org)).
 - [NIST AI 100-2: adversarial machine learning](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) (NIST, verify).
 
 ## 18. Gaps identified and filled

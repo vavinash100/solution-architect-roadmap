@@ -153,7 +153,6 @@ Data minimisation, consent and retention; fairness checks; model and data lineag
 ## 17. Further reading
 - Microsoft Learn: Azure Machine Learning documentation (verify)
 - Google 'Rules of Machine Learning' (verify)
-
 - [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) (Google, free, verify).
 
 ## 18. Gaps identified and filled

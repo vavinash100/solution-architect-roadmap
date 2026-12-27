@@ -232,8 +232,8 @@ No secrets in prompts; data processing terms; logging policy; per-user quotas.
 Next: [How models reason and run efficiently](09-How-Models-Reason-and-Run-Efficiently.md) for reasoning models, caching, quantisation, Mixture of Experts and distillation.
 
 ## 17. Further reading
-- 'Attention Is All You Need' (arXiv 1706.03762)
-- Hugging Face PEFT documentation (verify)
+- ['Attention Is All You Need'](https://arxiv.org/abs/1706.03762) (arXiv 1706.03762)
+- [Hugging Face PEFT documentation](https://huggingface.co/docs/peft) (verify)
 
 ## 18. Gaps identified and filled
 **Also covered:** cost model, routing, serving options, security links.

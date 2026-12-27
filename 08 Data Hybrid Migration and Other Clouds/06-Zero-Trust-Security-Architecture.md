@@ -169,7 +169,6 @@ Governance: policy exceptions with expiry and owners; metrics (MFA coverage, pri
 ## 17. Further reading
 - NIST SP 800-207
 - Microsoft Zero Trust guidance (verify)
-
 - [Zero Trust guidance center](https://learn.microsoft.com/security/zero-trust/zero-trust-overview) (Microsoft Learn, verify) and [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final) (NIST, verify).
 
 ## 18. Gaps identified and filled

@@ -152,7 +152,6 @@ Function keys are not strong auth: use Entra ID/APIM; least-privilege identities
 ## 17. Further reading
 - Azure Functions documentation (verify)
 - Azure Architecture Center: event-driven architecture style
-
 - [Azure Functions best practices](https://learn.microsoft.com/azure/azure-functions/functions-best-practices) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

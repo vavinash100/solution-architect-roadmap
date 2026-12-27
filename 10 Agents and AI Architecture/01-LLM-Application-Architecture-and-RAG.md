@@ -157,7 +157,7 @@ Enforce document permissions at query time; treat retrieved text as untrusted (i
 **Answers.** 1) Keywords catch exact terms; vectors catch meaning. 2) At retrieval (and downstream). 3) RAG for facts, fine-tuning for behaviour. Exercise: include answerable, unanswerable, ambiguous and permission-restricted questions.
 
 ## 17. Further reading
-- Microsoft Learn: Azure AI Search RAG overview (verify); Foundry documentation (verify).
+- Microsoft Learn: [Azure AI Search RAG overview](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview) (verify); [Foundry documentation](https://learn.microsoft.com/azure/foundry/) (verify).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

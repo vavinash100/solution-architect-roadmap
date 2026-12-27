@@ -315,11 +315,11 @@ Validate the token in the API itself, not only at the gateway, because an intern
 **Answers.** 1) Each middleware can short-circuit or modify the request, so a control placed after the endpoint mapping never runs; placing authentication after authorization means authorization sees no identity. 2) A scoped service captured by a singleton, which then reuses one request's instance forever; enable scope validation and validate on build so the host throws at start-up. 3) Scoped, because it is a unit of work per request and is neither thread-safe nor intended to outlive the request. 4) 401 means the request was not authenticated or the token was invalid; 403 means it was authenticated but lacks the required permission. 5) Because a dependency failure would restart every instance, converting a brief outage in the dependency into a full outage. 6) A missing or invalid setting failing at the first production request rather than at deployment. 7) For a large API surface, or where filters and model-binding conventions are already serving the team well. 8) Because internal callers can reach the service without passing the gateway, and defence in depth assumes one layer will be bypassed. Exercise: priority order is the singleton `DbContext` (data corruption under load), the inline role check (not testable, not policy-driven), the shared health endpoint (restart storms), the catch-all returning internal messages (information disclosure), and the data access in the handler (untestable); the target is a scoped `DbContext`, authorisation policies, separate live and ready endpoints, exception middleware producing problem details, and use cases in an application layer.
 
 ## 17. Further reading
-- ASP.NET Core fundamentals: middleware, dependency injection and configuration (learn.microsoft.com/aspnet/core/fundamentals, verify)
-- Minimal APIs overview (learn.microsoft.com/aspnet/core/fundamentals/minimal-apis, verify)
+- ASP.NET Core fundamentals: middleware, dependency injection and configuration ([learn.microsoft.com/aspnet/core/fundamentals](https://learn.microsoft.com/aspnet/core/fundamentals), verify)
+- Minimal APIs overview ([learn.microsoft.com/aspnet/core/fundamentals/minimal-apis](https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis), verify)
 - Microsoft.Identity.Web documentation for protecting web APIs (verify)
 - Health checks in ASP.NET Core (verify)
-- RFC 9457 Problem Details for HTTP APIs
+- [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) Problem Details for HTTP APIs
 
 ## 18. Gaps identified and filled
 **Also covered:** the host and pipeline model with ordering consequences, dependency injection lifetimes and the captive dependency failure, minimal APIs against controllers, solution structure with dependency direction, Entra ID protection with the 401 and 403 distinction, configuration precedence and the options pattern, health probe separation, and a production reference architecture.

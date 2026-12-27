@@ -148,7 +148,6 @@ Feature data privacy; authenticated endpoints; model and prediction logs may con
 ## 17. Further reading
 - Microsoft Learn: ML at scale / Azure ML endpoints (verify)
 - Google 'Machine Learning Design Patterns' (book, verify)
-
 - [Architecture design for AI workloads](https://learn.microsoft.com/azure/architecture/ai-ml/) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled

@@ -153,7 +153,6 @@ Least-privilege identities per connector; validate inbound payloads; encrypt B2B
 ## 17. Further reading
 - 'Enterprise Integration Patterns' (Hohpe, Woolf)
 - Azure Architecture Center: integration (verify)
-
 - [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/) by Hohpe and Woolf (verify) and [Integration architecture design](https://learn.microsoft.com/azure/architecture/integration/integration-start-here) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled

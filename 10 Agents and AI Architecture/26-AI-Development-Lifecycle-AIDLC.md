@@ -296,11 +296,11 @@ Apply [NIST SP 800-218A](https://csrc.nist.gov/pubs/sp/800/218/a/final) (verify 
 **Answers.** 1) Lifecycle of building AI/ML/LLM systems; AWS's AI-Driven Development Life Cycle methodology for building software with AI. 2) Inception (Mob Elaboration), Construction (Mob Construction), Operations. 3) Because outputs are probabilistic, you need a repeatable scored set of cases to detect regressions. 4) A bolt is a short, intense work cycle of hours or days; a sprint is weeks. 5) All: SAST, SCA, secrets, tests, review, signing, deployment gates. 6) So AI and humans share persistent context across sessions and decisions stay traceable. Exercise: policy must cover approved tools, no secrets or customer data in prompts, mandatory human review, licence check, audit trail.
 
 ## 17. Further reading
-- aws.amazon.com/blogs/devops/ai-driven-development-life-cycle (web-checked)
-- aws.amazon.com/lp/ai-dlc (web-checked)
-- NIST SP 800-218A (csrc.nist.gov, web-checked)
-- NIST AI Risk Management Framework (nist.gov, verify)
-- OWASP Top 10 for LLM Applications (genai.owasp.org, verify)
+- [aws.amazon.com/blogs/devops/ai-driven-development-life-cycle](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle) (web-checked)
+- [aws.amazon.com/lp/ai-dlc](https://aws.amazon.com/lp/ai-dlc) (web-checked)
+- NIST SP 800-218A ([csrc.nist.gov](https://csrc.nist.gov), web-checked)
+- NIST AI Risk Management Framework ([nist.gov](https://nist.gov), verify)
+- OWASP Top 10 for LLM Applications ([genai.owasp.org](https://genai.owasp.org), verify)
 
 ## 18. Gaps identified and filled
 **Also covered:** both meanings of AIDLC, the stage-by-stage AI system lifecycle, AWS AI-DLC phases and rituals, governance gates for AI-written code, links to SSDLC and NIST SP 800-218A.

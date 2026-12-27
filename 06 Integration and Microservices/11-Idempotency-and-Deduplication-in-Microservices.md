@@ -170,8 +170,8 @@ Scope keys per caller; expire stored responses (may contain personal data). Stor
 **Answers.** 1) Otherwise crash between them breaks safety. 2) Only as an effect via idempotency, not delivery. 3) At least the maximum retry/redelivery window. Exercise: inbox row + provider idempotency key.
 
 ## 17. Further reading
-- microservices.io: Idempotent consumer (verify).
-- Microsoft Learn: Service Bus duplicate detection (verify).
+- [microservices.io](https://microservices.io): Idempotent consumer (verify).
+- Microsoft Learn: [Service Bus duplicate detection](https://learn.microsoft.com/azure/service-bus-messaging/duplicate-detection) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Inbox pattern, Redis caution, tests.

@@ -149,7 +149,6 @@ Authentication, tenant isolation, prompt-injection defences, PII redaction, audi
 ## 17. Further reading
 - System Design Concepts [README](../TOPICS.md#system-design-concepts)
 - Azure Architecture Center AI guidance (verify)
-
 - Practise with [LLM and agentic system components deep dive](../10%20Agents%20and%20AI%20Architecture/21-LLM-and-Agentic-System-Components.md) and [LLM application architecture and RAG](../10%20Agents%20and%20AI%20Architecture/01-LLM-Application-Architecture-and-RAG.md) open beside you, and then without them.
 
 ## 18. Gaps identified and filled

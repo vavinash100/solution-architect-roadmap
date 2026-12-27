@@ -149,8 +149,7 @@ AI use policy, data classification before sending to models, vendor/data-residen
 
 ## 17. Further reading
 - Microsoft Learn: Responsible AI and Foundry safety documentation (verify).
-- NIST AI RMF (nist.gov/itl/ai-risk-management-framework).
-
+- NIST AI RMF ([nist.gov/itl/ai-risk-management-framework](https://nist.gov/itl/ai-risk-management-framework)).
 - [OWASP Gen AI Security Project](https://genai.owasp.org/) (OWASP, verify).
 
 ## 18. Gaps identified and filled

@@ -173,7 +173,7 @@ flowchart TB
 
 ## 17. Further reading
 - Bass, Clements and Kazman, *Software Architecture in Practice*.
-- Microsoft Learn: Azure Well-Architected Framework (verify).
+- Microsoft Learn: [Azure Well-Architected Framework](https://learn.microsoft.com/azure/well-architected/) (verify).
 - ISO/IEC 25010 product quality model (verify current edition).
 
 ## 18. Gaps identified and filled

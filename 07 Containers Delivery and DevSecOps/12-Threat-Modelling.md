@@ -160,8 +160,7 @@ Keep models versioned; link to risk register; privacy review (LINDDUN) for perso
 ## 17. Further reading
 - Adam Shostack, *Threat Modeling: Designing for Security* (book).
 - OWASP Threat Modeling Cheat Sheet.
-- Threat Modeling Manifesto (threatmodelingmanifesto.org).
-
+- Threat Modeling Manifesto ([threatmodelingmanifesto.org](https://threatmodelingmanifesto.org)).
 - [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) and the [Threat Modeling Manifesto](https://www.threatmodelingmanifesto.org/) (verify).
 
 ## 18. Gaps identified and filled

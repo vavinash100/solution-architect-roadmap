@@ -130,8 +130,8 @@ Separate duties (key admins vs users); audit key use; policy to require CMK for 
 **Answers.** 1) Too fast for brute force. 2) Data key encrypts data; KEK wraps data key. 3) Confidentiality and integrity guarantees fail. Exercise: per-document data key, KEK in Key Vault, rotation by re-wrapping.
 
 ## 17. Further reading
-- OWASP Password Storage and Cryptographic Storage cheat sheets (cheatsheetseries.owasp.org).
-- Microsoft Learn: Key Vault documentation (verify).
+- [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) and Cryptographic Storage cheat sheets ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org)).
+- Microsoft Learn: [Key Vault documentation](https://learn.microsoft.com/azure/key-vault/) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Rotation/recovery, CMK governance, nonce rules.

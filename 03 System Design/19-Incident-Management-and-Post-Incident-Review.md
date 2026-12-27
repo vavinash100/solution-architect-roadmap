@@ -188,7 +188,7 @@ Actions: each with owner, date and type (prevent, detect, reduce impact)
 
 ## 17. Further reading
 - Google SRE Book, chapters on managing incidents and postmortem culture.
-- PagerDuty incident response documentation (response.pagerduty.com, verify).
+- PagerDuty incident response documentation ([response.pagerduty.com](https://response.pagerduty.com), verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** severity, roles, templates, rollback design.

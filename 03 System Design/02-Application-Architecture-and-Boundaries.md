@@ -152,9 +152,9 @@ flowchart TB
 **Answers.** 1) Independent scaling; different release cadence/ownership; fault isolation. 2) Hidden coupling; changes break others. 3) Cheap in-process calls and local transactions. 4) Container Apps (KEDA queue scaling) or Functions. Exercise: sample split: Orders, Restaurants, Delivery tracking; split tracking first (high write rate, different scale).
 
 ## 17. Further reading
-- Microsoft Learn: Azure Architecture Center, "Choose an Azure compute service" (verify URL).
-- Microsoft Learn: Domain analysis for microservices (verify).
-- Martin Fowler: MonolithFirst article (martinfowler.com/bliki/MonolithFirst.html, verify).
+- Microsoft Learn: Azure Architecture Center, "[Choose an Azure compute service](https://learn.microsoft.com/azure/architecture/guide/technology-choices/compute-decision-tree)" (verify URL).
+- Microsoft Learn: [Domain analysis for microservices](https://learn.microsoft.com/azure/architecture/microservices/model/domain-analysis) (verify).
+- Martin Fowler: MonolithFirst article ([martinfowler.com/bliki/MonolithFirst.html](https://martinfowler.com/bliki/MonolithFirst.html), verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Modular monolith guidance, compute mapping, CLI example, architecture tests, anti-patterns.

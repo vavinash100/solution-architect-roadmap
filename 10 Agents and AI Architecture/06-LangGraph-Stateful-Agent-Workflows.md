@@ -167,8 +167,7 @@ Checkpoints contain conversation data: encrypt and set retention; authenticate t
 **Answers.** 1) Persisted state, resume and memory per thread. 2) Interrupt before the node, resume with the decision. 3) Prevent infinite cost. Exercise: extract → validate → policy check → [amount > limit → human] → pay (idempotent).
 
 ## 17. Further reading
-- LangGraph documentation (langchain-ai.github.io/langgraph, verify)
-
+- LangGraph documentation ([langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph), verify)
 - [LangGraph documentation](https://docs.langchain.com/oss/python/langgraph/overview) (verify).
 
 ## 18. Gaps identified and filled

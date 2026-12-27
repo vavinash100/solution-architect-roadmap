@@ -145,9 +145,8 @@ Risk register, security review checkpoints, compliance mapping are standard arte
 **Answers.** 1) One solution vs organisation-wide direction. 2) Vision, Business, Information Systems, Technology, Opportunities and Solutions, Migration Planning, Implementation Governance, Change Management. 3) A durable rule with rationale and implications guiding decisions. Exercise: managed services first; identity via Entra only; everything as code.
 
 ## 17. Further reading
-- opengroup.org/togaf (verify)
+- [opengroup.org/togaf](https://opengroup.org/togaf) (verify)
 - Microsoft Cloud Adoption Framework
-
 - [Azure Architecture Center](https://learn.microsoft.com/azure/architecture/) (Microsoft Learn).
 
 ## 18. Gaps identified and filled

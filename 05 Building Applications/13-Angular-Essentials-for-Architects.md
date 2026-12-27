@@ -223,8 +223,8 @@ Templates escape values by default. Files in the build, including environment fi
 **Answers.** 1) Derives a value that updates when its signals change. 2) So the token is not sent to other hosts. 3) No. **Exercise:** add tests for key journeys, update one major at a time, fix deprecations, migrate to standalone components, then adopt signals feature by feature.
 
 ## 17. Further reading
-- angular.dev
-- angular.dev update guide (verify the path for your versions)
+- [angular.dev](https://angular.dev)
+- [angular.dev](https://angular.dev) update guide (verify the path for your versions)
 
 ## 18. Gaps identified and filled
 **Also covered:** this whole document. The Angular code has not been compiled or run here.

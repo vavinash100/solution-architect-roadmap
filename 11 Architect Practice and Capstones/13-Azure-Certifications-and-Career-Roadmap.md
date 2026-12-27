@@ -144,8 +144,7 @@ Exam integrity rules; do not use cheating material.
 
 ## 17. Further reading
 - [Microsoft Learn: exam and assessment lab retirement](https://learn.microsoft.com/en-us/credentials/support/retired-certification-exams)
-- aws.amazon.com/certification (verify)
-
+- [aws.amazon.com/certification](https://aws.amazon.com/certification) (verify)
 - [Microsoft credentials](https://learn.microsoft.com/credentials/) and the [exam retirement list](https://learn.microsoft.com/credentials/support/retired-certification-exams) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

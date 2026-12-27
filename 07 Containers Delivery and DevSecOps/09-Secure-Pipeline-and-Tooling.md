@@ -168,8 +168,7 @@ Least-privilege `GITHUB_TOKEN`; protected environments with approvals; avoid thi
 
 ## 17. Further reading
 - GitHub Docs: Security hardening for GitHub Actions (verify).
-- SLSA framework (slsa.dev, verify).
-
+- SLSA framework ([slsa.dev](https://slsa.dev), verify).
 - [Security hardening for GitHub Actions](https://docs.github.com/actions/security-for-github-actions) (GitHub Docs, verify).
 
 ## 18. Gaps identified and filled

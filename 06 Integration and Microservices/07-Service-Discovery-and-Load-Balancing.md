@@ -142,10 +142,9 @@ Restrict who can register services; network policies; avoid exposing internal na
 **Answers.** 1) Decision in the caller vs a proxy. 2) One long connection pins to one instance. 3) The readiness probe. Exercise: it is removed from endpoints and receives no traffic until it passes again.
 
 ## 17. Further reading
-- Kubernetes docs: Services and EndpointSlices (kubernetes.io, verify).
+- Kubernetes docs: Services and EndpointSlices ([kubernetes.io](https://kubernetes.io), verify).
 - Microsoft Learn: Container Apps networking (verify).
-
-- [Kubernetes: Service](https://kubernetes.io/docs/concepts/services-networking/service/) (kubernetes.io, verify).
+- [Kubernetes: Service](https://kubernetes.io/docs/concepts/services-networking/service/) ([kubernetes.io](https://kubernetes.io), verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Discovery, gRPC pinning, probes.

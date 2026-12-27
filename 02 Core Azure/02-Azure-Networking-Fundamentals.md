@@ -351,11 +351,11 @@ Treat the network as one layer of defence, not the only one: identity and applic
 **Answers.** 1) Overlaps cannot be fixed by configuration and block peering, VPN and acquisitions; re-addressing a live estate is a project in itself. 2) 251: Azure reserves five addresses in every subnet. 3) A private endpoint gives the service a private IP in your subnet and works from on-premises; a service endpoint keeps the service's public IP and only restricts and optimises the path. 4) The private DNS zone is missing, or not linked to that virtual network, so the name resolves to the public address. 5) Peering is not transitive: route through a hub firewall or network virtual appliance with user-defined routes, or use Azure Route Server or Virtual WAN. 6) When the number of regions, branches and connections makes manual route management the dominant cost. 7) Rules that reference workload roles rather than addresses, so they survive address changes and scale-out. 8) A NAT gateway with reserved public IP addresses. Exercise: avoid 10.50.0.0/16 entirely; allocate a /12 per region with unallocated space between; hub-and-spoke per region with peering between hubs; central firewall with user-defined routes for egress and spoke-to-spoke; dedicated private endpoint subnet per workload with all privatelink zones linked to every VNet and a DNS Private Resolver for on-premises queries; likely failures are DNS zone links, subnet sizing for private endpoints, and the on-premises team's existing ranges.
 
 ## 17. Further reading
-- Azure Virtual Network documentation (learn.microsoft.com/azure/virtual-network, verify)
-- Azure Private Link and private endpoint DNS configuration (learn.microsoft.com/azure/private-link, verify)
+- Azure Virtual Network documentation ([learn.microsoft.com/azure/virtual-network](https://learn.microsoft.com/azure/virtual-network), verify)
+- Azure Private Link and private endpoint DNS configuration ([learn.microsoft.com/azure/private-link](https://learn.microsoft.com/azure/private-link), verify)
 - Hub-spoke network topology and Virtual WAN guidance in the Azure Architecture Center (verify)
 - Cloud Adoption Framework: network topology and connectivity (verify)
-- RFC 1918 private address space
+- [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918) private address space
 
 ## 18. Gaps identified and filled
 **Also covered:** address-planning method with a worked hierarchy, application security groups, routing and transitivity, private endpoint versus service endpoint, the DNS failure mode in detail, Virtual WAN comparison, outbound design including NAT gateway and default outbound access, hybrid options, observability tooling, sizing guidance and a regulated reference architecture.

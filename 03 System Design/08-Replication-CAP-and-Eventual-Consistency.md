@@ -155,8 +155,8 @@ flowchart TB
 **Answers.** 1) During a network partition. 2) The read hit a replica that has not applied the write. 3) Event description, review counts. 4) Losing the most recent unreplicated writes. Exercise: balance and transfers strong; statement history and marketing banners eventual.
 
 ## 17. Further reading
-- Microsoft Learn: Cosmos DB consistency levels (verify).
-- Microsoft Learn: Azure SQL high availability and geo-replication (verify).
+- Microsoft Learn: [Cosmos DB consistency levels](https://learn.microsoft.com/azure/cosmos-db/consistency-levels) (verify).
+- Microsoft Learn: [Azure SQL high availability](https://learn.microsoft.com/azure/azure-sql/database/high-availability-sla-local-zone-redundancy) and geo-replication (verify).
 - Brewer, "CAP Twelve Years Later" (verify).
 
 ## 18. Gaps identified and filled

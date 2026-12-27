@@ -137,7 +137,6 @@ Do not use real company or customer data in practice answers; never share confid
 ## 17. Further reading
 - The linked roadmap documents for each topic
 - Official documentation per service (verify links in those documents)
-
 - Build the small project with [RAG project structure and code walkthrough](../09%20AI%20Foundations%20and%20RAG/13-RAG-Project-Structure-and-Code.md) and measure it with [Advanced retrieval, evaluation and optimisation](../09%20AI%20Foundations%20and%20RAG/12-Advanced-Retrieval-Evaluation-and-Optimisation.md).
 
 ## 18. Gaps identified and filled

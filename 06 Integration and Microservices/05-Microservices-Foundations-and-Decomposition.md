@@ -145,7 +145,6 @@ Managed identity per service; network policies; API standards and a service cata
 - Microsoft Learn: Microservices architecture style, Azure Architecture Center (verify).
 - Sam Newman, *Building Microservices* (book).
 - Martin Fowler: Strangler Fig Application (verify).
-
 - [Microservices architecture style](https://learn.microsoft.com/azure/architecture/guide/architecture-styles/microservices) (Azure Architecture Center, verify).
 - [MonolithFirst](https://martinfowler.com/bliki/MonolithFirst.html) by Martin Fowler (verify).
 

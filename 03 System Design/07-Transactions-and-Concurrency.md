@@ -158,7 +158,7 @@ flowchart LR
 **Answers.** 1) All changes apply or none. 2) Another transaction can change the row between the two statements. 3) High conflict rate; many retries. 4) Locks and resources are held, reducing throughput. Exercise: conditional update plus a parallel test with a thread pool asserting one winner.
 
 ## 17. Further reading
-- Microsoft Learn: SQL Server transaction locking and row versioning guide (verify).
+- Microsoft Learn: [SQL Server transaction locking and row versioning guide](https://learn.microsoft.com/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide) (verify).
 - Martin Kleppmann, *Designing Data-Intensive Applications*, chapter on transactions.
 - Jepsen.io analyses (verify).
 

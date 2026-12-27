@@ -247,12 +247,12 @@ The base is the Azure Well-Architected Framework (WAF) pillars. AWS and Google C
 
 ## 17. Further reading
 
-- Microsoft Learn: Azure Well-Architected Framework, performance efficiency pillar (verify the current URL on learn.microsoft.com).
-- Microsoft Learn: Application Insights overview (verify the current URL).
-- Microsoft Learn: Azure Load Testing overview (verify the current URL).
-- AWS: Well-Architected Framework, Performance efficiency pillar (verify the current URL on docs.aws.amazon.com).
+- Microsoft Learn: [Azure Well-Architected Framework](https://learn.microsoft.com/azure/well-architected/), performance efficiency pillar (verify the current URL on [learn.microsoft.com](https://learn.microsoft.com)).
+- Microsoft Learn: [Application Insights overview](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview) (verify the current URL).
+- Microsoft Learn: [Azure Load Testing overview](https://learn.microsoft.com/azure/app-testing/load-testing/overview-what-is-azure-load-testing) (verify the current URL).
+- AWS: Well-Architected Framework, Performance efficiency pillar (verify the current URL on [docs.aws.amazon.com](https://docs.aws.amazon.com)).
 - AWS: Distributed Load Testing on AWS solution (verify the current URL).
-- Google Cloud: Architecture Framework, Performance optimization (verify the current URL on cloud.google.com).
+- Google Cloud: Architecture Framework, Performance optimization (verify the current URL on [cloud.google.com](https://cloud.google.com)).
 - Google Cloud: Cloud Trace documentation (verify the current URL).
 - Little's Law: standard operations research reference (verify the chosen source).
 

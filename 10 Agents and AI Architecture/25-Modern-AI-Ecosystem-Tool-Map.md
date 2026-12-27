@@ -227,9 +227,9 @@ Treat every tool and MCP server as code that can act: allow-list, least privileg
 
 ## 17. Further reading
 - Microsoft: Microsoft Foundry, Azure AI Search and Content Safety documentation (learn.microsoft.com, verify)
-- Model Context Protocol (modelcontextprotocol.io)
-- OWASP Top 10 for LLM Applications (genai.owasp.org)
-- NIST AI Risk Management Framework (nist.gov/itl/ai-risk-management-framework)
+- Model Context Protocol ([modelcontextprotocol.io](https://modelcontextprotocol.io))
+- OWASP Top 10 for LLM Applications ([genai.owasp.org](https://genai.owasp.org))
+- NIST AI Risk Management Framework ([nist.gov/itl/ai-risk-management-framework](https://nist.gov/itl/ai-risk-management-framework))
 
 ## 18. Gaps identified and filled
 **Also covered:** layer-by-layer purpose, selection criteria, Azure/AWS/GCP equivalents, critique of overlaps, layers the picture omits (evaluation data, gateway, identity, governance, cost), hands-on and reference architecture. Tools not previously in this learning set (for example Mem0, Zep, Letta, DSPy, GraphRAG, RAGFlow, Helicone, Arize Phoenix, Kestra, Prefect, Zapier, Make, Voyage AI, Sentence Transformers) are placed here at overview level only.

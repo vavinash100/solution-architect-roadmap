@@ -152,11 +152,11 @@ flowchart TB
 **Answers.** 1) Resolvers cache answers until TTL expires. 2) Traffic is readable on the internal path. 3) Edge > app deadline > database. 4) DNS fails before connecting; a certificate error occurs during the TLS handshake. Exercise: DNS lookup, TCP connect, TLS, time to first byte, edge cache status, origin latency, and the path from a Mumbai probe.
 
 ## 17. Further reading
-- Microsoft Learn: Azure Front Door overview (verify URL).
-- Microsoft Learn: Azure DNS overview (verify).
-- AWS: Amazon CloudFront Developer Guide (verify).
-- Google Cloud: Cloud CDN docs (verify).
-- MDN: HTTP overview (developer.mozilla.org/docs/Web/HTTP).
+- Microsoft Learn: [Azure Front Door overview](https://learn.microsoft.com/azure/frontdoor/front-door-overview) (verify URL).
+- Microsoft Learn: [Azure DNS overview](https://learn.microsoft.com/azure/dns/dns-overview) (verify).
+- AWS: [Amazon CloudFront Developer Guide](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/) (verify).
+- Google Cloud: [Cloud CDN docs](https://docs.cloud.google.com/cdn/docs) (verify).
+- MDN: HTTP overview ([developer.mozilla.org/docs/Web/HTTP](https://developer.mozilla.org/docs/Web/HTTP)).
 
 ## 18. Gaps identified and filled
 **Also covered:** Cloud mapping; DNS/curl commands; private-origin scenario; certificate and DNS takeover risks; pillars; exercises.

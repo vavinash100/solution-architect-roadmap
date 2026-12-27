@@ -152,8 +152,7 @@ OT networks need segmentation; certificate lifecycle; physical tamper risks; sec
 ## 17. Further reading
 - Azure Arc documentation (verify)
 - Azure IoT reference architecture (verify)
-
-- [Azure Arc overview](https://learn.microsoft.com/azure/azure-arc/overview) and [Azure IoT reference architecture](https://learn.microsoft.com/azure/architecture/reference-architectures/iot) (Microsoft Learn, verify).
+- [Azure Arc overview](https://learn.microsoft.com/azure/azure-arc/overview) and [What is Azure IoT?](https://learn.microsoft.com/azure/iot/iot-introduction) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

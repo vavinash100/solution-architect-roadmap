@@ -177,10 +177,10 @@ print(reply.output_text)
 **Answers.** 1) Models, Agents, Knowledge, Tools, Control plane. 2) When you need your own code or framework. 3) Data Zone (EU) Standard or Provisioned, or a regional type. 4) It filters content but does not grant or limit permissions; identity and least privilege do. Exercise (one good answer): prompt agent; Data Zone Standard; Foundry IQ with permission trimming; read claim (free), approve payment (human approval); on 429 back off then degrade; on retrieval failure say so and do not guess.
 
 ## 17. Further reading
-- learn.microsoft.com/azure/foundry/agents/overview (checked).
-- learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq (checked).
-- learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types (checked).
-- learn.microsoft.com/azure/foundry/concepts/capability-reference (verify).
+- [learn.microsoft.com/azure/foundry/agents/overview](https://learn.microsoft.com/azure/foundry/agents/overview) (checked).
+- [learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq) (checked).
+- [learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types) (checked).
+- [learn.microsoft.com/azure/foundry/concepts/capability-reference](https://learn.microsoft.com/azure/foundry/concepts/capability-reference) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** the starter notes had no dedicated Foundry page. Verify before use: feature status (GA or preview), portal naming for governance, SDK method names and AWS/GCP product names.

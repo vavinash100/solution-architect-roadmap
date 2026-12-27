@@ -210,8 +210,8 @@ Treat refresh tokens like passwords; encrypt token caches; never log tokens; bin
 **Answers.** 1) ID token; read by the client app. 2) Signature, issuer, audience, expiry, scopes/roles. 3) A stolen token can be used once at most before reuse is detected. 4) Hidden iframe flows rely on third-party cookies that Safari blocks; use refresh tokens or a BFF. 5) Revoke the refresh token and session, keep access tokens short, and use CAE or a deny-list for critical APIs. 6) Ideally server-side in a BFF; otherwise short-lived in memory with rotating refresh tokens, never `localStorage` for long-lived tokens. Exercise: BFF holds tokens; access token about 10–15 minutes; rotating refresh; step-up MFA before payment; revoke on risk event; measure time-to-revoke.
 
 ## 17. Further reading
-- OpenID Connect Core 1.0 (openid.net), section on `prompt=none`
-- OAuth 2.0 Security Best Current Practice (RFC 9700, verify number) and OAuth for Browser-Based Apps draft
+- OpenID Connect Core 1.0 ([openid.net](https://openid.net)), section on `prompt=none`
+- OAuth 2.0 Security Best Current Practice ([RFC 9700](https://www.rfc-editor.org/rfc/rfc9700), verify number) and OAuth for Browser-Based Apps draft
 - MSAL documentation: acquiring tokens silently (learn.microsoft.com, verify)
 
 ## 18. Gaps identified and filled

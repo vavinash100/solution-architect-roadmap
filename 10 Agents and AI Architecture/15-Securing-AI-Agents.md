@@ -154,9 +154,8 @@ Agent inventory and owners; periodic access reviews for agent identities; incide
 **Answers.** 1) Accountability and scoped permissions. 2) Budgets, step limits, kill switch. 3) Prevents cross-user leakage and poisoning spread. Exercise: read receipts, draft only, amount caps, manager approval, audit.
 
 ## 17. Further reading
-- genai.owasp.org: OWASP Top 10 for Agentic Applications for 2026 (checked).
+- [genai.owasp.org](https://genai.owasp.org): OWASP Top 10 for Agentic Applications for 2026 (checked).
 - Microsoft Learn: Foundry Agent Service (verify).
-
 - [OWASP Gen AI Security Project: agentic applications](https://genai.owasp.org/) (OWASP, verify).
 
 ## 18. Gaps identified and filled

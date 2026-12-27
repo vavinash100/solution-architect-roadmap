@@ -148,7 +148,6 @@ Treat commercial data as confidential; mark pricing sources and dates.
 ## 17. Further reading
 - Azure Pricing Calculator (check current)
 - FinOps Foundation framework
-
 - [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/) and the [Cloud Adoption Framework: business case](https://learn.microsoft.com/azure/cloud-adoption-framework/strategy/) (Microsoft, verify).
 
 ## 18. Gaps identified and filled

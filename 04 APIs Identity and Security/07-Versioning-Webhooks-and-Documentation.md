@@ -157,9 +157,8 @@ Validate subscriber URLs (HTTPS, no private IPs); rotate signing secrets with ov
 **Answers.** 1) Usually no. 2) Prevent replay. 3) 2xx, then process asynchronously. Exercise: announce, add Sunset header, track usage per client, contact top clients, block after the date.
 
 ## 17. Further reading
-- RFC 8594 (Sunset header); RFC 9745 (Deprecation header) (verify numbers).
+- [RFC 8594](https://www.rfc-editor.org/rfc/rfc8594) (Sunset header); [RFC 9745](https://www.rfc-editor.org/rfc/rfc9745) (Deprecation header) (verify numbers).
 - Stripe/GitHub webhook docs as examples (verify).
-
 - [RFC 8594: the Sunset HTTP header](https://www.rfc-editor.org/rfc/rfc8594) and [Standard Webhooks](https://www.standardwebhooks.com/) (verify).
 
 ## 18. Gaps identified and filled

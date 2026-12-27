@@ -228,11 +228,11 @@ Treat the pipeline as production: separate duties, short-lived credentials (work
 **Answers.** 1) SSDLC adds security tasks to each SDLC phase. 2) PO (PO.1 requirements), PS (PS.2 verify release integrity), PW (PW.7 review and analyse code), RV (RV.2 assess, prioritise, remediate). 3) Failing on legacy findings blocks all work and invites bypass; baseline old findings and burn them down separately. 4) That the artefact came from your pipeline and was not altered since signing. 5) Design phase, and again when architecture or data flows change. 6) No: SSDF is a framework; organisations attest or map to it. Exercise: typical top three are secret scanning with push protection, dependency scanning plus SBOM, and branch protection with required reviews.
 
 ## 17. Further reading
-- csrc.nist.gov/projects/ssdf (web-checked), NIST SP 800-218 and SP 800-218A (nvlpubs.nist.gov, web-checked)
-- OWASP SAMM (owaspsamm.org, verify)
-- OWASP ASVS (owasp.org/www-project-application-security-verification-standard, verify)
-- SLSA (slsa.dev, verify)
-- Microsoft Security Development Lifecycle (microsoft.com/securityengineering/sdl, verify)
+- [csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf) (web-checked), NIST SP 800-218 and SP 800-218A ([nvlpubs.nist.gov](https://nvlpubs.nist.gov), web-checked)
+- OWASP SAMM ([owaspsamm.org](https://owaspsamm.org), verify)
+- OWASP ASVS ([owasp.org/www-project-application-security-verification-standard](https://owasp.org/www-project-application-security-verification-standard), verify)
+- SLSA ([slsa.dev](https://slsa.dev), verify)
+- Microsoft Security Development Lifecycle ([microsoft.com/securityengineering/sdl](https://microsoft.com/securityengineering/sdl), verify)
 
 ## 18. Gaps identified and filled
 **Also covered:** the Secure SDLC as a whole: phases, SSDF groups and practice IDs, maturity ladder, evidence trail, cloud tool mapping, gap-assessment exercise, and the status of SSDF v1.2 and SP 800-218A.

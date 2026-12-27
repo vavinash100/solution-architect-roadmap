@@ -140,9 +140,8 @@ SQL injection and path traversal are the classic failures; return minimal column
 **Answers.** 1) Injection and excess data access. 2) Converts server tools into model-callable tools. 3) Allow-listed folder, read-only, size limits, no traversal. Exercise: `get_customer(id)`, `list_orders(customer_id, limit<=50)`, `order_status(order_id)`; each parameterised over a read-only view.
 
 ## 17. Further reading
-- modelcontextprotocol.io (verify)
-- Microsoft MCP security guide (microsoft.github.io/mcp-azure-security-guide)
-
+- [modelcontextprotocol.io](https://modelcontextprotocol.io) (verify)
+- Microsoft MCP security guide ([microsoft.github.io/mcp-azure-security-guide](https://microsoft.github.io/mcp-azure-security-guide))
 - [Model Context Protocol: clients](https://modelcontextprotocol.io/docs/learn/client-concepts) (verify).
 
 ## 18. Gaps identified and filled

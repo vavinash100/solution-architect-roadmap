@@ -367,8 +367,8 @@ Python creates the default list **once**, so every call shares it. Two customers
 **Answers.** 1) The first item. 2) A set: it finds the answer without looking at every item. 3) It hides errors you did not expect. 4) To keep one project's libraries apart from others. 5) So that many clients do not all come back at the same moment. Exercise: keep a second dictionary with a count per city. After reading, compare `len(problems)` with `len(orders) + len(problems)`, and raise `ValueError("Too many bad rows")` when it is more than half. Test it with a list of two bad rows and one good row.
 
 ## 17. Further reading
-- [The Python Tutorial](https://docs.python.org/3/tutorial/), chapters 3 to 9 (python.org).
-- [Status of Python versions](https://devguide.python.org/versions/) (python.org).
+- [The Python Tutorial](https://docs.python.org/3/tutorial/), chapters 3 to 9 ([python.org](https://python.org)).
+- [Status of Python versions](https://devguide.python.org/versions/) ([python.org](https://python.org)).
 - [Azure SDK for Python](https://learn.microsoft.com/azure/developer/python/sdk/azure-sdk-overview) (Microsoft Learn).
 
 ## 18. Gaps identified and filled

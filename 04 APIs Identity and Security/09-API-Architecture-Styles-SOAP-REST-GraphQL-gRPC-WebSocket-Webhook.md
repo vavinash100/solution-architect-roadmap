@@ -286,7 +286,7 @@ Validate and size-limit all inputs; GraphQL: depth/complexity limits and disable
 **Answers.** 1) gRPC: binary, HTTP/2 multiplexing, typed contract, deadlines. 2) It is request/response; live updates need subscriptions and merge logic (OT/CRDT). 3) HMAC signature with a shared secret, a fresh timestamp and a unique event id. 4) One-way server push such as notifications or token streaming: simpler, works over plain HTTP, auto-reconnects. 5) Browsers cannot control HTTP/2 framing/trailers the way gRPC needs, so gRPC-Web or a gateway translates. 6) Mandated by banks/ERP/government and rich WS-* security and contracts. Exercise: bank → SOAP or SFTP/REST per partner; feed → GraphQL or REST; scores → WebSocket/SSE; stock checks → gRPC; shipping notice → webhook.
 
 ## 17. Further reading
-- RFC 6455 (WebSocket), RFC 9110 (HTTP semantics), gRPC documentation (grpc.io), GraphQL specification (spec.graphql.org), W3C SOAP 1.2 (w3.org/TR/soap12), Standard Webhooks (standardwebhooks.com, verify)
+- [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455) (WebSocket), [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) (HTTP semantics), gRPC documentation ([grpc.io](https://grpc.io)), GraphQL specification ([spec.graphql.org](https://spec.graphql.org)), W3C SOAP 1.2 ([w3.org/TR/soap12](https://w3.org/TR/soap12)), Standard Webhooks ([standardwebhooks.com](https://standardwebhooks.com), verify)
 - Microsoft: Azure SignalR Service and Web PubSub documentation (verify)
 
 ## 18. Gaps identified and filled

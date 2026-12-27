@@ -187,7 +187,7 @@ flowchart LR
 **Answers.** 1) Topic. 2) Redelivery can happen after crashes or lock expiry. 3) Exceeding max delivery count or expiry. 4) High-volume telemetry, replay, ordered partitions. Exercise: order-confirmed event → PDF worker → store PDF in Blob → email link; DLQ alert.
 
 ## 17. Further reading
-- Microsoft Learn: Choose between Azure messaging services (verify URL).
+- Microsoft Learn: [Choose between Azure messaging services](https://learn.microsoft.com/azure/service-bus-messaging/compare-messaging-services) (verify URL).
 - Microsoft Learn: Service Bus documentation (verify).
 - Gregor Hohpe, *Enterprise Integration Patterns* (book).
 

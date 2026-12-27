@@ -181,8 +181,8 @@ Written authorisation for scans; synthetic test data only; retention of security
 **Answers.** 1) Black-box on running app vs source analysis. 2) To reach authenticated functionality. 3) WAF and SIEM detection. Exercise: KQL on sign-in failures per IP/user over 10 minutes with threshold.
 
 ## 17. Further reading
-- zaproxy.org documentation.
-- Microsoft Learn: Microsoft Sentinel documentation (verify).
+- [zaproxy.org](https://zaproxy.org) documentation.
+- Microsoft Learn: [Microsoft Sentinel documentation](https://learn.microsoft.com/azure/sentinel/) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Runtime/shift-right, SIEM playbook, authorisation.

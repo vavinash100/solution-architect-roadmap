@@ -147,8 +147,8 @@ Validate issuer, audience, signature and lifetime in every protocol. Use exact r
 **Answers.** 1) No; OIDC adds sign-in. 2) When the product or partner supports only SAML. 3) It creates, updates and removes accounts. **Exercise:** federate the partner's identity provider through Entra External ID or B2B collaboration, OIDC to your app, authorise by your own roles, and agree how access is removed.
 
 ## 17. Further reading
-- RFC 6749, RFC 7636, RFC 7519; OpenID Connect Core; SAML 2.0 (OASIS)
-- OAuth 2.0 Security Best Current Practice (RFC 9700)
+- [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749), [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636), [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519); OpenID Connect Core; SAML 2.0 (OASIS)
+- OAuth 2.0 Security Best Current Practice ([RFC 9700](https://www.rfc-editor.org/rfc/rfc9700))
 
 ## 18. Gaps identified and filled
 **Also covered:** one comparison, flow choice, SCIM, passkeys, mTLS, workload identity and legacy protocols.

@@ -147,7 +147,6 @@ Copyright and licence of training data/outputs; watermarking and provenance for 
 ## 17. Further reading
 - Hugging Face diffusion course (verify)
 - Microsoft Responsible AI Standard (verify)
-
 - [Transparency and responsible AI for generative models](https://learn.microsoft.com/azure/foundry/responsible-ai/openai/overview) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

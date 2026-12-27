@@ -167,8 +167,8 @@ flowchart TB
 **Answers.** 1) One affects a single quality strongly; the other helps one and hurts another. 2) The design owner, except for mandatory controls. 3) Levels by risk and automated checks. 4) Scenario, severity, owner, date. Exercise: own password storage is a security risk (use an identity provider); one server cannot meet an availability scenario (add instances across zones).
 
 ## 17. Further reading
-- SEI, Architecture Tradeoff Analysis Method (verify).
-- Microsoft Learn: Azure Well-Architected Review (verify).
+- SEI, [Architecture Tradeoff Analysis Method](https://www.sei.cmu.edu/library/architecture-tradeoff-analysis-method-collection/) (verify).
+- Microsoft Learn: [Azure Well-Architected Review](https://learn.microsoft.com/assessments/) (verify).
 - Ford, Parsons and Kua, *Building Evolutionary Architectures*.
 
 ## 18. Gaps identified and filled

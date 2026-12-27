@@ -147,8 +147,8 @@ flowchart TB
 **Answers.** 1) Changing N changes almost every key's remainder. 2) New writes all hit the latest partition. 3) Uneven load from few ring points. 4) Add indexes, cache, read replicas/bigger tier. Exercise: `conversationId` (or `userId` with bucket) so one conversation's messages stay together.
 
 ## 17. Further reading
-- Microsoft Learn: Partitioning in Azure Cosmos DB (verify).
-- Microsoft Learn: Data partitioning guidance, Azure Architecture Center (verify).
+- Microsoft Learn: [Partitioning in Azure Cosmos DB](https://learn.microsoft.com/azure/cosmos-db/partitioning-overview) (verify).
+- Microsoft Learn: [Data partitioning guidance](https://learn.microsoft.com/azure/architecture/best-practices/data-partitioning), Azure Architecture Center (verify).
 - Karger et al., "Consistent Hashing and Random Trees" (1997).
 
 ## 18. Gaps identified and filled

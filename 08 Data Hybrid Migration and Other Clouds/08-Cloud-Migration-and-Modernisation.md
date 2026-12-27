@@ -165,7 +165,7 @@ Data transfer security; licence compliance; migration identities removed after u
 **Answers.** 1) Rehost. 2) Gradually replacing parts behind a facade. 3) Faster traffic switch at cutover. Exercise: justify each with value, risk and effort.
 
 ## 17. Further reading
-- Microsoft Cloud Adoption Framework: Migrate (verify); AWS "6 Rs" paper (verify).
+- [Microsoft Cloud Adoption Framework: Migrate](https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/) (verify); AWS "6 Rs" paper (verify).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

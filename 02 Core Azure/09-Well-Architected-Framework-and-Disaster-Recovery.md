@@ -168,7 +168,7 @@ DR copies need the same security; backups encrypted and immutable; DR cost appro
 **Answers.** 1) Data loss vs downtime. 2) Near-zero RTO needed and budget allows. 3) Prove recovery works. Exercise: backup/restore or pilot light, since downtime tolerance is hours.
 
 ## 17. Further reading
-- Microsoft Learn: Azure Well-Architected Framework (learn.microsoft.com/azure/well-architected, verify); AWS and Google equivalents.
+- Microsoft Learn: [Azure Well-Architected Framework](https://learn.microsoft.com/azure/well-architected/) ([learn.microsoft.com/azure/well-architected](https://learn.microsoft.com/azure/well-architected), verify); AWS and Google equivalents.
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

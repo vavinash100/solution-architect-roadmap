@@ -169,9 +169,8 @@ Do not put secrets or sensitive PII in JWT payloads (readable). Rotate signing k
 **Answers.** 1) Limits damage and avoids revocation needs. 2) Blocks JavaScript reading the cookie. 3) Short expiry, denylist, introspection, or session binding. Exercise: server-side sessions via BFF with short-lived tokens behind.
 
 ## 17. Further reading
-- RFC 7519 (JWT); RFC 8725 (JWT best current practices) (rfc-editor.org).
+- [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519) (JWT); [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725) (JWT best current practices) ([rfc-editor.org](https://rfc-editor.org)).
 - OWASP Session Management cheat sheet.
-
 - [RFC 8725: JSON Web Token best current practices](https://www.rfc-editor.org/rfc/rfc8725) and the [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) (verify).
 
 ## 18. Gaps identified and filled

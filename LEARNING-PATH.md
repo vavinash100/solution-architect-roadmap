@@ -47,6 +47,8 @@ flowchart LR
 | 15 | about 45 weeks |
 | 20 | about 34 weeks |
 
+The hours include the hands-on part, the exercise and time to think. Reading alone takes much less.
+
 Most people should take the core route first, then return for the rest.
 
 ## Shorter routes

@@ -176,11 +176,11 @@ The Azure Well-Architected Framework has five pillars; AWS and Google Cloud publ
 5. Exercise answer sample: invariant "an order is charged once"; SLO "99.5% of orders accepted within 2 s over 28 days"; ADR "use idempotency keys on payment calls."
 
 ## 17. Further reading
-- Microsoft Learn: Azure Well-Architected Framework (learn.microsoft.com/azure/well-architected/).
-- Microsoft Learn: Azure Architecture Center (learn.microsoft.com/azure/architecture/).
-- AWS: Well-Architected Framework (docs.aws.amazon.com/wellarchitected/).
-- Google Cloud: Architecture Framework (cloud.google.com/architecture/framework).
-- MADR (adr.github.io): decision-record template (verify).
+- Microsoft Learn: [Azure Well-Architected Framework](https://learn.microsoft.com/azure/well-architected/) ([learn.microsoft.com/azure/well-architected/](https://learn.microsoft.com/azure/well-architected/)).
+- Microsoft Learn: Azure Architecture Center ([learn.microsoft.com/azure/architecture/](https://learn.microsoft.com/azure/architecture/)).
+- AWS: Well-Architected Framework ([docs.aws.amazon.com/wellarchitected/](https://docs.aws.amazon.com/wellarchitected/)).
+- Google Cloud: Architecture Framework ([cloud.google.com/architecture/framework](https://cloud.google.com/architecture/framework)).
+- MADR ([adr.github.io](https://adr.github.io)): decision-record template (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Method steps with a workshop plan; the requirements table; an ADR template; tool mapping across clouds; pillar mapping; pitfalls; stakeholder questions; glossary; exercise.

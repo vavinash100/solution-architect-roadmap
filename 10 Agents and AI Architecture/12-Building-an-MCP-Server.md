@@ -158,9 +158,8 @@ Use user-delegated tokens to downstream APIs (not a shared admin key); log every
 **Answers.** 1) Safer and clearer for models. 2) The end user's delegated identity. 3) REST API operations as tools (resources and prompts are not supported, checked). Exercise: implement, validate the pattern, return JSON text.
 
 ## 17. Further reading
-- modelcontextprotocol.io docs: build a server (verify).
+- [modelcontextprotocol.io](https://modelcontextprotocol.io) docs: build a server (verify).
 - Microsoft Learn: Expose REST API in API Management as an MCP server (checked).
-
 - [Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) (official guide, verify).
 
 ## 18. Gaps identified and filled

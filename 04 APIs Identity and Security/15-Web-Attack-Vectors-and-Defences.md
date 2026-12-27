@@ -149,9 +149,8 @@ Regular scans; track findings to closure; patch frameworks; CSP reports to a col
 **Answers.** 1) The data is never parsed as code. 2) Limits cross-site cookie sending. 3) It can let malicious sites read authenticated responses. Exercise: parameterised queries, rate limit, secure cookie flags, CSRF token, generic errors, MFA.
 
 ## 17. Further reading
-- OWASP Top 10 and Cheat Sheet Series (owasp.org).
-- MDN: Content Security Policy (developer.mozilla.org).
-
+- OWASP Top 10 and Cheat Sheet Series ([owasp.org](https://owasp.org)).
+- MDN: Content Security Policy ([developer.mozilla.org](https://developer.mozilla.org)).
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/): SQL injection, XSS and CSRF prevention (verify).
 
 ## 18. Gaps identified and filled

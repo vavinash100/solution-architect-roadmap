@@ -233,9 +233,9 @@ flowchart LR
 **Answers.** 1) It can be wrong and is not repeatable; code is exact and testable. 2) Structured data, a stable score, low cost and latency. 3) A problem statement, a baseline, a test set and a pass mark. 4) When the steps cannot be fixed in advance and its actions can be bounded and checked. Exercise: (a) a self-service flow with rules; (b) a language model with citations and lawyer review; (c) classic ML on order history.
 
 ## 17. Further reading
-- learn.microsoft.com/azure/well-architected/ai (verify)
-- learn.microsoft.com/azure/cloud-adoption-framework/scenarios/ai (verify)
-- NIST AI Risk Management Framework, nist.gov/itl/ai-risk-management-framework (verify)
+- [learn.microsoft.com/azure/well-architected/ai](https://learn.microsoft.com/azure/well-architected/ai) (verify)
+- [learn.microsoft.com/azure/cloud-adoption-framework/scenarios/ai](https://learn.microsoft.com/azure/cloud-adoption-framework/scenarios/ai) (verify)
+- NIST AI Risk Management Framework, [nist.gov/itl/ai-risk-management-framework](https://nist.gov/itl/ai-risk-management-framework) (verify)
 
 ## 18. Gaps identified and filled
 **Also covered:** The roadmap explained how to build AI systems but not when to decline. Links marked "verify" were not opened.

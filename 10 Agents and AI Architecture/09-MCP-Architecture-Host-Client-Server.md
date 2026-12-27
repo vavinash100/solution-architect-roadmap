@@ -129,9 +129,8 @@ Treat each server as a separate trust domain; allow-list servers; sandbox local 
 **Answers.** 1) One. 2) The host. 3) Stateless protocol: no required handshake or session id; `server/discover`. Exercise: IDE=host, two clients, two servers.
 
 ## 17. Further reading
-- modelcontextprotocol.io/specification (latest).
+- [modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification) (latest).
 - MCP 2026-07-28 changelog (checked).
-
 - [MCP specification: architecture](https://modelcontextprotocol.io/specification/) (verify).
 
 ## 18. Gaps identified and filled

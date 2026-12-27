@@ -147,9 +147,9 @@ flowchart TB
 **Answers.** 1) Memory and latency grow until failure. 2) Allows controlled bursts without boundary spikes. 3) Wait per Retry-After, with backoff and jitter. 4) The effective limit is limit × instances. Exercise: search 300/min/user with bursts; payments 10/min/user, strict, idempotency keys.
 
 ## 17. Further reading
-- Microsoft Learn: API Management rate-limit policies (verify).
-- RFC 6585 (429 status code) (rfc-editor.org/rfc/rfc6585).
-- Microsoft Learn: Rate limiting middleware in ASP.NET Core (verify).
+- Microsoft Learn: [API Management rate-limit policies](https://learn.microsoft.com/azure/api-management/rate-limit-policy) (verify).
+- [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585) (429 status code).
+- Microsoft Learn: [Rate limiting middleware in ASP.NET Core](https://learn.microsoft.com/aspnet/core/performance/rate-limit) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Algorithms, bulkheads, layered limits, policy sample, 429 behaviour.

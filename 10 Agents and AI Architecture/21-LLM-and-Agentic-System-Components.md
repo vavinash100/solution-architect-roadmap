@@ -151,7 +151,6 @@ JWT/OAuth/SSO authentication, per-user quotas, encrypted memory, redaction befor
 ## 17. Further reading
 - Azure Architecture Center: baseline Foundry chat reference architecture (verify)
 - OpenTelemetry GenAI semantic conventions (verify)
-
 - [Baseline Foundry chat reference architecture](https://learn.microsoft.com/azure/architecture/ai-ml/architecture/baseline-azure-ai-foundry-chat) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled

@@ -302,10 +302,10 @@ Use private ingress for non-public services; mTLS options and Dapr sidecar secur
 **Answers.** 1) An immutable snapshot of a version; in multiple-revision mode you shift traffic back to the old one. 2) A KEDA scale rule watches queue length and the platform adds or removes replicas, down to zero. 3) You need the Kubernetes API, custom operators, deep networking or node control. 4) Cold start latency for the first request. 5) Cloud Run services and jobs. 6) Internal ingress in a VNet-integrated environment with private DNS, exposed only through a gateway. Exercise: one environment in a spoke VNet; web external via Front Door, API internal, worker with queue rule min 0; managed identity to Key Vault and SQL; pipeline builds to ACR and creates revisions with canary.
 
 ## 17. Further reading
-- Microsoft Learn: Azure Container Apps overview and documentation (learn.microsoft.com/azure/container-apps, verify)
+- Microsoft Learn: Azure Container Apps overview and documentation ([learn.microsoft.com/azure/container-apps](https://learn.microsoft.com/azure/container-apps), verify)
 - KEDA scalers (keda.sh, verify)
-- Dapr documentation (dapr.io, verify)
-- Twelve-Factor App (12factor.net)
+- Dapr documentation ([dapr.io](https://dapr.io), verify)
+- Twelve-Factor App ([12factor.net](https://12factor.net))
 
 ## 18. Gaps identified and filled
 **Also covered:** full concept model, revisions and traffic splitting, KEDA scaling, networking options, Dapr, jobs, cost levers, comparison with App Service, Functions and AKS, hands-on CLI sketch, reference architecture.

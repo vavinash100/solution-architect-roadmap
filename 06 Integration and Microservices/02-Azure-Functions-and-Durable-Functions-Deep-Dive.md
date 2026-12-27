@@ -320,10 +320,10 @@ Use identity-based connections for triggers and bindings so no storage or Servic
 **Answers.** 1) Flex Consumption: it keeps pay-per-use and scale to zero while adding virtual-network integration and faster scaling; the classic Consumption plan is now labelled legacy. 2) Virtual-network integration and per-function scaling, plus a way to keep instances ready without moving to Premium. 3) It is replayed from history, so any non-deterministic value would change between replays and corrupt the workflow state. 4) Human interaction, using a durable timer alongside the external-event wait. 5) Set a maximum instance count and use a queue in front, so load is buffered rather than amplified. 6) Reduce package size and move work out of startup, reusing clients in static fields. 7) When the work is mostly connecting SaaS systems, with approvals and connectors rather than custom code. Exercise: Flex Consumption with virtual-network integration; Event Grid blob events into a Durable orchestration; fan-out per invoice page; human-interaction pattern with a timeout for the approval threshold; maximum instance count tuned to the database; dead-letter queue and alerting; measure cold start, queue age, failure rate and per-invoice cost.
 
 ## 17. Further reading
-- learn.microsoft.com/azure/azure-functions/functions-scale (web-checked)
-- learn.microsoft.com/azure/azure-functions/flex-consumption-plan (web-checked)
-- learn.microsoft.com/azure/azure-functions/dedicated-plan (web-checked)
-- Durable Functions overview and application patterns (learn.microsoft.com/azure/azure-functions/durable, verify)
+- [learn.microsoft.com/azure/azure-functions/functions-scale](https://learn.microsoft.com/azure/azure-functions/functions-scale) (web-checked)
+- [learn.microsoft.com/azure/azure-functions/flex-consumption-plan](https://learn.microsoft.com/azure/azure-functions/flex-consumption-plan) (web-checked)
+- [learn.microsoft.com/azure/azure-functions/dedicated-plan](https://learn.microsoft.com/azure/azure-functions/dedicated-plan) (web-checked)
+- Durable Functions overview and application patterns ([learn.microsoft.com/azure/azure-functions/durable](https://learn.microsoft.com/azure/azure-functions/durable), verify)
 - Azure Functions performance and reliability guidance (verify)
 
 ## 18. Gaps identified and filled

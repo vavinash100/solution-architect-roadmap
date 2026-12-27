@@ -322,9 +322,9 @@ Retrieved text is untrusted input (indirect prompt injection); apply access cont
 **Answers.** 1) Hybrid (keyword matching), reranking, citation-aware with a groundedness check. 2) A relevance evaluator grades retrieved chunks; low scores trigger refinement or an alternative source such as web or another index. 3) More LLM calls, loops, tool use and non-determinism: higher cost, latency and attack surface. 4) The paper's Self-RAG learns when to retrieve and critiques passages and its own output with reflection tokens. 5) Data cannot be copied centrally (regulation, ownership, freshness) so queries go to the source systems. 6) Otherwise you cannot tell whether routing saved cost without hurting quality. Exercise: hybrid + rerank + citations + corrective grade; metrics: recall@k, groundedness, citation accuracy, p95 latency, cost per answer.
 
 ## 17. Further reading
-- Original papers (verify titles on arxiv.org): Self-RAG (Asai et al., 2023), Corrective RAG (Yan et al., 2024), Adaptive-RAG (Jeong et al., 2024), Speculative RAG (2024), RAG-Fusion
-- Microsoft Azure AI Search documentation (learn.microsoft.com/azure/search, verify)
-- Ragas documentation (docs.ragas.io, verify)
+- Original papers (verify titles on [arxiv.org](https://arxiv.org)): Self-RAG (Asai et al., 2023), Corrective RAG (Yan et al., 2024), Adaptive-RAG (Jeong et al., 2024), Speculative RAG (2024), RAG-Fusion
+- Microsoft Azure AI Search documentation ([learn.microsoft.com/azure/search](https://learn.microsoft.com/azure/search), verify)
+- Ragas documentation ([docs.ragas.io](https://docs.ragas.io), verify)
 
 ## 18. Gaps identified and filled
 **Also covered:** grouping into families, symptom-to-fix table, source corrections for Self-RAG, Speculative RAG, Fusion and Sparse, diagrams for CRAG, adaptive/agentic, multi-hop, hybrid and hierarchical flows, cloud mapping, evaluation-first method.

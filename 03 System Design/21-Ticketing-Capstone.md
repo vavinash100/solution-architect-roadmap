@@ -163,8 +163,8 @@ sequenceDiagram
 **Answers.** 1) The conditional update in SQL. 2) The saga detects it, refunds or re-allocates; the user is informed. 3) At nested layers, and without jitter or keys. 4) Zero oversells in the concurrency test, p95 under target at peak load, and queue age within bounds. Exercise: breaker opens; the API returns a clear "payments unavailable" message; holds extend up to a limit; the saga retries; no seat is sold unpaid; incident alert fires.
 
 ## 17. Further reading
-- Microsoft Learn: Azure Architecture Center reference architectures (verify URLs).
-- Azure Well-Architected Framework (learn.microsoft.com/azure/well-architected/).
+- Microsoft Learn: [Azure Architecture Center reference architectures](https://learn.microsoft.com/azure/architecture/browse/) (verify URLs).
+- [Azure Well-Architected Framework](https://learn.microsoft.com/azure/well-architected/) ([learn.microsoft.com/azure/well-architected/](https://learn.microsoft.com/azure/well-architected/)).
 - Kleppmann, *Designing Data-Intensive Applications* (book).
 
 ## 18. Gaps identified and filled

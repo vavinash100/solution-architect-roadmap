@@ -152,9 +152,8 @@ Policy: no shared keys on storage (disable key auth); audit identities and role 
 **Answers.** 1) mTLS proves identity; policy still decides access. 2) Limits blast radius. 3) Signature changes if the body changes. Exercise: grant the managed identity a SQL role and use token auth.
 
 ## 17. Further reading
-- NIST SP 800-207; Microsoft Zero Trust guidance (verify).
+- NIST SP 800-207; Microsoft [Zero Trust guidance](https://learn.microsoft.com/security/zero-trust/) (verify).
 - OWASP Secrets Management cheat sheet.
-
 - [Managed identities for Azure resources](https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

@@ -158,7 +158,7 @@ Licence compliance; private package feeds with allow-lists; protect against depe
 **Answers.** 1) Own code vs third-party components. 2) Unreachable code paths lower real risk. 3) A dependency of a dependency. Exercise: fix or mitigate within an agreed SLA, exceptions require owner and expiry.
 
 ## 17. Further reading
-- OSV (osv.dev); CycloneDX (cyclonedx.org); SPDX (spdx.dev).
+- OSV ([osv.dev](https://osv.dev)); CycloneDX ([cyclonedx.org](https://cyclonedx.org)); SPDX ([spdx.dev](https://spdx.dev)).
 - GitHub Docs: Code scanning, Dependabot (verify).
 
 ## 18. Gaps identified and filled

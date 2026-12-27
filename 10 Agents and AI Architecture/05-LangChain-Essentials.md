@@ -169,9 +169,8 @@ Community integrations are third-party code: review dependencies; do not pass se
 **Answers.** 1) Pipes the output of one runnable into the next. 2) Text splitter. 3) APIs change often. Exercise: loader→splitter→embeddings→Chroma→retriever→chain; keep settings module.
 
 ## 17. Further reading
-- python.langchain.com documentation (verify)
+- [python.langchain.com](https://python.langchain.com) documentation (verify)
 - LangChain GitHub releases
-
 - [LangChain documentation](https://docs.langchain.com/) (verify).
 
 ## 18. Gaps identified and filled

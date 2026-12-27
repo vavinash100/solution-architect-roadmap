@@ -207,8 +207,8 @@ Minimise duplicated personal data in read models; apply retention to projections
 **Answers.** 1) Coupling. 2) An action that undoes an earlier step's effect. 3) Simple CRUD. Exercise: consume OrderConfirmed and PaymentSettled, upsert one document per order.
 
 ## 17. Further reading
-- Microsoft Learn: CQRS pattern; Saga pattern (verify).
-- microservices.io patterns: Database per service (verify).
+- Microsoft Learn: [CQRS pattern](https://learn.microsoft.com/azure/architecture/patterns/cqrs); [Saga pattern](https://learn.microsoft.com/azure/architecture/patterns/saga) (verify).
+- [microservices.io](https://microservices.io) patterns: Database per service (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Database-per-service, CQRS, projection rebuild.

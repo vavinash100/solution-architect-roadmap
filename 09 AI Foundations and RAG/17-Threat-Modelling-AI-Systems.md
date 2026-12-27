@@ -149,9 +149,8 @@ Record accepted risks; retest after prompt or tool changes.
 **Answers.** 1) Cost exhaustion through abuse. 2) They can contain attacker instructions. 3) Elevation of privilege. Exercise: block auto-send, require approval, strip active content, log actions.
 
 ## 17. Further reading
-- MITRE ATLAS (atlas.mitre.org, verify). 
+- MITRE ATLAS ([atlas.mitre.org](https://atlas.mitre.org), verify). 
 - Microsoft: Threat modeling AI/ML systems (verify).
-
 - [Threat modeling AI/ML systems and dependencies](https://learn.microsoft.com/security/engineering/threat-modeling-aiml) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

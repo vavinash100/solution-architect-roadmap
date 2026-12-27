@@ -290,7 +290,7 @@ Prefer Entra ID authentication with the data-plane role assignments to primary a
 **Answers.** 1) High cardinality, even request distribution, present in most query filters, and keeps each logical partition small as data grows. 2) A point read goes straight to one replica of one logical partition with no query engine work; a query must plan, scan and possibly fan out. 3) Session: you read your own writes within a session token. 4) Deletes, unless you soft-delete with a flag and time-to-live. 5) Strong consistency, and you take on conflict resolution. 6) Container-level time-to-live, plus archiving to the analytical store or a lake. 7) When data is relational with joins and transactions across entities, volumes are moderate, and the team knows SQL. Exercise: trips partitioned by `tripId` for point reads and by a synthetic `riderId_yyyyMM` in a second container for history; location pings partitioned by `driverId` with a short TTL and eventual consistency; driver and rider profiles by their own ids with session consistency; expensive queries are 'all trips in a city today', so build that as a materialised view from the change feed.
 
 ## 17. Further reading
-- Azure Cosmos DB documentation: partitioning, request units and consistency levels (learn.microsoft.com/azure/cosmos-db, verify)
+- Azure Cosmos DB documentation: partitioning, request units and consistency levels ([learn.microsoft.com/azure/cosmos-db](https://learn.microsoft.com/azure/cosmos-db), verify)
 - Azure Cosmos DB change feed design patterns (learn.microsoft.com, verify)
 - Azure Architecture Center: data partitioning guidance (verify)
 - The original Cosmos DB consistency paper and the TLA+ specifications (verify)

@@ -221,9 +221,9 @@ React escapes text by default. `dangerouslySetInnerHTML` removes that protection
 **Answers.** 1) A state change in the component or an ancestor, or a new context value. 2) To cancel work that is no longer wanted. 3) In the URL. **Exercise:** keep the text in state and filter `orders` while rendering; no effect is needed.
 
 ## 17. Further reading
-- react.dev
-- vite.dev
-- tanstack.com/query
+- [react.dev](https://react.dev)
+- [vite.dev](https://vite.dev)
+- [tanstack.com/query](https://tanstack.com/query)
 
 ## 18. Gaps identified and filled
 **Also covered:** this whole document. `OrdersPage` and `AddNote` compiled and rendered once on the server. They were not fully type-checked or run against a real API.

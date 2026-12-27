@@ -198,8 +198,8 @@ flowchart LR
 **Answers.** 1) A few probes test recovery. 2) Asynchronous geo-replication with low lag (or synchronous within zones); monitor lag. 3) It ties up resources and cascades. 4) A tested restore. Exercise: warm standby region, failover group, Front Door failover, quarterly drill.
 
 ## 17. Further reading
-- Microsoft Learn: Circuit Breaker pattern; Reliability pillar (verify URLs).
-- Microsoft Learn: Azure Chaos Studio overview (verify).
+- Microsoft Learn: [Circuit Breaker pattern](https://learn.microsoft.com/azure/architecture/patterns/circuit-breaker); Reliability pillar (verify URLs).
+- Microsoft Learn: [Azure Chaos Studio overview](https://learn.microsoft.com/azure/chaos-studio/chaos-studio-overview) (verify).
 - Michael Nygard, *Release It!* (book).
 
 ## 18. Gaps identified and filled

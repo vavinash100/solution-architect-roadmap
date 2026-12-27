@@ -169,9 +169,8 @@ Encrypt etcd/secrets at rest; restrict who can read Secrets; TLS everywhere; lim
 **Answers.** 1) One entry point with host/path routing and TLS; fewer cloud load balancers. 2) Non-confidential vs sensitive values (encrypt/externalise). 3) More replicas vs bigger pod requests. Exercise: use the Ingress and HPA YAML above.
 
 ## 17. Further reading
-- kubernetes.io: Services, Ingress, HPA
+- [kubernetes.io](https://kubernetes.io): Services, Ingress, HPA
 - AKS baseline architecture (verify)
-
 - [Kubernetes: Horizontal Pod Autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) and [Gateway API](https://gateway-api.sigs.k8s.io/) (verify).
 
 ## 18. Gaps identified and filled

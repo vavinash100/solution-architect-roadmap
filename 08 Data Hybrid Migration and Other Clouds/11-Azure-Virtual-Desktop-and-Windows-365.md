@@ -313,9 +313,9 @@ Treat the desktop as the new perimeter: Conditional Access decides who connects 
 **Answers.** 1) Provisioning and management (Microsoft-managed Cloud PC versus your session hosts), billing (fixed per user versus pay as you go), and multi-session support (Windows 365 is one user per Cloud PC). 2) The client connects outbound to the Microsoft-managed gateway and the host also connects outbound, so no inbound ports are exposed. 3) It stores the user profile on a file share and attaches it at sign-in so a shared host still feels personal. 4) When you want to fill hosts in turn so idle hosts can be shut down, which lowers cost. 5) AVD pooled multi-session, or Windows 365 Frontline where licences are shared across shifts. 6) An undersized or high-latency profile share. 7) Typically Windows E3, Microsoft Intune and Entra ID P1 alongside the Cloud PC licence: verify the current list. Exercise: staff on Windows 365 Enterprise; shift workers on AVD pooled multi-session with scaling plans or Frontline; engineers on AVD personal with GPU sizes; auditors on AVD RemoteApp in a separate host pool; risks are profile-share performance, application compatibility on multi-session, and latency from remote user locations.
 
 ## 17. Further reading
-- learn.microsoft.com/training/modules/explore-azure-virtual-desktop (web-checked comparison unit)
-- Azure Virtual Desktop documentation: host pools, FSLogix and scaling plans (learn.microsoft.com/azure/virtual-desktop, verify)
-- Windows 365 documentation and requirements (learn.microsoft.com/windows-365, verify)
+- [learn.microsoft.com/training/modules/explore-azure-virtual-desktop](https://learn.microsoft.com/training/modules/explore-azure-virtual-desktop) (web-checked comparison unit)
+- Azure Virtual Desktop documentation: host pools, FSLogix and scaling plans ([learn.microsoft.com/azure/virtual-desktop](https://learn.microsoft.com/azure/virtual-desktop), verify)
+- Windows 365 documentation and requirements ([learn.microsoft.com/windows-365](https://learn.microsoft.com/windows-365), verify)
 - Azure Architecture Center: Azure Virtual Desktop baseline architecture (verify)
 
 ## 18. Gaps identified and filled

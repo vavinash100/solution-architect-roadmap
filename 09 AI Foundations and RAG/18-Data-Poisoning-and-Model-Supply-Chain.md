@@ -137,9 +137,8 @@ Licence compliance for datasets and models; access reviews; retain lineage for a
 **Answers.** 1) Loading can run arbitrary code. 2) Hidden pattern causing malicious behaviour. 3) Signed registry, hashes. Exercise: quarantine, scan, evaluate in sandbox, register with metadata, approve, deploy.
 
 ## 17. Further reading
-- OWASP LLM03 Supply Chain and LLM04 Data and Model Poisoning (genai.owasp.org).
+- OWASP LLM03 Supply Chain and LLM04 Data and Model Poisoning ([genai.owasp.org](https://genai.owasp.org)).
 - Hugging Face safetensors docs (verify).
-
 - [OWASP LLM04: Data and model poisoning](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/) (OWASP, verify).
 
 ## 18. Gaps identified and filled

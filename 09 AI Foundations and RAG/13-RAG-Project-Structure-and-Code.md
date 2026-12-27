@@ -173,7 +173,6 @@ flowchart TB
 
 ## 17. Further reading
 - Chroma documentation; Ollama documentation (verify)
-
 - [Develop a RAG solution, a design guide](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled

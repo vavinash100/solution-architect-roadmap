@@ -185,8 +185,8 @@ Exceptions: security fixes. Disputes go to the head of engineering.
 **Answers.** 1) 21 minutes 36 seconds. 2) 5. 3) The long one shows it matters; the short one shows it is still happening. 4) Manual repeated work that grows with the service and leaves nothing better. Exercise: normal below 80% used; above that review each change; above 100% fix reports first.
 
 ## 17. Further reading
-- Google, *Site Reliability Engineering* and *The Site Reliability Workbook* (sre.google/books).
-- Microsoft Learn: reliability in the Azure Well-Architected Framework (verify).
+- Google, *Site Reliability Engineering* and *The Site Reliability Workbook* ([sre.google/books](https://sre.google/books)).
+- Microsoft Learn: reliability in the [Azure Well-Architected Framework](https://learn.microsoft.com/azure/well-architected/) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** policy template, burn arithmetic, toil.

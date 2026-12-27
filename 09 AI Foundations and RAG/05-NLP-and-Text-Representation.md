@@ -153,7 +153,6 @@ Text often contains personal data: redact, set retention, choose region.
 ## 17. Further reading
 - Jurafsky & Martin, Speech and Language Processing (verify)
 - spaCy docs
-
 - [Hugging Face course, natural language processing](https://huggingface.co/learn) (free, verify).
 
 ## 18. Gaps identified and filled

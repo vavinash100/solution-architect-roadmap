@@ -193,8 +193,8 @@ Do not leak internal error details in fallbacks. Standardise settings in a share
 **Answers.** 1) Closed, open, half-open. 2) Limit concurrency per dependency. 3) No, they are caller mistakes. Exercise: show popular items from cache.
 
 ## 17. Further reading
-- Microsoft Learn: Circuit Breaker pattern (verify). 
-- Dapr docs: Resiliency (docs.dapr.io, verify).
+- Microsoft Learn: [Circuit Breaker pattern](https://learn.microsoft.com/azure/architecture/patterns/circuit-breaker) (verify). 
+- Dapr docs: Resiliency ([docs.dapr.io](https://docs.dapr.io), verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Layer order, Dapr sample, fallback guidance.

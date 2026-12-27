@@ -164,7 +164,6 @@ Do not log full personal content; secure the evaluation data; test access-contro
 ## 17. Further reading
 - RAGAS documentation (verify)
 - Azure AI Search relevance docs (verify)
-
 - [Evaluate and monitor RAG quality](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled

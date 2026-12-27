@@ -167,8 +167,8 @@ flowchart LR
 **Answers.** 1) The model must serve the real queries. 2) It is the only authoritative writer of the fact. 3) Avoid an expensive join on a hot read. 4) It concentrates load on few partitions. Exercise: loans in relational SQL (constraints on one active loan per copy); catalogue search in a search index fed by events.
 
 ## 17. Further reading
-- Microsoft Learn: Choose an Azure data store (Azure Architecture Center, verify URL).
-- Microsoft Learn: Azure SQL Database documentation; Cosmos DB partitioning (verify).
+- Microsoft Learn: [Choose an Azure data store](https://learn.microsoft.com/azure/architecture/guide/technology-choices/data-store-overview) (Azure Architecture Center, verify URL).
+- Microsoft Learn: [Azure SQL Database documentation](https://learn.microsoft.com/azure/azure-sql/database/); Cosmos DB partitioning (verify).
 - Martin Kleppmann, *Designing Data-Intensive Applications* (book).
 
 ## 18. Gaps identified and filled

@@ -300,9 +300,9 @@ Treat the connection string as a secret even when it holds no password; store it
 **Answers.** 1) General Purpose for balanced cost, Business Critical for low-latency OLTP and fast failover, Hyperscale for very large or fast-growing databases. 2) It keeps local-SSD replicas ready, where General Purpose must attach a new compute node to remote storage. 3) A listener endpoint that moves with the failover, so connection strings do not change, plus a failover policy. 4) When the application needs instance-level features such as SQL Agent, cross-database queries or linked servers. 5) It hides values at query time but the data is stored unmasked and a determined user can often infer or extract it. 6) vCore. 7) Resume latency after an auto-pause, which shows up as a slow first request. Exercise: Agent jobs and linked servers point to Managed Instance; 400 GB and a 15-minute RPO fit General Purpose with a failover group, or Business Critical if I/O latency matters; add Private Endpoint, Entra ID authentication, TDE, auditing; drill the failover and record the measured RTO.
 
 ## 17. Further reading
-- learn.microsoft.com/azure/azure-sql/database/purchasing-models (web-checked)
-- learn.microsoft.com/azure/azure-sql/database/service-tiers-vcore and service-tiers-dtu (web-checked)
-- learn.microsoft.com/azure/azure-sql/glossary-terms (web-checked)
+- [learn.microsoft.com/azure/azure-sql/database/purchasing-models](https://learn.microsoft.com/azure/azure-sql/database/purchasing-models) (web-checked)
+- [learn.microsoft.com/azure/azure-sql/database/service-tiers-vcore](https://learn.microsoft.com/azure/azure-sql/database/service-tiers-vcore) and service-tiers-dtu (web-checked)
+- [learn.microsoft.com/azure/azure-sql/glossary-terms](https://learn.microsoft.com/azure/azure-sql/glossary-terms) (web-checked)
 - Azure SQL business continuity and high availability documentation (learn.microsoft.com, verify)
 - Azure Architecture Center: multitenant SaaS database patterns (verify)
 

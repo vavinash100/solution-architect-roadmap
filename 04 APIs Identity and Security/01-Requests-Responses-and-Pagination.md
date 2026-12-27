@@ -148,8 +148,7 @@ Do not trust sort field names; parameterise queries; do not leak total counts if
 
 ## 17. Further reading
 - Microsoft REST API Guidelines (verify).
-- Use The Index, Luke: pagination (use-the-index-luke.com/no-offset).
-
+- Use The Index, Luke: pagination ([use-the-index-luke.com/no-offset](https://use-the-index-luke.com/no-offset)).
 - [Paging through results without offset](https://use-the-index-luke.com/no-offset) (Use The Index, Luke, verify).
 
 ## 18. Gaps identified and filled

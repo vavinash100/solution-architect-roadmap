@@ -157,10 +157,9 @@ Short token lifetimes; rotate keys; audit access to sensitive objects; keep an A
 **Answers.** 1) Accessing others' objects via ids. 2) To control which fields a client may set. 3) Allow-list destinations, block private ranges, egress proxy. Exercise: check ownership/tenant, return minimal fields, rate limit, audit.
 
 ## 17. Further reading
-- OWASP API Security Top 10 (owasp.org/API-Security).
+- OWASP API Security Top 10 ([owasp.org/API-Security](https://owasp.org/API-Security)).
 - Microsoft Learn: Protect APIs with Entra ID in API Management (verify).
-
-- [OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x11-t10/) (OWASP, verify).
+- [OWASP API Security Top 10](https://api-security.owasp.org/editions/2023/en/0x11-t10/) (OWASP, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Policy engines, egress control, test matrix.

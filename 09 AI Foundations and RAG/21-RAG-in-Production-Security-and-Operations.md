@@ -162,8 +162,8 @@ Prompt injection through documents, data exfiltration via crafted answers, over-
 **Answers.** 1) Filters on identity at retrieval plus tests. 2) Malicious instructions inside retrieved content. 3) Latency, tokens, not-found rate, groundedness, feedback. Exercise: cross-user retrieval, injected 'ignore instructions' document, PII in output.
 
 ## 17. Further reading
-- OWASP LLM Top 10 (genai.owasp.org)
-- Azure AI Search security filters (verify)
+- [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/) ([genai.owasp.org](https://genai.owasp.org))
+- [Azure AI Search security filters](https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search) (verify)
 
 ## 18. Gaps identified and filled
 **Also covered:** tenant isolation patterns and tests.

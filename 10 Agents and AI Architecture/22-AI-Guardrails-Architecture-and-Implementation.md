@@ -169,8 +169,7 @@ Guardrails can be bypassed (encoding tricks, multi-turn attacks): test continuou
 
 ## 17. Further reading
 - Azure AI Content Safety docs (verify)
-- OWASP LLM Top 10
-
+- [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/)
 - [Azure AI Content Safety overview](https://learn.microsoft.com/azure/ai-services/content-safety/overview) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

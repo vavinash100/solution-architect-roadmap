@@ -159,9 +159,8 @@ Review app permissions; avoid wildcard scopes; consent policies; PIM for privile
 **Answers.** 1) Authorisation vs authentication layer. 2) Authorisation code interception. 3) When rules depend on attributes/context. Exercise: role Manager plus attribute rule amount < 500 in policy.
 
 ## 17. Further reading
-- RFC 6749, RFC 7636 (PKCE); OAuth 2.1 draft (verify status).
-- openid.net/specs/openid-connect-core-1_0.html.
-
+- [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749), [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636) (PKCE); OAuth 2.1 draft (verify status).
+- [openid.net/specs/openid-connect-core-1_0.html](https://openid.net/specs/openid-connect-core-1_0.html).
 - [Microsoft identity platform and OAuth 2.0 authorization code flow](https://learn.microsoft.com/entra/identity-platform/v2-oauth2-auth-code-flow) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

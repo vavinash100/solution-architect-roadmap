@@ -164,8 +164,7 @@ No secrets or real tenant IDs in documents; classify diagrams; keep a risk regis
 
 ## 17. Further reading
 - [Architecture templates in this repository](../templates/README.md)
-- c4model.com; adr.github.io; Azure Architecture Center (verify all).
-
+- [c4model.com](https://c4model.com); [adr.github.io](https://adr.github.io); Azure Architecture Center (verify all).
 - [The C4 model](https://c4model.com/) and [Architecture decision records](https://adr.github.io/) (verify).
 
 ## 18. Gaps identified and filled

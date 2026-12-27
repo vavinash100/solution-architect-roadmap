@@ -157,8 +157,7 @@ Inventory secrets; owners and expiry; ban shared accounts; review allow-lists.
 
 ## 17. Further reading
 - GitHub Docs: Secret scanning (verify).
-- gitleaks repository README (github.com/gitleaks/gitleaks).
-
+- gitleaks repository README ([github.com/gitleaks/gitleaks](https://github.com/gitleaks/gitleaks)).
 - [About push protection](https://docs.github.com/code-security/secret-scanning/introduction/about-push-protection) (GitHub Docs, verify) and [Azure Key Vault best practices](https://learn.microsoft.com/azure/key-vault/general/best-practices) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

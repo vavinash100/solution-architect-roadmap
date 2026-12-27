@@ -179,10 +179,10 @@ AWS and Google Cloud publish equivalent frameworks.
 **Answers.** 1) The database or a dependency may be the bottleneck. 2) Durable data, sessions, uploads. 3) When connection count does not reflect cost (long-lived idle connections). 4) Surviving zones take the lost zone's traffic. Exercise: scale on concurrency or latency, not CPU; cap maximum capacity so a slow dependency is not hammered; add a circuit breaker ([Circuit breakers, resilience, DR](../03%20System%20Design/14-Circuit-Breakers-Resilience-and-Disaster-Recovery.md)).
 
 ## 17. Further reading
-- Microsoft Learn: Load-balancing options in Azure (verify the exact URL).
-- Microsoft Learn: Autoscale overview, Azure Monitor (verify).
-- AWS: Elastic Load Balancing docs (docs.aws.amazon.com/elasticloadbalancing/).
-- Google Cloud: Cloud Load Balancing docs (cloud.google.com/load-balancing/docs).
+- Microsoft Learn: [Load-balancing options in Azure](https://learn.microsoft.com/azure/architecture/guide/technology-choices/load-balancing-overview) (verify the exact URL).
+- Microsoft Learn: [Autoscale overview](https://learn.microsoft.com/azure/azure-monitor/autoscale/autoscale-overview), Azure Monitor (verify).
+- AWS: Elastic Load Balancing docs ([docs.aws.amazon.com/elasticloadbalancing/](https://docs.aws.amazon.com/elasticloadbalancing/)).
+- Google Cloud: Cloud Load Balancing docs ([cloud.google.com/load-balancing/docs](https://cloud.google.com/load-balancing/docs)).
 
 ## 18. Gaps identified and filled
 **Also covered:** Cloud service mapping; CLI walkthrough; reference scenario; pillar mapping; security and cost; pitfalls; exercise.

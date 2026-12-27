@@ -342,10 +342,10 @@ Keep Owner assignments rare, time-bound and alerted on. Audit the Global Adminis
 **Answers.** 1) Entra ID roles govern the directory, Azure RBAC governs resources through ARM; a Global Administrator is not automatically an Azure Owner. 2) `Modify` for the tag, `Deny` for the region, `DeployIfNotExists` for the diagnostic setting. 3) To measure the blast radius against existing resources before blocking anything. 4) It evaluates only resource types that support tags and location, avoiding false non-compliance on types that have neither. 5) Exemptions carry a justification and an expiry date and are auditable; exclusions are permanent and silent. 6) It deletes resources in the resource group that are absent from the template. 7) In the pipeline: name rules are brittle in Policy and failures appear late and confusingly. 8) Azure Resource Graph with a KQL query filtering on the missing tag. Exercise: a root with platform, landing zones (corp and online), sandbox and decommissioned; policies in order: allowed regions (audit then deny), required tags (modify), diagnostic settings (DeployIfNotExists), allowed SKUs, deny public blob access, require Private Endpoint in corp; RBAC through groups with PIM for anything above Reader on production; exceptions by exemption with a named approver and a 90-day expiry; deliberately uncontrolled: sandbox, apart from budget and lifetime.
 
 ## 17. Further reading
-- Azure Policy documentation: definition structure, effects, initiatives and remediation (learn.microsoft.com/azure/governance/policy, verify)
-- Azure RBAC documentation and built-in roles reference (learn.microsoft.com/azure/role-based-access-control, verify)
-- Azure Resource Manager overview and deployment modes (learn.microsoft.com/azure/azure-resource-manager, verify)
-- Cloud Adoption Framework: Azure landing zones and subscription vending (learn.microsoft.com/azure/cloud-adoption-framework, verify)
+- Azure Policy documentation: definition structure, effects, initiatives and remediation ([learn.microsoft.com/azure/governance/policy](https://learn.microsoft.com/azure/governance/policy), verify)
+- Azure RBAC documentation and built-in roles reference ([learn.microsoft.com/azure/role-based-access-control](https://learn.microsoft.com/azure/role-based-access-control), verify)
+- Azure Resource Manager overview and deployment modes ([learn.microsoft.com/azure/azure-resource-manager](https://learn.microsoft.com/azure/azure-resource-manager), verify)
+- Cloud Adoption Framework: Azure landing zones and subscription vending ([learn.microsoft.com/azure/cloud-adoption-framework](https://learn.microsoft.com/azure/cloud-adoption-framework), verify)
 - Azure Resource Graph query language reference (verify)
 
 ## 18. Gaps identified and filled

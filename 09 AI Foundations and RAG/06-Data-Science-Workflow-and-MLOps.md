@@ -154,7 +154,6 @@ Authenticate prediction APIs; log inputs without personal data; document model p
 ## 17. Further reading
 - Microsoft Learn: MLOps with Azure Machine Learning (verify)
 - Google MLOps whitepaper (verify)
-
 - [MLOps on Azure Machine Learning](https://learn.microsoft.com/azure/machine-learning/concept-model-management-and-deployment) (Microsoft Learn, verify) and [Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml) (Google, verify).
 
 ## 18. Gaps identified and filled

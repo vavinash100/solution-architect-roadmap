@@ -164,8 +164,8 @@ Treat event schemas as public contracts; govern with a catalogue; encrypt; minim
 **Answers.** 1) Fact that happened vs request to do something. 2) Add optional fields. 3) De-duplication. Exercise: RideRequested, DriverAssigned, RideCompleted.
 
 ## 17. Further reading
-- cloudevents.io specification (verify).
-- Microsoft Learn: Event-driven architecture style (verify).
+- [cloudevents.io](https://cloudevents.io) specification (verify).
+- Microsoft Learn: [Event-driven architecture style](https://learn.microsoft.com/azure/architecture/guide/architecture-styles/event-driven) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Event types, CloudEvents, schema rules, service selection.

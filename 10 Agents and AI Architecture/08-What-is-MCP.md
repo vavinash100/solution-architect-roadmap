@@ -111,9 +111,8 @@ Approved server list, review before use, per-user authorisation, logging. Check 
 **Answers.** 1) Many-to-many custom integrations. 2) JSON-RPC 2.0. 3) Single fixed integration. Exercise: find order, check status, create ticket (with approval).
 
 ## 17. Further reading
-- modelcontextprotocol.io (checked).
-- Microsoft Learn: API Management MCP server overview (learn.microsoft.com/azure/api-management/mcp-server-overview, checked).
-
+- [modelcontextprotocol.io](https://modelcontextprotocol.io) (checked).
+- Microsoft Learn: API Management MCP server overview ([learn.microsoft.com/azure/api-management/mcp-server-overview](https://learn.microsoft.com/azure/api-management/mcp-server-overview), checked).
 - [Model Context Protocol](https://modelcontextprotocol.io/) (official site, verify).
 
 ## 18. Gaps identified and filled

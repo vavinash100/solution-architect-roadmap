@@ -155,8 +155,8 @@ flowchart TB
 **Answers.** 1) Who you are vs what you may do. 2) No stored secret to leak or rotate. 3) Edge: WAF; API: JWT validation; data: private endpoint. 4) Categories of threats per element. Exercise sample: client→edge (bot abuse), edge→API (token forgery), API→DB (over-privileged role).
 
 ## 17. Further reading
-- Microsoft Learn: Zero Trust guidance; Azure security best practices (verify URLs).
-- OWASP: Top 10, ASVS (owasp.org).
+- Microsoft Learn: [Zero Trust guidance](https://learn.microsoft.com/security/zero-trust/); Azure security best practices (verify URLs).
+- OWASP: Top 10, ASVS ([owasp.org](https://owasp.org)).
 - NIST SP 800-207 Zero Trust Architecture.
 
 ## 18. Gaps identified and filled

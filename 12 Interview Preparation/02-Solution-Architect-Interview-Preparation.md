@@ -142,7 +142,6 @@ Do not disclose confidential details from current or past employers.
 ## 17. Further reading
 - The roadmap documents; Azure Architecture Center
 - 'Designing Data-Intensive Applications' (book)
-
 - [Azure Architecture Center: reference architectures](https://learn.microsoft.com/azure/architecture/browse/) (Microsoft Learn): choose one, cover the text, and explain the picture aloud.
 
 ## 18. Gaps identified and filled

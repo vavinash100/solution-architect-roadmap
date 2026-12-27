@@ -153,10 +153,9 @@ Policy-as-code (Azure Policy, OPA); exceptions with expiry and owner; audit trai
 **Answers.** 1) Runtime protection and monitoring. 2) It ignores exposure and exploitation likelihood. 3) Commit: secrets; build: SCA/SAST; test: DAST; run: WAF/alerts. Exercise: push protection, Dependabot, CodeQL, container scan, branch protection.
 
 ## 17. Further reading
-- OWASP DevSecOps Guideline (owasp.org, verify).
+- OWASP DevSecOps Guideline ([owasp.org](https://owasp.org), verify).
 - Microsoft Learn: DevSecOps on Azure (verify).
-- FIRST CVSS (first.org/cvss).
-
+- FIRST CVSS ([first.org/cvss](https://first.org/cvss)).
 - [OWASP DevSecOps Guideline](https://owasp.org/www-project-devsecops-guideline/) and [CISA Known Exploited Vulnerabilities](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) (verify).
 
 ## 18. Gaps identified and filled

@@ -372,10 +372,10 @@ Never log whole tokens. Log `azp`, `oid`, `tid`, the decision and a correlation 
 **Answers.** 1) 401. 2) `scp` for delegated access (an app-only token has `idtyp` = `app` when that claim is enabled). 3) A token has a single audience. 4) No, it only skips consent. 5) Already issued tokens remain valid until expiry. **Exercise:** read-only app roles on each API, assignment required, a managed identity or certificate, two cached tokens, gateway allow-list on both APIs, a test that expects 403 on writes.
 
 ## 17. Further reading
-- Microsoft Learn: protected web API, verify scopes and app roles (learn.microsoft.com/entra/identity-platform)
-- Microsoft Learn: Microsoft.Identity.Web authorization (learn.microsoft.com/entra/msidweb)
+- Microsoft Learn: protected web API, verify scopes and app roles ([learn.microsoft.com/entra/identity-platform](https://learn.microsoft.com/entra/identity-platform))
+- Microsoft Learn: Microsoft.Identity.Web authorization ([learn.microsoft.com/entra/msidweb](https://learn.microsoft.com/entra/msidweb))
 - Microsoft Learn: API Management `validate-azure-ad-token` policy (verify)
-- IETF RFC 9068 (JWT access tokens), RFC 8693 (token exchange), RFC 8707 (resource indicators)
+- IETF [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068) (JWT access tokens), [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693) (token exchange), [RFC 8707](https://www.rfc-editor.org/rfc/rfc8707) (resource indicators)
 
 ## 18. Gaps identified and filled
 **Also covered:** issuance step by step, audience format, scope and role design, .NET and gateway code, API-to-API flows, access models for one, some or all APIs, and a failure walkthrough. The code has not been compiled or run against a tenant; test it and check current package versions.

@@ -169,7 +169,7 @@ No secrets in templates; use Key Vault references; protect state; scan IaC (e.g.
 **Answers.** 1) Previews changes. 2) Sharing, locking, durability. 3) Azure-native vs multi-cloud. Exercise: use commands above, delete the resource group.
 
 ## 17. Further reading
-- Microsoft Learn: Bicep documentation; Terraform AzureRM docs (verify).
+- Microsoft Learn: [Bicep documentation](https://learn.microsoft.com/azure/azure-resource-manager/bicep/); [Terraform AzureRM docs](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs) (verify).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

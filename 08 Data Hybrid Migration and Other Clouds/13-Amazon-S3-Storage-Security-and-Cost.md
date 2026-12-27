@@ -157,9 +157,8 @@ Public-bucket leaks are a classic incident: enforce account-level Block Public A
 **Answers.** 1) Lifecycle tiering, Intelligent-Tiering, delete old versions, compress, avoid tiny objects. 2) Block Public Access, restrictive policies, VPC endpoint. 3) IA = infrequent but immediate; Glacier = archival with retrieval delay/fees. Exercise: transition at 30/90 days, expire at 2,555 days, Object Lock if immutability needed.
 
 ## 17. Further reading
-- docs.aws.amazon.com/AmazonS3
+- [docs.aws.amazon.com/AmazonS3](https://docs.aws.amazon.com/AmazonS3)
 - Azure Blob lifecycle management docs (verify)
-
 - [Security best practices for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html) (AWS, verify).
 
 ## 18. Gaps identified and filled

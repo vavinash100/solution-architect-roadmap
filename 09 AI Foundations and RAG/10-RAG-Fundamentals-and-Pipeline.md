@@ -154,7 +154,6 @@ Never ingest content users should not see; keep access labels in the index; log 
 ## 17. Further reading
 - Azure AI Search RAG overview (verify)
 - Lewis et al., 'Retrieval-Augmented Generation' (arXiv 2005.11401)
-
 - [Retrieval-augmented generation in Azure AI Search](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

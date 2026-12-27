@@ -151,7 +151,7 @@ Budget owners; monthly review; anomaly alerts; log-ingestion and egress are freq
 **Answers.** 1) Allocation. 2) After stable usage. 3) Egress, log ingestion. Exercise: list drivers: compute hours, storage GB, requests, data out, log GB.
 
 ## 17. Further reading
-- finops.org framework; Microsoft Learn: Cost Management documentation (verify).
+- [finops.org](https://finops.org) framework; Microsoft Learn: [Cost Management documentation](https://learn.microsoft.com/azure/cost-management-billing/) (verify).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

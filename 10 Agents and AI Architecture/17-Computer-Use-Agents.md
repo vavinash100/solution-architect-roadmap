@@ -172,7 +172,7 @@ flowchart TB
 
 ## 17. Further reading
 - Microsoft Learn: computer use and browser automation tools in Foundry (verify).
-- playwright.dev.
+- [playwright.dev](https://playwright.dev).
 - OWASP material on agentic AI security (verify).
 
 ## 18. Gaps identified and filled

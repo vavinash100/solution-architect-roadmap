@@ -147,9 +147,8 @@ Assign accountable owners; keep records for audits; privacy impact assessments; 
 **Answers.** 1) MITRE ATLAS. 2) ISO/IEC 42001. 3) Agents add autonomy, tools and memory risks. Exercise: likely high-risk under the EU AI Act; apply NIST RMF govern/map, OWASP checks, bias evaluation, human oversight.
 
 ## 17. Further reading
-- genai.owasp.org (checked); atlas.mitre.org (verify); nist.gov AI RMF.
-- EU AI Act text via eur-lex.europa.eu (verify).
-
+- [genai.owasp.org](https://genai.owasp.org) (checked); [atlas.mitre.org](https://atlas.mitre.org) (verify); [nist.gov](https://nist.gov) AI RMF.
+- EU AI Act text via [eur-lex.europa.eu](https://eur-lex.europa.eu) (verify).
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and [MITRE ATLAS](https://atlas.mitre.org/) (verify).
 
 ## 18. Gaps identified and filled

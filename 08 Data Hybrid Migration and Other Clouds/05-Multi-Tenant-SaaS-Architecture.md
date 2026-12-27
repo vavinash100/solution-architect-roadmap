@@ -157,7 +157,6 @@ Cross-tenant leakage is the top risk: enforce at multiple layers, test continuou
 ## 17. Further reading
 - Azure Architecture Center: multitenant solutions (verify)
 - AWS SaaS Lens (verify)
-
 - [Architect multitenant solutions on Azure](https://learn.microsoft.com/azure/architecture/guide/multitenant/overview) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled

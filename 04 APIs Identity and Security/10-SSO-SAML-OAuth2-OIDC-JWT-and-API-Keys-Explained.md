@@ -360,9 +360,9 @@ Validate `iss`, `aud`, `exp`, signature and algorithm (reject `none`); never acc
 **Answers.** 1) No: OAuth authorises access; OIDC adds authentication. 2) It is meant for the client app (audience = the client), not the API, and mixing them lets tokens be replayed against wrong services. 3) OIDC with Authorization Code + PKCE; SAML is XML-based and awkward on mobile. 4) A key identifies an app, not the user, cannot limit data per user and is easily leaked. 5) A valid signature from a trusted issuer, correct audience, unexpired, plus required claims. 6) Client Credentials (or better, a managed identity). Exercise: HR portal → SAML via Entra enterprise app (SSO); React and mobile → OIDC code + PKCE; partner → client credentials with certificate (+ API key for metering); tokens validated by gateway and APIs.
 
 ## 17. Further reading
-- RFC 6749 (OAuth 2.0), RFC 7636 (PKCE), RFC 7519 (JWT), OpenID Connect Core 1.0 (openid.net)
-- Microsoft identity platform documentation (learn.microsoft.com/entra/identity-platform, verify)
-- OAuth 2.1 draft status (oauth.net/2.1, verify)
+- [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749) (OAuth 2.0), [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636) (PKCE), [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519) (JWT), OpenID Connect Core 1.0 ([openid.net](https://openid.net))
+- Microsoft identity platform documentation ([learn.microsoft.com/entra/identity-platform](https://learn.microsoft.com/entra/identity-platform), verify)
+- OAuth 2.1 draft status ([oauth.net/2.1](https://oauth.net/2.1), verify)
 
 ## 18. Gaps identified and filled
 **Also covered:** SSO/SAML, the decision flows, HMAC replay protection (timestamp and nonce), novice analogies and sequence diagrams, cloud mapping. Source nuance: the grid shows 'Bearer tokens' and 'JWT' as separate methods; here a JWT is the *format* and bearer is how it is *carried*, so a JWT access token is both.

@@ -176,7 +176,7 @@ Least privilege pipeline identities; protected branches; pinned action versions;
 **Answers.** 1) Leakage risk; use federated identity. 2) Gradual percentage vs full switch. 3) Add new schema first, remove old later. Exercise: canary 1%→10%→100% with error-rate gates.
 
 ## 17. Further reading
-- Microsoft Learn: GitHub Actions for Azure; Azure DevOps docs (verify).
+- Microsoft Learn: [GitHub Actions for Azure](https://learn.microsoft.com/azure/developer/github/github-actions); Azure DevOps docs (verify).
 
 ## 18. Gaps identified and filled
 

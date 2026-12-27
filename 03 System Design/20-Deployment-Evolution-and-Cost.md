@@ -144,9 +144,9 @@ flowchart TB
 **Answers.** 1) Instances of both versions run at once. 2) Canary exposes a slice; blue/green switches entire environments. 3) Tags and budgets with an accountable person. 4) Flags let you deploy dormant code and enable it gradually. Exercise: add new column, dual-write, backfill, switch reads, stop writing old, drop later.
 
 ## 17. Further reading
-- Microsoft Learn: Safe deployment practices; Cost Management docs (verify).
-- Martin Fowler: Expand-contract / Parallel change (verify).
-- FinOps Foundation (finops.org).
+- Microsoft Learn: [Safe deployment practices](https://learn.microsoft.com/azure/well-architected/operational-excellence/safe-deployments); [Cost Management docs](https://learn.microsoft.com/azure/cost-management-billing/) (verify).
+- Martin Fowler: [Expand-contract / Parallel change](https://martinfowler.com/bliki/ParallelChange.html) (verify).
+- FinOps Foundation ([finops.org](https://finops.org)).
 
 ## 18. Gaps identified and filled
 **Also covered:** Expand/contract, OIDC federation, budgets, tooling map.

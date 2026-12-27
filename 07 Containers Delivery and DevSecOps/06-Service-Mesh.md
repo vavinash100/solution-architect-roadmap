@@ -152,9 +152,8 @@ Use AuthorizationPolicy to deny by default; rotate certificates automatically. P
 **Answers.** 1) Proxies carrying traffic vs configuration brain. 2) They multiply load. 3) Few services/teams. Exercise: automatic mTLS, uniform metrics, traffic splitting; replace with libraries/Dapr.
 
 ## 17. Further reading
-- istio.io documentation; linkerd.io documentation (verify).
+- [istio.io](https://istio.io) documentation; [linkerd.io](https://linkerd.io) documentation (verify).
 - Microsoft Learn: Istio-based service mesh add-on for AKS (verify).
-
 - [Istio-based service mesh add-on for AKS](https://learn.microsoft.com/azure/aks/istio-about) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

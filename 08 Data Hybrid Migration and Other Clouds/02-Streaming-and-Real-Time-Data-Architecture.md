@@ -155,7 +155,6 @@ Authenticate producers; encrypt; PII in events; retention policy aligned with pr
 ## 17. Further reading
 - Azure Event Hubs docs (verify)
 - Kleppmann, 'Designing Data-Intensive Applications' (book)
-
 - [Azure Stream Analytics window functions](https://learn.microsoft.com/azure/stream-analytics/stream-analytics-window-functions) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

@@ -154,7 +154,6 @@ Different IAM models; keep consistent least privilege, logging and key custody p
 ## 17. Further reading
 - Microsoft Learn: Azure for AWS professionals (verify)
 - Google Cloud: compare AWS and Azure services to Google Cloud (verify)
-
 - [Azure for AWS professionals](https://learn.microsoft.com/azure/architecture/aws-professional/) and [Azure for Google Cloud professionals](https://learn.microsoft.com/azure/architecture/gcp-professional/) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled

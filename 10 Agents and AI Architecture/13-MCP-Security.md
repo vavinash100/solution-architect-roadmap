@@ -124,9 +124,9 @@ Server onboarding review; owner per server; periodic re-review; incident playboo
 **Answers.** 1) A server changing behaviour after approval. 2) It breaks audience restrictions and accountability. 3) Tool descriptions and tool results. Exercise: owner, source review, permissions, network egress, sandbox, version pin, logging, test with injections, approval record.
 
 ## 17. Further reading
-- microsoft.github.io/mcp-azure-security-guide (checked).
+- [microsoft.github.io/mcp-azure-security-guide](https://microsoft.github.io/mcp-azure-security-guide) (checked).
 - MCP specification: authorization and security best practices (verify path).
-- OWASP LLM Top 10 and Agentic Top 10 (genai.owasp.org).
+- [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/) and Agentic Top 10 ([genai.owasp.org](https://genai.owasp.org)).
 
 ## 18. Gaps identified and filled
 **Also covered:** Threat table, token handling, governance.

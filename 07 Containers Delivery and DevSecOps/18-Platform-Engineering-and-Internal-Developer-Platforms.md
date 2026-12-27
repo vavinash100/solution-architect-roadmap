@@ -122,8 +122,8 @@ Platform is high-privilege infrastructure: protect pipeline identities, template
 
 ## 17. Further reading
 - Team Topologies (book)
-- DORA research (dora.dev, verify)
-- backstage.io docs
+- DORA research ([dora.dev](https://dora.dev), verify)
+- [backstage.io](https://backstage.io) docs
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

@@ -166,8 +166,7 @@ Treat model files as code (supply chain); restrict who can download models; cont
 
 ## 17. Further reading
 - Stanford CS231n and fast.ai course (verify)
-- pytorch.org tutorials
-
+- [pytorch.org](https://pytorch.org) tutorials
 - [Neural networks, a visual introduction](https://www.3blue1brown.com/topics/neural-networks) (3Blue1Brown, verify).
 
 ## 18. Gaps identified and filled

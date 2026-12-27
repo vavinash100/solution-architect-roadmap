@@ -269,10 +269,10 @@ Prefer Entra ID and managed identity to SAS keys; scope permissions per queue/to
 **Answers.** 1) Event: something happened, many unknown listeners; command: a request for one consumer to do work. 2) Event Hubs: partitioned streaming log built for that throughput, with Capture and Kafka support. 3) The message is locked, not deleted, until the receiver completes it; if it fails or the lock expires it reappears and eventually dead-letters. 4) Retries with exponential backoff, then dead-letters or drops after expiry. 5) Use a partition key so related events share a partition; ordering holds only per partition. 6) Delivery is at-least-once; retries and redelivery produce duplicates. Exercise: orders → Service Bus topic (sessions per order if ordering matters); invoice PDF → Event Grid BlobCreated → Function; trackers → Event Hubs (or Event Grid MQTT broker for device messaging); partner notices → webhook subscriptions with signing, retry and DLQ.
 
 ## 17. Further reading
-- Microsoft: Choose between Azure messaging services (learn.microsoft.com/azure/service-bus-messaging/compare-messaging-services, verify)
+- Microsoft: [Choose between Azure messaging services](https://learn.microsoft.com/azure/service-bus-messaging/compare-messaging-services) ([learn.microsoft.com/azure/service-bus-messaging/compare-messaging-services](https://learn.microsoft.com/azure/service-bus-messaging/compare-messaging-services), verify)
 - Microsoft documentation for Event Grid, Event Hubs and Service Bus (learn.microsoft.com, verify)
-- CloudEvents specification (cloudevents.io, verify)
-- Enterprise Integration Patterns (enterpriseintegrationpatterns.com)
+- CloudEvents specification ([cloudevents.io](https://cloudevents.io), verify)
+- Enterprise Integration Patterns ([enterpriseintegrationpatterns.com](https://enterpriseintegrationpatterns.com))
 
 ## 18. Gaps identified and filled
 **Also covered:** the full comparison of Event Grid, Event Hubs, Service Bus and Storage Queues, namespaces and MQTT, delivery semantics, dead-lettering, idempotency, decision flow, patterns and lab.

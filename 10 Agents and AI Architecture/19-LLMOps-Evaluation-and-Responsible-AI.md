@@ -149,7 +149,6 @@ Privacy: minimise personal data in prompts and logs; retention limits; user tran
 
 ## 17. Further reading
 - Microsoft Responsible AI principles; NIST AI RMF (see [Frameworks and governance](../09%20AI%20Foundations%20and%20RAG/16-AI-Security-Frameworks-and-Governance.md)); verify links.
-
 - [Evaluation of generative AI applications](https://learn.microsoft.com/azure/foundry/concepts/observability) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

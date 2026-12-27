@@ -194,8 +194,8 @@ flowchart TB
 
 ## 17. Further reading
 - IETF draft "The Idempotency-Key HTTP Header Field" (verify status).
-- Microsoft Learn: Retry pattern, Azure Architecture Center (verify).
-- AWS Builders' Library: "Timeouts, retries and backoff with jitter" (verify).
+- Microsoft Learn: [Retry pattern](https://learn.microsoft.com/azure/architecture/patterns/retry), Azure Architecture Center (verify).
+- [AWS Builders' Library](https://aws.amazon.com/builders-library/): "Timeouts, retries and backoff with jitter" (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Key store design, retry budgets, nested retry warning, polly sample, security.

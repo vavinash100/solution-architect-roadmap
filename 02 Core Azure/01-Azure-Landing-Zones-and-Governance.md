@@ -150,7 +150,6 @@ Break-glass accounts, PIM, policy exemptions with expiry and owner, cost allocat
 ## 17. Further reading
 - Microsoft Learn: Cloud Adoption Framework, Azure landing zones (verify).
 - Azure Verified Modules (aka.ms/avm, verify).
-
 - [What is an Azure landing zone?](https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled

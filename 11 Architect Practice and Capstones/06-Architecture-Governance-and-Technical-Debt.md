@@ -152,7 +152,6 @@ Exceptions are logged with owner, risk and expiry; audits use the decision log.
 ## 17. Further reading
 - 'Building Evolutionary Architectures' (book)
 - Team Topologies (book)
-
 - [Technical debt](https://martinfowler.com/bliki/TechnicalDebt.html) by Martin Fowler and the [Technology Radar](https://www.thoughtworks.com/radar) (Thoughtworks, verify).
 
 ## 18. Gaps identified and filled

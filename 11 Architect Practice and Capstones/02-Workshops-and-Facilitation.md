@@ -168,7 +168,7 @@ flowchart LR
 
 ## 17. Further reading
 - Gamestorming (Gray, Brown, Macanufo).
-- eventstorming.com (verify).
+- [eventstorming.com](https://eventstorming.com) (verify).
 - SEI material on the Quality Attribute Workshop (verify).
 
 ## 18. Gaps identified and filled

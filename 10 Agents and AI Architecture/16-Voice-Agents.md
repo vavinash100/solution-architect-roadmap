@@ -170,7 +170,7 @@ flowchart LR
 
 ## 17. Further reading
 - Microsoft Learn: Voice Live API and voice agents in Foundry (verify).
-- webrtc.org.
+- [webrtc.org](https://webrtc.org).
 
 ## 18. Gaps identified and filled
 **Also covered:** delay budget, turn taking, consent.

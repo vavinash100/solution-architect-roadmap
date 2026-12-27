@@ -134,7 +134,7 @@ Use fictional data only; do not use real customer information in practice packs.
 **Answers.** 1) Choosing between rehost and refactor for the ERP-dependent systems / data migration cut-over. 2) Broader model choice and simpler DR; residency control relaxed but still need access control. 3) Dedicated database/stamp with customer-managed keys; pooled for small tenants. Exercise: use the pack contents list.
 
 ## 17. Further reading
-- Azure Architecture Center case studies and reference architectures (verify)
+- [Azure Architecture Center case studies](https://learn.microsoft.com/azure/architecture/browse/) and reference architectures (verify)
 - step 44 ticketing capstone
 
 ## 18. Gaps identified and filled

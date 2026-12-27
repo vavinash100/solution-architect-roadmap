@@ -576,11 +576,11 @@ flowchart TB
 ## 17. Further reading
 - Gamma, Helm, Johnson, Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software* (verify current edition)
 - Refactoring Guru design patterns catalogue: refactoring.guru/design-patterns (verify)
-- Microsoft Learn, .NET dependency injection and ASP.NET Core middleware documentation on learn.microsoft.com (verify page paths)
+- Microsoft Learn, .NET dependency injection and ASP.NET Core middleware documentation on [learn.microsoft.com](https://learn.microsoft.com) (verify page paths)
 - Robert C. Martin, *Clean Architecture* (verify current edition)
-- Martin Fowler, *Patterns of Enterprise Application Architecture* and martinfowler.com/eaaCatalog (verify)
+- Martin Fowler, *Patterns of Enterprise Application Architecture* and [martinfowler.com/eaaCatalog](https://martinfowler.com/eaaCatalog) (verify)
 - Eric Evans, *Domain-Driven Design* (verify current edition)
-- Azure Architecture Center, cloud design patterns: learn.microsoft.com/azure/architecture/patterns (web-checked in [Architectural patterns](../03%20System%20Design/15-Architectural-Patterns.md))
+- Azure Architecture Center, cloud design patterns: [learn.microsoft.com/azure/architecture/patterns](https://learn.microsoft.com/azure/architecture/patterns) (web-checked in [Architectural patterns](../03%20System%20Design/15-Architectural-Patterns.md))
 
 ## 18. Gaps identified and filled
 **Also covered:** SOLID and supporting rules, all 23 GoF patterns in three tables with .NET and system-scale cousins, enterprise patterns (DI, Repository, Unit of Work, Options, Result), nine C# implementations and three Python equivalents, a smell-to-pattern guide, six diagrams, and the three-scale mapping table. **Not covered here:** every GoF pattern with full code (only the nine most useful), functional-programming alternatives in depth, and DDD tactical design beyond a glossary. **Not web-checked:** library names, licences and exact .NET API signatures, which are marked verify.

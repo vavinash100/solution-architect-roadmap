@@ -143,9 +143,9 @@ Everything sent to the browser can be read by the user. Validate and authorise o
 **Answers.** 1) It rejects only on network failure. 2) SSR or SSG. 3) No. **Exercise:** client-side rendering behind sign-in: no search need, repeat users, cheap static hosting.
 
 ## 17. Further reading
-- developer.mozilla.org (MDN Web Docs)
-- typescriptlang.org
-- web.dev (performance and Core Web Vitals)
+- [developer.mozilla.org](https://developer.mozilla.org) (MDN Web Docs)
+- [typescriptlang.org](https://typescriptlang.org)
+- [web.dev](https://web.dev) (performance and Core Web Vitals)
 
 ## 18. Gaps identified and filled
 **Also covered:** this whole document.

@@ -301,8 +301,8 @@ Never trust client messages; cap sizes and rates; validate JSON; authorise group
 **Answers.** 1) Radio broadcast / walkie-talkie / phone call. 2) SSE sends data only server → client after one request; WebSocket carries independent messages both ways at the same time. 3) One-way push to browsers: simpler, auto-reconnect, plain HTTP, proxy-friendly. 4) A message published on server 1 never reaches sockets on server 2; add a backplane (Redis pub/sub) or a managed service (SignalR, Web PubSub). 5) Intermediaries enforce idle timeouts; send periodic pings. 6) SSE with streamed chunks, proxy buffering off. Exercise: viewers on SSE or Web PubSub fan-out (one-way, large audience); traders on WebSocket with token auth and per-message authorisation; orders also persisted via Service Bus for reliability; scale by units; reconnect with last-event id.
 
 ## 17. Further reading
-- WHATWG HTML Living Standard: Server-sent events (html.spec.whatwg.org, verify)
-- RFC 6455 (WebSocket), RFC 9110 (HTTP semantics), MDN Web Docs on EventSource and WebSocket (developer.mozilla.org, verify)
+- WHATWG HTML Living Standard: Server-sent events ([html.spec.whatwg.org](https://html.spec.whatwg.org), verify)
+- [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455) (WebSocket), [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) (HTTP semantics), MDN Web Docs on EventSource and WebSocket ([developer.mozilla.org](https://developer.mozilla.org), verify)
 - Microsoft: Azure SignalR Service and Web PubSub documentation (learn.microsoft.com, verify)
 
 ## 18. Gaps identified and filled

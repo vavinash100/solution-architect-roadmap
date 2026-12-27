@@ -142,9 +142,8 @@ Track findings by category; set remediation SLAs; train developers annually; inc
 **Answers.** 1) Supply Chain Failures and Mishandling of Exceptional Conditions. 2) Merged into Broken Access Control. 3) On error, deny access. Exercise: check object auth, rate limits/MFA, log failures, errors deny and do not leak.
 
 ## 17. Further reading
-- owasp.org/Top10/2025/ (checked).
-- OWASP ASVS (owasp.org/www-project-application-security-verification-standard).
-
+- [owasp.org/Top10/2025/](https://owasp.org/Top10/2025/) (checked).
+- OWASP ASVS ([owasp.org/www-project-application-security-verification-standard](https://owasp.org/www-project-application-security-verification-standard)).
 - [OWASP Top 10](https://owasp.org/www-project-top-ten/) and [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) (verify).
 
 ## 18. Gaps identified and filled

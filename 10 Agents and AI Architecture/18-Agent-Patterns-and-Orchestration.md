@@ -171,7 +171,6 @@ Excessive agency (OWASP LLM06) is the main risk; log all actions; kill switch; o
 
 ## 17. Further reading
 - Anthropic: "Building effective agents" (verify link); OWASP Agentic Top 10; Microsoft Learn agent docs (verify).
-
 - [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (Anthropic, verify).
 
 ## 18. Gaps identified and filled

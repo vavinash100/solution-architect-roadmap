@@ -175,7 +175,7 @@ Do not log secrets or personal data; retention by policy; RBAC on workspaces.
 **Answers.** 1) Kusto Query Language. 2) They reflect user impact. 3) Data ingested and retained. Exercise: `requests | where duration > 1000 | summarize count() by name`.
 
 ## 17. Further reading
-- Microsoft Learn: Azure Monitor overview; Application Insights OpenTelemetry (verify).
+- Microsoft Learn: [Azure Monitor overview](https://learn.microsoft.com/azure/azure-monitor/fundamentals/overview); Application Insights OpenTelemetry (verify).
 
 ## 18. Gaps identified and filled
 

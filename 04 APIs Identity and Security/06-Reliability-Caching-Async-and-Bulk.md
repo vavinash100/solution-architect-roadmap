@@ -170,8 +170,8 @@ Validate content type and size; malware scanning (Defender for Storage; check pl
 **Answers.** 1) Precondition failed, often ETag mismatch. 2) Work is not finished; give a status URL. 3) Avoids API bandwidth and timeouts. Exercise: POST creates job; 202; worker builds zip; status endpoint returns signed download URL expiring soon.
 
 ## 17. Further reading
-- RFC 9110 (conditional requests); RFC 9111 (caching).
-- Microsoft Learn: Asynchronous Request-Reply pattern (verify).
+- [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) (conditional requests); [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111) (caching).
+- Microsoft Learn: [Asynchronous Request-Reply pattern](https://learn.microsoft.com/azure/architecture/patterns/async-request-reply) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Presigned upload security, scanning, job design.

@@ -159,9 +159,8 @@ GraphQL: depth/complexity limits, persisted queries, field-level auth, rate limi
 **Answers.** 1) POST to one endpoint with varying bodies. 2) Speed, typed contracts, streaming. 3) Expensive deep/complex queries. Exercise: GraphQL BFF; REST; gRPC.
 
 ## 17. Further reading
-- graphql.org; grpc.io (verify).
+- [graphql.org](https://graphql.org); [grpc.io](https://grpc.io) (verify).
 - Microsoft Learn: gRPC for .NET (verify).
-
 - [Compare gRPC services with HTTP APIs](https://learn.microsoft.com/aspnet/core/grpc/comparison) (Microsoft Learn, verify) and [GraphQL best practices](https://graphql.org/learn/best-practices/) (verify).
 
 ## 18. Gaps identified and filled

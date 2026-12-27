@@ -251,10 +251,10 @@ flowchart LR
 **Answers.** 1) When the risk is compatibility between independently released services. 2) Lines can run with no useful assertion. 3) Failed critical journeys, missed performance budget, severe vulnerabilities, worse error rate in canary. 4) Quarantine it with an owner and deadline, and cover the risk. Exercise: unit tests for amounts and rounding, integration tests for idempotency (the same request twice charges once), contract tests for both clients, load test at peak, resilience test for a payment provider timeout, security scans, canary with automatic rollback.
 
 ## 17. Further reading
-- learn.microsoft.com/azure/app-testing (verify)
-- learn.microsoft.com/azure/chaos-studio (verify)
-- docs.pact.io (verify)
-- playwright.dev (verify)
+- [learn.microsoft.com/azure/app-testing](https://learn.microsoft.com/azure/app-testing) (verify)
+- [learn.microsoft.com/azure/chaos-studio](https://learn.microsoft.com/azure/chaos-studio) (verify)
+- [docs.pact.io](https://docs.pact.io) (verify)
+- [playwright.dev](https://playwright.dev) (verify)
 
 ## 18. Gaps identified and filled
 **Also covered:** Testing was spread across the roadmap with no single strategy. Links marked "verify" were not opened.

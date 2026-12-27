@@ -290,9 +290,9 @@ Ingestion volume is usually the main bill. Decide per environment: log level, sa
 **Answers.** 1) Logging library. 2) No. 3) Filtering, sampling, redaction or more than one destination. **Exercise:** move calls behind `ILogger`, send output to standard output, add OpenTelemetry for traces and metrics, run both for a release, compare, then remove log4net.
 
 ## 17. Further reading
-- opentelemetry.io documentation
+- [opentelemetry.io](https://opentelemetry.io) documentation
 - Microsoft Learn: enable OpenTelemetry in Application Insights
-- serilog.net; nlog-project.org; logging.apache.org/log4net
+- [serilog.net](https://serilog.net); [nlog-project.org](https://nlog-project.org); [logging.apache.org/log4net](https://logging.apache.org/log4net)
 - AWS: X-Ray SDK and daemon end-of-support timeline
 
 ## 18. Gaps identified and filled

@@ -204,9 +204,9 @@ sequenceDiagram
 **Answers.** 1) Locks, coupling and availability costs; many services lack support. 2) Lost or phantom events between commit and publish. 3) Send a correction email; it cannot be undone. 4) Many steps, branching, need for visibility. Exercise: cancel booking → release seats → refund (idempotent) → notify; handle refund failure with retry and manual queue.
 
 ## 17. Further reading
-- Microsoft Learn: Saga distributed transactions pattern (verify URL).
-- Microservices.io: Transactional outbox (microservices.io/patterns/data/transactional-outbox.html, verify).
-- Durable Functions documentation, Microsoft Learn (verify).
+- Microsoft Learn: [Saga distributed transactions pattern](https://learn.microsoft.com/azure/architecture/patterns/saga) (verify URL).
+- Microservices.io: Transactional outbox ([microservices.io/patterns/data/transactional-outbox.html](https://microservices.io/patterns/data/transactional-outbox.html), verify).
+- [Durable Functions documentation](https://learn.microsoft.com/azure/azure-functions/durable/durable-functions-overview), Microsoft Learn (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Outbox/inbox, compensation limits, orchestration tooling, late-payment case.

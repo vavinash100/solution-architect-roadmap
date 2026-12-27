@@ -248,11 +248,11 @@ Keep commercial documents and licence inventories in a controlled location: they
 **Answers.** 1) Azure Hybrid Benefit, which requires active Software Assurance or a qualifying subscription and is not available on dev/test subscriptions. 2) Software Assurance benefits including Azure Hybrid Benefit are not available in CSP, so a design that assumed the benefit becomes more expensive. 3) A reservation commits to a specific resource type in a region for a deeper discount; a savings plan commits to an hourly spend applied flexibly across compute. 4) It expires and the unused portion is not refunded. 5) Right-sizing, because a commitment locks in whatever size you chose. 6) vCore. 7) Reservation exchanges end for services covered by savings plans. 8) Eviction at short notice, and any state that cannot be recreated. Exercise: assume Azure Hybrid Benefit on Windows and SQL cores with Software Assurance; right-size from current telemetry; three-year reservations on the stable core and a one-year savings plan on the variable tier; dev/test rates plus auto-shutdown for non-production; ask procurement whether Software Assurance will be retained and under which vehicle before sign-off; if it is not retained, re-model with licence-included rates, consider Linux and PostgreSQL for new workloads, and revisit SQL tiering.
 
 ## 17. Further reading
-- learn.microsoft.com/azure/cost-management-billing (web-checked for MCA transition guidance)
-- Microsoft licensing terms site: microsoft.com/licensing/terms (web-checked for Azure support and reservation terms)
-- Azure pricing calculator and the Azure Hybrid Benefit page (azure.microsoft.com, verify)
+- [learn.microsoft.com/azure/cost-management-billing](https://learn.microsoft.com/azure/cost-management-billing) (web-checked for MCA transition guidance)
+- Microsoft licensing terms site: [microsoft.com/licensing/terms](https://microsoft.com/licensing/terms) (web-checked for Azure support and reservation terms)
+- Azure pricing calculator and the Azure Hybrid Benefit page ([azure.microsoft.com](https://azure.microsoft.com), verify)
 - Microsoft Partner Center announcements for commercial changes such as the February 2027 reservation exchange change (web-checked)
-- FinOps Foundation framework (finops.org) and the Microsoft FinOps toolkit (verify)
+- FinOps Foundation framework ([finops.org](https://finops.org)) and the Microsoft FinOps toolkit (verify)
 
 ## 18. Gaps identified and filled
 **Also covered:** the agreement types and their consequences, the full lever set with the catches, the stacking rules, the architect's cost conversation in order, the licensing questions that are really architecture questions, the February 2027 exchange change, and a commercial section template for a design.

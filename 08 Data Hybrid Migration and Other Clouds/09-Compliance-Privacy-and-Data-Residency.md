@@ -132,7 +132,7 @@ Privacy by design; data subject requests (find, export, delete); processors and 
 **Answers.** 1) Where data sits vs which laws govern it. 2) No, shared responsibility. 3) Failover copies are still data. Exercise: identify all stores, backups, logs; build deletion workflow and retention.
 
 ## 17. Further reading
-- Microsoft Service Trust Portal; GDPR text (eur-lex.europa.eu); verify links.
+- [Microsoft Service Trust Portal](https://servicetrust.microsoft.com/); [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj) ([eur-lex.europa.eu](https://eur-lex.europa.eu)); verify links.
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

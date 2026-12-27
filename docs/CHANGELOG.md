@@ -2,6 +2,15 @@
 
 History of additions and the facts verified against public documentation. Information reflects **December 2026**.
 
+## Every stage deepened, 27 December 2026
+| Change | Where |
+|---|---|
+| Step-by-step walk-throughs in plain words, most of them with one running example | The 70 shortest documents, in Stages 2, 4 to 12 |
+| Worked failure: what happened, how to notice it, how to stop it, how to prevent it | Every study document |
+| Every glossary term now has a plain definition | 157 documents |
+| Clickable links to official guides | Further reading in almost every document |
+| Small Python examples run, with real output shown | Steps 127, 134, 135, 149, 150, 156, 162 and 166 |
+
 ## Stage 1 rewritten for beginners, 27 December 2026
 | Change | Where |
 |---|---|

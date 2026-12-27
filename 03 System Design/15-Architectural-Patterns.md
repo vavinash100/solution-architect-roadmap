@@ -552,12 +552,12 @@ sequenceDiagram
 **Answers.** 1) Strangler Fig: replace a legacy system gradually behind a facade. Claim Check: messages too large for the broker, so send a reference. Circuit Breaker: stop hammering a failing dependency and fail fast. 2) Brokers deliver at least once and consumers may be retried, so the same message can be handled twice. Handlers must produce the same result the second time. 3) CQRS separates the models for writing and reading. Event Sourcing stores the sequence of events as the source of truth. They are independent and can be used apart. 4) Attempts multiply across layers (for example 3 x 3 x 3 = 27 calls), flooding an already struggling dependency. Retry at one chosen layer. 5) When there are several instances and the limit must be shared across them, or when abuse must be stopped before it reaches the app. Use a gateway or Front Door. 6) Otherwise both systems stay in production indefinitely, doubling cost and risk. Track remaining legacy traffic and set a retirement date. Exercise sketch: (1) Retry with jitter, Circuit Breaker, Bulkhead around the provider, with a queue-and-retry-later fallback. (2) Rate limiting at the gateway, Queue-Based Load Leveling with Competing Consumers autoscaled on queue age, Cache-Aside for the catalogue. (3) Strangler Fig facade with an Anti-Corruption Layer to the ERP. Metrics: breaker open duration, queue age, dead-letter count (also consider cache hit ratio and share of traffic still on legacy).
 
 ## 17. Further reading
-- Azure Architecture Center, cloud design patterns catalog: learn.microsoft.com/azure/architecture/patterns (web-checked)
-- Azure Architecture Center changelog for new patterns such as Rate Limiting: learn.microsoft.com/azure/architecture/changelog (web-checked)
-- Gregor Hohpe and Bobby Woolf, *Enterprise Integration Patterns* and the site enterpriseintegrationpatterns.com (verify)
-- Chris Richardson, microservices.io pattern language (verify)
+- Azure Architecture Center, cloud design patterns catalog: [learn.microsoft.com/azure/architecture/patterns](https://learn.microsoft.com/azure/architecture/patterns) (web-checked)
+- Azure Architecture Center changelog for new patterns such as Rate Limiting: [learn.microsoft.com/azure/architecture/changelog](https://learn.microsoft.com/azure/architecture/changelog) (web-checked)
+- Gregor Hohpe and Bobby Woolf, *Enterprise Integration Patterns* and the site [enterpriseintegrationpatterns.com](https://enterpriseintegrationpatterns.com) (verify)
+- Chris Richardson, [microservices.io](https://microservices.io) pattern language (verify)
 - Martin Kleppmann, *Designing Data-Intensive Applications*, O'Reilly (verify the current edition)
-- YARP documentation on learn.microsoft.com and github.com/microsoft/reverse-proxy (verify)
+- YARP documentation on [learn.microsoft.com](https://learn.microsoft.com) and [github.com/microsoft/reverse-proxy](https://github.com/microsoft/reverse-proxy) (verify)
 - Azure Service Bus .NET client documentation, ServiceBusProcessor (verify)
 
 ## 18. Gaps identified and filled

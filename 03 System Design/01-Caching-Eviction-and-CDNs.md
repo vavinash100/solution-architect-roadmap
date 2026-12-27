@@ -169,10 +169,10 @@ flowchart LR
 **Answers.** 1) TTL expires by time; eviction removes under memory pressure. 2) To spread expirations and avoid synchronised misses. 3) The cache may be stale; correctness needs the authoritative store. 4) The cache key may not include the user, leaking data. Exercise: cache base catalogue publicly with versioned URLs; compute discounts per user on the server, uncached or with `private` caching.
 
 ## 17. Further reading
-- Microsoft Learn: Azure Managed Redis overview and the Azure Cache for Redis retirement FAQ (learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq).
-- Microsoft Learn: Cache-Aside pattern, Azure Architecture Center (verify).
+- Microsoft Learn: Azure Managed Redis overview and the Azure Cache for Redis retirement FAQ ([learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq)).
+- Microsoft Learn: [Cache-Aside pattern](https://learn.microsoft.com/azure/architecture/patterns/cache-aside), Azure Architecture Center (verify).
 - AWS: ElastiCache documentation (verify). Google Cloud: Memorystore documentation (verify).
-- RFC 9111 HTTP Caching (rfc-editor.org/rfc/rfc9111).
+- [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111) HTTP Caching.
 
 ## 18. Gaps identified and filled
 **Also covered:** Azure Redis retirement and Azure Managed Redis guidance (checked in Dec 2026); cloud mapping; code sketch; security; pitfalls; exercises.

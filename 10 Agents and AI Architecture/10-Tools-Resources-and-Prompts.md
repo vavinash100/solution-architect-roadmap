@@ -150,9 +150,8 @@ Review tool descriptions as untrusted input in third-party servers (they can con
 **Answers.** 1) Model vs user. 2) Different approval levels. 3) Malicious text in tool metadata influencing the model. Exercise: list_events (read), find_free_time (read), create_event (write, approval).
 
 ## 17. Further reading
-- modelcontextprotocol.io specification: server features (verify path).
+- [modelcontextprotocol.io](https://modelcontextprotocol.io) specification: server features (verify path).
 - Microsoft Learn: API Management MCP limitations (checked).
-
 - [MCP specification: tools](https://modelcontextprotocol.io/specification/) (verify).
 
 ## 18. Gaps identified and filled

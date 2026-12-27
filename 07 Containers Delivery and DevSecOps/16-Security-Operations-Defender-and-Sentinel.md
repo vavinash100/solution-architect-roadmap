@@ -171,8 +171,8 @@ flowchart LR
 **Answers.** 1) The first secures and protects resources; the second collects and correlates from many sources. 2) Cost and noise. 3) Anything that can stop the business, such as disabling accounts or isolating servers. 4) Sentinel is no longer managed in the Azure portal. Exercise: customer database; audit log; large export by an unusual account; revoke the session and confirm with the owner.
 
 ## 17. Further reading
-- Microsoft Learn: Microsoft Sentinel, Defender for Cloud, unified security operations (verify).
-- attack.mitre.org.
+- Microsoft Learn: [Microsoft Sentinel, Defender](https://learn.microsoft.com/azure/sentinel/) for Cloud, unified security operations (verify).
+- [attack.mitre.org](https://attack.mitre.org).
 
 ## 18. Gaps identified and filled
 **Also covered:** detections, playbooks, cost, portal transition.
