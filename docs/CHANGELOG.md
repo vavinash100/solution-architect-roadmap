@@ -2,6 +2,13 @@
 
 History of additions and the facts verified against public documentation. Information reflects **December 2026**.
 
+## AI terms and agent comparison, 27 December 2026
+| Change | Where |
+|---|---|
+| Reasoning models, KV and prompt caching, quantisation, Mixture of Experts, distillation | AI and ML Foundations 08 |
+| System prompt, temperature, context window, attention, hallucination and reinforcement learning explained with examples | AI and ML Foundations 07 |
+| AI agent compared with agentic AI | Agentic AI and Frameworks 01 |
+
 ## Logic Apps and scheduled jobs, 27 December 2026
 | Change | Where |
 |---|---|
