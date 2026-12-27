@@ -125,6 +125,13 @@ Set the value from the validated token at the start of each connection use: `EXE
 | Processing stops for 20 minutes | Dashboards are late | Event Hubs keeps events; continue from the last checkpoint |
 | Shared stamp is full | New tenants cannot join | Add a second shared stamp and move tenants using the catalogue |
 
+### Worked failure walkthrough: the largest customer slows down all others
+1. **What happens.** The largest tenant loads three years of data on a Monday morning. The dashboards of all other tenants need 30 seconds instead of two.
+2. **Signal.** The latency rises for everyone, but the number of requests rises for only one tenant. You see this only if your measurements carry the tenant's id.
+3. **Contain.** Pause this import. It can continue in the evening.
+4. **Fix.** Imports go through their own queue, with a limit for each tenant. Dashboards and imports use separate computing power.
+5. **Prevent.** A load test with one very large and fifty small tenants at the same time. The target is not "the import is fast", but "the small ones notice nothing".
+
 ## 11. Well-Architected view
 - **Reliability:** a stamp limits how many customers one fault can reach.
 - **Security:** token, code filter, row rule and tests: four layers.

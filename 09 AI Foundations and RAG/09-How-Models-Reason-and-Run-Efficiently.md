@@ -183,6 +183,13 @@ The tiny weight 0.003 became zero. Across billions of weights such losses can ch
 
 **Reference scenario: a support desk.** Most tickets are classified by a small distilled model. A shared 3,000-token policy preamble sits at the start of every prompt, so it is cached. Disputed refunds, a small share, go to a reasoning model in the background and a person approves the result.
 
+### Worked failure walkthrough: a genius for "yes" and "no"
+1. **What happened.** To be safe, the team used the strongest reasoning model at the highest effort for everything, including the question "Is this email a complaint?"
+2. **Signal.** Each email takes 25 seconds. The bill is thirty times higher than planned. The result is no better than before.
+3. **Look at the usage.** The visible answer has 1 token: "yes". The invisible thinking has 2,000, and it is paid for.
+4. **Fix.** Sort the tasks. *Simple sorting:* a small model without long thinking. *Writing:* a medium one. *Difficult planning or calculation:* the strong one.
+5. **Prevent.** For each task, test the smallest model first with 50 examples. Go up only when it is measurably too weak. Watch the thinking tokens separately in the cost report.
+
 ## 11. Well-Architected view
 - **Reliability:** set timeouts that suit reasoning calls; keep a fallback model.
 - **Security:** hidden reasoning is not a safety control; validate outputs and actions.

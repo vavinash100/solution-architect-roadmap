@@ -109,6 +109,14 @@ flowchart TB
 </details>
 *Requirements drive decisions, decisions drive the design, and tests feed back into the requirements.*
 
+### Worked failure walkthrough: the requirement nobody asked about
+1. **What happened.** The shop asked for "a page that shows the stock". The team delivered it on time.
+2. **Signal.** On the first Saturday, customers bought books that were not there. The page showed the stock from last night.
+3. **Why.** Everyone had an idea of "stock" and nobody asked, "how old may the number be?" The owner thought *seconds*, and the team thought *a day*.
+4. **Contain.** Show "about 5 left, checked at 02:00", and check the real number before payment.
+5. **Fix.** Write it as something that you can measure: "The number is at most 60 seconds old. The final check happens at payment."
+6. **Prevent.** For each requirement ask: how fast, how fresh, how many, how often, and what happens if not? The answer "I do not know" is a result too: write it down as an open question with a name.
+
 ## 11. Well-Architected view
 The Azure Well-Architected Framework has five pillars; AWS and Google Cloud publish equivalent frameworks.
 

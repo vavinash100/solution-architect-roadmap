@@ -219,6 +219,14 @@ flowchart TB
 </details>
 Patterns: *one container per access pattern* rather than per entity; *materialised views built from the change feed*; *synthetic partition keys* for skew; *time-to-live for telemetry*; *analytical store for reporting so OLTP RUs are not spent on reports*; *optimistic concurrency with ETags*.
 
+### Worked failure walkthrough: plenty of capacity and still refused
+1. **What happened.** The shop had bought 10,000 request units per second. In the sale, customers received error 429, although only 3,000 were in use.
+2. **Why.** The partition key was the *date*. All orders of today go to **one** partition. The 10,000 units are shared equally among 10 partitions, so today's partition has only 1,000.
+3. **Signal.** The chart "normalized RU consumption" shows one partition at 100 percent, and the others at nearly zero.
+4. **Contain.** Raise the units for a few hours. It is expensive, and it helps only a little.
+5. **Fix.** A new container with the customer id as the key, so that the load is spread. Copy the data over with the change feed, compare, and switch.
+6. **Prevent.** You cannot simply change the key of an existing container. So test it **before** the launch, with the real distribution, and look at the chart per partition.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

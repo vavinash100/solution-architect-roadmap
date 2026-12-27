@@ -109,6 +109,14 @@ flowchart LR
 </details>
 *Cached availability is a hint; every seat claim confirms in the authoritative store.*
 
+### Worked failure walkthrough: the restart that stopped the database
+1. **What happened.** The cache answered 95 percent of all requests. It was restarted for an update, at noon, and was empty.
+2. **Signal.** The database received twenty times its normal load within seconds, became slow, and stopped answering.
+3. **Why it did not recover.** The answers came so late that callers gave up and tried again. Nothing reached the cache, so it stayed empty.
+4. **Contain.** Let in only a part of the visitors, and let the cache fill. Then open the door slowly.
+5. **Fix.** *Only one asks:* for each missing item, one request goes to the database, and the others wait for its result. *Spread the expiry times* with some randomness, so that not everything expires at once. *Show old data* for a moment, if that is allowed.
+6. **Prevent.** Load the most important items before the cache receives traffic. Once a year, test the question: "Can we live without the cache for ten minutes?"
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

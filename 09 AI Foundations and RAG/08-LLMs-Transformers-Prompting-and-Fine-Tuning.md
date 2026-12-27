@@ -174,6 +174,14 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: trained, and wrong with more confidence
+1. **What happened.** The shop wanted its assistant to know the products. It fine-tuned a model with 3,000 product descriptions.
+2. **Signal.** The assistant now sounds exactly like the shop, and it invents prices and products that do not exist.
+3. **Why.** Fine-tuning mainly teaches **how** to speak, not reliable facts. The model learned what a product description *looks like*, and it can now write convincing new ones.
+4. **Contain.** Go back to the original model.
+5. **Fix.** Facts come from a search or from a tool (RAG). If the tone is still not right, first try better instructions with three examples. Only then think about fine-tuning, for the tone.
+6. **Prevent.** Ask before each training: "Do I want to change its **knowledge** or its **behaviour**?" For knowledge, training is almost always the wrong way.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

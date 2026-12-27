@@ -144,6 +144,14 @@ flowchart TB
 </details>
 **Scenario.** An internal IT-helpdesk copilot: answers from policy documents (Azure AI Search), checks ticket status and creates tickets (plugins calling an internal API with the user's delegated token), and asks for approval via a filter before any write.
 
+### Worked failure walkthrough: the helpdesk that closed everything
+1. **What happened.** The assistant had two functions: `CloseTicket` ("Closes a ticket") and `ResolveTicket` ("Resolves a ticket"). When users wrote "Thanks, I will try it", it closed the ticket.
+2. **Signal.** Many tickets are opened again the next day.
+3. **Why.** The model sees only the names and descriptions. For it, "closes a ticket" fits a friendly goodbye.
+4. **Contain.** Take away the function for closing. The assistant may only suggest it.
+5. **Fix.** One function with a clear description: "Marks a ticket as solved. Use it only after the user has confirmed in words that the problem is gone. Never use it when the user says that they will try something." A filter asks for confirmation before each closing.
+6. **Prevent.** Thirty short conversations as a test: in which of them **must** the function be called, and in which must it **not**?
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

@@ -231,6 +231,14 @@ flowchart TB
 </details>
 Patterns: *evaluation as a test suite*, *human-in-the-loop for high-impact decisions*, *model and prompt registry*, *decision log in the repo*, *progressive rollout and shadow mode*.
 
+### Worked failure walkthrough: 4,000 new lines, and nobody has read them
+1. **What happened.** With an AI assistant, a team built in one week what had been planned for a month. The tests were green.
+2. **Signal.** In the fourth week, every small change breaks something else. When asked "why is it done like this?", nobody knows the answer.
+3. **Look closer.** The AI had also written the tests. They check what the code **does**, and not what it **should** do. The same calculation of a discount exists in five variants.
+4. **Contain.** No new functions for one week. Each part gets a person who reads it, understands it and simplifies it.
+5. **Fix.** Small pieces: at most what one person can really read in 20 minutes. First a person writes in simple sentences what must be true, then the AI writes the code.
+6. **Prevent.** The rule for every pull request: whoever submits it must be able to explain each part, no matter who or what wrote it.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

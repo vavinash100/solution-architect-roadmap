@@ -102,6 +102,15 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: two reports, two truths
+1. **What happened.** In a meeting, sales showed revenue of 10.4 million. Finance showed 9.7. The next half hour was about whose number was right.
+2. **Why.** Both were right. Sales counted orders, and finance counted paid orders without returns. Both called it "revenue", and both had their own copy of the data.
+3. **Contain.** Write both definitions on one slide.
+4. **Fix.** Define the word **once**, in one place that both reports use: *revenue = paid, minus returns, without tax*. The other number receives another name: *orders received*.
+5. **Prevent.** Each important number has an owner, a sentence of definition and one source. New reports use it and do not calculate it again.
+
+**A second failure: the silent gap.** One night a source delivered only half of its rows, and the reports looked normal. **Fix:** check after each load: is the number of rows near the usual one? If not, stop, and show the date of the last good data on the report.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

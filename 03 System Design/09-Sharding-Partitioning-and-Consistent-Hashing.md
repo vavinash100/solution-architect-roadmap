@@ -90,6 +90,14 @@ flowchart TB
 </details>
 *A directory lets you move a big tenant without rehashing everyone.*
 
+### Worked failure walkthrough: ten new servers and a very long night
+1. **What happened.** The data was spread over 4 servers with a simple rule: *number modulo 4*. It became too much, so a fifth server was added, and the rule became *modulo 5*.
+2. **Signal.** Suddenly almost nothing was found where it was expected.
+3. **Why.** Number 7 was on server 3 (7 mod 4) and is now expected on server 2 (7 mod 5). About **80 percent** of all items must move.
+4. **Contain.** Go back to 4. Plan the move for real.
+5. **Fix.** Use *consistent hashing* or many small fixed parts, for example 1,024 parts on 4 servers. A fifth server then takes over about 205 parts, and the rest stay where they are.
+6. **Prevent.** Decide on the first day how you will grow from 4 to 5 to 50. This question is cheap today and very expensive later.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

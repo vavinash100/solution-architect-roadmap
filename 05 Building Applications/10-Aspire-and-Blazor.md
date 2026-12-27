@@ -266,6 +266,14 @@ flowchart TB
 </details>
 Patterns: *app model as the single source of composition truth*; *service defaults as a shared library*; *static rendering by default with interactive islands*; *the generated manifest as a draft, not the deployment*; *logical service names instead of addresses everywhere*.
 
+### Worked failure walkthrough: the page that forgot everything
+1. **What happened.** The shop's new pages used Blazor Interactive Server. People on the train filled in a long form, went through a tunnel, and everything was gone.
+2. **Why.** In this mode, the state lives on the **server**, connected through an open line. If the line is broken for too long, the server throws the state away.
+3. **Signal.** Many forms are started and few are finished, mostly on phones.
+4. **Contain.** Save a draft every few seconds, and load it again after a reconnect.
+5. **Fix.** For the public shop: static pages, with interactivity in the browser (WebAssembly) only where it is needed. Interactive Server stays for the internal tool in the office, where the network is stable.
+6. **Prevent.** Choose the render mode by asking: how good is the user's connection, and how many people are there at the same time? Test with the network switched off for 30 seconds.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

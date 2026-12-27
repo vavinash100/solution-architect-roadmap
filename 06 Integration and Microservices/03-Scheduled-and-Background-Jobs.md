@@ -261,6 +261,14 @@ This sketch records that a run was claimed, not that it finished. A real version
 
 **Reference scenario: a shop.** An unpaid order gets a scheduled Service Bus message for 30 minutes later; the consumer cancels it only if still unpaid. At 02:00 a Functions timer enqueues one reconciliation message per store, and queue-triggered functions process them. A Container Apps job builds the large monthly report. An alert fires if reconciliation has not reported success by 04:00.
 
+### Worked failure walkthrough: the job that ran three times
+1. **What happened.** At 07:00 every customer received the newsletter three times.
+2. **Why.** The timer was inside the web application. On Sunday the application had been scaled to three copies, and each copy has its own timer.
+3. **Signal.** Complaints, and three log entries at the same second from three different machines.
+4. **Contain.** Stop the job. Do **not** send an apology with the same job.
+5. **Fix.** The schedule belongs outside the web application: a timer function, or a job in Container Apps. In addition, the work itself is protected: before sending, save "newsletter 52, customer 7" with a unique key. If it exists, skip it.
+6. **Prevent.** For each job, three questions: What if it runs twice? What if it does **not** run? What if it is still running when the next one starts? For the second question you need an alert that rings when the success message is *missing*.
+
 ## 11. Well-Architected view
 - **Reliability:** persistent schedule, lock with expiry, retries with back-off, idempotent work, a stated catch-up rule.
 - **Security:** managed identity for the job; lock down job dashboards; no secrets in job arguments, which are often stored and shown.

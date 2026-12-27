@@ -93,6 +93,22 @@ flowchart LR
 </details>
 *Hold and order creation commit together; expiry returns seats.*
 
+### Worked failure walkthrough: one ticket, two owners
+1. **What happened.** Two people clicked on seat A12 in the same second. Both received a confirmation.
+2. **Look at the order of events:**
+
+| Time | Asha's request | Ravi's request |
+|---|---|---|
+| 1 | Reads: A12 is free | |
+| 2 | | Reads: A12 is free |
+| 3 | Saves: A12 belongs to Asha | |
+| 4 | | Saves: A12 belongs to Ravi |
+
+3. **Why.** Between *reading* and *saving* there is a gap. Both decided with old knowledge.
+4. **Contain.** Give Ravi a better seat and an apology.
+5. **Fix.** Ask and save in **one** step: `UPDATE seats SET owner = 'ravi' WHERE id = 'A12' AND owner IS NULL`. If no row was changed, the seat is gone. A unique key on the seat is a second safety net.
+6. **Prevent.** A test in which 50 requests want the same seat at the same moment. Exactly one may win.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

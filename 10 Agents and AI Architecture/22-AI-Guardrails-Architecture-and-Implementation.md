@@ -56,7 +56,7 @@ This function shows the first step. It is simple, and simple checks come first:
 ```python
 import re
 
-CARD = re.compile(r"\b(?:\d[ -]?){13,16}\b")
+CARD = re.compile(r"\b\d(?:[ -]?\d){12,15}\b")
 
 
 def valid_card(text: str) -> bool:

@@ -100,6 +100,14 @@ flowchart TB
 </details>
 *Identity at the front, managed identity behind, private data path, audit at the side.*
 
+### Worked failure walkthrough: "it is only the test system"
+1. **What happened.** For a realistic test, someone copied the real customer data into the test environment. Ten people had access, with one shared password.
+2. **Signal.** A security researcher writes: "Your test database is open on the internet."
+3. **Why.** The protection was attached to the *name* of the environment, and not to the **data**. Real data is real data everywhere.
+4. **Contain.** Close the access, replace the password, look at the logs, and tell the person responsible for data protection.
+5. **Fix.** Invented data for tests. If real data is really needed: remove names, addresses and numbers *before* copying.
+6. **Prevent.** A rule that blocks public databases in **every** subscription, including test. On the drawing of the system, each copy of personal data gets the same trust boundary as the original.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

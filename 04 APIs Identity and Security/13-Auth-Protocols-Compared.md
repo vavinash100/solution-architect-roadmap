@@ -96,6 +96,14 @@ Both SAML and OIDC send the user to the identity provider and bring back a signe
 ## 10. Architecture patterns and a reference scenario
 **Scenario.** Staff use a new React portal (OIDC), a purchased HR product (SAML) and a nightly job (managed identity). The portal calls APIs with access tokens (OAuth). SCIM creates HR accounts. One identity provider, one place to disable a leaver.
 
+### Worked failure walkthrough: Monday morning, nobody can sign in
+1. **What happened.** At 00:00 on Monday, 2,000 employees could no longer open the HR system. Everything else worked.
+2. **Signal.** The error says "invalid signature". Only applications that use **SAML** are affected.
+3. **Why.** The certificate with which the identity provider signs had expired. With OIDC, applications fetch new keys by themselves. With SAML, someone must install the new certificate on both sides.
+4. **Contain.** Create a new certificate, give it to the HR provider, and use the emergency account until then.
+5. **Fix.** Add the new certificate *beside* the old one some weeks before the end, if the application allows two.
+6. **Prevent.** A list of all SAML applications with their end dates, an alert 60 days before, and an owner for each. For new applications, prefer OIDC.
+
 ## 11. Well-Architected view
 
 | Pillar | Point |

@@ -220,6 +220,14 @@ flowchart LR
 </details>
 Patterns: *API gateway* at the edge, *BFF* per client type, *gRPC inside / REST or GraphQL outside*, *webhooks plus reconciliation job* (poll as a safety net), *anti-corruption layer* wrapping SOAP.
 
+### Worked failure walkthrough: the open line that nobody closed
+1. **What happened.** The shop used WebSockets to show the delivery status live. After each release of the server, all 40,000 clients lost their connection, and connected again **in the same second**.
+2. **Signal.** Every release brings two minutes of errors, although the new version is fine.
+3. **Contain.** Release one server after the other, with a pause.
+4. **Fix.** Clients wait for a random time between 1 and 30 seconds before they try again. After reconnecting, they ask with a normal `GET` for what they missed.
+5. **A better question:** does this need a WebSocket? The status changes four times in two days, and only the server speaks. *Server-sent events*, or a question every minute, would be enough.
+6. **Prevent.** Choose the simplest style that fulfils the need. Each open connection is a small promise that you must keep during every release.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

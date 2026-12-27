@@ -129,7 +129,6 @@ az monitor app-insights query \
 > Avoid secrets in test files. Use Azure Key Vault references or managed identities for any credentials the test needs.
 
 ## 10. Architecture patterns and a reference scenario
-
 **Scenario:** an event-ticketing API serves 1 million page views a day. Browsing is read-heavy and checkout is write-heavy.
 
 ![Animated diagram: 10. Architecture patterns and a reference scenario](../images/01-07-2.svg)
@@ -158,6 +157,14 @@ Sizing steps for this scenario:
 2. Apply a peak factor that you measure, not one you guess. A 10× figure is only hypothetical.
 3. Set the p95 target per path. Browsing might allow 300 ms and checkout 800 ms.
 4. Size the pool and queue so that concurrency stays under the budget at peak.
+
+### Worked failure walkthrough: a fine average and angry customers
+1. **What happened.** The dashboard showed an average of 300 ms. Even so, complaints about a slow checkout came every day.
+2. **Look at the percentiles.** p50 is 120 ms, p95 is 900 ms, and **p99 is 9 seconds**. One in a hundred waits nine seconds.
+3. **It is worse than it sounds.** One purchase needs 20 calls. The chance that at least one of them is among the slowest one percent is 1 − 0.99²⁰, or about **18 percent**. So almost every fifth purchase meets a slow call.
+4. **Find.** The slow calls all belong to customers with very many old orders. For them, a query reads thousands of rows.
+5. **Fix.** Add an index, and load the old orders only when someone wants to see them.
+6. **Prevent.** Set the target and the alert on p95 and p99, never on the average.
 
 ## 11. Well-Architected view
 

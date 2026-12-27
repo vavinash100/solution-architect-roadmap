@@ -163,6 +163,13 @@ flowchart LR
 </details>
 Patterns: *gateway for models* (central logging, quotas, key hiding), *retrieval with security trimming*, *guardrails on both sides*, *evaluation in CI*, *tool access via MCP with least privilege*.
 
+### Worked failure walkthrough: seven tools in three months
+1. **What happened.** The team followed every new trend: a new framework in January, another in February, a third in March. Each time, the assistant was built again.
+2. **Signal.** After a quarter there are three half-finished versions, and no user has seen one of them.
+3. **Why.** The question was "which tool is the best?" and not "what do our users need next?"
+4. **Fix.** Choose one for each task and keep it for half a year. Exceptions need a reason that a **user** would understand.
+5. **Prevent.** Protect what lasts: your data, your test questions and your instructions, in simple formats. They survive every tool. With 50 test questions, you can also compare a new tool in one afternoon, and then decide calmly.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

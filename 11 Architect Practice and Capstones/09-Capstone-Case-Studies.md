@@ -87,6 +87,12 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: a beautiful pack that fell apart at one question
+1. **What happened.** A candidate presented an excellent design, with clean diagrams and good services. The first question was: "What happens if the payment provider does not answer for an hour?"
+2. **Silence.** The drawing showed an arrow to the provider, and nothing for the case that the arrow is broken.
+3. **How to repair it.** Go along every arrow and write down: what if it is slow, what if it fails, what if the message comes twice? For the shop: accept the order, keep the payment in a queue, and tell the customer honestly.
+4. **Prevent.** Before you present, ask a colleague to be unfriendly for 15 minutes. Collect the questions that you could not answer. **These questions are the most valuable part of the whole exercise.**
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

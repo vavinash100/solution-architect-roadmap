@@ -108,6 +108,14 @@ flowchart LR
 </details>
 *One authoritative store, several rebuildable views.*
 
+### Worked failure walkthrough: chosen for the wrong question
+1. **What happened.** The team chose a document database, because orders are easy to store as one document. Reading an order was very fast.
+2. **After half a year** finance asked: "Sales per product and month, please." The answer needs all orders of all customers.
+3. **Signal.** The report ran for 40 minutes, cost more than the whole shop, and slowed down the checkout.
+4. **Wrong fix.** Moving everything to another database in a panic.
+5. **Right fix.** Keep the orders where they are. Copy each change into a second store that is made for reports. The report may be five minutes old.
+6. **Prevent.** Before choosing, write down the ten most important **questions** to the data, including those of finance, support and the authorities. Then see which database answers them well.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

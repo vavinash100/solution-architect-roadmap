@@ -504,6 +504,13 @@ flowchart TB
 | Swap an algorithm | **Strategy** | Feature-flagged routing | App Configuration flags, traffic splitting |
 | Build step by step | **Builder** | Pipeline templates | Bicep modules, CDK |
 
+### Worked failure walkthrough: a pattern for every line
+1. **What happened.** After a course on design patterns, a team built a factory, a strategy and a decorator for the calculation of a delivery fee. There was one rule: 50, or free above 1,000.
+2. **Signal.** A new colleague needs two days to change 50 to 60. The number is in the seventh of nine files.
+3. **Why.** A pattern is an answer. Here, nobody had asked the question "**what will change?**"
+4. **Fix.** One function with four lines. If a second and a third rule appear, for example by region or by weight, *then* a strategy is useful.
+5. **Prevent.** In the review, ask for each additional layer: "Which change becomes easier with it, and has this change ever happened?" If there is no answer, leave it out.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

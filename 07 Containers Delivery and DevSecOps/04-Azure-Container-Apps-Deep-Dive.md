@@ -231,6 +231,18 @@ flowchart TB
 </details>
 Patterns: *revision-based canary release*, *event-driven worker scaling*, *internal-only services behind a gateway*, *sidecar via Dapr*, *jobs for batch and migrations*, *one environment per lifecycle stage and network boundary*.
 
+### Worked failure walkthrough: a green release and a dead website
+1. **What happened.** A new revision was released. The pipeline was green, and the website showed errors.
+2. **Why.** The container had started, so the platform believed that it was fine. But the application was still loading its data, and one setting was missing. There was no readiness check, so it received traffic at once.
+3. **Contain.** Send 100 percent of the traffic back to the old revision. It is still there, so this takes seconds:
+```bash
+az containerapp ingress traffic set -n ca-web -g rg-shop --revision-weight <old-revision>=100
+```
+4. **Fix.** Add a readiness check that answers "yes" only when the application can really work.
+5. **Prevent.** New revisions start with 0 percent. Test them under their own address, then give them 10 percent, and then all.
+
+**A second failure: scale to zero for the checkout.** The first customer of the morning waited 12 seconds and left. **Fix:** at least one or two copies for everything that a person waits for. Scale to zero for background work.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

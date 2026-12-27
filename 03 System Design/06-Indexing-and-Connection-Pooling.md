@@ -96,6 +96,14 @@ flowchart TB
 </details>
 *A pooler caps connections even when replicas surge.*
 
+### Worked failure walkthrough: more servers, less capacity
+1. **What happened.** Before a sale, the team raised the number of web servers from 5 to 40. When the sale began, the errors began too: "too many connections".
+2. **Calculate.** Each server keeps up to 100 connections. 5 × 100 = 500 was fine. 40 × 100 = **4,000**, and the database allows 1,000.
+3. **Contain.** Go back to 10 servers. It sounds wrong and it helps at once.
+4. **Fix.** Smaller pools: 40 × 20 = 800. Each connection is needed for only a few milliseconds, so 20 are usually enough. Or put a pooler in front of the database.
+5. **Look for leaks.** If the number of connections rises and never falls, some code does not give them back. In C#, use `await using`.
+6. **Prevent.** Write the formula in the runbook: *servers × pool size must stay below the limit of the database*. Set the maximum of the autoscaler so that it fits.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

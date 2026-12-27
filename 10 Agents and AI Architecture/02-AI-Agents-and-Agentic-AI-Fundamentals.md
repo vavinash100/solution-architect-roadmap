@@ -130,6 +130,13 @@ flowchart TB
 </details>
 Scenario: IT-helpdesk agent resets passwords only after human approval.
 
+### Worked failure walkthrough: an agent for a job with three steps
+1. **What happened.** Each evening, three things must happen: read the orders, make a table, send it by email. The team built an agent for this.
+2. **Signal.** On most days it worked. On some days it sent the table twice, on one day without the numbers, and once it asked a friendly question to nobody at 11 p.m.
+3. **Why.** The steps are always the same. The agent decides them anew every day, and every decision can be wrong.
+4. **Fix.** A normal scheduled program with 40 lines. If a summary in words is wanted, it makes **one** call to a model at the end.
+5. **Prevent.** Ask: "Could I draw the steps on paper **before** it starts?" If yes, use a program. An agent is for work in which the next step depends on what you find.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|

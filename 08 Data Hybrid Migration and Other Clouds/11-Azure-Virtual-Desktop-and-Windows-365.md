@@ -245,6 +245,14 @@ flowchart TB
 </details>
 Patterns: *segment by user profile, not by product*; *hub-and-spoke with ExpressRoute for line-of-business access*; *image as code with a gallery and drain-mode updates*; *profiles on premium file storage sized by IOPS per user*; *Conditional Access as the security perimeter*; *scaling plans as the primary cost control*.
 
+### Worked failure walkthrough: Monday, 8:30, everyone waits
+1. **What happened.** 400 people sign in between 8:30 and 8:45. The sign-in takes seven minutes instead of thirty seconds.
+2. **Why.** At night, most machines are switched off to save money. In the morning they start only when the first people arrive. At the same time, 400 profiles are loaded from one storage account, which reaches its limit.
+3. **Signal.** In the monitoring: long waiting for the profile, and storage at its maximum.
+4. **Contain.** Start all machines by hand at 8:00 tomorrow.
+5. **Fix.** The scaling plan starts them **before** the rush, from 7:45. Use faster storage for the profiles, and keep the profiles small.
+6. **Prevent.** Measure the time of a sign-in as a target, for example "95 percent under 60 seconds", and look at Monday morning, not at the average of the week.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
