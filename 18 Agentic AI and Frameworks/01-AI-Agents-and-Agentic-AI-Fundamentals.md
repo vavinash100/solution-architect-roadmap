@@ -20,6 +20,40 @@ Notes define agents (perceive, reason, plan, act), list types (rule-based, model
 **Plain language.** A program that uses a model to decide what to do next and uses tools to do it, until a goal is reached.
 **Technical definition.** An agent = LLM (reasoning) + tools (actions) + memory (short-term context, long-term store) + planner/loop + guardrails. *Agentic AI* is the broader approach of goal-directed, tool-using systems.
 
+### AI agent vs agentic AI
+These terms are not formally standardised, and some vendors use them loosely. A useful working distinction: an **AI agent** is one worker; **agentic AI** is the whole system around one or more workers.
+
+![Animated diagram: AI agent and agentic AI](../images/18-01-3.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+    subgraph Agent[AI agent]
+        T[Task] --> A[One agent] --> Tools[Tools] --> A
+    end
+    subgraph System[Agentic AI]
+        G[Goal] --> O[Orchestrator]
+        O --> I[Identity agent] & D[Device agent] & X[Access agent]
+        O --> S[(Shared state)]
+    end
+```
+</details>
+
+| | AI agent | Agentic AI system |
+|---|---|---|
+| Scope | One clear goal | A bigger goal with several parts |
+| Made of | One model in a loop with tools | Orchestrator, specialist agents, shared state, rules |
+| Context | One context window | A separate one for each agent |
+| Control | Step limit and approvals | Also routing, hand-offs, ownership of each action |
+| Example | "Fix my VPN access" | "Onboard a new employee": account, laptop, applications |
+| Debugging | Follow one trace | Follow work across agents |
+| Cost | Higher than chat | Much higher than a single agent |
+
+Anthropic reported that in its own systems agents used about 4 times the tokens of a chat, and multi-agent systems about 15 times. It also reported its multi-agent research system scoring 90.2% better than a single agent on an internal research evaluation, and noted that tasks with shared context or many dependencies, including most coding, suit it less. These are one company's measurements, not a general rule.
+
+**When to move from one agent to several:** there are too many tools for it to choose well; its context fills and quality falls; parts can run independently (research, checking several sources); or parts need different permissions. Keep actions that change data with one owner, because parallel writers can make conflicting assumptions. Route fixed steps with ordinary code rather than a model. See [02 Multi-agent systems](02-Multi-Agent-Systems.md).
+
 ## 6. How it works
 loop: perceive → reason → plan → act → observe → repeat.
 
@@ -116,7 +150,8 @@ Excessive agency is the main risk ([AI Security 07](../15%20AI%20Security/07-Sec
 
 ## 17. Further reading
 - Anthropic, 'Building effective agents' (verify link)
+- [Anthropic: how we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - OWASP Agentic Top 10 (genai.owasp.org)
 
 ## 18. Gaps identified and filled
-**Also covered:** patterns, limits, security link.
+**Also covered:** patterns, limits, security link, AI agent compared with agentic AI.
