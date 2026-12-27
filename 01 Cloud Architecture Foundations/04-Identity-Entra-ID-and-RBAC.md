@@ -1,5 +1,8 @@
 # 04 The Azure identity platform: Entra ID, applications, managed identities, Conditional Access and RBAC in practice
 
+**Step 14 of 194** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
+
+
 > Information reflects December 2026. Azure feature names, SKU capabilities and limits change: items marked "verify" were not checked against live documentation this round. No prices or limits are stated. RBAC design, custom roles and Policy are covered in depth in [17 Governance](17-Azure-Governance-Policy-RBAC-and-ARM-Internals.md); hybrid and external identity in [18](18-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md).
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[01 Cloud fundamentals](01-Cloud-Fundamentals-and-Shared-Responsibility.md) and [Auth And Security 06](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md).
+**Read first:** [Cloud fundamentals and shared responsibility](01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) (step 52).
 
 ## 4. Why
 Identity is the control plane of a cloud estate: it decides who may do what, and it is the path most breaches take. For a Microsoft-focused architect it is also the layer that connects Azure to Microsoft 365, to SaaS applications and to partners, so decisions here reach far beyond Azure resources.
@@ -292,3 +295,6 @@ Treat Global Administrator as the crown jewel: few holders, all eligible rather 
 
 ## 18. Gaps identified and filled
 **Also covered:** the full object model including administrative units and the application registration versus service principal distinction, managed identity token flow, workload identity federation, the delegated versus application permission model, authentication method strength, Conditional Access design with report-only and break-glass practice, privileged access, consent hygiene, licence-tier caveats, and a secretless reference architecture.
+
+---
+**Previous:** [Azure networking fundamentals](03-Azure-Networking-Fundamentals.md) · **Next:** [Compute choices](05-Compute-Choices.md) · [Learning path](../LEARNING-PATH.md)

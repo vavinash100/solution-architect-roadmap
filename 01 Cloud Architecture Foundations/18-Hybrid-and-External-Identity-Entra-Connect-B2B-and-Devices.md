@@ -1,5 +1,8 @@
 # 18 Hybrid and external identity: Entra Connect, cloud sync, authentication methods, B2B, External ID and device identity
 
+**Step 58 of 194** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 5 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft Learn's Entra Connect to cloud sync decision guide and hybrid authentication guidance; Microsoft recommends enabling password hash synchronisation whatever the chosen authentication method, and cloud sync supports password hash synchronisation and password writeback but not advanced sync rules or AD FS configuration. Third-party sources report a phased retirement of Entra Connect Sync beginning in 2026: treat any date as **verify** against Microsoft Learn before planning to it. Companion to [04 Identity, Entra ID and RBAC](04-Identity-Entra-ID-and-RBAC.md) and [Auth 06](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md).
 
 ## 1. Title and learning goals
@@ -314,3 +317,8 @@ Keep at least two break-glass accounts: cloud-only, excluded from Conditional Ac
 
 ## 18. Gaps identified and filled
 **Also covered:** the AD DS and Entra ID distinction, both sync engines with their feature differences, all three authentication methods with the outage analysis, staged rollout, B2B and External ID, cross-tenant access, identity governance, device identity, the migration order and the pre-go-live control list.
+
+---
+**Stage 4 checkpoint.** Draw the sign-in and token flow for a web app that calls two APIs, and name the audience and scope of each token.
+
+**Previous:** [Web attack vectors and defences](../07%20Auth%20And%20Security/05-Web-Attack-Vectors-and-Defences.md) · **Next:** [The .NET platform for architects: runtimes, versions, project types, hosting](../03%20DotNET%20on%20Azure/01-NET-Platform-Fundamentals-for-Architects.md) · [Learning path](../LEARNING-PATH.md)

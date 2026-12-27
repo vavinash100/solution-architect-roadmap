@@ -1,5 +1,8 @@
 # 07 Infrastructure as Code: Bicep and Terraform
 
+**Step 17 of 194** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -164,3 +167,5 @@ IaC; declarative; idempotent; drift; state; module; what-if; provider.
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
 
+---
+**Previous:** [Storage and data services](06-Storage-and-Data-Services-Choices.md) · **Next:** [CI/CD and deployment strategies](08-CI-CD-and-Deployment-Strategies.md) · [Learning path](../LEARNING-PATH.md)

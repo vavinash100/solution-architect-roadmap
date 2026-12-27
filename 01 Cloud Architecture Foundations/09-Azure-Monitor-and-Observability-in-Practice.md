@@ -1,5 +1,8 @@
 # 09 Azure Monitor and observability in practice
 
+**Step 65 of 194** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 3 h
+
+
 > Information reflects December 2026. Concepts in [System Design 18](../05%20System%20Design%20Concepts/18-Observability-and-SLOs.md).
 
 ## 1. Title and learning goals
@@ -169,3 +172,6 @@ Metric; log; trace; KQL; workspace; diagnostic setting; action group; burn rate;
 ## 18. Gaps identified and filled
 
 **See also:** [DotNET on Azure 04](../03%20DotNET%20on%20Azure/04-Resilience-Observability-and-Configuration-on-Azure.md) for the OpenTelemetry wiring inside a .NET application.
+
+---
+**Previous:** [Azure Cosmos DB: partitioning, request units, consistency, change feed](../02%20Azure%20Platform%20Deep%20Dives/02-Azure-Cosmos-DB-Deep-Dive.md) · **Next:** [Logging, OpenTelemetry and observability tools](20-Logging-OpenTelemetry-and-Observability-Tooling.md) · [Learning path](../LEARNING-PATH.md)

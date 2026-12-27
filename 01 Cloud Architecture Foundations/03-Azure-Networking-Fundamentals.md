@@ -1,5 +1,8 @@
 # 03 Azure networking in depth: address planning, segmentation, routing, private access, DNS and hybrid connectivity
 
+**Step 13 of 194** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
+
+
 > Information reflects December 2026. Azure feature names, SKU capabilities and limits change: items marked "verify" were not checked against live documentation this round. No prices or limits are stated. For the load-balancer and gateway comparison see [13 Traffic management](13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md), which this document assumes you will read next.
 
 ## 1. Title and learning goals
@@ -330,3 +333,6 @@ Treat the network as one layer of defence, not the only one: identity and applic
 **Also covered:** address-planning method with a worked hierarchy, application security groups, routing and transitivity, private endpoint versus service endpoint, the DNS failure mode in detail, Virtual WAN comparison, outbound design including NAT gateway and default outbound access, hybrid options, observability tooling, sizing guidance and a regulated reference architecture.
 
 **See also:** [13 Traffic management, gateways and networking primer](13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md).
+
+---
+**Previous:** [Azure landing zones and governance](02-Azure-Landing-Zones-and-Governance.md) · **Next:** [Identity: Entra ID and RBAC](04-Identity-Entra-ID-and-RBAC.md) · [Learning path](../LEARNING-PATH.md)

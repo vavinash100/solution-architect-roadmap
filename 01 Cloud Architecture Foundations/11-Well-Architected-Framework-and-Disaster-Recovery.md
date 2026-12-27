@@ -1,5 +1,8 @@
 # 11 Well-Architected Framework and disaster recovery
 
+**Step 20 of 194** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
+
+
 > Information reflects December 2026. Builds on [System Design 16](../05%20System%20Design%20Concepts/16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md). Every document in this roadmap uses the five pillars below.
 
 ## 1. Title and learning goals
@@ -160,3 +163,5 @@ Pillar; RPO; RTO; BCP; failover; failback; warm standby; pilot light; game day; 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
 
+---
+**Previous:** [Cost management and FinOps](10-Cost-Management-and-FinOps.md) · **Next:** [Architecture documentation and stakeholder skills](12-Architecture-Documentation-and-Stakeholder-Skills.md) · [Learning path](../LEARNING-PATH.md)

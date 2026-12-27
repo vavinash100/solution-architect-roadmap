@@ -1,5 +1,8 @@
 # 17 Azure governance in depth: management groups, Azure Policy, RBAC, and how Resource Manager actually works
 
+**Step 23 of 194** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
+
+
 > Information reflects December 2026. Written from the Azure Resource Manager, Azure Policy and RBAC models, which are stable; policy aliases, built-in definitions, preview features and portal names change and are marked "verify". No prices or limits are stated. Deepens [02 Landing zones and governance](02-Azure-Landing-Zones-and-Governance.md).
 
 ## 1. Title and learning goals
@@ -319,3 +322,8 @@ Keep Owner assignments rare, time-bound and alerted on. Audit the Global Adminis
 
 ## 18. Gaps identified and filled
 **Also covered:** the ARM request path, scopes and inheritance, deployment modes and stacks, the RBAC model with custom roles and deny assignments, the full Policy effect catalogue with a safe rollout method, a worked definition, tags, locks, quotas, Resource Graph, subscription vending, and the policy-versus-pipeline decision.
+
+---
+**Stage 2 checkpoint.** Deploy a small web app and database from Bicep with a managed identity, a budget alert and a one-page decision record.
+
+**Previous:** [The Solution Architect role and enterprise architecture (TOGAF)](../21%20Solution%20Architect%20Practice/01-Solution-Architect-Role-and-Enterprise-Architecture.md) · **Next:** [Caching, eviction and CDNs](../05%20System%20Design%20Concepts/05-Caching-Eviction-and-CDNs.md) · [Learning path](../LEARNING-PATH.md)

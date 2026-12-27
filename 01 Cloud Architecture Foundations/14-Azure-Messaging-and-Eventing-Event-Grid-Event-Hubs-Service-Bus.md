@@ -1,5 +1,8 @@
 # 14 Azure messaging and eventing: Event Grid, Event Hubs, Service Bus and Storage Queues
 
+**Step 73 of 194** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
+
+
 > Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [Data and Integration 04 Serverless and event-driven](../11%20Data%20and%20Integration%20Architecture/04-Serverless-and-Event-Driven-Architecture-on-Azure.md) and [Microservices 05](../08%20Microservices/05-Event-Driven-Communication.md).
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-Basic HTTP and queues; [Microservices 05](../08%20Microservices/05-Event-Driven-Communication.md) helps.
+**Read first:** [Resources, URLs, HTTP methods](../06%20API%20Design/01-Resources-URLs-and-HTTP-Methods.md). **Later, to go deeper:** [Event-driven communication](../08%20Microservices/05-Event-Driven-Communication.md) (step 81).
 
 ## 4. Why
 Distributed systems talk through messages. The wrong service gives lost events, duplicated orders, or a bill for streaming capacity you do not need. Interview and design reviews constantly ask 'Event Grid or Service Bus or Event Hubs?'. The answer is rarely 'one': they complement each other.
@@ -254,3 +257,6 @@ Prefer Entra ID and managed identity to SAS keys; scope permissions per queue/to
 
 ## 18. Gaps identified and filled
 **Also covered:** the full comparison of Event Grid, Event Hubs, Service Bus and Storage Queues, namespaces and MQTT, delivery semantics, dead-lettering, idempotency, decision flow, patterns and lab.
+
+---
+**Previous:** [Front-end architecture decisions](../04%20Engineering%20Fundamentals/08-Front-End-Architecture-Decisions.md) · **Next:** [Azure Functions and Durable Functions: hosting plans and orchestration patterns](../02%20Azure%20Platform%20Deep%20Dives/03-Azure-Functions-and-Durable-Functions-Deep-Dive.md) · [Learning path](../LEARNING-PATH.md)

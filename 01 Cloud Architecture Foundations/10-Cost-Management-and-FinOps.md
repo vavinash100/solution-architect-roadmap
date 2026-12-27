@@ -1,5 +1,8 @@
 # 10 Cost management and FinOps
 
+**Step 19 of 194** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 2 h
+
+
 > Information reflects December 2026. Do not rely on any price in this document: none are stated; always check current pricing.
 
 ## 1. Title and learning goals
@@ -145,3 +148,5 @@ FinOps; tag; budget; reservation; savings plan; spot; rightsizing; egress; unit 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
 
+---
+**Previous:** [CI/CD and deployment strategies](08-CI-CD-and-Deployment-Strategies.md) · **Next:** [Well-Architected and disaster recovery](11-Well-Architected-Framework-and-Disaster-Recovery.md) · [Learning path](../LEARNING-PATH.md)
