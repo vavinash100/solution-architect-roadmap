@@ -1,6 +1,6 @@
 # 15 Azure Container Apps deep dive: environments, revisions, scaling, Dapr, jobs and networking
 
-> Information reflects December 2026. Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Deepens the Container Apps row in [05 Compute choices](05-Compute-Choices.md).
+> Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Deepens the Container Apps row in [05 Compute choices](05-Compute-Choices.md).
 
 ## 1. Title and learning goals
 - Explain what Azure Container Apps (ACA) is, what it runs on and what it hides.
@@ -14,7 +14,7 @@
 Containers basics ([Containers and Kubernetes](../09%20Containers%20and%20Kubernetes/README.md)); [05 Compute choices](05-Compute-Choices.md).
 
 ## 4. Why
-Many teams need containers and microservices but not Kubernetes administration. Container Apps is Microsoft's serverless container platform for that gap, and it appears in most modern Azure reference architectures. **[Added]** Knowing exactly what it manages for you (and what it does not) prevents both over-engineering with AKS and hitting walls with App Service.
+Many teams need containers and microservices but not Kubernetes administration. Container Apps is Microsoft's serverless container platform for that gap, and it appears in most modern Azure reference architectures. Knowing exactly what it manages for you (and what it does not) prevents both over-engineering with AKS and hitting walls with App Service.
 
 ## 5. What it is
 **Shipping-container analogy (novice).** You hand the port (Azure) a container with your app inside; the port finds space, adds more containers when ships queue up, removes them when idle (even to zero), and sends traffic to the right one. You never operate the cranes (Kubernetes nodes and control plane).
@@ -274,4 +274,4 @@ Use private ingress for non-public services; mTLS options and Dapr sidecar secur
 - Twelve-Factor App (12factor.net)
 
 ## 18. Gaps identified and filled
-**[From source]** Container Apps appears as a row in Compute choices and in your MCP/API notes. **[Added]** full concept model, revisions and traffic splitting, KEDA scaling, networking options, Dapr, jobs, cost levers, comparison with App Service, Functions and AKS, hands-on CLI sketch, reference architecture.
+**Also covered:** full concept model, revisions and traffic splitting, KEDA scaling, networking options, Dapr, jobs, cost levers, comparison with App Service, Functions and AKS, hands-on CLI sketch, reference architecture.

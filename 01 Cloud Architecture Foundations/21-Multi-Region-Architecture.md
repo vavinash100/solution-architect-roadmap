@@ -1,6 +1,6 @@
 # 21 Multi-region architecture: active-passive, active-active and failover
 
-> Information reflects December 2026. **[Added]** topic. Azure first. Service behaviour around regions changes: check the reliability guide for each service. No prices or limits are stated.
+> Information reflects December 2026. Azure first. Service behaviour around regions changes: check the reliability guide for each service. No prices or limits are stated.
 
 ## 1. Title and learning goals
 - Decide whether a second region is needed at all.
@@ -240,4 +240,4 @@ flowchart LR
 - [Reliability in Azure Cosmos DB](https://learn.microsoft.com/en-us/azure/reliability/reliability-cosmos-db)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document. Disaster recovery was covered briefly in several places; this brings multi-region design together.
+**Also covered:** Disaster recovery was covered briefly in several places; this brings multi-region design together.

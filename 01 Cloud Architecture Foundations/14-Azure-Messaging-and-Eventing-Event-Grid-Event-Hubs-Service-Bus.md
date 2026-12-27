@@ -1,6 +1,6 @@
 # 14 Azure messaging and eventing: Event Grid, Event Hubs, Service Bus and Storage Queues
 
-> Information reflects December 2026. Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [Data and Integration 04 Serverless and event-driven](../11%20Data%20and%20Integration%20Architecture/04-Serverless-and-Event-Driven-Architecture-on-Azure.md) and [Microservices 05](../08%20Microservices/05-Event-Driven-Communication.md).
+> Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [Data and Integration 04 Serverless and event-driven](../11%20Data%20and%20Integration%20Architecture/04-Serverless-and-Event-Driven-Architecture-on-Azure.md) and [Microservices 05](../08%20Microservices/05-Event-Driven-Communication.md).
 
 ## 1. Title and learning goals
 - Tell an event from a message and a command, and know why it matters.
@@ -14,7 +14,7 @@
 Basic HTTP and queues; [Microservices 05](../08%20Microservices/05-Event-Driven-Communication.md) helps.
 
 ## 4. Why
-Distributed systems talk through messages. The wrong service gives lost events, duplicated orders, or a bill for streaming capacity you do not need. Interview and design reviews constantly ask 'Event Grid or Service Bus or Event Hubs?'. **[Added]** The answer is rarely 'one': they complement each other.
+Distributed systems talk through messages. The wrong service gives lost events, duplicated orders, or a bill for streaming capacity you do not need. Interview and design reviews constantly ask 'Event Grid or Service Bus or Event Hubs?'. The answer is rarely 'one': they complement each other.
 
 ## 5. What it is
 **Post-office analogy (novice).**
@@ -253,4 +253,4 @@ Prefer Entra ID and managed identity to SAS keys; scope permissions per queue/to
 - Enterprise Integration Patterns (enterpriseintegrationpatterns.com)
 
 ## 18. Gaps identified and filled
-**[From source]** Event Grid appears in your API and DevSecOps notes. **[Added]** the full comparison of Event Grid, Event Hubs, Service Bus and Storage Queues, namespaces and MQTT, delivery semantics, dead-lettering, idempotency, decision flow, patterns and lab.
+**Also covered:** the full comparison of Event Grid, Event Hubs, Service Bus and Storage Queues, namespaces and MQTT, delivery semantics, dead-lettering, idempotency, decision flow, patterns and lab.

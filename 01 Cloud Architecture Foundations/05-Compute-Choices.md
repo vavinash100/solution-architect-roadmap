@@ -1,6 +1,6 @@
 # 05 Azure compute in depth: virtual machines, App Service, Container Apps, AKS, Functions and Batch
 
-> Information reflects December 2026. Information reflects December 2026. **[Added]** topic, rewritten in December 2026 at full depth. Azure SKU names, series letters, tier capabilities and limits change often: items marked "verify" were not checked against live documentation this round. No prices or limits are stated: use the pricing calculator and the service limits pages. Deep dives: [15 Container Apps](15-Azure-Container-Apps-Deep-Dive.md) and [Azure Platform Deep Dives 03 Functions](../02%20Azure%20Platform%20Deep%20Dives/03-Azure-Functions-and-Durable-Functions-Deep-Dive.md).
+> Information reflects December 2026. Azure SKU names, series letters, tier capabilities and limits change often: items marked "verify" were not checked against live documentation this round. No prices or limits are stated: use the pricing calculator and the service limits pages. Deep dives: [15 Container Apps](15-Azure-Container-Apps-Deep-Dive.md) and [Azure Platform Deep Dives 03 Functions](../02%20Azure%20Platform%20Deep%20Dives/03-Azure-Functions-and-Durable-Functions-Deep-Dive.md).
 
 ## 1. Title and learning goals
 - Place every Azure compute service on the control-versus-effort spectrum and choose from requirements.
@@ -14,7 +14,7 @@
 [01 Cloud fundamentals](01-Cloud-Fundamentals-and-Shared-Responsibility.md) and [System Design 19 Deployment, evolution and cost](../05%20System%20Design%20Concepts/19-Deployment-Evolution-and-Cost.md).
 
 ## 4. Why
-Compute choice decides operations effort, scaling behaviour, cost shape and how easily you can move later. **[Added]** Teams routinely over-choose: Kubernetes for three services, virtual machines for a stateless web application. The cost shows up as an operations burden that nobody budgeted.
+Compute choice decides operations effort, scaling behaviour, cost shape and how easily you can move later. Teams routinely over-choose: Kubernetes for three services, virtual machines for a stateless web application. The cost shows up as an operations burden that nobody budgeted.
 
 ## 5. What it is
 **Transport analogy (novice).** *Virtual machines* are owning a car: total freedom, you service it. *App Service* is a leased car with servicing included. *Container Apps* is a taxi fleet: you say where to go, the fleet scales. *AKS* is running the taxi company. *Functions* is a hire bike for one short trip. *Batch* is chartering a convoy for one big job.
@@ -294,7 +294,7 @@ Decide and document who patches what for every compute service, because that lin
 - AKS baseline architecture in the Azure Architecture Center (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** the earlier version was a one-page decision tree. **[Added]** virtual machine families and disks, scale sets and zone design, App Service tiers and their feature gates, the honest AKS test, three scaling models, patching ownership per service, cost levers per service, migration paths in both directions, and a mixed-estate reference architecture.
+**Also covered:** virtual machine families and disks, scale sets and zone design, App Service tiers and their feature gates, the honest AKS test, three scaling models, patching ownership per service, cost levers per service, migration paths in both directions, and a mixed-estate reference architecture.
 
 **See also:** [15 Azure Container Apps deep dive](15-Azure-Container-Apps-Deep-Dive.md) and [16 Azure services quick reference](16-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md).
 

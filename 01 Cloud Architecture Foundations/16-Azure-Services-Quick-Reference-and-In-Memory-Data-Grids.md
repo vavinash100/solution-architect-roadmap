@@ -1,6 +1,6 @@
 # 16 Azure services quick reference for architects, with in-memory data grids
 
-> Information reflects December 2026. Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. A lookup companion to the rest of this learning set. Interpretation note: you wrote 'DataGrid'; I have taken it to mean the **in-memory data grid** idea (Redis and similar) and also covered Event Grid in [14](14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md). If you meant a different product (for example a UI data-grid component or Azure Data Explorer), open an issue or pull request to add it.
+> Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. A lookup companion to the rest of this learning set. Interpretation note: you wrote 'DataGrid'; I have taken it to mean the **in-memory data grid** idea (Redis and similar) and also covered Event Grid in [14](14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md). If you meant a different product (for example a UI data-grid component or Azure Data Explorer), open an issue or pull request to add it.
 
 ## 1. Title and learning goals
 - Look up any common Azure service: what it is, when to use it, and the AWS and GCP equivalent.
@@ -14,7 +14,7 @@
 None. Use as a reference alongside [01 Cloud fundamentals](01-Cloud-Fundamentals-and-Shared-Responsibility.md) and the [service map](../13%20AWS%20for%20Solution%20Architects/03-Azure-AWS-GCP-Service-Map-and-Choosing-a-Cloud.md).
 
 ## 4. Why
-Architects are expected to recognise 150+ service names and place each in one sentence. Gaps show up in interviews ('what is the difference between Event Grid and Service Bus?') and workshops. **[Added]** This page is a compact map; follow the links for depth.
+Architects are expected to recognise 150+ service names and place each in one sentence. Gaps show up in interviews ('what is the difference between Event Grid and Service Bus?') and workshops. This page is a compact map; follow the links for depth.
 
 ## 5. What it is
 **How to read it.** Each row: what it is in plain words, when you reach for it, and AWS/GCP equivalent. Grouped by category. Names and tiers change often: verify before committing a design.
@@ -270,4 +270,4 @@ Do not cache secrets or sensitive personal data without need and expiry; isolate
 - Redis documentation (redis.io)
 
 ## 18. Gaps identified and filled
-**[From source]** your 'unknowns' request. **[Added]** a categorised Azure/AWS/GCP quick reference, in-memory data grid concept and caching patterns, Redis retirement note, service-picking flowchart, and a self-test.
+**Also covered:** a categorised Azure/AWS/GCP quick reference, in-memory data grid concept and caching patterns, Redis retirement note, service-picking flowchart, and a self-test.

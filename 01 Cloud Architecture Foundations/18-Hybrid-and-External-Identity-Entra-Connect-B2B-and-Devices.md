@@ -1,6 +1,6 @@
 # 18 Hybrid and external identity: Entra Connect, cloud sync, authentication methods, B2B, External ID and device identity
 
-> Information reflects December 2026. Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft Learn's Entra Connect to cloud sync decision guide and hybrid authentication guidance; Microsoft recommends enabling password hash synchronisation whatever the chosen authentication method, and cloud sync supports password hash synchronisation and password writeback but not advanced sync rules or AD FS configuration. Third-party sources report a phased retirement of Entra Connect Sync beginning in 2026: treat any date as **verify** against Microsoft Learn before planning to it. Companion to [04 Identity, Entra ID and RBAC](04-Identity-Entra-ID-and-RBAC.md) and [Auth 06](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md).
+> Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft Learn's Entra Connect to cloud sync decision guide and hybrid authentication guidance; Microsoft recommends enabling password hash synchronisation whatever the chosen authentication method, and cloud sync supports password hash synchronisation and password writeback but not advanced sync rules or AD FS configuration. Third-party sources report a phased retirement of Entra Connect Sync beginning in 2026: treat any date as **verify** against Microsoft Learn before planning to it. Companion to [04 Identity, Entra ID and RBAC](04-Identity-Entra-ID-and-RBAC.md) and [Auth 06](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md).
 
 ## 1. Title and learning goals
 - Explain how on-premises Active Directory and Entra ID are connected, and choose between Entra Connect Sync and cloud sync.
@@ -14,7 +14,7 @@
 [04 Identity, Entra ID and RBAC](04-Identity-Entra-ID-and-RBAC.md) and [Auth 06](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md).
 
 ## 4. Why
-Almost every Microsoft enterprise is hybrid: an Active Directory forest that predates the cloud, plus Entra ID. Where accounts come from, how passwords are checked and which device is trusted decide what Conditional Access can enforce and what breaks when the datacentre is unreachable. **[Added]** Architects are asked about this at every migration, and the answers are often repeated from memory rather than from the current guidance.
+Almost every Microsoft enterprise is hybrid: an Active Directory forest that predates the cloud, plus Entra ID. Where accounts come from, how passwords are checked and which device is trusted decide what Conditional Access can enforce and what breaks when the datacentre is unreachable. Architects are asked about this at every migration, and the answers are often repeated from memory rather than from the current guidance.
 
 ## 5. What it is
 **Passport-office analogy (novice).** On-premises *Active Directory (AD DS)* is the old local registry of citizens. *Entra ID* is the new national passport office. *Synchronisation* copies the register to the passport office. The *authentication method* decides who actually checks the password: the passport office using a copy of the fingerprint (password hash sync), a phone call back to the local registry (pass-through authentication), or handing the whole check to a third party (federation).
@@ -313,4 +313,4 @@ Keep at least two break-glass accounts: cloud-only, excluded from Conditional Ac
 - Microsoft Entra device identity documentation (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** document 04 covered Entra ID and RBAC at summary level and mentioned Conditional Access and PIM. **[Added]** the AD DS and Entra ID distinction, both sync engines with their feature differences, all three authentication methods with the outage analysis, staged rollout, B2B and External ID, cross-tenant access, identity governance, device identity, the migration order and the pre-go-live control list.
+**Also covered:** the AD DS and Entra ID distinction, both sync engines with their feature differences, all three authentication methods with the outage analysis, staged rollout, B2B and External ID, cross-tenant access, identity governance, device identity, the migration order and the pre-go-live control list.

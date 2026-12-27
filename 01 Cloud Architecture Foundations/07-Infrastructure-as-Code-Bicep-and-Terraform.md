@@ -1,6 +1,6 @@
 # 07 Infrastructure as Code: Bicep and Terraform
 
-> Information reflects December 2026. **[Added]** topic. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Explain declarative IaC and idempotence.
@@ -14,7 +14,7 @@
 [01 Fundamentals](01-Cloud-Fundamentals-and-Shared-Responsibility.md).
 
 ## 4. Why
-Clicking in the portal cannot be reviewed, repeated or audited. **[Added]** IaC is the basis of landing zones, DR and secure pipelines.
+Clicking in the portal cannot be reviewed, repeated or audited. IaC is the basis of landing zones, DR and secure pipelines.
 
 ## 5. What it is
 **Plain language.** Describing infrastructure in files so it can be created the same way every time.
@@ -162,4 +162,5 @@ IaC; declarative; idempotent; drift; state; module; what-if; provider.
 - Microsoft Learn: Bicep documentation; Terraform AzureRM docs (verify).
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document.
+This document was written to fill a gap in the roadmap.
+

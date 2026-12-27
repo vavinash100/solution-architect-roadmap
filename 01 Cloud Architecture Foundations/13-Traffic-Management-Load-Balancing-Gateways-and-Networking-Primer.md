@@ -1,6 +1,6 @@
 # 13 Traffic management: Front Door vs Application Gateway vs API Management vs Load Balancer vs Traffic Manager, plus a networking primer
 
-> Information reflects December 2026. Information reflects December 2026. **[From source]** your infographic 'Reverse Proxy vs API Gateway vs Load Balancer'. **Web-checked (Dec 2026):** Microsoft's load-balancing guidance (Front Door, Application Gateway, Load Balancer, Traffic Manager, API Management) and the Application Gateway V1 retirement. AWS and GCP equivalents come from general knowledge and are marked "verify". No prices or limits are stated: check current pricing and service limits. Builds on [03 Azure networking fundamentals](03-Azure-Networking-Fundamentals.md).
+> Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft's load-balancing guidance (Front Door, Application Gateway, Load Balancer, Traffic Manager, API Management) and the Application Gateway V1 retirement. AWS and GCP equivalents come from general knowledge and are marked "verify". No prices or limits are stated: check current pricing and service limits. Builds on [03 Azure networking fundamentals](03-Azure-Networking-Fundamentals.md).
 
 ## 1. Title and learning goals
 - Explain reverse proxy, API gateway and load balancer, and which Azure, AWS and GCP service plays each role.
@@ -14,10 +14,10 @@
 None for Part A. Part B (networking primer) is the foundation; if it is new to you, read it first. See also [Auth 06](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) for what a gateway checks.
 
 ## 4. Why
-Every internet-facing system needs something between users and servers, and Azure offers five overlapping services for it. Choosing wrongly gives slow failover, missing security, or paying for two things that do the same job. **[Added]** The networking primer is the vocabulary you need to follow any architecture review.
+Every internet-facing system needs something between users and servers, and Azure offers five overlapping services for it. Choosing wrongly gives slow failover, missing security, or paying for two things that do the same job. The networking primer is the vocabulary you need to follow any architecture review.
 
 ## 5. What it is
-**Part A: three roles (your infographic) [From source].**
+**Part A: three roles.**
 - **Reverse proxy** = the receptionist: accepts inbound traffic from clients, acts on behalf of servers, hides internal servers. Examples in the image: NGINX, Envoy, Apache HTTP Server.
 - **API gateway** = the concierge: a unified API entry point that authenticates and authorises requests, routes each to the correct service and can call several services and aggregate the result. Examples: AWS API Gateway, Apigee, Kong.
 - **Load balancer** = the queue manager: clients send requests to one public address; it distributes traffic across servers and monitors server health. Examples: HAProxy, AWS ALB, Azure Load Balancer.
@@ -28,7 +28,7 @@ Every internet-facing system needs something between users and servers, and Azur
 | API gateway | Manage APIs as products | APIs, consumers, policies, versions | Auth, quotas, transformation, aggregation, developer portal |
 | Load balancer | Spread load, remove unhealthy servers | Servers and health | L4 or L7, session affinity |
 
-**Source nuance [Added]:** the three overlap. NGINX and Envoy can load balance and act as gateways; cloud 'load balancers' such as Application Gateway and Front Door are also reverse proxies. Think *roles*, not products.
+**Nuance:** the three overlap. NGINX and Envoy can load balance and act as gateways; cloud 'load balancers' such as Application Gateway and Front Door are also reverse proxies. Think *roles*, not products.
 
 **The five Azure services in one sentence each.**
 | Service | Scope | Layer | One-line meaning |
@@ -404,4 +404,4 @@ Lock origins so only the edge can reach them; never expose backend public IPs; v
 - RFC 1918 (private address space), RFC 1035 (DNS)
 
 ## 18. Gaps identified and filled
-**[From source]** reverse proxy vs API gateway vs load balancer, and the product examples. **[Added]** the five Azure services and how they combine, decision flowchart, AWS and GCP equivalents, DNS vs proxy failover, networking primer (CIDR, VNet, NSG, routes, DNS, WAF, Private Link, NAT, peering, firewall, TLS), hub-and-spoke, hands-on labs, retirement warnings.
+**Also covered:** the five Azure services and how they combine, decision flowchart, AWS and GCP equivalents, DNS vs proxy failover, networking primer (CIDR, VNet, NSG, routes, DNS, WAF, Private Link, NAT, peering, firewall, TLS), hub-and-spoke, hands-on labs, retirement warnings.

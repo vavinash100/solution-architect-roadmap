@@ -1,6 +1,6 @@
 # 06 Azure storage and data services in depth: blobs, files, disks, redundancy, lifecycle, databases and analytics
 
-> Information reflects December 2026. Information reflects December 2026. **[Added]** topic, rewritten in December 2026 at full depth. Azure SKU names, series letters, tier capabilities and limits change often: items marked "verify" were not checked against live documentation this round. No prices or limits are stated: use the pricing calculator and the service limits pages. Azure Cache for Redis Basic, Standard and Premium retire on 30 September 2028: use Azure Managed Redis for new work (checked earlier in this project). Database deep dives: [Azure SQL](../02%20Azure%20Platform%20Deep%20Dives/01-Azure-SQL-Database-and-Managed-Instance-Deep-Dive.md) and [Cosmos DB](../02%20Azure%20Platform%20Deep%20Dives/02-Azure-Cosmos-DB-Deep-Dive.md).
+> Information reflects December 2026. Azure SKU names, series letters, tier capabilities and limits change often: items marked "verify" were not checked against live documentation this round. No prices or limits are stated: use the pricing calculator and the service limits pages. Azure Cache for Redis Basic, Standard and Premium retire on 30 September 2028: use Azure Managed Redis for new work (checked earlier in this project). Database deep dives: [Azure SQL](../02%20Azure%20Platform%20Deep%20Dives/01-Azure-SQL-Database-and-Managed-Instance-Deep-Dive.md) and [Cosmos DB](../02%20Azure%20Platform%20Deep%20Dives/02-Azure-Cosmos-DB-Deep-Dive.md).
 
 ## 1. Title and learning goals
 - Choose the right Azure storage service and access tier, and explain the redundancy options and what each survives.
@@ -14,7 +14,7 @@
 [01 Cloud fundamentals](01-Cloud-Fundamentals-and-Shared-Responsibility.md) and [System Design 07 Data modelling and database choice](../05%20System%20Design%20Concepts/07-Data-Modelling-and-Database-Choice.md).
 
 ## 4. Why
-Storage is where the data lives, where most of the compliance obligations sit and where silent cost growth happens. **[Added]** It is also the layer with the most look-alike options: four ways to store a file, five redundancy settings and three different things that all sound like backup.
+Storage is where the data lives, where most of the compliance obligations sit and where silent cost growth happens. It is also the layer with the most look-alike options: four ways to store a file, five redundancy settings and three different things that all sound like backup.
 
 ## 5. What it is
 **Warehouse analogy (novice).** *Blob storage* is a warehouse of boxes with labels: cheap, enormous, you fetch a whole box. *Files* is a shared filing cabinet several people open at once over the office network. *Disks* are the drive bolted inside one machine. *Queues* are the in-tray. *Tables* are a simple ledger. The *access tier* is whether a box sits by the door, in the back, or in deep off-site storage that takes hours to retrieve.
@@ -276,4 +276,4 @@ Classify data first, because every other decision follows from it. Disable accou
 - Azure data residency and the Microsoft Trust Center (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** the earlier version mapped needs to services in a page. **[Added]** every storage service with its shape and anti-use, access tiers with the rehydration and early-deletion traps, all five redundancy options against what they survive, the four things called backup separated, the security model without account keys, lifecycle design from measured access, the data-service map pointing to the new deep dives, and residency including its dependencies.
+**Also covered:** every storage service with its shape and anti-use, access tiers with the rehydration and early-deletion traps, all five redundancy options against what they survive, the four things called backup separated, the security model without account keys, lifecycle design from measured access, the data-service map pointing to the new deep dives, and residency including its dependencies.

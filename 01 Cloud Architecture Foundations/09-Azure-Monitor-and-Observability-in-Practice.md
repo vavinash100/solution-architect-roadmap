@@ -1,6 +1,6 @@
 # 09 Azure Monitor and observability in practice
 
-> Information reflects December 2026. **[Added]** topic. Concepts in [System Design 18](../05%20System%20Design%20Concepts/18-Observability-and-SLOs.md).
+> Information reflects December 2026. Concepts in [System Design 18](../05%20System%20Design%20Concepts/18-Observability-and-SLOs.md).
 
 ## 1. Title and learning goals
 - Set up logs, metrics and traces in Azure.
@@ -167,6 +167,5 @@ Metric; log; trace; KQL; workspace; diagnostic setting; action group; burn rate;
 - Microsoft Learn: Azure Monitor overview; Application Insights OpenTelemetry (verify).
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document.
 
 **See also:** [DotNET on Azure 04](../03%20DotNET%20on%20Azure/04-Resilience-Observability-and-Configuration-on-Azure.md) for the OpenTelemetry wiring inside a .NET application.

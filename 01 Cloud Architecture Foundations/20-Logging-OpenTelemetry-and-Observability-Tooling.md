@@ -1,6 +1,6 @@
 # 20 Logging, OpenTelemetry and observability tools: what each one is and which you need
 
-> Information reflects December 2026. .NET and Azure first. Tags: **[From source]** and **[Added]**. Keys and endpoints are placeholders.
+> Information reflects December 2026. .NET and Azure first. Keys and endpoints are placeholders.
 
 ## 1. Title and learning goals
 - Separate the four layers: logging API, logging library, telemetry standard, backend.
@@ -281,4 +281,4 @@ APM; OTel; OTLP; Collector; sink; enricher; span; trace ID; sampling; cardinalit
 - AWS: X-Ray SDK and daemon end-of-support timeline
 
 ## 18. Gaps identified and filled
-**[From source]** Observability appeared as concepts and Azure Monitor. **[Added]** the four layers, logging libraries, OpenTelemetry parts, Elastic, cross-cloud backends, decision table and code. The code has not been compiled or run here; check current package versions.
+**Also covered:** the four layers, logging libraries, OpenTelemetry parts, Elastic, cross-cloud backends, decision table and code. The code has not been compiled or run here; check current package versions.

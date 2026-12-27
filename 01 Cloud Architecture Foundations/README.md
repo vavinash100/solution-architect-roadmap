@@ -1,6 +1,6 @@
 # Cloud Architecture Foundations: learning path
 
-> Information reflects December 2026. These topics were **added** by the author (not in the original source material) because the Solution Architect path needs them. Azure first, with AWS and GCP equivalents.
+> Information reflects December 2026. These topics are included because the Solution Architect path needs them. Azure first, with AWS and GCP equivalents.
 
 | # | Document | Study time |
 |---|---|---|

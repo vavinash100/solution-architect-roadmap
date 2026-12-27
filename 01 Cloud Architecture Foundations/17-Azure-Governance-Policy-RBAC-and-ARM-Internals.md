@@ -1,6 +1,6 @@
 # 17 Azure governance in depth: management groups, Azure Policy, RBAC, and how Resource Manager actually works
 
-> Information reflects December 2026. Information reflects December 2026. Written from the Azure Resource Manager, Azure Policy and RBAC models, which are stable; policy aliases, built-in definitions, preview features and portal names change and are marked "verify". No prices or limits are stated. Deepens [02 Landing zones and governance](02-Azure-Landing-Zones-and-Governance.md).
+> Information reflects December 2026. Written from the Azure Resource Manager, Azure Policy and RBAC models, which are stable; policy aliases, built-in definitions, preview features and portal names change and are marked "verify". No prices or limits are stated. Deepens [02 Landing zones and governance](02-Azure-Landing-Zones-and-Governance.md).
 
 ## 1. Title and learning goals
 - Explain the Azure Resource Manager model: scopes, resource providers, declarative deployment and idempotency.
@@ -14,7 +14,7 @@
 [02 Landing zones and governance](02-Azure-Landing-Zones-and-Governance.md) and [07 Infrastructure as code](07-Infrastructure-as-Code-Bicep-and-Terraform.md).
 
 ## 4. Why
-Governance is what stops an Azure estate becoming an unmanageable sprawl, and it is the part of the architect's job that scales: a policy written once applies to every future subscription. **[Added]** It is also where architects are most often vague. Knowing the ARM model precisely is what lets you reason about scope, inheritance and why a deployment behaved the way it did.
+Governance is what stops an Azure estate becoming an unmanageable sprawl, and it is the part of the architect's job that scales: a policy written once applies to every future subscription. It is also where architects are most often vague. Knowing the ARM model precisely is what lets you reason about scope, inheritance and why a deployment behaved the way it did.
 
 ## 5. What it is
 **Council analogy (novice).** *Management groups* are the national, regional and local tiers of government. *Subscriptions* are towns, *resource groups* are streets, *resources* are houses. *Azure Policy* is planning law: it applies downward and you cannot build something it forbids. *RBAC* is who holds the keys to which building. The two are different questions: policy says what may exist, RBAC says who may touch it.
@@ -318,4 +318,4 @@ Keep Owner assignments rare, time-bound and alerted on. Audit the Global Adminis
 - Azure Resource Graph query language reference (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** landing zones were introduced in document 02 at an overview level. **[Added]** the ARM request path, scopes and inheritance, deployment modes and stacks, the RBAC model with custom roles and deny assignments, the full Policy effect catalogue with a safe rollout method, a worked definition, tags, locks, quotas, Resource Graph, subscription vending, and the policy-versus-pipeline decision.
+**Also covered:** the ARM request path, scopes and inheritance, deployment modes and stacks, the RBAC model with custom roles and deny assignments, the full Policy effect catalogue with a safe rollout method, a worked definition, tags, locks, quotas, Resource Graph, subscription vending, and the policy-versus-pipeline decision.

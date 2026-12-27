@@ -1,6 +1,6 @@
 # 10 Cost management and FinOps
 
-> Information reflects December 2026. **[Added]** topic. Do not rely on any price in this document: none are stated; always check current pricing.
+> Information reflects December 2026. Do not rely on any price in this document: none are stated; always check current pricing.
 
 ## 1. Title and learning goals
 - Explain FinOps and unit economics.
@@ -138,4 +138,5 @@ FinOps; tag; budget; reservation; savings plan; spot; rightsizing; egress; unit 
 - finops.org framework; Microsoft Learn: Cost Management documentation (verify).
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document.
+This document was written to fill a gap in the roadmap.
+

@@ -1,6 +1,6 @@
 # 08 CI/CD and deployment strategies
 
-> Information reflects December 2026. **[Added]** topic. Pair with [DevSecOps 02](../10%20DevSecOps/02-Secure-Pipeline-and-Tooling.md).
+> Information reflects December 2026. Pair with [DevSecOps 02](../10%20DevSecOps/02-Secure-Pipeline-and-Tooling.md).
 
 ## 1. Title and learning goals
 - Describe a CI/CD pipeline and environments.
@@ -165,7 +165,5 @@ CI; CD; artefact; canary; blue-green; feature flag; rollback; expand/contract; O
 - Microsoft Learn: GitHub Actions for Azure; Azure DevOps docs (verify).
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document.
-
 
 **See also:** [Deployment strategies in depth](19-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md) for recreate, A/B, shadow, rings, feature flags and worked examples.

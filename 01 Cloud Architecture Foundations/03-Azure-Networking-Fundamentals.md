@@ -1,6 +1,6 @@
 # 03 Azure networking in depth: address planning, segmentation, routing, private access, DNS and hybrid connectivity
 
-> Information reflects December 2026. Information reflects December 2026. **[Added]** topic, rewritten in December 2026 at full depth. Azure feature names, SKU capabilities and limits change: items marked "verify" were not checked against live documentation this round. No prices or limits are stated. For the load-balancer and gateway comparison see [13 Traffic management](13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md), which this document assumes you will read next.
+> Information reflects December 2026. Azure feature names, SKU capabilities and limits change: items marked "verify" were not checked against live documentation this round. No prices or limits are stated. For the load-balancer and gateway comparison see [13 Traffic management](13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md), which this document assumes you will read next.
 
 ## 1. Title and learning goals
 - Plan an address space and subnet layout that will still work in five years.
@@ -14,7 +14,7 @@
 [01 Cloud fundamentals](01-Cloud-Fundamentals-and-Shared-Responsibility.md) and [System Design 04 Networking and the request path](../05%20System%20Design%20Concepts/04-Networking-and-the-Request-Path.md).
 
 ## 4. Why
-Networking is the hardest Azure layer to change after the fact: an overlapping address range blocks a merger, an undersized subnet blocks a scale-out, and a missing private DNS zone sends traffic over the internet without anyone noticing. **[Added]** It is also where most compliance findings land, because exposure is a network property before it is an application one.
+Networking is the hardest Azure layer to change after the fact: an overlapping address range blocks a merger, an undersized subnet blocks a scale-out, and a missing private DNS zone sends traffic over the internet without anyone noticing. It is also where most compliance findings land, because exposure is a network property before it is an application one.
 
 ## 5. What it is
 **Postal-system analogy (novice).** A *virtual network* is a town with its own street numbering. *Subnets* are districts. *Network security groups* are door policies that say who may knock. *Routes* are the road signs that decide which way a letter travels. *Peering* is a bridge between towns. *Private endpoints* give a national service a local address in your town, so post never leaves the area. *DNS* is the phone book that says which address a name maps to.
@@ -188,7 +188,7 @@ flowchart LR
 
 </details>
 
-**[Added] Default outbound access, current state (December 2026).** Since 31 March 2026, newly created virtual networks use private subnets by default, so a new virtual machine has no outbound internet access until you configure it (NAT gateway, Azure Firewall through a route, load balancer outbound rules or a public IP). Existing virtual networks were not changed. Source: [Default outbound access in Azure](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access).
+**Default outbound access, current state (December 2026).** Since 31 March 2026, newly created virtual networks use private subnets by default, so a new virtual machine has no outbound internet access until you configure it (NAT gateway, Azure Firewall through a route, load balancer outbound rules or a public IP). Existing virtual networks were not changed. Source: [Default outbound access in Azure](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access).
 Ask early which public IPs your partners must allow-list, because that decides whether you need a NAT gateway with reserved addresses.
 
 **8. Observing the network.**
@@ -327,6 +327,6 @@ Treat the network as one layer of defence, not the only one: identity and applic
 - RFC 1918 private address space
 
 ## 18. Gaps identified and filled
-**[From source]** the earlier version of this document listed the building blocks in six lines. **[Added]** address-planning method with a worked hierarchy, application security groups, routing and transitivity, private endpoint versus service endpoint, the DNS failure mode in detail, Virtual WAN comparison, outbound design including NAT gateway and default outbound access, hybrid options, observability tooling, sizing guidance and a regulated reference architecture.
+**Also covered:** address-planning method with a worked hierarchy, application security groups, routing and transitivity, private endpoint versus service endpoint, the DNS failure mode in detail, Virtual WAN comparison, outbound design including NAT gateway and default outbound access, hybrid options, observability tooling, sizing guidance and a regulated reference architecture.
 
 **See also:** [13 Traffic management, gateways and networking primer](13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md).

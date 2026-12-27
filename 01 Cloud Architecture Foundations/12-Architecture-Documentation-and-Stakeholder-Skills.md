@@ -1,6 +1,6 @@
 # 12 Architecture documentation and stakeholder skills
 
-> Information reflects December 2026. **[Added]** topic. Referenced by [System Design 01](../05%20System%20Design%20Concepts/01-Requirements-and-Trade-offs.md).
+> Information reflects December 2026. Referenced by [System Design 01](../05%20System%20Design%20Concepts/01-Requirements-and-Trade-offs.md).
 
 ## 1. Title and learning goals
 - Document architecture with C4 diagrams and ADRs.
@@ -14,7 +14,7 @@
 [System Design 01](../05%20System%20Design%20Concepts/01-Requirements-and-Trade-offs.md).
 
 ## 4. Why
-A design nobody understands cannot be built, reviewed or maintained. **[Added]** The Solution Architect role is half communication.
+A design nobody understands cannot be built, reviewed or maintained. The Solution Architect role is half communication.
 
 ## 5. What it is
 **Plain language.** Writing down the design and the reasons in a form the audience can use.
@@ -122,4 +122,4 @@ C4; ADR; HLD; LLD; quality attribute; stakeholder; risk register; assumption; co
 - c4model.com; adr.github.io; Azure Architecture Center (verify all).
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document; fulfils the cross-link from System Design 01.
+**Also covered:** fulfils the cross-link from System Design 01.

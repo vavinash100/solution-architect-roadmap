@@ -1,6 +1,6 @@
 # 02 Azure landing zones and governance
 
-> Information reflects December 2026. **[Added]** topic. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Explain a landing zone and the platform vs application split.
@@ -14,7 +14,7 @@
 [01 Fundamentals](01-Cloud-Fundamentals-and-Shared-Responsibility.md).
 
 ## 4. Why
-Without guardrails each team invents its own network, security and naming, producing sprawl, cost surprises and audit failures. **[Added]** A landing zone is the "city planning" done once.
+Without guardrails each team invents its own network, security and naming, producing sprawl, cost surprises and audit failures. A landing zone is the "city planning" done once.
 
 ## 5. What it is
 **Plain language.** A pre-built, governed foundation in which workloads are placed.
@@ -109,4 +109,5 @@ Landing zone; management group; Azure Policy; initiative; RBAC; PIM; CAF; subscr
 - Azure Verified Modules (aka.ms/avm, verify).
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document.
+This document was written to fill a gap in the roadmap.
+

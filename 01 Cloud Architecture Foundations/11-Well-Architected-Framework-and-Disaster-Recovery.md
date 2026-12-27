@@ -1,6 +1,6 @@
 # 11 Well-Architected Framework and disaster recovery
 
-> Information reflects December 2026. **[Added]** topic. Builds on [System Design 16](../05%20System%20Design%20Concepts/16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md). Every document in this roadmap uses the five pillars below.
+> Information reflects December 2026. Builds on [System Design 16](../05%20System%20Design%20Concepts/16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md). Every document in this roadmap uses the five pillars below.
 
 ## 1. Title and learning goals
 - Apply the five Well-Architected pillars to a design review.
@@ -158,4 +158,5 @@ Pillar; RPO; RTO; BCP; failover; failback; warm standby; pilot light; game day; 
 - Microsoft Learn: Azure Well-Architected Framework (learn.microsoft.com/azure/well-architected, verify); AWS and Google equivalents.
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document.
+This document was written to fill a gap in the roadmap.
+

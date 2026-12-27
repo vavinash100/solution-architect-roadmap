@@ -1,6 +1,6 @@
 # 04 The Azure identity platform: Entra ID, applications, managed identities, Conditional Access and RBAC in practice
 
-> Information reflects December 2026. Information reflects December 2026. **[Added]** topic, rewritten in December 2026 at full depth. Azure feature names, SKU capabilities and limits change: items marked "verify" were not checked against live documentation this round. No prices or limits are stated. RBAC design, custom roles and Policy are covered in depth in [17 Governance](17-Azure-Governance-Policy-RBAC-and-ARM-Internals.md); hybrid and external identity in [18](18-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md).
+> Information reflects December 2026. Azure feature names, SKU capabilities and limits change: items marked "verify" were not checked against live documentation this round. No prices or limits are stated. RBAC design, custom roles and Policy are covered in depth in [17 Governance](17-Azure-Governance-Policy-RBAC-and-ARM-Internals.md); hybrid and external identity in [18](18-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md).
 
 ## 1. Title and learning goals
 - Describe the Entra ID object model: tenants, users, groups, administrative units, applications and service principals.
@@ -14,7 +14,7 @@
 [01 Cloud fundamentals](01-Cloud-Fundamentals-and-Shared-Responsibility.md) and [Auth And Security 06](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md).
 
 ## 4. Why
-Identity is the control plane of a cloud estate: it decides who may do what, and it is the path most breaches take. **[Added]** For a Microsoft-focused architect it is also the layer that connects Azure to Microsoft 365, to SaaS applications and to partners, so decisions here reach far beyond Azure resources.
+Identity is the control plane of a cloud estate: it decides who may do what, and it is the path most breaches take. For a Microsoft-focused architect it is also the layer that connects Azure to Microsoft 365, to SaaS applications and to partners, so decisions here reach far beyond Azure resources.
 
 ## 5. What it is
 **Building-pass analogy (novice).** *Entra ID* is the pass office. A *user* is an employee pass; a *group* is a department; a *service principal* is a pass issued to a machine; a *managed identity* is a pass the building issues and renews automatically, so nobody has to carry a key. *Conditional Access* is the rule at the door: this pass, from this device, in this country, after a second check. *Azure RBAC* decides which rooms the pass opens.
@@ -291,4 +291,4 @@ Treat Global Administrator as the crown jewel: few holders, all eligible rather 
 - Azure RBAC overview and built-in roles (learn.microsoft.com/azure/role-based-access-control, verify)
 
 ## 18. Gaps identified and filled
-**[From source]** the earlier version of this document covered the model in a page. **[Added]** the full object model including administrative units and the application registration versus service principal distinction, managed identity token flow, workload identity federation, the delegated versus application permission model, authentication method strength, Conditional Access design with report-only and break-glass practice, privileged access, consent hygiene, licence-tier caveats, and a secretless reference architecture.
+**Also covered:** the full object model including administrative units and the application registration versus service principal distinction, managed identity token flow, workload identity federation, the delegated versus application permission model, authentication method strength, Conditional Access design with report-only and break-glass practice, privileged access, consent hygiene, licence-tier caveats, and a secretless reference architecture.

@@ -1,6 +1,6 @@
 # 01 Cloud fundamentals and the shared responsibility model
 
-> Information reflects December 2026. **[Added]** topic (not in the original source material). Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Explain IaaS, PaaS, SaaS and serverless, and who manages what.
@@ -14,7 +14,7 @@
 None. Next: [02 Landing zones and governance](02-Azure-Landing-Zones-and-Governance.md).
 
 ## 4. Why
-Every later decision (networking, security, cost) depends on knowing what the provider does and what you must do. **[Added]** Most cloud incidents are customer-side misconfiguration.
+Every later decision (networking, security, cost) depends on knowing what the provider does and what you must do. Most cloud incidents are customer-side misconfiguration.
 
 ## 5. What it is
 **Plain language.** Renting computing from a provider instead of owning datacentres.
@@ -116,4 +116,4 @@ IaaS; PaaS; SaaS; serverless; region; availability zone; tenant; subscription; r
 - Microsoft Learn: Shared responsibility in the cloud (verify).
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document: prerequisite for the Solution Architect path.
+**Also covered:** prerequisite for the Solution Architect path.
