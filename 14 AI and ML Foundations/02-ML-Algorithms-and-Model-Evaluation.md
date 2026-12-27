@@ -1,6 +1,6 @@
 # 02 ML algorithms and model evaluation
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Pick an algorithm family for regression, classification and clustering.
@@ -14,7 +14,7 @@
 [01 AI landscape](01-AI-Landscape-and-ML-Lifecycle.md).
 
 ## 4. Why
-[From source] The notes list linear/logistic regression, decision trees, SVM, naive Bayes, k-means and metrics. **[Added]** Choosing the wrong metric (accuracy on imbalanced data) is the commonest way ML projects mislead stakeholders.
+This document covers linear/logistic regression, decision trees, SVM, naive Bayes, k-means and metrics. Choosing the wrong metric (accuracy on imbalanced data) is the commonest way ML projects mislead stakeholders.
 
 ## 5. What it is
 **Plain language.** Different tools for predicting numbers, picking categories or grouping similar items; metrics tell you how good they are.
@@ -120,4 +120,4 @@ Do not use protected attributes unjustifiably; keep audit trail of training data
 - Microsoft Learn: Responsible AI dashboard (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** algorithm and metric lists. **[Added]** decision flow, thresholds, imbalance handling, platform mapping.
+**Also covered:** decision flow, thresholds, imbalance handling, platform mapping.

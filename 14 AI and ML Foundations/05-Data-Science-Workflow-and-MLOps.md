@@ -1,6 +1,6 @@
 # 05 Data science workflow and MLOps
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Run an end-to-end data science project.
@@ -14,7 +14,7 @@
 [01 Lifecycle](01-AI-Landscape-and-ML-Lifecycle.md), [02 Algorithms](02-ML-Algorithms-and-Model-Evaluation.md); [Cloud 08 CI/CD](../01%20Cloud%20Architecture%20Foundations/08-CI-CD-and-Deployment-Strategies.md).
 
 ## 4. Why
-[From source] Data science notes: cleaning, EDA, feature engineering, statistics, time series, deployment with Flask/FastAPI/Docker. The AI Engineering notes stress production, not notebooks. **[Added]** Most model value is lost between notebook and production without MLOps.
+Data science notes: cleaning, EDA, feature engineering, statistics, time series, deployment with Flask/FastAPI/Docker. The AI Engineering notes stress production, not notebooks. Most model value is lost between notebook and production without MLOps.
 
 ## 5. What it is
 **Plain language.** Making model-building repeatable, tested and monitored like any software.
@@ -115,4 +115,4 @@ Authenticate prediction APIs; log inputs without personal data; document model p
 - Google MLOps whitepaper (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** workflow and deployment. **[Added]** MLOps automation, monitoring, governance.
+**Also covered:** MLOps automation, monitoring, governance.

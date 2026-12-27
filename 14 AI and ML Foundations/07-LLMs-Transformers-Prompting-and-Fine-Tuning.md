@@ -1,6 +1,6 @@
 # 07 LLMs: transformers, prompting and fine-tuning
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Explain tokens, embeddings, attention and the context window.
@@ -14,7 +14,7 @@
 [04 NLP](04-NLP-and-Text-Representation.md), [06 Generative AI](06-Generative-AI-Models-and-Types.md).
 
 ## 4. Why
-[From source] LLM notes cover tokenisation (BPE), pre-training, transformer layers, embeddings, fine-tuning, RAG, evaluation, tools/agents and a RAG-vs-fine-tuning-vs-prompting comparison. **[Added]** Cost, latency and safety trade-offs.
+This document covers tokenisation (BPE), pre-training, transformer layers, embeddings, fine-tuning, RAG, evaluation, tools/agents and a RAG-vs-fine-tuning-vs-prompting comparison. Cost, latency and safety trade-offs.
 
 ## 5. What it is
 **Plain language.** A model trained on huge text to predict the next word, which turns out to do many language tasks.
@@ -121,4 +121,4 @@ No secrets in prompts; data processing terms; logging policy; per-user quotas.
 - Hugging Face PEFT documentation (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** LLM fundamentals. **[Added]** cost model, routing, serving options, security links.
+**Also covered:** cost model, routing, serving options, security links.

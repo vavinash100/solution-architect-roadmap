@@ -1,6 +1,6 @@
 # 06 Generative AI models and types
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Describe GANs, VAEs, diffusion, autoregressive and multimodal models.
@@ -14,7 +14,7 @@
 [03 Deep learning](03-Deep-Learning-and-Neural-Networks.md).
 
 ## 4. Why
-[From source] The 50-page notes cover history, model types, applications, limitations, GAN/diffusion/transformer architectures and ethics. **[Added]** Architects must select between hosted models, open models and bespoke training.
+The 50-page notes cover history, model types, applications, limitations, GAN/diffusion/transformer architectures and ethics. Architects must select between hosted models, open models and bespoke training.
 
 ## 5. What it is
 **Plain language.** Systems that create new text, images, audio, video or code that resemble their training data.
@@ -110,4 +110,4 @@ Copyright and licence of training data/outputs; watermarking and provenance for 
 - Microsoft Responsible AI Standard (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** model families and ethics. **[Added]** gateway pattern, selection guidance, licences.
+**Also covered:** gateway pattern, selection guidance, licences.

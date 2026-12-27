@@ -1,6 +1,6 @@
 # 01 AI landscape and the machine learning lifecycle
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Explain how AI, machine learning (ML) and deep learning (DL) relate.
@@ -14,14 +14,14 @@
 None. Next: [02 ML algorithms and evaluation](02-ML-Algorithms-and-Model-Evaluation.md).
 
 ## 4. Why
-[From source] Notes cover AI history (Turing 1950, Dartmouth 1956, deep learning boom in the 2010s) and the ML workflow. **[Added]** An architect must know what ML can and cannot do, and what a model needs in production (data, retraining, monitoring), to size and de-risk AI projects.
+This document covers AI history (Turing 1950, Dartmouth 1956, deep learning boom in the 2010s) and the ML workflow. An architect must know what ML can and cannot do, and what a model needs in production (data, retraining, monitoring), to size and de-risk AI projects.
 
 ## 5. What it is
 **Plain language.** AI is the broad goal of machines doing tasks that need intelligence; ML is learning patterns from data instead of writing rules; DL is ML with many-layer neural networks.
 **Technical definition.** *Narrow AI* (today's systems), *general AI* (research), *super AI* (hypothetical). ML types: *supervised* (labelled data), *unsupervised* (find structure), *semi-supervised*, *reinforcement* (reward-driven).
 
 ## 6. How it works
-[From source] workflow, **[Added]** with operations steps:
+workflow, with operations steps:
 1. Define the business problem and success metric.
 2. Collect and understand data (sources, formats, quality).
 3. Clean and preprocess (missing values, encoding, scaling).
@@ -113,4 +113,4 @@ Data minimisation, consent and retention; fairness checks; model and data lineag
 - Google 'Rules of Machine Learning' (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** AI history, types, ML basics. **[Added]** Lifecycle operations, platform comparison, cost and governance.
+**Also covered:** Lifecycle operations, platform comparison, cost and governance.

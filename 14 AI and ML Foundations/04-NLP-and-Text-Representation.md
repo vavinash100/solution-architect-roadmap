@@ -1,6 +1,6 @@
 # 04 Natural language processing and text representation
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Preprocess text and convert it to numbers.
@@ -14,7 +14,7 @@
 [03 Deep learning](03-Deep-Learning-and-Neural-Networks.md).
 
 ## 4. Why
-[From source] NLP notes cover preprocessing, TF-IDF, Word2Vec/GloVe, n-grams, RNN/LSTM and attention. **[Added]** These are the stepping stones to embeddings and LLMs used in RAG.
+This document covers preprocessing, TF-IDF, Word2Vec/GloVe, n-grams, RNN/LSTM and attention. These are the stepping stones to embeddings and LLMs used in RAG.
 
 ## 5. What it is
 **Plain language.** Turning human language into something a computer can compare and learn from.
@@ -110,4 +110,4 @@ Text often contains personal data: redact, set retention, choose region.
 - spaCy docs
 
 ## 18. Gaps identified and filled
-**[From source]** NLP topics. **[Added]** managed services, privacy, evaluation.
+**Also covered:** managed services, privacy, evaluation.

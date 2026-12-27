@@ -1,6 +1,6 @@
 # 03 Deep learning and neural networks
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Explain neurons, layers, activation, loss, backpropagation and gradient descent.
@@ -14,7 +14,7 @@
 [02 ML algorithms](02-ML-Algorithms-and-Model-Evaluation.md); basic algebra.
 
 ## 4. Why
-[From source] Deep Learning notes: neuron, forward propagation, loss functions, backpropagation, gradient descent, activation functions, regularisation. **[Added]** Almost all modern generative AI builds on these ideas, and architects must size GPU cost and data needs.
+Deep Learning notes: neuron, forward propagation, loss functions, backpropagation, gradient descent, activation functions, regularisation. Almost all modern generative AI builds on these ideas, and architects must size GPU cost and data needs.
 
 ## 5. What it is
 **Plain language.** Many simple units arranged in layers; training nudges their weights to reduce errors.
@@ -110,4 +110,4 @@ Treat model files as code (supply chain); restrict who can download models; cont
 - pytorch.org tutorials
 
 ## 18. Gaps identified and filled
-**[From source]** DL concepts. **[Added]** GPU, cost, serving and governance considerations.
+**Also covered:** GPU, cost, serving and governance considerations.
