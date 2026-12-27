@@ -15,7 +15,7 @@ You will be able to:
 [03 Scalability](03-Scalability-and-Load-Balancing.md). Next: [07 Data modelling](07-Data-Modelling-and-Database-Choice.md); see also the Microservices topic.
 
 ## 4. Why
-[From source] Splitting into many services too early multiplies network calls, deployments and failure modes. One tangled codebase, on the other hand, slows every team. **[Added]** The right boundary is where change, scale, ownership or failure isolation genuinely differ.
+Splitting into many services too early multiplies network calls, deployments and failure modes. One tangled codebase, on the other hand, slows every team. The right boundary is where change, scale, ownership or failure isolation genuinely differ.
 
 ## 5. What it is
 **Plain language.** Application architecture is how code is divided into parts and who owns each part's data.
@@ -154,8 +154,7 @@ flowchart TB
 - Martin Fowler: MonolithFirst article (martinfowler.com/bliki/MonolithFirst.html, verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Application boundaries, ownership of data, compute scaling ideas (PDF pages 04, 05).
-**[Added]** Modular monolith guidance, compute mapping, CLI example, architecture tests, anti-patterns.
+**Also covered:** Modular monolith guidance, compute mapping, CLI example, architecture tests, anti-patterns.
 **Verify:** CLI flags; Container Apps feature names.
 
 **See also:** [21 Architectural styles](21-Architectural-Styles.md), [22 Architectural patterns](22-Architectural-Patterns.md) and [23 Design patterns and principles](23-Design-Patterns-and-Principles.md).

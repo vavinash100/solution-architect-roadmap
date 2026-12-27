@@ -15,7 +15,7 @@ You will be able to:
 [09 Transactions](09-Transactions-and-Concurrency.md), [12 Messaging](12-Message-Queues-and-Pub-Sub.md), [14 Idempotency](14-Idempotency-and-Retries.md).
 
 ## 4. Why
-[From source] A purchase touches inventory, payment and notification. There is no single transaction across them, and a crash between steps leaves half-finished orders. **[Added]** "Publish to the queue after commit" can still lose the event if the process dies between the two.
+A purchase touches inventory, payment and notification. There is no single transaction across them, and a crash between steps leaves half-finished orders. "Publish to the queue after commit" can still lose the event if the process dies between the two.
 
 ## 5. What it is
 **Plain language.** A saga breaks a long process into local steps; if one fails, earlier steps are undone by compensating actions.
@@ -206,6 +206,5 @@ sequenceDiagram
 - Durable Functions documentation, Microsoft Learn (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Saga card (8/10) and workflows page (PDF 15).
-**[Added]** Outbox/inbox, compensation limits, orchestration tooling, late-payment case.
+**Also covered:** Outbox/inbox, compensation limits, orchestration tooling, late-payment case.
 **Verify:** Durable Functions API names.

@@ -17,7 +17,7 @@ You will be able to:
 Documents [01](01-Requirements-and-Trade-offs.md) to [19](19-Deployment-Evolution-and-Cost.md).
 
 ## 4. Why
-[From source] The capstone shows how separate ideas interact under a real constraint: a flash sale with a fixed number of seats. **[Added]** Integration is where most design flaws appear (for example, a retry that multiplies load on an already saturated database).
+The capstone shows how separate ideas interact under a real constraint: a flash sale with a fixed number of seats. Integration is where most design flaws appear (for example, a retry that multiplies load on an already saturated database).
 
 ## 5. What it is
 **Plain language.** One system that sells limited seats fairly and reliably under a rush.
@@ -165,7 +165,4 @@ sequenceDiagram
 - Kleppmann, *Designing Data-Intensive Applications* (book).
 
 ## 18. Gaps identified and filled
-**[From source]** Ticketing capstone (PDF 20).
-**[Added]** Integration walk-through, defendable decisions, drill list, cross-cloud map.
-**Missing from source:** tweet cards 21–25 of the carousel were not in the folder.
-**Verify:** waiting-room product options on each cloud.
+**Also covered:** Integration walk-through, defendable decisions, drill list, cross-cloud map.**Verify:** waiting-room product options on each cloud.

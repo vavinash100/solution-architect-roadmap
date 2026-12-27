@@ -15,7 +15,7 @@ You will be able to:
 [07 Data modelling](07-Data-Modelling-and-Database-Choice.md), [08 Indexing](08-Indexing-and-Connection-Pooling.md). Next: [10 Replication and consistency](10-Replication-CAP-and-Eventual-Consistency.md).
 
 ## 4. Why
-[From source] Two buyers can click the same seat in the same millisecond. Without transactional rules, both succeed, and the business promise breaks. **[Added]** Application-level "check then write" code is the usual cause.
+Two buyers can click the same seat in the same millisecond. Without transactional rules, both succeed, and the business promise breaks. Application-level "check then write" code is the usual cause.
 
 ## 5. What it is
 **Plain language.** A transaction groups changes so they all happen or none do, and concurrency control stops simultaneous users from corrupting each other.
@@ -144,6 +144,5 @@ flowchart LR
 - Jepsen.io analyses (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Transaction and seat-claim scenario (PDF pages 10–11).
-**[Added]** Isolation anomalies, three claim patterns, SQL sample, concurrency test, hold expiry.
+**Also covered:** Isolation anomalies, three claim patterns, SQL sample, concurrency test, hold expiry.
 **Verify:** READ_COMMITTED_SNAPSHOT behaviour on Azure SQL defaults.

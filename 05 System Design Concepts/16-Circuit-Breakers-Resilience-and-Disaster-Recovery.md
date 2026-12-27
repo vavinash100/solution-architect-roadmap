@@ -15,7 +15,7 @@ You will be able to:
 [10 Replication](10-Replication-CAP-and-Eventual-Consistency.md), [14 Idempotency and retries](14-Idempotency-and-Retries.md).
 
 ## 4. Why
-[From source] Every dependency fails eventually. A slow dependency is worse than a dead one because it ties up threads and cascades failure upstream. **[Added]** Backups that were never restored are hopes, not plans.
+Every dependency fails eventually. A slow dependency is worse than a dead one because it ties up threads and cascades failure upstream. Backups that were never restored are hopes, not plans.
 
 ## 5. What it is
 **Plain language.** Resilience is staying useful when parts fail. A circuit breaker stops calling something that is failing, like a fuse. Disaster recovery (DR) restores service after a major loss.
@@ -50,7 +50,7 @@ stateDiagram-v2
 
 ## 7. Need and when to use it
 **Use** around every remote dependency, and DR planning for every production system tied to a business RTO/RPO.
-**Do not** over-engineer active-active for a tool the business can lose for a day; do not mislabel a breaker as a load balancer (the source diagram says "Circuit Balancer"; the correct term is circuit breaker).
+**Do not** over-engineer active-active for a tool the business can lose for a day; do not mislabel a breaker as a load balancer (it is sometimes mislabelled "Circuit Balancer").
 
 ## 8. Alternatives comparison
 
@@ -200,8 +200,7 @@ flowchart LR
 - Michael Nygard, *Release It!* (book).
 
 ## 18. Gaps identified and filled
-**[From source]** Circuit breaker (card 4/10, mislabelled "Circuit Balancer"), resilience and DR (PDF 16).
-**[Added]** Strategy ladder, chaos, backup immutability, library config.
+**Also covered:** Strategy ladder, chaos, backup immutability, library config.
 **Verify:** App Mesh support status; Chaos Studio fault names.
 
 **See also:** [DotNET on Azure 04](../03%20DotNET%20on%20Azure/04-Resilience-Observability-and-Configuration-on-Azure.md) for the standard resilience handler in .NET.

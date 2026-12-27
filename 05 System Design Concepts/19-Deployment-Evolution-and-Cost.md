@@ -15,7 +15,7 @@ You will be able to:
 [18 Observability](18-Observability-and-SLOs.md), [03 Scalability](03-Scalability-and-Load-Balancing.md).
 
 ## 4. Why
-[From source] Designs live for years; deployments and changes are how they evolve or fail. **[Added]** Many outages are self-inflicted by changes; unplanned cost is a failure mode too.
+Designs live for years; deployments and changes are how they evolve or fail. Many outages are self-inflicted by changes; unplanned cost is a failure mode too.
 
 ## 5. What it is
 **Plain language.** Deployment strategy decides how new code reaches users; evolution is how you change without breaking; cost design keeps the bill predictable.
@@ -146,6 +146,5 @@ flowchart TB
 - FinOps Foundation (finops.org).
 
 ## 18. Gaps identified and filled
-**[From source]** Deployment, evolution and cost (PDF 19).
-**[Added]** Expand/contract, OIDC federation, budgets, tooling map.
+**Also covered:** Expand/contract, OIDC federation, budgets, tooling map.
 **Verify:** CLI flags; Deployment Manager status.

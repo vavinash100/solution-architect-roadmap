@@ -15,7 +15,7 @@ You will be able to:
 [07 Data modelling](07-Data-Modelling-and-Database-Choice.md), [10 Replication](10-Replication-CAP-and-Eventual-Consistency.md).
 
 ## 4. Why
-[From source] One database eventually hits limits of storage, write rate or memory. Splitting data across nodes raises capacity but changes how you query and transact. **[Added]** Naive `hash(key) % N` reshuffles almost all keys when N changes; a bad key creates one overloaded shard.
+One database eventually hits limits of storage, write rate or memory. Splitting data across nodes raises capacity but changes how you query and transact. Naive `hash(key) % N` reshuffles almost all keys when N changes; a bad key creates one overloaded shard.
 
 ## 5. What it is
 **Plain language.** Partitioning splits one large dataset into pieces, each stored on a different node.
@@ -141,6 +141,5 @@ flowchart TB
 - Karger et al., "Consistent Hashing and Random Trees" (1997).
 
 ## 18. Gaps identified and filled
-**[From source]** Sharding and consistent hashing cards; partitioning, PDF page 13.
-**[Added]** Alternatives to sharding, hot-key handling, directory pattern, cloud mapping.
+**Also covered:** Alternatives to sharding, hot-key handling, directory pattern, cloud mapping.
 **Verify:** Aurora Limitless and Citus availability; CLI flags.

@@ -1,6 +1,6 @@
 # 23 Design patterns and principles: code-level building blocks with C# and Python examples
 
-> Information reflects December 2026. The 23 classic design patterns come from the 1994 book *Design Patterns* by Gamma, Helm, Johnson and Vlissides (the "Gang of Four", GoF). That catalogue is stable. Enterprise patterns (Repository, Unit of Work, Specification, Options, Result) and the SOLID principles are tagged **[Added]** from the wider literature. .NET class names reflect .NET 10 LTS (supported to November 2028 per the earlier web check in [DotNET 01](../03%20DotNET%20on%20Azure/01-NET-Platform-Fundamentals-for-Architects.md)) and are marked "verify" where an exact API matters. No prices or limits are quoted. This document was **not** web-researched for this round because the subject is stable, so treat library names and licences as "verify".
+> Information reflects December 2026. The 23 classic design patterns come from the 1994 book *Design Patterns* by Gamma, Helm, Johnson and Vlissides (the "Gang of Four", GoF). That catalogue is stable. Enterprise patterns (Repository, Unit of Work, Specification, Options, Result) and the SOLID principles are tagged from the wider literature. .NET class names reflect .NET 10 LTS (supported to November 2028 per the earlier web check in [DotNET 01](../03%20DotNET%20on%20Azure/01-NET-Platform-Fundamentals-for-Architects.md)) and are marked "verify" where an exact API matters. No prices or limits are quoted. This document was **not** web-researched for this round because the subject is stable, so treat library names and licences as "verify".
 
 ## 1. Title and learning goals
 - State the SOLID principles and four supporting rules (DRY, KISS, YAGNI, composition over inheritance) and the code smell each prevents.
@@ -27,7 +27,7 @@ Design patterns are the **bottom row** of the three levels in [21](21-Architectu
 ## 5. What it is
 **A design pattern is a named, reusable arrangement of classes and objects that solves a common problem in software design.** It is a *template for a solution*, not finished code.
 
-**Part 1. Principles first.** [Added] Patterns are applications of these.
+**Part 1. Principles first.** Patterns are applications of these.
 
 | Principle | One-line meaning | Smell it prevents | Tiny example |
 |---|---|---|---|
@@ -81,7 +81,7 @@ Design patterns are the **bottom row** of the three levels in [21](21-Architectu
 | **Template Method** | Fix the skeleton, let subclasses fill steps | `BackgroundService.ExecuteAsync` override | Pipeline templates with extension points |
 | **Visitor** | Add operations to a structure without changing it | Roslyn syntax walkers, `ExpressionVisitor` | Policy or lint walkers over a resource tree |
 
-**Part 3. Enterprise patterns architects meet daily.** [Added]
+**Part 3. Enterprise patterns architects meet daily.**
 
 | Pattern | Meaning | Note |
 |---|---|---|
@@ -573,4 +573,4 @@ flowchart TB
 - Azure Architecture Center, cloud design patterns: learn.microsoft.com/azure/architecture/patterns (web-checked in [22](22-Architectural-Patterns.md))
 
 ## 18. Gaps identified and filled
-**[From source]** The learning set referred to patterns by name (Circuit Breaker, Saga, CQRS) but nowhere taught code-level design patterns or the principles behind them, and had no link between code, component and platform scale. **[Added]** SOLID and supporting rules, all 23 GoF patterns in three tables with .NET and system-scale cousins, enterprise patterns (DI, Repository, Unit of Work, Options, Result), nine C# implementations and three Python equivalents, a smell-to-pattern guide, six diagrams, and the three-scale mapping table. **Not covered here:** every GoF pattern with full code (only the nine most useful), functional-programming alternatives in depth, and DDD tactical design beyond a glossary. **Not web-checked:** library names, licences and exact .NET API signatures, which are marked verify.
+**Also covered:** SOLID and supporting rules, all 23 GoF patterns in three tables with .NET and system-scale cousins, enterprise patterns (DI, Repository, Unit of Work, Options, Result), nine C# implementations and three Python equivalents, a smell-to-pattern guide, six diagrams, and the three-scale mapping table. **Not covered here:** every GoF pattern with full code (only the nine most useful), functional-programming alternatives in depth, and DDD tactical design beyond a glossary. **Not web-checked:** library names, licences and exact .NET API signatures, which are marked verify.

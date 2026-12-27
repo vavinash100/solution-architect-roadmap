@@ -15,15 +15,15 @@ You will be able to:
 [02 Latency, throughput and capacity](02-Latency-Throughput-and-Capacity-Budgets.md), [04 Networking](04-Networking-and-the-Request-Path.md). Next: [07 Data modelling](07-Data-Modelling-and-Database-Choice.md).
 
 ## 4. Why
-[From source] Querying the database every time gives slow responses and heavy load. Caching everything forever fills memory and serves stale data. Serving images from one server makes far-away users wait. **[Added]** A badly run cache can cause outages (stampedes) and security leaks (shared private responses).
+Querying the database every time gives slow responses and heavy load. Caching everything forever fills memory and serves stale data. Serving images from one server makes far-away users wait. A badly run cache can cause outages (stampedes) and security leaks (shared private responses).
 
 ## 5. What it is
 **Plain language.** A cache keeps a copy of frequently used data in fast storage so you do not fetch it twice. A CDN is a cache spread around the world.
-**Analogy.** [From source] Snacks on your desk instead of a walk to the store; a fridge needs you to toss old stuff; local warehouses instead of one factory.
+**Analogy.** Snacks on your desk instead of a walk to the store; a fridge needs you to toss old stuff; local warehouses instead of one factory.
 **Technical definition.** A *cache* stores derived copies of authoritative data with a freshness rule. *Eviction* removes entries when memory is full (LRU = least recently used; LFU = least frequently used). *TTL* expires entries after a duration. A *CDN* caches eligible HTTP responses at distributed edge sites.
 
 ## 6. How it works
-**Cache-aside (the common path).** [From source] Read the cache first; on a miss, fetch the authoritative record and cache a copy. After a committed write, invalidate or update affected entries under a documented policy. Concurrent fills and writes can race; cache-aside alone does not give strong consistency.
+**Cache-aside (the common path).** Read the cache first; on a miss, fetch the authoritative record and cache a copy. After a committed write, invalidate or update affected entries under a documented policy. Concurrent fills and writes can race; cache-aside alone does not give strong consistency.
 
 ![Animated diagram: 6. How it works](../images/05-05-1.svg)
 
@@ -47,7 +47,7 @@ sequenceDiagram
 </details>
 *A miss fetches the truth; a hit reuses a copy. Cache freshness and final transaction correctness are separate decisions.*
 
-**Key ideas [From source]:**
+**Key ideas:**
 - Cache candidates: event descriptions and images (repeated reads dominate changes). Decide the staleness each view permits; seat allocation still checks inventory.
 - Measure hit ratio, origin load and latency so the complexity has a demonstrated payoff.
 - TTL expires after a duration; eviction removes under pressure; LRU and LFU favour different access patterns; choose TTLs from freshness needs and add jitter.
@@ -164,6 +164,5 @@ flowchart LR
 - RFC 9111 HTTP Caching (rfc-editor.org/rfc/rfc9111).
 
 ## 18. Gaps identified and filled
-**[From source]** Cards 04–06 (caching, eviction, CDN) and PDF page 07: cache-aside, freshness, TTL vs eviction, stampedes, edge safety, diagram.
-**[Added]** Azure Redis retirement and Azure Managed Redis guidance (checked in Dec 2026); cloud mapping; code sketch; security; pitfalls; exercises.
+**Also covered:** Azure Redis retirement and Azure Managed Redis guidance (checked in Dec 2026); cloud mapping; code sketch; security; pitfalls; exercises.
 **Verify:** current Azure Managed Redis CLI commands and SKU names.

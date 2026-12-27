@@ -17,7 +17,7 @@ After this document you can:
 None. Next: [02 Latency, throughput and capacity budgets](02-Latency-Throughput-and-Capacity-Budgets.md). The decision-note habit is expanded in [Cloud Architecture Foundations 12](../01%20Cloud%20Architecture%20Foundations/12-Architecture-Documentation-and-Stakeholder-Skills.md).
 
 ## 4. Why
-Teams often pick technology first and discover later that the design cannot meet a business rule, such as selling one seat to two buyers. [From source] Design the user journey before choosing the technology. **[Added]** Without written requirements, every stakeholder carries a different picture, and the design gets judged against moving targets.
+Teams often pick technology first and discover later that the design cannot meet a business rule, such as selling one seat to two buyers. Design the user journey before choosing the technology. Without written requirements, every stakeholder carries a different picture, and the design gets judged against moving targets.
 
 ## 5. What it is
 **Plain language.** Requirements say what the system must do and how well it must do it, and trade-offs say what you give up to get it.
@@ -27,7 +27,7 @@ Teams often pick technology first and discover later that the design cannot meet
 **Technical definition.** *Functional requirements* describe behaviour. *Non-functional (quality) requirements* describe measured properties such as latency, availability and cost. A *business invariant* is a rule that must hold in every state. A *trade-off* is a deliberate choice where improving one property worsens another.
 
 ## 6. How it works
-[From source] A repeatable flow:
+A repeatable flow:
 1. **Start with a concrete user journey.** Ticketing: browse an event, hold a seat, pay, receive a confirmed ticket. Define who uses it, the main actions and what is outside the first release.
 2. **Separate features from quality goals.** Features say *what*; latency, availability and cost say *how well*. Set a service-level objective (SLO) per critical journey with a measurement window. A fast event page is not a completed sale.
 3. **Write down the rules that must hold.** One seat cannot be confirmed for two buyers. Define when a hold expires and how a late payment success changes the order. Separate data that may be briefly stale from decisions that need current truth.
@@ -172,6 +172,5 @@ The Azure Well-Architected Framework has five pillars; AWS and Google Cloud publ
 - MADR (adr.github.io): decision-record template (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Journey-first design, features vs quality goals, rules that must hold, constraints and trade-offs, decision notes, the ticketing example and the diagram.
-**[Added]** Method steps with a workshop plan; the requirements table; an ADR template; tool mapping across clouds; pillar mapping; pitfalls; stakeholder questions; glossary; exercise.
+**Also covered:** Method steps with a workshop plan; the requirements table; an ADR template; tool mapping across clouds; pillar mapping; pitfalls; stakeholder questions; glossary; exercise.
 **Verify:** the Azure Advisor / Well-Architected Review location, and the CloudWatch SLO feature name.

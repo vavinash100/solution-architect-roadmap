@@ -24,19 +24,19 @@ After this document you will be able to:
 
 ## 4. Why
 
-Teams often say "make the system faster" and then optimise the wrong thing. [From source] A system can respond quickly to one user and still fail when many users arrive at once, or it can handle many requests while each one feels slow. **[Added]** Without separate measures for speed and volume, you cannot tell which part of the system to fix, and you cannot tell whether a change helped. A "fast" average can also hide a slow minority of users who abandon checkout.
+Teams often say "make the system faster" and then optimise the wrong thing. A system can respond quickly to one user and still fail when many users arrive at once, or it can handle many requests while each one feels slow. Without separate measures for speed and volume, you cannot tell which part of the system to fix, and you cannot tell whether a change helped. A "fast" average can also hide a slow minority of users who abandon checkout.
 
 ## 5. What it is
 
 **Plain language.** Latency is how long one request waits. Throughput is how many requests finish in each second.
 
-**Analogy.** [From source] A highway: the speed limit is latency, and the number of lanes is throughput. **[Added]** A fast car on a single-lane road still moves few cars per hour.
+**Analogy.** A highway: the speed limit is latency, and the number of lanes is throughput. A fast car on a single-lane road still moves few cars per hour.
 
-**Technical definition.** Latency is the elapsed time from when a client sends a request to when it receives the complete response, usually reported as percentiles. Throughput is the rate of successful completions per unit of time, for example requests per second. **[Added]** Little's Law links the two: in a stable system, average concurrency equals throughput multiplied by average time in the system. Little's Law is a useful check, not a guarantee.
+**Technical definition.** Latency is the elapsed time from when a client sends a request to when it receives the complete response, usually reported as percentiles. Throughput is the rate of successful completions per unit of time, for example requests per second. Little's Law links the two: in a stable system, average concurrency equals throughput multiplied by average time in the system. Little's Law is a useful check, not a guarantee.
 
 ## 6. How it works
 
-Latency is the sum of several parts along the request path: network time, queueing, application work and calls to dependencies. [Added] Throughput depends on how many requests the slowest shared resource can serve at once.
+Latency is the sum of several parts along the request path: network time, queueing, application work and calls to dependencies. Throughput depends on how many requests the slowest shared resource can serve at once.
 
 ![Animated diagram: 6. How it works](../images/05-02-1.svg)
 
@@ -56,11 +56,11 @@ flowchart LR
 
 *One request's latency is the sum of its parts along this path. Each part has its own budget.*
 
-**[From source]** Two rules to remember:
+Two rules to remember:
 - Use a rough calculation to find the likely bottleneck. For example, 1 million requests a day divided by 86,400 seconds is about 11.6 requests per second. A hypothetical 10× peak is about 116 requests per second, and the real burst shape still needs measuring.
 - Separate browsing, checkout and background work, because each uses different resources.
 
-**[Added]** Worked example of Little's Law: 1,000 requests per second with an average time in system of 0.2 seconds means about 200 requests are in flight on average. If that dependency slows to 0.5 seconds, the same 1,000 requests per second means about 500 requests in flight. Your connection pools and queues must be sized for that growth, or requests start to wait.
+Worked example of Little's Law: 1,000 requests per second with an average time in system of 0.2 seconds means about 200 requests are in flight on average. If that dependency slows to 0.5 seconds, the same 1,000 requests per second means about 500 requests in flight. Your connection pools and queues must be sized for that growth, or requests start to wait.
 
 ## 7. Need and when to use it
 
@@ -152,9 +152,9 @@ flowchart TB
 
 *Browsing reads from a cache. Checkout writes to the database. Telemetry flows to Application Insights so the team can track each path's percentiles separately.*
 
-**[Added]** Sizing steps for this scenario:
+Sizing steps for this scenario:
 1. Convert the daily traffic to a rate: 1,000,000 ÷ 86,400 ≈ 11.6 requests per second on average.
-2. Apply a peak factor that you measure, not one you guess. The 10× figure in the source is hypothetical.
+2. Apply a peak factor that you measure, not one you guess. A 10× figure is only hypothetical.
 3. Set the p95 target per path. Browsing might allow 300 ms and checkout 800 ms.
 4. Size the pool and queue so that concurrency stays under the budget at peak.
 
@@ -180,15 +180,15 @@ The base is the Azure Well-Architected Framework (WAF) pillars. AWS and Google C
 - Load-test runtime and the size of the test generators.
 - Headroom: the reserved capacity that sits idle to absorb peaks.
 
-**Cost tip.** [Added] Sample high-volume traces (Application Insights adaptive sampling is one option; verify the current setting) and keep metrics for longer than raw logs. Check current pricing for each provider.
+**Cost tip.** Sample high-volume traces (Application Insights adaptive sampling is one option; verify the current setting) and keep metrics for longer than raw logs. Check current pricing for each provider.
 
 ## 13. Common pitfalls and anti-patterns
 
-- **Averages only.** A mean of 120 ms can hide a p99 of 4 seconds. [Added] Always report p95 and p99 with the sample size.
-- **Adding percentiles from different services.** The end-to-end p99 cannot be calculated by adding the p99 of each service. [From source] Measure the full request distribution instead.
-- **Testing with a cold cache.** The first minutes after a deploy look worse than normal. [Added] Warm the cache before you measure, and test a cold start separately.
+- **Averages only.** A mean of 120 ms can hide a p99 of 4 seconds. Always report p95 and p99 with the sample size.
+- **Adding percentiles from different services.** The end-to-end p99 cannot be calculated by adding the p99 of each service. Measure the full request distribution instead.
+- **Testing with a cold cache.** The first minutes after a deploy look worse than normal. Warm the cache before you measure, and test a cold start separately.
 - **Ignoring connection limits.** A slow dependency fills the connection pool even when requests per second stay flat. See [10 Connection pooling](08-Indexing-and-Connection-Pooling.md) (to be written).
-- **One traffic number.** Capacity is a budget, not a single number. [From source] Include bursts, cold caches and the loss of one node.
+- **One traffic number.** Capacity is a budget, not a single number. Include bursts, cold caches and the loss of one node.
 
 ## 14. Solution Architect decision lens
 
@@ -250,16 +250,13 @@ The base is the Azure Well-Architected Framework (WAF) pillars. AWS and Google C
 
 ## 18. Gaps identified and filled
 
-**[From source]** Latency and throughput definitions, the highway analogy, the 11.6 requests per second calculation, the 10× peak example, separation of browsing and checkout, the percentile warning, the "measure, don't add percentiles" rule, and the "capacity is a budget" idea.
-
-**[Added]**
-- Little's Law, its formula, and a worked example with a slower dependency (section 5 and 6). Why: the source mentions in-flight work but does not give the formula.
+- Little's Law, its formula, and a worked example with a slower dependency (section 5 and 6).
 - Explicit "what it is not" limits for when to use this analysis (section 7). Why: a novice may over-engineer small systems.
-- Azure, AWS and GCP service mapping, with CLI and KQL examples (sections 8–9). Why: the brief asked for Azure-first hands-on work and equivalents.
-- Reference architecture for an event-ticketing API (section 10). Why: the brief asked for an end-to-end scenario.
-- Well-Architected pillar mapping (section 11). Why: the brief asked for it.
-- Security, cost drivers and a cost tip (section 12). Why: the brief asked for it, and the source had no cost content.
-- Pitfalls list, decision lens, glossary, self-check and exercise (sections 13–16). Why: the brief asked for them.
-- Further reading, with "verify" marks on every link I am not certain of (section 17). Why: the brief asked for it.
+- Azure, AWS and GCP service mapping, with CLI and KQL examples (sections 8–9).
+- Reference architecture for an event-ticketing API (section 10).
+- Well-Architected pillar mapping (section 11).
+- Security, cost drivers and a cost tip (section 12).
+- Pitfalls list, decision lens, glossary, self-check and exercise (sections 13–16).
+- Further reading, with "verify" marks on every link I am not certain of (section 17).
 
 **Items to verify before exam or client use:** the Azure CLI command in section 9 (check `az monitor app-insights query` against your installed CLI version), the Azure Load Testing and Distributed Load Testing names and their current status, and all URLs in section 17.

@@ -15,7 +15,7 @@ You will be able to:
 [06 Application architecture](06-Application-Architecture-and-Boundaries.md). Next: [08 Indexing and pooling](08-Indexing-and-Connection-Pooling.md), [09 Transactions](09-Transactions-and-Concurrency.md).
 
 ## 4. Why
-[From source] The data model is the hardest thing to change later. A model fitted to the wrong access pattern leaves queries slow and rules unenforceable. **[Added]** Picking a trendy database before listing the queries is the most common cause of costly migrations.
+The data model is the hardest thing to change later. A model fitted to the wrong access pattern leaves queries slow and rules unenforceable. Picking a trendy database before listing the queries is the most common cause of costly migrations.
 
 ## 5. What it is
 **Plain language.** A data model says what facts you store, how they relate, and how you will ask questions about them.
@@ -158,6 +158,5 @@ flowchart LR
 - Martin Kleppmann, *Designing Data-Intensive Applications* (book).
 
 ## 18. Gaps identified and filled
-**[From source]** Data modelling, system of record vs derived, ticketing seat model (PDF pages 08–09).
-**[Added]** Store-type guide, cross-cloud table, SQL example, security, pitfalls, exercises.
+**Also covered:** Store-type guide, cross-cloud table, SQL example, security, pitfalls, exercises.
 **Verify:** Azure DocumentDB naming; Synapse vs Fabric roadmap; CLI flags.

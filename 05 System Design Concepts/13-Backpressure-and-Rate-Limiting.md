@@ -15,7 +15,7 @@ You will be able to:
 [12 Message queues](12-Message-Queues-and-Pub-Sub.md), [03 Scalability](03-Scalability-and-Load-Balancing.md).
 
 ## 4. Why
-[From source] When producers outpace consumers, queues and memory grow until the system fails. Limits protect shared capacity from one noisy caller. **[Added]** Autoscaling alone cannot absorb a sudden 50× burst, and unbounded queues just move the failure later.
+When producers outpace consumers, queues and memory grow until the system fails. Limits protect shared capacity from one noisy caller. Autoscaling alone cannot absorb a sudden 50× burst, and unbounded queues just move the failure later.
 
 ## 5. What it is
 **Plain language.** Backpressure tells fast producers to slow down. Rate limiting caps how many requests a caller may make.
@@ -149,6 +149,5 @@ flowchart TB
 - Microsoft Learn: Rate limiting middleware in ASP.NET Core (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Backpressure and rate-limiting cards; PDF rate-limit page.
-**[Added]** Algorithms, bulkheads, layered limits, policy sample, 429 behaviour.
+**Also covered:** Algorithms, bulkheads, layered limits, policy sample, 429 behaviour.
 **Verify:** APIM policy syntax and tier support.

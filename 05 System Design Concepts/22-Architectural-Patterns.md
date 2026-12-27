@@ -1,6 +1,6 @@
 # 22 Architectural patterns: reusable solutions to recurring system-level problems
 
-> Information reflects December 2026. **Web-checked (Dec 2026):** the Azure Architecture Center cloud design patterns catalog presents its patterns as technology-agnostic, usable on Azure, other clouds, on-premises and hybrid. It frames patterns against the fallacies of distributed computing (the network is reliable, latency is zero, bandwidth is infinite), and a *Rate Limiting* pattern article was added in June 2026. Pattern names follow that catalog where one exists. Items tagged **[Added]** (for example Transactional Outbox, Inbox, BFF variants) come from the wider literature. No prices or limits are quoted; numbers in code are illustrative placeholders.
+> Information reflects December 2026. **Web-checked (Dec 2026):** the Azure Architecture Center cloud design patterns catalog presents its patterns as technology-agnostic, usable on Azure, other clouds, on-premises and hybrid. It frames patterns against the fallacies of distributed computing (the network is reliable, latency is zero, bandwidth is infinite), and a *Rate Limiting* pattern article was added in June 2026. Pattern names follow that catalog where one exists. Items tagged (for example Transactional Outbox, Inbox, BFF variants) come from the wider literature. No prices or limits are quoted; numbers in code are illustrative placeholders.
 
 ## 1. Title and learning goals
 - Explain what an architectural pattern is, how it differs from a style and from a design pattern, and why every pattern has a price.
@@ -26,7 +26,7 @@ Architecture rarely invents new solutions. It **recognises a recurring problem a
 ## 5. What it is
 **An architectural pattern is a named, reusable solution to a recurring problem in system design, with its context, trade-offs and consequences recorded.** A good pattern description answers four things: *what problem*, *what solution*, *what it costs*, and *when not to use it*.
 
-**Catalogue by problem.** Names follow the Azure Architecture Center catalog where one exists. **[Added]** marks patterns from the wider literature. "Azure" is a typical implementation, not the only one.
+**Catalogue by problem.** Names follow the Azure Architecture Center catalog where one exists. marks patterns from the wider literature. "Azure" is a typical implementation, not the only one.
 
 **A. Migration, decomposition and edge**
 
@@ -65,8 +65,8 @@ Architecture rarely invents new solutions. It **recognises a recurring problem a
 | **Pipes and Filters** | A big processing task is hard to reuse and scale | Break it into independent steps joined by queues | Functions chain, Durable Functions | Message formats between steps |
 | **Choreography** | Central coordination is a bottleneck | Each service reacts to events and emits its own | Event Grid, Service Bus topics | Hard to see the whole flow |
 | **Saga** and **Compensating Transaction** | No distributed transaction across services | A sequence of local transactions with undo steps | Durable Functions, Logic Apps, orchestrators (see [15](15-Workflows-Sagas-and-Outbox.md)) | Compensation is not true rollback |
-| **Transactional Outbox** [Added] | A database write and a message publish must both happen | Write the message to an outbox table in the same transaction. A relay publishes it | SQL table + relay, Cosmos DB change feed | Duplicate publishes. Consumers must be idempotent |
-| **Inbox / Idempotent Receiver** [Added] | Brokers deliver at least once | Record processed message IDs and skip repeats | Dedup table or Service Bus duplicate detection | Storage growth. Retention window |
+| **Transactional Outbox** | A database write and a message publish must both happen | Write the message to an outbox table in the same transaction. A relay publishes it | SQL table + relay, Cosmos DB change feed | Duplicate publishes. Consumers must be idempotent |
+| **Inbox / Idempotent Receiver** | Brokers deliver at least once | Record processed message IDs and skip repeats | Dedup table or Service Bus duplicate detection | Storage growth. Retention window |
 | **Scheduler Agent Supervisor** | Distributed steps can fail silently | A supervisor watches and recovers stuck steps | Durable Functions, orchestrators | Complexity |
 
 **D. Resilience and capacity**
@@ -558,4 +558,4 @@ sequenceDiagram
 - Azure Service Bus .NET client documentation, ServiceBusProcessor (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** Individual patterns appeared in separate places: Cache-Aside in [05](05-Caching-Eviction-and-CDNs.md), queues in [12](12-Message-Queues-and-Pub-Sub.md), rate limiting in [13](13-Backpressure-and-Rate-Limiting.md), idempotency in [14](14-Idempotency-and-Retries.md), sagas and outbox in [15](15-Workflows-Sagas-and-Outbox.md), circuit breakers in [16](16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md), and CQRS in Microservices 06. There was no catalogue and no guidance on choosing or combining them. **[Added]** a problem-first catalogue of about forty patterns, selection flow, seven diagrams, seven C# examples, a combined reference design and a conflicts table. **Not covered here:** full Event Sourcing implementation, Geode and Stamps IaC, multi-agent orchestration patterns beyond a pointer. **Verify:** YARP route `Order` behaviour, HybridCache API and first supporting .NET version, Service Bus processor option names, all links.
+**Also covered:** a problem-first catalogue of about forty patterns, selection flow, seven diagrams, seven C# examples, a combined reference design and a conflicts table. **Not covered here:** full Event Sourcing implementation, Geode and Stamps IaC, multi-agent orchestration patterns beyond a pointer. **Verify:** YARP route `Order` behaviour, HybridCache API and first supporting .NET version, Service Bus processor option names, all links.

@@ -15,7 +15,7 @@ You will be able to:
 [04 Networking](04-Networking-and-the-Request-Path.md), [06 Application architecture](06-Application-Architecture-and-Boundaries.md). Next: [Auth And Security 01](../07%20Auth%20And%20Security/01-Hashing-Encryption-and-Key-Management.md).
 
 ## 4. Why
-[From source] Security is a design property, not a late patch. Each boundary (internet to edge, edge to app, app to data, app to third party) is where attackers probe. **[Added]** Breaches commonly come from over-privileged identities, leaked secrets and missing authorisation checks rather than from exotic cryptography flaws.
+Security is a design property, not a late patch. Each boundary (internet to edge, edge to app, app to data, app to third party) is where attackers probe. Breaches commonly come from over-privileged identities, leaked secrets and missing authorisation checks rather than from exotic cryptography flaws.
 
 ## 5. What it is
 **Plain language.** A trust boundary is a line where data passes between parts that do not trust each other equally.
@@ -149,6 +149,5 @@ flowchart TB
 - NIST SP 800-207 Zero Trust Architecture.
 
 ## 18. Gaps identified and filled
-**[From source]** Security page (PDF 17): trust boundaries, identity, data protection.
-**[Added]** Workload identity, policy governance, STRIDE, tooling map, pitfalls.
+**Also covered:** Workload identity, policy governance, STRIDE, tooling map, pitfalls.
 **Verify:** Defender plan names; cross-topic links.

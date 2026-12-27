@@ -1,6 +1,6 @@
 # 21 Architectural styles: choosing the overall shape of a system
 
-> Information reflects December 2026. **Web-checked (Dec 2026):** the Azure Architecture Center architecture-styles guide describes a style as a family of architectures that share certain characteristics, and lists N-tier, Web-Queue-Worker, Microservices, Event-driven, Big data and Big compute. The other styles here (modular monolith, service-based, hexagonal, microkernel, space-based, pipeline, peer-to-peer) come from the wider architecture literature and are tagged **[Added]**. Examples use a fictional online shop. No prices or limits are quoted; check current pricing.
+> Information reflects December 2026. **Web-checked (Dec 2026):** the Azure Architecture Center architecture-styles guide describes a style as a family of architectures that share certain characteristics, and lists N-tier, Web-Queue-Worker, Microservices, Event-driven, Big data and Big compute. The other styles here (modular monolith, service-based, hexagonal, microkernel, space-based, pipeline, peer-to-peer) come from the wider architecture literature and are tagged. Examples use a fictional online shop. No prices or limits are quoted; check current pricing.
 
 ## 1. Title and learning goals
 - Tell apart an **architectural style**, an **architectural pattern** and a **design pattern**, and say which decision each one is.
@@ -40,7 +40,7 @@ The next two documents cover the other rows: [22 Architectural patterns](22-Arch
 ## 5. What it is
 **An architectural style is a named family of architectures that share characteristics.** It constrains structure: what the parts are, which way dependencies point, how parts communicate, and how the whole is deployed. Styles are not mutually exclusive. Most real systems **combine** them: a modular monolith whose background work is event-driven and whose search is a separate service.
 
-**The twelve styles at a glance.** [Added] unless noted. The Azure column is a typical shape, not the only one.
+**The twelve styles at a glance.** unless noted. The Azure column is a typical shape, not the only one.
 
 | # | Style | Core idea | Strong at | Weak at | Typical Azure shape |
 |---|---|---|---|---|---|
@@ -377,4 +377,4 @@ Each step was triggered by a **measured pain**, not by fashion. That is the habi
 - Sam Newman, *Building Microservices*, O'Reilly (verify the current edition)
 
 ## 18. Gaps identified and filled
-**[From source]** The learning set mentioned monoliths and microservices in several places ([06](06-Application-Architecture-and-Boundaries.md), [Microservices 01](../08%20Microservices/01-Microservices-Foundations-and-Decomposition.md)) but had no catalogue of styles and no statement of how style, pattern and design pattern differ. **[Added]** the three-level distinction, twelve styles with strengths and weaknesses, the layered versus hexagonal dependency direction, broker versus mediator topology, a decision flow, a runnable modular-monolith skeleton with an architecture test, and a staged evolution scenario. **Not covered here:** Domain-Driven Design in depth, and big data and big compute designs, which are summarised only. **Verify:** NetArchTest or ArchUnitNET API details and all book and blog links.
+**Also covered:** the three-level distinction, twelve styles with strengths and weaknesses, the layered versus hexagonal dependency direction, broker versus mediator topology, a decision flow, a runnable modular-monolith skeleton with an architecture test, and a staged evolution scenario. **Not covered here:** Domain-Driven Design in depth, and big data and big compute designs, which are summarised only. **Verify:** NetArchTest or ArchUnitNET API details and all book and blog links.

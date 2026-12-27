@@ -15,7 +15,7 @@ You will be able to:
 [09 Transactions](09-Transactions-and-Concurrency.md). Next: [11 Sharding](11-Sharding-Partitioning-and-Consistent-Hashing.md), [16 Resilience and DR](16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md).
 
 ## 4. Why
-[From source] One database copy is a single point of failure and a read bottleneck. Copies bring a new problem: they can disagree for a moment. **[Added]** Teams discover replication lag when a user saves a profile, refreshes, and sees the old value.
+One database copy is a single point of failure and a read bottleneck. Copies bring a new problem: they can disagree for a moment. Teams discover replication lag when a user saves a profile, refreshes, and sees the old value.
 
 ## 5. What it is
 **Plain language.** Replication keeps copies of data on several machines. Consistency describes whether all copies show the same thing at the same time.
@@ -143,6 +143,5 @@ flowchart TB
 - Brewer, "CAP Twelve Years Later" (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Replication, CAP and eventual consistency cards; PDF page 12.
-**[Added]** Lag handling, read routing, cross-cloud mapping, failover test, residency concerns.
+**Also covered:** Lag handling, read routing, cross-cloud mapping, failover test, residency concerns.
 **Verify:** CLI flags, SQL tier support for zone redundancy.

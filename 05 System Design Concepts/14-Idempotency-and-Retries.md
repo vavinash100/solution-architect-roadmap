@@ -15,7 +15,7 @@ You will be able to:
 [12 Message queues](12-Message-Queues-and-Pub-Sub.md), [13 Rate limiting](13-Backpressure-and-Rate-Limiting.md). Related: Microservices idempotency, API Design retries.
 
 ## 4. Why
-[From source] Networks time out, and a timeout does not tell you whether the work happened. Retrying a payment without protection charges twice. **[Added]** Synchronised retries from many clients can themselves take a recovering service down again.
+Networks time out, and a timeout does not tell you whether the work happened. Retrying a payment without protection charges twice. Synchronised retries from many clients can themselves take a recovering service down again.
 
 ## 5. What it is
 **Plain language.** An idempotent operation gives the same result no matter how many times it is applied. A retry strategy decides how and when to try again.
@@ -195,6 +195,5 @@ flowchart TB
 - AWS Builders' Library: "Timeouts, retries and backoff with jitter" (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Idempotency and retry cards; microservices idempotency card (10/10).
-**[Added]** Key store design, retry budgets, nested retry warning, polly sample, security.
+**Also covered:** Key store design, retry budgets, nested retry warning, polly sample, security.
 **Verify:** Pub/Sub exactly-once feature; IETF draft status.

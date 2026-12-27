@@ -15,7 +15,7 @@ You will be able to:
 [03 Scalability and load balancing](03-Scalability-and-Load-Balancing.md). Next: [API Design 01](../06%20API%20Design/01-Resources-URLs-and-HTTP-Methods.md).
 
 ## 4. Why
-[From source] Understand what happens before your handler runs. **[Added]** Many "application" outages are really DNS caching, expired certificates, proxy timeouts or blocked ports. Without a layered view, teams debug code that was never reached.
+Understand what happens before your handler runs. Many "application" outages are really DNS caching, expired certificates, proxy timeouts or blocked ports. Without a layered view, teams debug code that was never reached.
 
 ## 5. What it is
 **Plain language.** Before your code runs, the client looks up an address, builds a secure connection and passes through edge servers.
@@ -23,7 +23,6 @@ You will be able to:
 **Technical definition.** DNS maps names to records (A, AAAA, CNAME). TLS authenticates the server and encrypts the connection. HTTP/1.1 and HTTP/2 commonly run over TCP; HTTP/3 uses QUIC over UDP with integrated TLS.
 
 ## 6. How it works
-[From source]
 - **Resolve a name first.** Answers are cached; the DNS time to live (TTL) controls freshness, so a routing change is not instantly global. Draw name resolution separately from the HTTP path.
 - **Protect the connection with TLS.** Validate the certificate and encrypt between TLS endpoints. A proxy may terminate TLS, so protect proxy-to-origin explicitly too.
 - **Know each edge job.** A CDN serves eligible cached content near users and forwards misses to the origin. A reverse proxy routes by path and applies limits. A load balancer chooses a backend. One managed product may do several, but each has its own policy and failure modes.
@@ -157,6 +156,5 @@ flowchart TB
 - MDN: HTTP overview (developer.mozilla.org/docs/Web/HTTP).
 
 ## 18. Gaps identified and filled
-**[From source]** The six request-path ideas, the resolution-vs-request diagram, DNS/TLS/edge roles, timeouts, layered diagnosis.
-**[Added]** Cloud mapping; DNS/curl commands; private-origin scenario; certificate and DNS takeover risks; pillars; exercises.
+**Also covered:** Cloud mapping; DNS/curl commands; private-origin scenario; certificate and DNS takeover risks; pillars; exercises.
 **Verify:** Azure CDN SKU status; Front Door tier features.

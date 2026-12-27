@@ -15,7 +15,7 @@ You will be able to:
 [06 Application architecture](06-Application-Architecture-and-Boundaries.md). Next: [13 Backpressure and rate limiting](13-Backpressure-and-Rate-Limiting.md), [14 Idempotency and retries](14-Idempotency-and-Retries.md).
 
 ## 4. Why
-[From source] Doing slow work (emails, PDFs, payments follow-ups) inside the request makes users wait and couples availability. A queue absorbs bursts and lets workers proceed at their own pace. **[Added]** Without durable messaging, a crash loses work silently.
+Doing slow work (emails, PDFs, payments follow-ups) inside the request makes users wait and couples availability. A queue absorbs bursts and lets workers proceed at their own pace. Without durable messaging, a crash loses work silently.
 
 ## 5. What it is
 **Plain language.** A queue holds jobs until a worker takes one. Pub/sub sends one event to every interested subscriber.
@@ -189,6 +189,5 @@ flowchart LR
 - Gregor Hohpe, *Enterprise Integration Patterns* (book).
 
 ## 18. Gaps identified and filled
-**[From source]** Message queue and pub/sub cards; messaging page 14.
-**[Added]** DLQ, ordering, claim check, service selection, KEDA scaling, security.
+**Also covered:** DLQ, ordering, claim check, service selection, KEDA scaling, security.
 **Verify:** CLI flags, Service Bus tier features.

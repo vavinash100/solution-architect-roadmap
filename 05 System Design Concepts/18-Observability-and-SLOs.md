@@ -15,7 +15,7 @@ You will be able to:
 [01 Requirements](01-Requirements-and-Trade-offs.md), [02 Latency](02-Latency-Throughput-and-Capacity-Budgets.md).
 
 ## 4. Why
-[From source] You cannot operate what you cannot see. Averages hide pain, and dashboards without objectives cannot say whether users are happy. **[Added]** Alert noise trains people to ignore alerts.
+You cannot operate what you cannot see. Averages hide pain, and dashboards without objectives cannot say whether users are happy. Alert noise trains people to ignore alerts.
 
 ## 5. What it is
 **Plain language.** Observability lets you ask new questions about a running system without shipping new code. An SLO states how reliable the service should be.
@@ -155,6 +155,5 @@ flowchart TB
 - opentelemetry.io documentation.
 
 ## 18. Gaps identified and filled
-**[From source]** Observability/SLO page (PDF 18).
-**[Added]** Burn-rate alerting, OTel, KQL SLI, cost controls.
+**Also covered:** Burn-rate alerting, OTel, KQL SLI, cost controls.
 **Verify:** CLI extension requirement; log tier names.

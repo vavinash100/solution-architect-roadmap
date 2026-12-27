@@ -17,17 +17,17 @@ You will be able to:
 [02 Latency, throughput and capacity budgets](02-Latency-Throughput-and-Capacity-Budgets.md). Related: [04 Networking and the request path](04-Networking-and-the-Request-Path.md).
 
 ## 4. Why
-[From source] Buying one bigger server hits a hardware ceiling and leaves one point of failure. Pointing every user at one server means it overloads and everything fails. **[Added]** Without health-aware balancing, a single crashed instance keeps receiving traffic and users see errors.
+Buying one bigger server hits a hardware ceiling and leaves one point of failure. Pointing every user at one server means it overloads and everything fails. Without health-aware balancing, a single crashed instance keeps receiving traffic and users see errors.
 
 ## 5. What it is
 **Plain language.** Scalability is handling more work by adding resources. A load balancer shares incoming requests among several servers.
 
-**Analogy.** [From source] Open more checkout counters instead of hiring one faster cashier; a host seats guests across all the tables.
+**Analogy.** Open more checkout counters instead of hiring one faster cashier; a host seats guests across all the tables.
 
 **Technical definition.** *Vertical scaling* adds CPU or memory to one machine. *Horizontal scaling* adds instances. A *load balancer* distributes requests to healthy backends using a policy (round robin, weighted, least connections) at Layer 4 (transport) or Layer 7 (HTTP).
 
 ## 6. How it works
-[From source] Principles:
+Principles:
 - Measure the bottleneck first. More application servers cannot repair a saturated database.
 - Keep handling replaceable: store durable data outside the instance; use shared sessions or signed tokens; keep uploads in object storage; local caches are fine if losing them does not break correctness.
 - Policies: round robin rotates; weights reflect unequal capacity; least connections tracks active connections, which may not match CPU or request cost. Layer 4 routes transport traffic; Layer 7 can route by host, path or header.
@@ -182,6 +182,5 @@ AWS and Google Cloud publish equivalent frameworks.
 - Google Cloud: Cloud Load Balancing docs (cloud.google.com/load-balancing/docs).
 
 ## 18. Gaps identified and filled
-**[From source]** Scaling directions, replaceable instances, policies, signals, safeguards, zone diagram, checkout and host analogies.
-**[Added]** Cloud service mapping; CLI walkthrough; reference scenario; pillar mapping; security and cost; pitfalls; exercise.
+**Also covered:** Cloud service mapping; CLI walkthrough; reference scenario; pillar mapping; security and cost; pitfalls; exercise.
 **Verify:** CLI flags in step 3–4, and Application Gateway versus Front Door positioning for your region.

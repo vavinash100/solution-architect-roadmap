@@ -15,7 +15,7 @@ You will be able to:
 [07 Data modelling](07-Data-Modelling-and-Database-Choice.md), [02 Latency and capacity](02-Latency-Throughput-and-Capacity-Budgets.md).
 
 ## 4. Why
-[From source] A query without a suitable index scans every row; opening a new database connection for every request wastes time and can overwhelm the database. **[Added]** Both problems appear suddenly when traffic grows, and both are cheap to prevent.
+A query without a suitable index scans every row; opening a new database connection for every request wastes time and can overwhelm the database. Both problems appear suddenly when traffic grows, and both are cheap to prevent.
 
 ## 5. What it is
 **Plain language.** An index is a sorted shortcut to find rows fast; a connection pool keeps a few database connections open and reuses them.
@@ -148,6 +148,5 @@ flowchart TB
 - PgBouncer documentation (pgbouncer.org, verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Index and connection-pooling cards; slow scans and connection cost.
-**[Added]** Composite ordering, covering indexes, pool sizing formula, managed poolers, security and anti-patterns.
+**Also covered:** Composite ordering, covering indexes, pool sizing formula, managed poolers, security and anti-patterns.
 **Verify:** managed pooler availability per Azure/GCP database engine.
