@@ -1,6 +1,6 @@
 # 04 Transports and request flow
 
-> Information reflects December 2026. Sources: transports card (stdio, Streamable HTTP) and request-flow card (initialize, tools/list, tools/call). Spec 2026-07-28 changes are explained below (checked on modelcontextprotocol.io).
+> Information reflects December 2026. Spec 2026-07-28 changes are explained below (checked on modelcontextprotocol.io).
 
 ## 1. Title and learning goals
 - Choose between stdio and Streamable HTTP.
@@ -14,7 +14,7 @@
 [02 Architecture](02-MCP-Architecture-Host-Client-Server.md); [System Design 03 Load balancing](../05%20System%20Design%20Concepts/03-Scalability-and-Load-Balancing.md).
 
 ## 4. Why
-[From source] Transport decides deployment, security and scale. **[Added]** The 2026-07-28 revision made the protocol stateless so any instance can serve any request behind a plain load balancer.
+Transport decides deployment, security and scale. The 2026-07-28 revision made the protocol stateless so any instance can serve any request behind a plain load balancer.
 
 ## 5. What it is
 **Plain language.** How messages travel: through a local process pipe, or over HTTP.
@@ -174,4 +174,4 @@ stdio; Streamable HTTP; SSE; session; `server/discover`; `_meta`; `Mcp-Method`; 
 - MCP blog post for release 2026-07-28 (blog.modelcontextprotocol.io, checked).
 
 ## 18. Gaps identified and filled
-**[From source]** Transports and flow cards. **[Added]** Stateless revision, headers, migration plan.
+**Also covered:** Stateless revision, headers, migration plan.

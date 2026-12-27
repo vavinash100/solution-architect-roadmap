@@ -1,6 +1,6 @@
 # 06 MCP security
 
-> Information reflects December 2026. Source: MCP security card. Microsoft's MCP security guide (2026-07-28 edition) lists risk areas such as command injection, insufficient authentication and authorisation, and context injection/over-sharing; consult it for the full taxonomy.
+> Information reflects December 2026. Microsoft's MCP security guide (2026-07-28 edition) lists risk areas such as command injection, insufficient authentication and authorisation, and context injection/over-sharing; consult it for the full taxonomy.
 
 ## 1. Title and learning goals
 - Identify the main MCP threats.
@@ -14,7 +14,7 @@
 [01–05 MCP documents](README.md); [AI Security 06 and 07](../15%20AI%20Security/06-OWASP-LLM-Top-10-and-Prompt-Injection.md); [Auth And Security 03](../07%20Auth%20And%20Security/03-OAuth2-OIDC-and-Access-Control.md).
 
 ## 4. Why
-[From source] MCP connects models to real systems; each server is code that can read data and act. **[Added]** Untrusted tool descriptions and results are prompt-injection channels.
+MCP connects models to real systems; each server is code that can read data and act. Untrusted tool descriptions and results are prompt-injection channels.
 
 ## 5. What it is
 **Plain language.** Making sure only the right people and agents can use the right tools, and that bad tools or bad content cannot take over the agent.
@@ -35,7 +35,7 @@ Threats and controls:
 | Token passthrough | Forwarding client token to other APIs | Never pass through; exchange for audience-specific tokens |
 Do not accept state handles or `requestState` as proof of identity.
 
-### How authorisation works (spec 2026-07-28) [Added]
+### How authorisation works (spec 2026-07-28)
 ![Animated: MCP sign-in: how a client gets a token (OAuth 2.1)](../images/16-06-1.svg)
 
 | Rule | Who | Why |
@@ -110,4 +110,4 @@ Confused deputy; tool poisoning; rug pull; token passthrough; OBO; consent; allo
 - OWASP LLM Top 10 and Agentic Top 10 (genai.owasp.org).
 
 ## 18. Gaps identified and filled
-**[From source]** Security card. **[Added]** Threat table, token handling, governance.
+**Also covered:** Threat table, token handling, governance.

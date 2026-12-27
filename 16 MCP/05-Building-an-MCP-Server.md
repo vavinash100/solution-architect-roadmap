@@ -1,6 +1,6 @@
 # 05 Building an MCP server
 
-> Information reflects December 2026. Source: "building a server" card. SDK APIs change quickly; the code below is a sketch and must be checked against the current SDK documentation (verify).
+> Information reflects December 2026. SDK APIs change quickly; the code below is a sketch and must be checked against the current SDK documentation (verify).
 
 ## 1. Title and learning goals
 - Build a small MCP server with an official SDK.
@@ -14,7 +14,7 @@
 [03 Tools, resources, prompts](03-Tools-Resources-and-Prompts.md), [04 Transports](04-Transports-and-Request-Flow.md).
 
 ## 4. Why
-[From source] Building a server is mostly describing capabilities and implementing handlers. **[Added]** The hard parts are narrow scope, validation and security, not protocol plumbing.
+Building a server is mostly describing capabilities and implementing handlers. The hard parts are narrow scope, validation and security, not protocol plumbing.
 
 ## 5. What it is
 **Plain language.** A small program that lists a few tools and does the work when asked.
@@ -104,4 +104,4 @@ SDK; handler; schema (zod/JSON Schema); Inspector; registry; delegated token; sc
 - Microsoft Learn: Expose REST API in API Management as an MCP server (checked).
 
 ## 18. Gaps identified and filled
-**[From source]** Build card. **[Added]** APIM route, user-delegated identity, catalogue.
+**Also covered:** APIM route, user-delegated identity, catalogue.

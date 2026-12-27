@@ -1,6 +1,6 @@
 # 03 What servers expose: tools, resources and prompts
 
-> Information reflects December 2026. Source: "what servers expose" card.
+> Information reflects December 2026.
 
 ## 1. Title and learning goals
 - Tell tools, resources and prompts apart.
@@ -14,7 +14,7 @@
 [02 Architecture](02-MCP-Architecture-Host-Client-Server.md).
 
 ## 4. Why
-[From source] Each primitive has a different controller: the model, the application or the user. **[Added]** Mis-using them wastes context and creates security gaps.
+Each primitive has a different controller: the model, the application or the user. Mis-using them wastes context and creates security gaps.
 
 ## 5. What it is
 **Plain language.** Tools do things, resources are things to read, prompts are reusable templates.
@@ -38,7 +38,7 @@
 
 ![Animated: Tools, resources, prompts: who is in control?](../images/16-03-1.svg)
 
-**New in spec 2026-07-28 [Added]**
+**New in spec 2026-07-28**
 - List results and `resources/read` carry `ttlMs` (how long the client may cache) and `cacheScope` (`public` or `private`, whether shared intermediaries may cache).
 - Tool `inputSchema` and `outputSchema` accept any JSON Schema 2020-12 keywords. Limit schema depth and never fetch remote `$ref` blindly.
 - A tool parameter marked `x-mcp-header` is copied into an `Mcp-Param-{Name}` HTTP header so a gateway can route or apply policy on it (for example by region). Do not mark secrets or personal data: headers are often logged.
@@ -102,4 +102,4 @@ Tool; resource; prompt; JSON Schema; URI; annotation; tool poisoning.
 - Microsoft Learn: API Management MCP limitations (checked).
 
 ## 18. Gaps identified and filled
-**[From source]** Primitives card. **[Added]** Controllers, poisoning risk, APIM limits.
+**Also covered:** Controllers, poisoning risk, APIM limits.

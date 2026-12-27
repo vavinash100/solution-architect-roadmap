@@ -1,6 +1,6 @@
 # 07 MCP clients, databases, file systems and integrations
 
-> Information reflects December 2026. Source: your `MCP.pdf` study notes (20 pages: intro, architecture, components, flow, client in Python, advanced features, integration, databases, file system) tagged **[From source]**; additions **[Added]**. The notes follow the older handshake-based protocol; see [04](04-Transports-and-Request-Flow.md) for spec 2026-07-28. Azure first.
+> Information reflects December 2026. The notes follow the older handshake-based protocol; see [04](04-Transports-and-Request-Flow.md) for spec 2026-07-28. Azure first.
 
 ## 1. Title and learning goals
 - Build a minimal MCP client.
@@ -14,7 +14,7 @@
 [01–06 MCP](README.md); [Agentic AI 03 LangChain](../18%20Agentic%20AI%20and%20Frameworks/03-LangChain-Essentials.md).
 
 ## 4. Why
-[From source] Chapters 8–12 of the source notes show a simple Python client, tool discovery, LangChain integration, database and file-system servers. **[Added]** Database and file-system servers are the highest-risk MCP servers; they need least privilege and read-only defaults.
+Typical MCP client examples show a simple Python client, tool discovery, LangChain integration, database and file-system servers. Database and file-system servers are the highest-risk MCP servers; they need least privilege and read-only defaults.
 
 ## 5. What it is
 **Plain language.** The client is the part inside the AI app that connects to MCP servers, lists their tools and calls them; database and file servers let the model read your data.
@@ -27,7 +27,7 @@
 3. Model chooses a tool; client sends `tools/call` with arguments.
 4. Server validates, executes, returns content.
 5. Result goes back into the model context.
-[From source] Example request: `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`. **[Added]** Under 2026-07-28 these requests carry protocol version and capabilities per request and need `Mcp-Method` headers over HTTP.
+Example request: `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`. Under 2026-07-28 these requests carry protocol version and capabilities per request and need `Mcp-Method` headers over HTTP.
 
 ## 7. Need and when to use it
 Use MCP when several apps/agents need the same tool or data connection. **Do not** expose a database with arbitrary SQL write access, or an unrestricted file system.
@@ -103,4 +103,4 @@ SQL injection and path traversal are the classic failures; return minimal column
 - Microsoft MCP security guide (microsoft.github.io/mcp-azure-security-guide)
 
 ## 18. Gaps identified and filled
-**[From source]** client, discovery, integration, DB and file system chapters. **[Added]** spec update, read-only design, gateway pattern.
+**Also covered:** spec update, read-only design, gateway pattern.

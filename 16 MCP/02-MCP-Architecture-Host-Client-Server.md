@@ -1,6 +1,6 @@
 # 02 MCP architecture: host, client, server
 
-> Information reflects December 2026 (spec 2026-07-28). Source: MCP architecture card (host/client/server, JSON-RPC 2.0).
+> Information reflects December 2026 (spec 2026-07-28).
 
 ## 1. Title and learning goals
 - Distinguish host, client and server roles.
@@ -14,7 +14,7 @@
 [01 What is MCP](01-What-is-MCP.md).
 
 ## 4. Why
-[From source] Clear roles keep responsibilities separate: the host owns the user experience and consent; servers own capabilities. **[Added]** Mixing the roles is how confused-deputy flaws appear.
+Clear roles keep responsibilities separate: the host owns the user experience and consent; servers own capabilities. Mixing the roles is how confused-deputy flaws appear.
 
 ## 5. What it is
 **Plain language.** The AI app (host) manages connections (clients); each connection talks to one server.
@@ -37,7 +37,7 @@ Example request (spec 2026-07-28: every request carries its protocol version and
       "io.modelcontextprotocol/clientCapabilities": {}
     } } }
 ```
-**Source difference.** Cards describe an `initialize` handshake followed by `tools/list`. The 2026-07-28 revision removed protocol-level sessions and the required handshake; servers advertise versions and capabilities through `server/discover`, and every request carries the protocol version. Earlier spec versions (2025-03-26 to 2025-11-25) still use initialise, so clients must handle both.
+**Note.** Older material describes an `initialize` handshake followed by `tools/list`. The 2026-07-28 revision removed protocol-level sessions and the required handshake; servers advertise versions and capabilities through `server/discover`, and every request carries the protocol version. Earlier spec versions (2025-03-26 to 2025-11-25) still use initialise, so clients must handle both.
 
 ![Animated: Host, client, server: who talks to whom](../images/16-02-1.svg)
 
@@ -95,4 +95,4 @@ Host; client; server; JSON-RPC; notification; capability; `server/discover`; `_m
 - MCP 2026-07-28 changelog (checked).
 
 ## 18. Gaps identified and filled
-**[From source]** Architecture card. **[Added]** 2026-07-28 differences, trust domains.
+**Also covered:** 2026-07-28 differences, trust domains.
