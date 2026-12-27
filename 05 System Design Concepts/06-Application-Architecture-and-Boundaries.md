@@ -1,5 +1,8 @@
 # 06 Application architecture and boundaries
 
+**Step 25 of 194** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first; names marked "verify" should be checked against current docs.
 
 ## 1. Title and learning goals
@@ -12,7 +15,7 @@ You will be able to:
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[03 Scalability](03-Scalability-and-Load-Balancing.md). Next: [07 Data modelling](07-Data-Modelling-and-Database-Choice.md); see also the Microservices topic.
+[03 Scalability](03-Scalability-and-Load-Balancing.md).
 
 ## 4. Why
 Splitting into many services too early multiplies network calls, deployments and failure modes. One tangled codebase, on the other hand, slows every team. The right boundary is where change, scale, ownership or failure isolation genuinely differ.
@@ -158,3 +161,6 @@ flowchart TB
 **Verify:** CLI flags; Container Apps feature names.
 
 **See also:** [21 Architectural styles](21-Architectural-Styles.md), [22 Architectural patterns](22-Architectural-Patterns.md) and [23 Design patterns and principles](23-Design-Patterns-and-Principles.md).
+
+---
+**Previous:** [Caching, eviction and CDNs](05-Caching-Eviction-and-CDNs.md) · **Next:** [Architectural styles](21-Architectural-Styles.md) · [Learning path](../LEARNING-PATH.md)

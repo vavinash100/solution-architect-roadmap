@@ -1,5 +1,8 @@
 # 24 Domain-driven design and event storming
 
+**Step 27 of 194** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 4 h
+
+
 > Information reflects December 2026. Azure first. The method is vendor neutral. The C# sample was compiled and run on .NET 10.
 
 ## 1. Title and learning goals
@@ -205,3 +208,6 @@ Domain; subdomain; ubiquitous language; bounded context; context map; aggregate;
 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
+
+---
+**Previous:** [Architectural styles](21-Architectural-Styles.md) · **Next:** [Data modelling and database choice](07-Data-Modelling-and-Database-Choice.md) · [Learning path](../LEARNING-PATH.md)

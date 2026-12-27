@@ -1,5 +1,8 @@
 # 05 Caching, eviction and CDNs
 
+**Step 24 of 194** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure Redis naming was checked: Azure Cache for Redis is being retired in favour of Azure Managed Redis.
 
 ## 1. Title and learning goals
@@ -12,7 +15,7 @@ You will be able to:
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[02 Latency, throughput and capacity](02-Latency-Throughput-and-Capacity-Budgets.md), [04 Networking](04-Networking-and-the-Request-Path.md). Next: [07 Data modelling](07-Data-Modelling-and-Database-Choice.md).
+[02 Latency, throughput and capacity](02-Latency-Throughput-and-Capacity-Budgets.md), [04 Networking](04-Networking-and-the-Request-Path.md).
 
 ## 4. Why
 Querying the database every time gives slow responses and heavy load. Caching everything forever fills memory and serves stale data. Serving images from one server makes far-away users wait. A badly run cache can cause outages (stampedes) and security leaks (shared private responses).
@@ -166,3 +169,6 @@ flowchart LR
 ## 18. Gaps identified and filled
 **Also covered:** Azure Redis retirement and Azure Managed Redis guidance (checked in Dec 2026); cloud mapping; code sketch; security; pitfalls; exercises.
 **Verify:** current Azure Managed Redis CLI commands and SKU names.
+
+---
+**Previous:** [Azure governance: management groups, Policy, RBAC and ARM internals](../01%20Cloud%20Architecture%20Foundations/17-Azure-Governance-Policy-RBAC-and-ARM-Internals.md) · **Next:** [Application architecture and boundaries](06-Application-Architecture-and-Boundaries.md) · [Learning path](../LEARNING-PATH.md)

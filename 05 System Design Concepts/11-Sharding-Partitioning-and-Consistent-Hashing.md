@@ -1,5 +1,8 @@
 # 11 Sharding, partitioning and consistent hashing
 
+**Step 32 of 194** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -143,3 +146,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** Alternatives to sharding, hot-key handling, directory pattern, cloud mapping.
 **Verify:** Aurora Limitless and Citus availability; CLI flags.
+
+---
+**Previous:** [Replication, CAP and eventual consistency](10-Replication-CAP-and-Eventual-Consistency.md) · **Next:** [Message queues and pub/sub](12-Message-Queues-and-Pub-Sub.md) · [Learning path](../LEARNING-PATH.md)

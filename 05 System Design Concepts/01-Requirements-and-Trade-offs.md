@@ -1,5 +1,8 @@
 # 01 Requirements and trade-offs
 
+**Step 6 of 194** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
+
+
 > Information reflects December 2026 (service names checked where marked, otherwise June 2026). Check current pricing and limits before relying on them. Azure is the primary reference.
 
 ## 1. Title and learning goals
@@ -14,7 +17,7 @@ After this document you can:
 - **Architect:** sections 10–14: constraints, trade-off conversations, decision records.
 
 ## 3. Prerequisites
-None. Next: [02 Latency, throughput and capacity budgets](02-Latency-Throughput-and-Capacity-Budgets.md). The decision-note habit is expanded in [Cloud Architecture Foundations 12](../01%20Cloud%20Architecture%20Foundations/12-Architecture-Documentation-and-Stakeholder-Skills.md).
+None.
 
 ## 4. Why
 Teams often pick technology first and discover later that the design cannot meet a business rule, such as selling one seat to two buyers. Design the user journey before choosing the technology. Without written requirements, every stakeholder carries a different picture, and the design gets judged against moving targets.
@@ -174,3 +177,6 @@ The Azure Well-Architected Framework has five pillars; AWS and Google Cloud publ
 ## 18. Gaps identified and filled
 **Also covered:** Method steps with a workshop plan; the requirements table; an ADR template; tool mapping across clouds; pillar mapping; pitfalls; stakeholder questions; glossary; exercise.
 **Verify:** the Azure Advisor / Well-Architected Review location, and the CloudWatch SLO feature name.
+
+---
+**Previous:** [Data structures and algorithms for architects](../04%20Engineering%20Fundamentals/03-Data-Structures-and-Algorithms-for-Architects.md) · **Next:** [Latency, throughput and capacity](02-Latency-Throughput-and-Capacity-Budgets.md) · [Learning path](../LEARNING-PATH.md)

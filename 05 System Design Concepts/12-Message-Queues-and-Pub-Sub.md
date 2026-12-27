@@ -1,5 +1,8 @@
 # 12 Message queues and publish/subscribe
 
+**Step 33 of 194** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -12,7 +15,7 @@ You will be able to:
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[06 Application architecture](06-Application-Architecture-and-Boundaries.md). Next: [13 Backpressure and rate limiting](13-Backpressure-and-Rate-Limiting.md), [14 Idempotency and retries](14-Idempotency-and-Retries.md).
+[06 Application architecture](06-Application-Architecture-and-Boundaries.md).
 
 ## 4. Why
 Doing slow work (emails, PDFs, payments follow-ups) inside the request makes users wait and couples availability. A queue absorbs bursts and lets workers proceed at their own pace. Without durable messaging, a crash loses work silently.
@@ -191,3 +194,6 @@ flowchart LR
 ## 18. Gaps identified and filled
 **Also covered:** DLQ, ordering, claim check, service selection, KEDA scaling, security.
 **Verify:** CLI flags, Service Bus tier features.
+
+---
+**Previous:** [Sharding, partitioning, consistent hashing](11-Sharding-Partitioning-and-Consistent-Hashing.md) · **Next:** [Backpressure and rate limiting](13-Backpressure-and-Rate-Limiting.md) · [Learning path](../LEARNING-PATH.md)

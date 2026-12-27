@@ -1,5 +1,8 @@
 # 15 Workflows, sagas and the outbox
 
+**Step 36 of 194** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -208,3 +211,6 @@ sequenceDiagram
 ## 18. Gaps identified and filled
 **Also covered:** Outbox/inbox, compensation limits, orchestration tooling, late-payment case.
 **Verify:** Durable Functions API names.
+
+---
+**Previous:** [Idempotency and retries](14-Idempotency-and-Retries.md) · **Next:** [Circuit breakers, resilience, DR](16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md) · [Learning path](../LEARNING-PATH.md)

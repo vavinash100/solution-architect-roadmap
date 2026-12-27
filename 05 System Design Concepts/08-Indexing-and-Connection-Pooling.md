@@ -1,5 +1,8 @@
 # 08 Indexing and connection pooling
 
+**Step 29 of 194** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first. Check current pricing and limits.
 
 ## 1. Title and learning goals
@@ -150,3 +153,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** Composite ordering, covering indexes, pool sizing formula, managed poolers, security and anti-patterns.
 **Verify:** managed pooler availability per Azure/GCP database engine.
+
+---
+**Previous:** [Data modelling and database choice](07-Data-Modelling-and-Database-Choice.md) · **Next:** [Transactions and concurrency](09-Transactions-and-Concurrency.md) · [Learning path](../LEARNING-PATH.md)

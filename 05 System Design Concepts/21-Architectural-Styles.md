@@ -1,5 +1,8 @@
 # 21 Architectural styles: choosing the overall shape of a system
 
+**Step 26 of 194** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 4 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** the Azure Architecture Center architecture-styles guide describes a style as a family of architectures that share certain characteristics, and lists N-tier, Web-Queue-Worker, Microservices, Event-driven, Big data and Big compute. The other styles here (modular monolith, service-based, hexagonal, microkernel, space-based, pipeline, peer-to-peer) come from the wider architecture literature and are tagged. Examples use a fictional online shop. No prices or limits are quoted; check current pricing.
 
 ## 1. Title and learning goals
@@ -381,3 +384,6 @@ Each step was triggered by a **measured pain**, not by fashion. That is the habi
 
 ## 18. Gaps identified and filled
 **Also covered:** the three-level distinction, twelve styles with strengths and weaknesses, the layered versus hexagonal dependency direction, broker versus mediator topology, a decision flow, a runnable modular-monolith skeleton with an architecture test, and a staged evolution scenario. **Not covered here:** Domain-Driven Design in depth, and big data and big compute designs, which are summarised only. **Verify:** NetArchTest or ArchUnitNET API details and all book and blog links.
+
+---
+**Previous:** [Application architecture and boundaries](06-Application-Architecture-and-Boundaries.md) · **Next:** [Domain-driven design and event storming](24-Domain-Driven-Design-and-Event-Storming.md) · [Learning path](../LEARNING-PATH.md)

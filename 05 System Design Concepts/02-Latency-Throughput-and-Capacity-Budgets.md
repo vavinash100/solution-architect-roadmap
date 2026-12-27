@@ -1,5 +1,8 @@
 # 02 Latency, throughput and capacity budgets
 
+**Step 7 of 194** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 3 h
+
+
 > Information reflects June 2026. Check current pricing and service limits before you rely on them. Azure is the primary reference; AWS and Google Cloud (GCP) equivalents are given where they help.
 
 ## 1. Title and learning goals
@@ -18,9 +21,7 @@ After this document you will be able to:
 - **Architect:** sections 10–15. You can defend a capacity plan to stakeholders and weigh cost against headroom.
 
 ## 3. Prerequisites
-
-- Basic idea of a client calling a server over HTTP. See [04 Networking and the request path](04-Networking-and-the-Request-Path.md) (to be written).
-- Familiarity with the requirements step in [01 Requirements and trade-offs](01-Requirements-and-Trade-offs.md) (to be written).
+**Read first:** [Requirements and trade-offs](01-Requirements-and-Trade-offs.md). **Later, to go deeper:** [Networking and the request path](04-Networking-and-the-Request-Path.md) (step 9).
 
 ## 4. Why
 
@@ -65,7 +66,7 @@ Worked example of Little's Law: 1,000 requests per second with an average time i
 ## 7. Need and when to use it
 
 **Typical uses**
-- Setting service-level objectives (SLOs) for user-facing latency (see [28 Observability and SLOs](18-Observability-and-SLOs.md), to be written).
+- Setting service-level objectives (SLOs) for user-facing latency (see [18 Observability and SLOs](18-Observability-and-SLOs.md), to be written).
 - Sizing a new service before you buy or reserve capacity.
 - Explaining why a change to a slow database query improves the user experience more than adding servers.
 
@@ -187,7 +188,7 @@ The base is the Azure Well-Architected Framework (WAF) pillars. AWS and Google C
 - **Averages only.** A mean of 120 ms can hide a p99 of 4 seconds. Always report p95 and p99 with the sample size.
 - **Adding percentiles from different services.** The end-to-end p99 cannot be calculated by adding the p99 of each service. Measure the full request distribution instead.
 - **Testing with a cold cache.** The first minutes after a deploy look worse than normal. Warm the cache before you measure, and test a cold start separately.
-- **Ignoring connection limits.** A slow dependency fills the connection pool even when requests per second stay flat. See [10 Connection pooling](08-Indexing-and-Connection-Pooling.md) (to be written).
+- **Ignoring connection limits.** A slow dependency fills the connection pool even when requests per second stay flat. See [10 Connection pooling](08-Indexing-and-Connection-Pooling.md).
 - **One traffic number.** Capacity is a budget, not a single number. Include bursts, cold caches and the loss of one node.
 
 ## 14. Solution Architect decision lens
@@ -260,3 +261,6 @@ The base is the Azure Well-Architected Framework (WAF) pillars. AWS and Google C
 - Further reading, with "verify" marks on every link I am not certain of (section 17).
 
 **Items to verify before exam or client use:** the Azure CLI command in section 9 (check `az monitor app-insights query` against your installed CLI version), the Azure Load Testing and Distributed Load Testing names and their current status, and all URLs in section 17.
+
+---
+**Previous:** [Requirements and trade-offs](01-Requirements-and-Trade-offs.md) · **Next:** [Scalability and load balancing](03-Scalability-and-Load-Balancing.md) · [Learning path](../LEARNING-PATH.md)

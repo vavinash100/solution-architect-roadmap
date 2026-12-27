@@ -1,5 +1,8 @@
 # 13 Backpressure and rate limiting
 
+**Step 34 of 194** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -151,3 +154,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** Algorithms, bulkheads, layered limits, policy sample, 429 behaviour.
 **Verify:** APIM policy syntax and tier support.
+
+---
+**Previous:** [Message queues and pub/sub](12-Message-Queues-and-Pub-Sub.md) · **Next:** [Idempotency and retries](14-Idempotency-and-Retries.md) · [Learning path](../LEARNING-PATH.md)
