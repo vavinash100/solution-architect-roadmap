@@ -50,7 +50,7 @@ flowchart LR
 | Capability | Azure | AWS | GCP | Other |
 |---|---|---|---|---|
 | In-process | Microsoft.Extensions.Resilience/Polly | Resilience4j | same | Resilience4j, Polly |
-| Mesh | Istio outlier detection, Dapr resiliency | App Mesh (verify) | Cloud Service Mesh | Envoy, Linkerd |
+| Mesh | Istio outlier detection, Dapr resiliency | VPC Lattice, Envoy on EKS | Cloud Service Mesh | Envoy, Linkerd |
 | Gateway-level | APIM `retry`/backend circuit breaker policy | API Gateway timeouts | Apigee | Kong |
 
 ## 9. How to use it (hands-on, Azure first)
