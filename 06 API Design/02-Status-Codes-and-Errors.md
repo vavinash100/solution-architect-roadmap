@@ -1,6 +1,6 @@
 # 02 Status codes and errors (RFC 9457)
 
-> Information reflects December 2026. Azure first. Sources: carousel + page 3. RFC 9457 obsoletes RFC 7807 (checked).
+> Information reflects December 2026. Azure first. RFC 9457 obsoletes RFC 7807 (checked).
 
 ## 1. Title and learning goals
 - Choose accurate HTTP status codes.
@@ -14,7 +14,7 @@
 [01 Resources and methods](01-Resources-URLs-and-HTTP-Methods.md).
 
 ## 4. Why
-[From source] Clients decide to retry, fix input or give up from the status and error body. **[Added]** Always returning 200 with an error flag breaks monitoring, caches and retry logic.
+Clients decide to retry, fix input or give up from the status and error body. Always returning 200 with an error flag breaks monitoring, caches and retry logic.
 
 ## 5. What it is
 **Plain language.** The status code is the headline; the error body explains.
@@ -101,7 +101,7 @@ Uniform errors for login failures (do not reveal which part was wrong). Document
 - 500 for client mistakes.
 - 401 vs 403 confusion.
 - Inconsistent error shapes per endpoint.
-- **Source note:** carousel card 17 recommends a response envelope; the 11-page set advises against wrapping everything. Prefer plain resources for success and problem+json for errors.
+- **Note:** some guides recommend a response envelope; this roadmap advises against wrapping everything. Prefer plain resources for success and problem+json for errors.
 
 ## 14. Solution Architect decision lens
 **Trade-offs:** detail for developers vs information leakage. **Ask:** Who consumes errors (machines, humans)? **Checklist:** [ ] problem+json [ ] code catalogue [ ] traceId [ ] no internals.
@@ -121,4 +121,4 @@ Status code; Problem Details; 4xx/5xx; `Retry-After`; validation error; correlat
 - RFC 9110 section on status codes.
 
 ## 18. Gaps identified and filled
-**[From source]** Page 3 and carousel. **[Added]** Decision flow, 404-vs-403, source contradiction note.
+**Also covered:** Decision flow, 404-vs-403, source contradiction note.

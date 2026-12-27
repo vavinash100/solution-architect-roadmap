@@ -1,6 +1,6 @@
 # 07 REST vs GraphQL vs gRPC
 
-> Information reflects December 2026. Azure first. Source: page 11.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Compare the three styles by fit, not fashion.
@@ -14,7 +14,7 @@
 [01–06 API Design documents](README.md).
 
 ## 4. Why
-[From source] Each style optimises something different: simplicity and caching, flexible queries, or fast typed RPC. **[Added]** Picking wrongly adds cost for years.
+Each style optimises something different: simplicity and caching, flexible queries, or fast typed RPC. Picking wrongly adds cost for years.
 
 ## 5. What it is
 **Plain language.** Three ways for programs to talk: resource URLs (REST), one flexible query endpoint (GraphQL), or typed remote function calls (gRPC).
@@ -113,6 +113,6 @@ REST; GraphQL; gRPC; Protobuf; BFF; resolver; subscription; HTTP/2.
 - Microsoft Learn: gRPC for .NET (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Page 11. **[Added]** Security limits, BFF pattern, cloud mapping. **Verify:** APIM gRPC support level.
+**Also covered:** Security limits, BFF pattern, cloud mapping. **Verify:** APIM gRPC support level.
 
 **See also:** [08 API architecture styles including SOAP, WebSocket and Webhook](08-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md) and [09 Real-time communication](09-Real-Time-Communication-Simplex-Duplex-SSE-and-WebSockets.md).

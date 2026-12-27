@@ -1,6 +1,6 @@
 # 03 Requests, responses and pagination
 
-> Information reflects December 2026. Azure first. Sources: carousel + pages 4–5.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Design request and response bodies and field naming.
@@ -14,7 +14,7 @@
 [01](01-Resources-URLs-and-HTTP-Methods.md), [02](02-Status-Codes-and-Errors.md); [System Design 08 Indexing](../05%20System%20Design%20Concepts/08-Indexing-and-Connection-Pooling.md).
 
 ## 4. Why
-[From source] Unbounded lists and ad-hoc shapes hurt performance and make clients fragile. **[Added]** Offset pagination skips or repeats rows when data changes and gets slow on deep pages.
+Unbounded lists and ad-hoc shapes hurt performance and make clients fragile. Offset pagination skips or repeats rows when data changes and gets slow on deep pages.
 
 ## 5. What it is
 **Plain language.** Agree on how data is sent and how big lists are split into pages.
@@ -107,4 +107,4 @@ Pagination; offset; cursor/keyset; envelope; sparse fieldset; ISO 8601.
 - Use The Index, Luke: pagination (use-the-index-luke.com/no-offset).
 
 ## 18. Gaps identified and filled
-**[From source]** Pages 4–5 and carousel (note envelope disagreement). **[Added]** Keyset SQL, signed cursor, money handling.
+**Also covered:** Keyset SQL, signed cursor, money handling.

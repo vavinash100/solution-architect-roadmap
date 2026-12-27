@@ -1,6 +1,6 @@
 # 09 Real-time communication: simplex, half-duplex, full-duplex, polling, SSE and WebSockets
 
-> Information reflects December 2026. Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [08 API architecture styles](08-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md).
+> Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [08 API architecture styles](08-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md).
 
 ## 1. Title and learning goals
 - Explain simplex, half-duplex and full-duplex with everyday and network examples.
@@ -14,7 +14,7 @@
 [08 API architecture styles](08-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md); [Networking primer](../01%20Cloud%20Architecture%20Foundations/13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md) helps.
 
 ## 4. Why
-Chat, live dashboards, collaborative editing, trading screens, delivery tracking and LLM token streaming all need data to move *without the user refreshing*. The classic web model (client asks, server answers) cannot push. Choosing between polling, SSE and WebSockets decides cost, scale and complexity. **[Added]** 'Duplex' vocabulary also appears in interviews and exams.
+Chat, live dashboards, collaborative editing, trading screens, delivery tracking and LLM token streaming all need data to move *without the user refreshing*. The classic web model (client asks, server answers) cannot push. Choosing between polling, SSE and WebSockets decides cost, scale and complexity. 'Duplex' vocabulary also appears in interviews and exams.
 
 ## 5. What it is
 **Communication directions (novice, with everyday examples).**
@@ -43,7 +43,7 @@ flowchart LR
 ```
 
 </details>
-**Nuance [Added]:** TCP itself is full-duplex. HTTP/1.1 is *used* in a request-then-response (half-duplex-like) pattern. SSE is one-way from server to client after the initial request (simplex-like for data). WebSocket makes the web full-duplex.
+**Nuance:** TCP itself is full-duplex. HTTP/1.1 is *used* in a request-then-response (half-duplex-like) pattern. SSE is one-way from server to client after the initial request (simplex-like for data). WebSocket makes the web full-duplex.
 
 **The real-time options.**
 | Option | How it works | Direction | Connection | Browser support | Typical use |
@@ -284,4 +284,4 @@ Never trust client messages; cap sizes and rates; validate JSON; authorise group
 - Microsoft: Azure SignalR Service and Web PubSub documentation (learn.microsoft.com, verify)
 
 ## 18. Gaps identified and filled
-**[From source]** your Top 6 API Styles image lists WebSocket and Webhook. **[Added]** simplex/half/full-duplex vocabulary, SSE, polling, WebTransport, WebRTC, MQTT, scaling backplane, managed Azure services, auth, reconnect design and load testing.
+**Also covered:** simplex/half/full-duplex vocabulary, SSE, polling, WebTransport, WebRTC, MQTT, scaling backplane, managed Azure services, auth, reconnect design and load testing.

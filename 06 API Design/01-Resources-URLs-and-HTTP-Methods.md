@@ -1,6 +1,6 @@
 # 01 Resources, URLs and HTTP methods
 
-> Information reflects December 2026. Azure first. Sources: API best-practice carousel (cover + 01–18) and the 11-page set, pages 1–2.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Model an API around resources (nouns), not actions.
@@ -14,7 +14,7 @@
 [System Design 04 Networking](../05%20System%20Design%20Concepts/04-Networking-and-the-Request-Path.md). Next: [02 Status codes and errors](02-Status-Codes-and-Errors.md).
 
 ## 4. Why
-[From source] Inconsistent URLs and misused methods make APIs hard to learn, cache and secure. **[Added]** Clients, proxies and gateways rely on method semantics; breaking them breaks retries and caching.
+Inconsistent URLs and misused methods make APIs hard to learn, cache and secure. Clients, proxies and gateways rely on method semantics; breaking them breaks retries and caching.
 
 ## 5. What it is
 **Plain language.** A resource is a thing your API exposes (an order). The URL names it; the method says what to do with it.
@@ -121,4 +121,4 @@ Resource; URI; idempotent; safe method; OpenAPI; HATEOAS; collection.
 - Microsoft Learn: Web API design best practices (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** URLs/resources and methods (page 1–2, carousel). **[Added]** OpenAPI workflow, governance, id exposure.
+**Also covered:** OpenAPI workflow, governance, id exposure.

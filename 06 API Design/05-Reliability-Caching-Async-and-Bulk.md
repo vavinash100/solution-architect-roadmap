@@ -1,6 +1,6 @@
 # 05 Reliability: retries, caching, async jobs, bulk and uploads
 
-> Information reflects December 2026. Azure first. Sources: pages 8–9 and carousel.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Make write endpoints retry-safe.
@@ -14,7 +14,7 @@
 [01](01-Resources-URLs-and-HTTP-Methods.md), [02](02-Status-Codes-and-Errors.md); [System Design 14 Idempotency](../05%20System%20Design%20Concepts/14-Idempotency-and-Retries.md).
 
 ## 4. Why
-[From source] Networks fail, clients retry, and large or slow work cannot fit one request. **[Added]** Without conditional updates, two editors silently overwrite each other (lost update).
+Networks fail, clients retry, and large or slow work cannot fit one request. Without conditional updates, two editors silently overwrite each other (lost update).
 
 ## 5. What it is
 **Plain language.** Rules for repeating requests safely, reusing responses, handling long tasks and big data.
@@ -165,4 +165,4 @@ ETag; conditional request; 202 Accepted; presigned/SAS URL; request-reply; bulk 
 - Microsoft Learn: Asynchronous Request-Reply pattern (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Pages 8–9. **[Added]** Presigned upload security, scanning, job design.
+**Also covered:** Presigned upload security, scanning, job design.

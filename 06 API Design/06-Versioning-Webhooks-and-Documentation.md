@@ -1,6 +1,6 @@
 # 06 Versioning, webhooks and documentation
 
-> Information reflects December 2026. Azure first. Source: page 10 and carousel.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Evolve APIs without breaking clients.
@@ -14,7 +14,7 @@
 [01](01-Resources-URLs-and-HTTP-Methods.md), [05](05-Reliability-Caching-Async-and-Bulk.md).
 
 ## 4. Why
-[From source] Clients upgrade slowly; breaking them costs trust. Webhooks push events out to systems you do not control. **[Added]** Docs that drift from reality are worse than none.
+Clients upgrade slowly; breaking them costs trust. Webhooks push events out to systems you do not control. Docs that drift from reality are worse than none.
 
 ## 5. What it is
 **Plain language.** Rules for changing an API safely, notifying clients of events, and describing the API.
@@ -117,4 +117,4 @@ Breaking change; deprecation; sunset; HMAC; webhook; replay; contract test; deve
 - Stripe/GitHub webhook docs as examples (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Page 10. **[Added]** Deprecation headers, HMAC code, SSRF on subscriber URLs.
+**Also covered:** Deprecation headers, HMAC code, SSRF on subscriber URLs.

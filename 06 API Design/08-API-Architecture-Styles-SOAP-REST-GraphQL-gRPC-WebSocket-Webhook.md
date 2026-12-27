@@ -1,9 +1,9 @@
 # 08 API architecture styles: SOAP, REST, GraphQL, gRPC, WebSocket and Webhook
 
-> Information reflects December 2026. Information reflects December 2026. **[From source]** two infographics you added (Top 6 API Architecture Styles; The Modern AI Ecosystem: Tools). Tool lists change monthly: I did not web-check each product, so names, features and licences marked "verify" must be confirmed before you rely on them. No prices or limits are stated. Extends [07 REST vs GraphQL vs gRPC](07-REST-vs-GraphQL-vs-gRPC.md) and [06 Webhooks](06-Versioning-Webhooks-and-Documentation.md).
+> Information reflects December 2026. two infographics you added (Top 6 API Architecture Styles; The Modern AI Ecosystem: Tools). Tool lists change monthly: I did not web-check each product, so names, features and licences marked "verify" must be confirmed before you rely on them. No prices or limits are stated. Extends [07 REST vs GraphQL vs gRPC](07-REST-vs-GraphQL-vs-gRPC.md) and [06 Webhooks](06-Versioning-Webhooks-and-Documentation.md).
 
 ## 1. Title and learning goals
-- Describe the six styles in your infographic in plain words and draw how each moves data.
+- Describe the six styles in plain words and draw how each moves data.
 - Choose a style from the use case, client type and data pattern.
 - Map each style to Azure, AWS and GCP services and know its security and operational costs.
 
@@ -14,7 +14,7 @@
 [01 Resources, URLs and HTTP methods](01-Resources-URLs-and-HTTP-Methods.md). Helpful: [Auth 06](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md).
 
 ## 4. Why
-'Which API style?' is one of the most common architecture questions. Wrong choices show up as slow mobile apps (over-fetching), brittle partner integrations (polling instead of webhooks) or unusable browser clients (gRPC without a proxy). **[Added]** The source covers six styles; this document also adds server-sent events (SSE), polling and long polling, which are the usual alternatives to WebSocket and Webhook.
+'Which API style?' is one of the most common architecture questions. Wrong choices show up as slow mobile apps (over-fetching), brittle partner integrations (polling instead of webhooks) or unusable browser clients (gRPC without a proxy). The source covers six styles; this document also adds server-sent events (SSE), polling and long polling, which are the usual alternatives to WebSocket and Webhook.
 
 ## 5. What it is
 **Restaurant analogy (novice).**
@@ -34,7 +34,7 @@
 | WebSocket | Persistent TCP after HTTP `Upgrade` | Full duplex, both ways | Your own message protocol | Live sports score updates |
 | Webhook | HTTP POST callback to your URL | Server → you, asynchronous | Event payload spec | Automated order fulfilment notifications |
 
-**Source note.** The source image pairs GraphQL with 'real-time collaborative editing'. GraphQL itself is request/response; real-time needs *subscriptions* (often over WebSocket) and collaborative editing in practice relies on conflict-resolution techniques (operational transforms or CRDTs). Treat that example as 'flexible queries plus live updates', not as GraphQL alone.
+**Note.** A common summary pairs GraphQL with 'real-time collaborative editing'. GraphQL itself is request/response; real-time needs *subscriptions* (often over WebSocket) and collaborative editing in practice relies on conflict-resolution techniques (operational transforms or CRDTs). Treat that example as 'flexible queries plus live updates', not as GraphQL alone.
 
 ## 6. How it works
 **1. SOAP: envelope, protocol, receiver.**
@@ -260,4 +260,4 @@ Validate and size-limit all inputs; GraphQL: depth/complexity limits and disable
 - Microsoft: Azure SignalR Service and Web PubSub documentation (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** the six styles, their pictures and use cases. **[Added]** SSE/polling, decision flow, security per style, cloud mapping, webhook signature/idempotency design, correction of the GraphQL real-time example, and a reference scenario combining all styles.
+**Also covered:** SSE/polling, decision flow, security per style, cloud mapping, webhook signature/idempotency design, correction of the GraphQL real-time example, and a reference scenario combining all styles.

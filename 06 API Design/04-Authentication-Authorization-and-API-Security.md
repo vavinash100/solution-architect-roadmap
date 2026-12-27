@@ -1,6 +1,6 @@
 # 04 Authentication, authorisation and API security
 
-> Information reflects December 2026. Azure first. Sources: pages 6–7 and carousel. Deepens with [Auth And Security](../07%20Auth%20And%20Security/README.md).
+> Information reflects December 2026. Azure first. Deepens with [Auth And Security](../07%20Auth%20And%20Security/README.md).
 
 ## 1. Title and learning goals
 - Authenticate callers and authorise per object.
@@ -14,7 +14,7 @@
 [02 Errors](02-Status-Codes-and-Errors.md); [System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md).
 
 ## 4. Why
-[From source] APIs expose business logic directly; the common failures are missing object-level checks, over-trusting input and unbounded use. **[Added]** OWASP's API Security Top 10 lists these as leading causes.
+APIs expose business logic directly; the common failures are missing object-level checks, over-trusting input and unbounded use. OWASP's API Security Top 10 lists these as leading causes.
 
 ## 5. What it is
 **Plain language.** Prove who the caller is, check that they may touch this specific thing, and refuse unsafe input.
@@ -123,6 +123,6 @@ BOLA/IDOR; mass assignment; SSRF; OAuth scope; JWT; least privilege; allow-list.
 - Microsoft Learn: Protect APIs with Entra ID in API Management (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Pages 6–7 (401/403/429, BOLA, mass assignment, SSRF). **[Added]** Policy engines, egress control, test matrix.
+**Also covered:** Policy engines, egress control, test matrix.
 
 **See also:** [DotNET on Azure 02](../03%20DotNET%20on%20Azure/02-ASP-NET-Core-Application-Architecture.md) for protecting an ASP.NET Core API with Entra ID.
