@@ -27,8 +27,9 @@
 | 21 | [Architectural styles](21-Architectural-Styles.md) | Monolith to serverless, layered vs hexagonal, choosing a style, evolution | 4 h |
 | 22 | [Architectural patterns](22-Architectural-Patterns.md) | About 40 patterns by problem: Strangler Fig, CQRS, Claim Check, Sidecar, rate limiting, with C# | 5 h |
 | 23 | [Design patterns and principles](23-Design-Patterns-and-Principles.md) | SOLID, the 23 GoF patterns, enterprise patterns, C# and Python examples, three-scale map | 5 h |
+| 24 | [Domain-driven design and event storming](24-Domain-Driven-Design-and-Event-Storming.md) | Finding boundaries, bounded contexts, aggregates, worked insurance example | 4 h |
 
-**Total about 73 hours.** Recommended order is the numeric order, **except that 21 to 23 are best read right after 06**: they give the vocabulary (style, pattern, design pattern) that 07 to 20 then use. Read 21 first, then 22 after 12 to 16, and 23 any time after 21. Dependencies: 05 needs 02 and 04; 09 needs 07 and 08; 12 to 15 build on each other; 20 needs everything.
+**Total about 77 hours.** Recommended order is the numeric order, **except that 21 to 24 are best read right after 06**: they give the vocabulary (style, pattern, design pattern) that 07 to 20 then use. Read 21 first, then 22 after 12 to 16, and 23 any time after 21. Dependencies: 05 needs 02 and 04; 09 needs 07 and 08; 12 to 15 build on each other; 20 needs everything.
 
 ## Gaps
 - Documents 21 to 23 add the three levels of design vocabulary: architectural styles, architectural patterns and design patterns.

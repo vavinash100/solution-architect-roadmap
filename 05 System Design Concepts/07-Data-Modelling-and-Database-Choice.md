@@ -46,6 +46,9 @@ erDiagram
 </details>
 *Relational core: constraints enforce "a seat is sold at most once".*
 
+### In short: graph databases
+A graph database stores things (nodes) and links (edges) and is fast at questions that follow many links: "which accounts share a device with this blocked account, up to three steps away?" Use one for fraud rings, permissions, recommendations and network maps. For one or two steps, joins in SQL are enough. Options: Neo4j, Amazon Neptune, graph features in Azure SQL and Microsoft Fabric (verify), Spanner Graph.
+
 ## 7. Need and when to use it
 **Relational** when you need joins, constraints and transactions (most business systems). **Document** for aggregate-shaped, variable data. **Key-value** for lookups and sessions. **Wide-column/time-series** for huge write volume. **Graph** for relationship traversals. **Search** for text and faceted queries.
 **Do not** use a document store to avoid thinking about relationships you actually have, or a relational database as a queue at high scale.
@@ -59,7 +62,7 @@ erDiagram
 | Key-value cache | Azure Managed Redis | ElastiCache | Memorystore | Redis, Valkey |
 | Wide column / time series | Cosmos DB, Azure Data Explorer | Keyspaces, Timestream | Bigtable | Cassandra, InfluxDB |
 | Search | Azure AI Search | OpenSearch Service | Vertex AI Search / Elastic on GCP | Elasticsearch, OpenSearch |
-| Analytics | Microsoft Fabric, Synapse (verify roadmap) | Redshift | BigQuery | ClickHouse, DuckDB |
+| Analytics | Microsoft Fabric (Synapse for existing estates) | Redshift | BigQuery | ClickHouse, DuckDB |
 
 **Choose Azure when** you want Azure SQL with Entra auth or Cosmos DB's global distribution; **AWS** for DynamoDB-style single-digit-ms key access at scale; **GCP** for Spanner's global SQL or BigQuery analytics.
 
@@ -159,4 +162,4 @@ flowchart LR
 
 ## 18. Gaps identified and filled
 **Also covered:** Store-type guide, cross-cloud table, SQL example, security, pitfalls, exercises.
-**Verify:** Azure DocumentDB naming; Synapse vs Fabric roadmap; CLI flags.
+**Verify:** Azure DocumentDB naming; CLI flags.

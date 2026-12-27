@@ -56,8 +56,8 @@ flowchart LR
 
 | Capability | Azure | AWS | GCP | Other / open-source |
 |---|---|---|---|---|
-| Simple web hosting (PaaS) | App Service | Elastic Beanstalk / App Runner | App Engine / Cloud Run | Heroku-style PaaS |
-| Serverless containers | Azure Container Apps | ECS Fargate / App Runner | Cloud Run | Knative |
+| Simple web hosting (PaaS) | App Service | Elastic Beanstalk / Amazon ECS Express Mode | App Engine / Cloud Run | Heroku-style PaaS |
+| Serverless containers | Azure Container Apps | ECS Fargate / Amazon ECS Express Mode | Cloud Run | Knative |
 | Kubernetes | AKS | EKS | GKE | upstream Kubernetes |
 | Functions | Azure Functions | Lambda | Cloud Run functions | OpenFaaS |
 | VMs | Virtual Machines / VMSS | EC2 | Compute Engine | any |

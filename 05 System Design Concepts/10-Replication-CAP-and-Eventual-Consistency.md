@@ -45,6 +45,20 @@ flowchart LR
 </details>
 *Route reads by how stale they may be.*
 
+### In short: PACELC, consensus, vector clocks and Bloom filters
+| Idea | In one sentence | Where you meet it |
+|---|---|---|
+| **PACELC** | If there is a Partition choose Availability or Consistency; Else choose Latency or Consistency | It explains why strong consistency is slower even on a healthy network |
+| **Consensus (Raft, Paxos)** | A majority of nodes must agree before a write counts, so one leader and one history survive failures | etcd in Kubernetes, many distributed databases |
+| **Quorum** | With N copies, reading R and writing W copies overlap when R + W > N | Cassandra settings; N=3, R=2, W=2 |
+| **Vector clock** | Each copy keeps a counter per node, which shows whether two changes happened in order or at the same time | Finding conflicts in multi-leader systems |
+| **CRDT** | A data type whose copies can be merged in any order with the same result | Shared editing, counters |
+| **Bloom filter** | A small structure that answers "definitely not here" or "maybe here" | Skipping needless disk or cache lookups |
+
+**Why three or five nodes?** A majority of 3 is 2, so one node may fail. A majority of 4 is 3, so still only one may fail. The fourth node adds cost and no extra tolerance.
+
+**Vector clock example.** Copy A has `{A:2, B:1}` and copy B has `{A:1, B:2}`. Neither is ahead in every position, so the changes happened at the same time and need a merge rule.
+
 ## 7. Need and when to use it
 **Use replicas** for availability and read scaling. **Use consistency choices** explicitly per operation.
 **Do not** read your own critical write from an async replica; do not claim "CAP says pick two" without noting partitions are the trigger.
