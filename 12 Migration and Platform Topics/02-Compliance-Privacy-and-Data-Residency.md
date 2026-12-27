@@ -1,6 +1,6 @@
 # 02 Compliance, privacy and data residency
 
-> Information reflects December 2026. **[Added]** topic. This is architecture guidance, not legal advice; confirm obligations with legal/compliance.
+> Information reflects December 2026. This is architecture guidance, not legal advice; confirm obligations with legal/compliance.
 
 ## 1. Title and learning goals
 - Translate regulations into architecture requirements.
@@ -109,4 +109,5 @@ GDPR; DPIA; residency; sovereignty; controller; processor; CMK; HSM; retention; 
 - Microsoft Service Trust Portal; GDPR text (eur-lex.europa.eu); verify links.
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document.
+This document was written to fill a gap in the roadmap.
+

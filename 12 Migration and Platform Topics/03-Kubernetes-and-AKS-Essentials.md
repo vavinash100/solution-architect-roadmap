@@ -1,6 +1,6 @@
 # 03 Kubernetes and AKS essentials
 
-> Information reflects December 2026. **[Added]** topic. Supports [Microservices 07](../08%20Microservices/07-Service-Mesh.md). Kubernetes versions and AKS features change often (verify).
+> Information reflects December 2026. Supports [Microservices 07](../08%20Microservices/07-Service-Mesh.md). Kubernetes versions and AKS features change often (verify).
 
 ## 1. Title and learning goals
 - Explain Kubernetes core objects.
@@ -156,4 +156,5 @@ Pod; node; deployment; service; ingress; namespace; HPA; KEDA; GitOps; workload 
 - kubernetes.io documentation; Microsoft Learn: AKS baseline architecture (verify).
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document.
+This document was written to fill a gap in the roadmap.
+

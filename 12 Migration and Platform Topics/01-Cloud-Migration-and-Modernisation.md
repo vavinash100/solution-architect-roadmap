@@ -1,6 +1,6 @@
 # 01 Cloud migration and modernisation
 
-> Information reflects December 2026. **[Added]** topic. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Apply the "6 Rs" to an application portfolio.
@@ -156,4 +156,5 @@ Rehost; replatform; refactor; repurchase; retire; retain; wave; cutover; strangl
 - Microsoft Cloud Adoption Framework: Migrate (verify); AWS "6 Rs" paper (verify).
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document.
+This document was written to fill a gap in the roadmap.
+

@@ -1,6 +1,6 @@
 # Migration and Platform Topics: learning path
 
-> Information reflects December 2026. **Added** topics, not in the original source material.
+> Information reflects December 2026.
 
 | # | Document | Study time |
 |---|---|---|
