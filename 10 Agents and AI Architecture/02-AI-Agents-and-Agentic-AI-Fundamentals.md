@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-**Read first:** [LLMs: transformers, prompting and fine-tuning](../09%20AI%20Foundations%20and%20RAG/08-LLMs-Transformers-Prompting-and-Fine-Tuning.md). **Later, to go deeper:** [Agent patterns and orchestration](18-Agent-Patterns-and-Orchestration.md) (step 156).
+**Read first:** [LLMs: transformers, prompting and fine-tuning](../09%20AI%20Foundations%20and%20RAG/08-LLMs-Transformers-Prompting-and-Fine-Tuning.md). **Later, to go deeper:** [Agent patterns and orchestration](18-Agent-Patterns-and-Orchestration.md) (step 162).
 
 ## 4. Why
 Notes define agents (perceive, reason, plan, act), list types (rule-based, model-based, goal-based, utility-based, learning), architecture, memory, tool use, monitoring and deployment. Guidance on when not to use autonomy.

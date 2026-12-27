@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-**Read first:** [Cloud fundamentals and shared responsibility](../01%20Start%20Here/01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../04%20APIs%20Identity%20and%20Security/10-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) (step 52).
+**Read first:** [Cloud fundamentals and shared responsibility](../01%20Start%20Here/01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../04%20APIs%20Identity%20and%20Security/10-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) (step 54).
 
 ## 4. Why
 Identity is the control plane of a cloud estate: it decides who may do what, and it is the path most breaches take. For a Microsoft-focused architect it is also the layer that connects Azure to Microsoft 365, to SaaS applications and to partners, so decisions here reach far beyond Azure resources.

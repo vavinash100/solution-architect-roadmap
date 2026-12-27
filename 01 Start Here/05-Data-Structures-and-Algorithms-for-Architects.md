@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Python 01](03-Python-for-Cloud-and-AI-Engineers.md).
+[Python for cloud and AI engineers](03-Python-for-Cloud-and-AI-Engineers.md).
 
 ## 4. Why
 This document covers arrays, strings, linked lists, stacks, queues, trees (traversals), graphs, heaps/priority queues, sorting, searching, greedy, dynamic programming, bit manipulation (with Java code). Architects use these ideas to pick indexes, caches, queues and partitioning.

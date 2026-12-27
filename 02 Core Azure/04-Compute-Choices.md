@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-**Read first:** [Cloud fundamentals and shared responsibility](../01%20Start%20Here/01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [Deployment, evolution and cost](../03%20System%20Design/20-Deployment-Evolution-and-Cost.md) (step 41).
+**Read first:** [Cloud fundamentals and shared responsibility](../01%20Start%20Here/01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [Deployment, evolution and cost](../03%20System%20Design/20-Deployment-Evolution-and-Cost.md) (step 43).
 
 ## 4. Why
 Compute choice decides operations effort, scaling behaviour, cost shape and how easily you can move later. Teams routinely over-choose: Kubernetes for three services, virtual machines for a stateless web application. The cost shows up as an operations burden that nobody budgeted.
@@ -154,7 +154,7 @@ The migration from infrastructure to platform services is largely a transfer of 
 | Scale to zero | Container Apps, Functions, Batch pools |
 | Spot instances | Scale sets, AKS node pools, Batch, interruptible work |
 | Reservations and savings plans | Steady VM, App Service and AKS node baseline |
-| Azure Hybrid Benefit | Windows Server and SQL Server on VMs and some platform services ([SA Practice 09](../11%20Architect%20Practice%20and%20Capstones/04-Microsoft-Licensing-Agreements-and-Commercial-Models.md)) |
+| Azure Hybrid Benefit | Windows Server and SQL Server on VMs and some platform services ([Microsoft licensing, agreements and commercial models](../11%20Architect%20Practice%20and%20Capstones/04-Microsoft-Licensing-Agreements-and-Commercial-Models.md)) |
 | Burstable B-series | Low average load with occasional peaks |
 | Ephemeral OS disks | Stateless scale-set and AKS nodes |
 

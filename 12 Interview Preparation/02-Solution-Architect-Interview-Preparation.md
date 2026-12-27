@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Capstones 11](../11%20Architect%20Practice%20and%20Capstones/09-Capstone-Case-Studies.md); [System design for AI apps: scaling, caching, deployment and interview guide](01-System-Design-Interview-for-AI-Apps.md).
+[Capstone case studies: three architecture packs](../11%20Architect%20Practice%20and%20Capstones/09-Capstone-Case-Studies.md); [System design for AI apps: scaling, caching, deployment and interview guide](01-System-Design-Interview-for-AI-Apps.md).
 
 ## 4. Why
 Architect interviews test judgement, communication and breadth. Preparation using the same structure as real engagements helps.

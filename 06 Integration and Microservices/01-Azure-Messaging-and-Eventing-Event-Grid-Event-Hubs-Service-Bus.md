@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-**Read first:** [Resources, URLs, HTTP methods](../01%20Start%20Here/10-Resources-URLs-and-HTTP-Methods.md). **Later, to go deeper:** [Event-driven communication](09-Event-Driven-Communication.md) (step 81).
+**Read first:** [Resources, URLs, HTTP methods](../01%20Start%20Here/10-Resources-URLs-and-HTTP-Methods.md). **Later, to go deeper:** [Event-driven communication](09-Event-Driven-Communication.md) (step 83).
 
 ## 4. Why
 Distributed systems talk through messages. The wrong service gives lost events, duplicated orders, or a bill for streaming capacity you do not need. Interview and design reviews constantly ask 'Event Grid or Service Bus or Event Hubs?'. The answer is rarely 'one': they complement each other.

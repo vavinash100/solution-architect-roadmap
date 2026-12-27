@@ -57,7 +57,7 @@ Always on first-party and dependency code. **Avoid** failing builds on unreviewe
 
 ## 9. How to use it (hands-on, Azure first)
 1. `.github/dependabot.yml`: ecosystems `nuget`, `npm`, `docker`, weekly.
-2. CodeQL workflow (see 02) with `build-mode` set per language.
+2. CodeQL workflow (see [Secure pipeline and tooling](09-Secure-Pipeline-and-Tooling.md)) with `build-mode` set per language.
 3. Dependency review action on PRs to block newly added vulnerable packages.
 4. Generate SBOM: `syft dir:. -o cyclonedx-json > sbom.json`.
 5. Triage board: findings by severity and age; weekly 30-minute review.

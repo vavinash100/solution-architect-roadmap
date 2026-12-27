@@ -65,7 +65,7 @@ Use OIDC for login, OAuth scopes for API access, RBAC for coarse roles, ABAC/pol
 ## 9. How to use it (hands-on, Azure first)
 1. Register an app in Entra ID (portal: App registrations); add redirect URI; for SPAs use auth code + PKCE with MSAL.
 2. Expose an API with scopes and app roles.
-3. Validate in the API (see 02) and enforce roles: `[Authorize(Roles="Admin")]` or policy `RequireClaim("scp","orders.read")`.
+3. Validate in the API (see [Sessions vs JWTs](03-Sessions-vs-JWTs.md)) and enforce roles: `[Authorize(Roles="Admin")]` or policy `RequireClaim("scp","orders.read")`.
 4. For service-to-service, use managed identity and client credentials against Entra ID.
 5. Conditional Access: require MFA and compliant devices for admins.
 - AWS: Cognito user pool app client with PKCE. GCP: Identity Platform OIDC.

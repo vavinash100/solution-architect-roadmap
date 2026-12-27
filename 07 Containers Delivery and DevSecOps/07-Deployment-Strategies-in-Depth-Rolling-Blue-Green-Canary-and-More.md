@@ -16,7 +16,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[CI/CD and deployment strategies](../02%20Core%20Azure/07-CI-CD-and-Deployment-Strategies.md), [Container Apps](04-Azure-Container-Apps-Deep-Dive.md) and [Kubernetes 02](02-Kubernetes-Architecture-Pods-and-Workload-Controllers.md). You should know what a load balancer, a health probe and a pipeline are.
+[CI/CD and deployment strategies](../02%20Core%20Azure/07-CI-CD-and-Deployment-Strategies.md), [Container Apps](04-Azure-Container-Apps-Deep-Dive.md) and [Kubernetes architecture, pods and workload controllers](02-Kubernetes-Architecture-Pods-and-Workload-Controllers.md). You should know what a load balancer, a health probe and a pipeline are.
 
 ## 4. Why
 Every release is a risk. A bad release can take the business down, and a team that fears releases ships rarely, which makes each release bigger and riskier. **Deployment strategies are the safety mechanisms** that make releases small, frequent and reversible.

@@ -54,7 +54,7 @@ Use MCP when several AI clients need the same tools, or when you want a governed
 | Pillar | Effect |
 |---|---|
 | Reliability | Servers become dependencies; add timeouts. |
-| Security | New attack surface (see 06). |
+| Security | New attack surface (see [MCP security](13-MCP-Security.md)). |
 | Cost | Fewer bespoke integrations. |
 | Operations | Central catalogue and monitoring. |
 | Performance | Tool catalogue size affects context use. |

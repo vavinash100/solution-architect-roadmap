@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[AI system design](20-AI-System-Design-Lifecycle-Data-Training-Serving.md); [AI Solution Architecture 01–02](01-LLM-Application-Architecture-and-RAG.md).
+[AI system design](20-AI-System-Design-Lifecycle-Data-Training-Serving.md); [LLM application architecture and RAG](01-LLM-Application-Architecture-and-RAG.md).
 
 ## 4. Why
 This document covers components: API gateway, orchestrator, LLM service, memory, vector database, external tools, observability, authentication, fault tolerance, security and privacy. An architect needs a reusable component map and the failure mode of each.

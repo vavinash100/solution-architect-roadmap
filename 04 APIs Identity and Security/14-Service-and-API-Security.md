@@ -14,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-**Read first:** [OAuth 2.0, OIDC, access control](04-OAuth2-OIDC-and-Access-Control.md). **Later, to go deeper:** [Service mesh](../07%20Containers%20Delivery%20and%20DevSecOps/06-Service-Mesh.md) (step 94).
+**Read first:** [OAuth 2.0, OIDC, access control](04-OAuth2-OIDC-and-Access-Control.md). **Later, to go deeper:** [Service mesh](../07%20Containers%20Delivery%20and%20DevSecOps/06-Service-Mesh.md) (step 96).
 
 ## 4. Why
 Internal networks are not safe; attackers move laterally using stolen credentials. Long-lived shared secrets are the most common weak point.

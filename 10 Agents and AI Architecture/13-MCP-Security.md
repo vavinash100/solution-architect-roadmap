@@ -14,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[MCP documents](../TOPICS.md#mcp); [and 07](../09%20AI%20Foundations%20and%20RAG/20-OWASP-LLM-Top-10-and-Prompt-Injection.md); [OAuth 2.0, OIDC, access control](../04%20APIs%20Identity%20and%20Security/04-OAuth2-OIDC-and-Access-Control.md).
+[MCP documents](../TOPICS.md#mcp); [OWASP LLM Top 10 and prompt injection](../09%20AI%20Foundations%20and%20RAG/20-OWASP-LLM-Top-10-and-Prompt-Injection.md); [OAuth 2.0, OIDC, access control](../04%20APIs%20Identity%20and%20Security/04-OAuth2-OIDC-and-Access-Control.md).
 
 ## 4. Why
 MCP connects models to real systems; each server is code that can read data and act. Untrusted tool descriptions and results are prompt-injection channels.

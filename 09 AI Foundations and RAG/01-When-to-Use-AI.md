@@ -15,7 +15,7 @@
 - **Novice:** sections 4 to 7 and 15. **Practitioner:** 9, 13 and 16. **Architect:** 8 and 10 to 14.
 
 ## 3. Prerequisites
-None. **Later, to go deeper:** [AI landscape and the machine learning lifecycle](02-AI-Landscape-and-ML-Lifecycle.md) (step 122).
+None. **Later, to go deeper:** [AI landscape and the machine learning lifecycle](02-AI-Landscape-and-ML-Lifecycle.md) (step 125).
 
 ## 4. Why
 "Can we use AI?" is often asked before "what is the problem?". A model adds cost, delay, uncertain output and new risks. Sometimes that is well worth it. An architect's job is to say which case this is, with evidence.

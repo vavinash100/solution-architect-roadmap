@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-**Read first:** [Resources, URLs, HTTP methods](../01%20Start%20Here/10-Resources-URLs-and-HTTP-Methods.md). **Later, to go deeper:** [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](10-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) (step 52).
+**Read first:** [Resources, URLs, HTTP methods](../01%20Start%20Here/10-Resources-URLs-and-HTTP-Methods.md). **Later, to go deeper:** [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](10-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) (step 54).
 
 ## 4. Why
 'Which API style?' is one of the most common architecture questions. Wrong choices show up as slow mobile apps (over-fetching), brittle partner integrations (polling instead of webhooks) or unusable browser clients (gRPC without a proxy). The source covers six styles; this document also adds server-sent events (SSE), polling and long polling, which are the usual alternatives to WebSocket and Webhook.

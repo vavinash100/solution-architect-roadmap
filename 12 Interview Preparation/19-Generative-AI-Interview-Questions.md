@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[AI and ML Foundations 06–07](../09%20AI%20Foundations%20and%20RAG/08-LLMs-Transformers-Prompting-and-Fine-Tuning.md).
+[LLMs: transformers, prompting and fine-tuning](../09%20AI%20Foundations%20and%20RAG/08-LLMs-Transformers-Prompting-and-Fine-Tuning.md).
 
 ## 4. Why
 Interview preparation is usually organised as: introduction to generative AI, LLM fundamentals, transformer architecture, tokens and embeddings, types of LLMs, PEFT (LoRA, QLoRA), prompt engineering, scalable RAG design, multimodal AI, security, privacy, hallucinations and responsible AI. Interviewers test judgement and trade-offs, not definitions alone; this document turns these into answer frames tied to the roadmap.

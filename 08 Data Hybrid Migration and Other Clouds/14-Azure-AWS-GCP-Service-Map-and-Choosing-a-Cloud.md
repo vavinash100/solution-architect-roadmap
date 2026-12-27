@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Cloud Architecture Foundations README](../TOPICS.md#cloud-architecture-foundations); [AWS 01–02](12-AWS-Global-Infrastructure-IAM-EC2-and-VPC.md).
+[Cloud Architecture Foundations README](../TOPICS.md#cloud-architecture-foundations); [AWS global infrastructure, IAM, EC2 and VPC](12-AWS-Global-Infrastructure-IAM-EC2-and-VPC.md).
 
 ## 4. Why
 Solution Architects are asked 'why this cloud?' and must translate between teams on different platforms.

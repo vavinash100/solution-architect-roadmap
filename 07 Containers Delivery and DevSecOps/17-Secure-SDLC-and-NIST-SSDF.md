@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[DevSecOps foundations](08-DevSecOps-Foundations.md); then read 02–07 as the detailed 'how' for each activity here.
+[DevSecOps foundations](08-DevSecOps-Foundations.md); then use the other DevSecOps documents as the detailed 'how' for each activity here.
 
 ## 4. Why
 Security bolted on at the end finds problems when they are most expensive to fix. A Secure SDLC (SSDLC; you wrote 'SSLDC') builds security into every phase so defects are prevented or caught early, and gives you evidence for customers and regulators. Customers and governments increasingly ask suppliers to show SSDF-aligned practices, and many frameworks require evidence of secure development.

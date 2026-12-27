@@ -28,7 +28,7 @@ Prompt injection tops the list because models cannot reliably separate instructi
 |---|---|---|
 | LLM01 | Prompt Injection | Separate/mark untrusted content, least privilege, approvals |
 | LLM02 | Sensitive Information Disclosure | Minimise data, output filtering, ACLs |
-| LLM03 | Supply Chain | Provenance, scanning (see 04) |
+| LLM03 | Supply Chain | Provenance, scanning (see [Data poisoning and model supply chain](18-Data-Poisoning-and-Model-Supply-Chain.md)) |
 | LLM04 | Data and Model Poisoning | Data validation, isolation |
 | LLM05 | Improper Output Handling | Treat output as untrusted; encode/validate |
 | LLM06 | Excessive Agency | Minimal tools, scoped permissions, human approval |
