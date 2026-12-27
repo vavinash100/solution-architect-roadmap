@@ -1,5 +1,8 @@
 # 04 The modern AI ecosystem: a tool map for Solution Architects
 
+**Step 163 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. two infographics you added (Top 6 API Architecture Styles; The Modern AI Ecosystem: Tools). Tool lists change monthly: I did not web-check each product, so names, features and licences marked "verify" must be confirmed before you rely on them. No prices or limits are stated. Companion to [01](01-LLM-Application-Architecture-and-RAG.md), [02](02-Agent-Patterns-and-Orchestration.md) and [03](03-LLMOps-Evaluation-and-Responsible-AI.md).
 
 ## 1. Title and learning goals
@@ -206,3 +209,6 @@ Treat every tool and MCP server as code that can act: allow-list, least privileg
 
 ## 18. Gaps identified and filled
 **Also covered:** layer-by-layer purpose, selection criteria, Azure/AWS/GCP equivalents, critique of overlaps, layers the picture omits (evaluation data, gateway, identity, governance, cost), hands-on and reference architecture. Tools not previously in this learning set (for example Mem0, Zep, Letta, DSPy, GraphRAG, RAGFlow, Helicone, Arize Phoenix, Kestra, Prefect, Zapier, Make, Voyage AI, Sentence Transformers) are placed here at overview level only.
+
+---
+**Previous:** [Testing AI agents with evals: traces, graders, trials and release gates](../20%20AI%20Systems%20Design%20and%20Guardrails/06-Testing-AI-Agents-with-Evals.md) · **Next:** [AIDLC: the AI development lifecycle](05-AI-Development-Lifecycle-AIDLC.md) · [Learning path](../LEARNING-PATH.md)

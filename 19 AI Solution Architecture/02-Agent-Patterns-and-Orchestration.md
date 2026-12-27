@@ -1,5 +1,8 @@
 # 02 Agent patterns and orchestration
 
+**Step 156 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. Agent frameworks change quickly; names below are examples (verify current status).
 
 ## 1. Title and learning goals
@@ -115,3 +118,5 @@ Agent; workflow; tool; orchestrator; handoff; human-in-the-loop; excessive agenc
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
 
+---
+**Previous:** [Securing AI agents](../15%20AI%20Security/07-Securing-AI-Agents.md) · **Next:** [LLMOps, evaluation and responsible AI](03-LLMOps-Evaluation-and-Responsible-AI.md) · [Learning path](../LEARNING-PATH.md)

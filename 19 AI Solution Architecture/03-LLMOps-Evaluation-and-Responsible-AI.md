@@ -1,5 +1,8 @@
 # 03 LLMOps, evaluation and responsible AI
 
+**Step 157 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. Regulatory details change: confirm current law with your legal team (not legal advice).
 
 ## 1. Title and learning goals
@@ -112,3 +115,5 @@ LLMOps; golden dataset; groundedness; LLM-as-judge; drift; red teaming; impact a
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
 
+---
+**Previous:** [Agent patterns and orchestration](02-Agent-Patterns-and-Orchestration.md) · **Next:** [AI system design: lifecycle, data, training and serving](../20%20AI%20Systems%20Design%20and%20Guardrails/01-AI-System-Design-Lifecycle-Data-Training-Serving.md) · [Learning path](../LEARNING-PATH.md)

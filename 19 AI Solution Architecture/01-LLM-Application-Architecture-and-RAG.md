@@ -1,5 +1,8 @@
 # 01 LLM application architecture and RAG
 
+**Step 142 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
+
+
 > Information reflects December 2026. Azure first. Product names in the AI space change often (for example Azure AI Foundry is now called Microsoft Foundry); check current names before building (verify).
 
 ## 1. Title and learning goals
@@ -120,3 +123,6 @@ LLM; token; context window; embedding; vector; hybrid search; reranker; chunk; g
 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
+
+---
+**Previous:** [RAG in production: security and operations](../17%20RAG%20and%20Vector%20Databases/05-RAG-in-Production-Security-and-Operations.md) · **Next:** [AI agents and agentic AI fundamentals](../18%20Agentic%20AI%20and%20Frameworks/01-AI-Agents-and-Agentic-AI-Fundamentals.md) · [Learning path](../LEARNING-PATH.md)
