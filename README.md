@@ -20,7 +20,7 @@ You do not need prior architecture experience. Every document starts at novice l
 | **Azure first, cloud neutral** | Each topic has an alternatives table: Azure, AWS, GCP and other, with guidance on when another option is the better choice |
 | **One teaching structure** | Every document has the same **18 sections**: goals, level path, prerequisites, why, what, how it works (with diagram), when to use it, alternatives, hands-on, patterns and a reference scenario, Well-Architected view, security and cost, pitfalls, decision lens, glossary, self-check questions with answers, further reading and gaps |
 | **Visual** | 540+ animated diagrams that explain each flow step by step, with Mermaid source in the documents |
-| **Honest about facts** | Content is tagged `[From source]` or `[Added]`. Prices and limits are never quoted ("check current pricing"). Links and commands that were not verified are marked **verify** |
+| **Honest about facts** | Prices and limits are never quoted ("check current pricing"). Links and commands that were not verified are marked **verify** |
 | **Architect decisions, not just features** | Each document ends with a Solution Architect decision lens: trade-offs, questions to ask and what to check |
 | **Hands-on** | Azure CLI, Bicep, C#, Python, YAML and policy examples with placeholders only. No secrets or real credentials |
 | **Modern topics** | MCP 2026 specification, agentic AI, AI security, SSDLC and NIST SSDF, .NET 10, Aspire, deployment strategies, Azure service-to-service identity |

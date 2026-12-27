@@ -11,7 +11,7 @@ Thank you for helping keep this roadmap accurate. Information reflects **Decembe
 
 ## Rules for every document
 1. Use the **18-section structure** (copy an existing document of similar size) and the folder numbering (`NN-Title-With-Dashes.md`).
-2. Tag content `[From source]` or `[Added]`, and state the date the information reflects.
+2. State the date the information reflects.
 3. **Never quote prices, quotas or limits.** Write "check current pricing".
 4. Define every acronym on first use. Write for a novice first.
 5. Diagrams are **Mermaid** with labelled boxes and arrows. Avoid `;` and parentheses inside flowchart node labels, and preview the diagram on GitHub before you submit.
