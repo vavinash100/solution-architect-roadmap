@@ -6,7 +6,8 @@
 |---|---|---|
 | 01 | [Kubernetes architecture, pods and workload controllers](01-Kubernetes-Architecture-Pods-and-Workload-Controllers.md) | 4 h |
 | 02 | [Kubernetes services, ingress, configuration and scaling](02-Kubernetes-Services-Ingress-Configuration-and-Scaling.md) | 4 h |
+| 03 | [AKS in production: networking, identity, upgrades, scaling, cost](03-AKS-in-Production.md) | 5 h |
 
-Total about 8 hours. Suggested order: 01 → 02, then Migration 03 and [Microservices 07](../08%20Microservices/07-Service-Mesh.md).
+Total about 13 hours. Suggested order: 01 → 02, then Migration 03, then 03 and [Microservices 07](../08%20Microservices/07-Service-Mesh.md).
 
-**Status:** Written 2 of 2. CLI flags, API versions and links marked "verify" were not checked against live documentation.
+**Status:** Written 3 of 3. CLI flags, API versions and links marked "verify" were not checked against live documentation.
