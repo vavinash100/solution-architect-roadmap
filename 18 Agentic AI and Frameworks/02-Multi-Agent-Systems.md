@@ -1,6 +1,6 @@
 # 02 Multi-agent systems
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
+> Information reflects December 2026. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
 
 ## 1. Title and learning goals
 - Describe orchestrator, planner, research and worker agents.
@@ -14,7 +14,7 @@
 [01 Agent fundamentals](01-AI-Agents-and-Agentic-AI-Fundamentals.md).
 
 ## 4. Why
-[From source] Notes cover multi-agent architecture, communication, orchestration, planner and research agents, frameworks, evaluation and challenges. **[Added]** More agents means more cost, latency and security surface; the benefit must be proven.
+This document covers multi-agent architecture, communication, orchestration, planner and research agents, frameworks, evaluation and challenges. More agents means more cost, latency and security surface; the benefit must be proven.
 
 ## 5. What it is
 **Plain language.** Several specialised agents working together, coordinated by a manager.
@@ -111,4 +111,4 @@ Prompt injection can spread between agents; validate messages between agents; re
 - Microsoft Agent Framework docs (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** MAS topics. **[Added]** patterns, security, cost control.
+**Also covered:** patterns, security, cost control.

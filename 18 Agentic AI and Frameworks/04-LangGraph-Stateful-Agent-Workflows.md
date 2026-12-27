@@ -1,6 +1,6 @@
 # 04 LangGraph: stateful agent workflows
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
+> Information reflects December 2026. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
 
 ## 1. Title and learning goals
 - Model an agent as a graph of nodes and edges with state.
@@ -14,7 +14,7 @@
 [03 LangChain](03-LangChain-Essentials.md); [01 Agents](01-AI-Agents-and-Agentic-AI-Fundamentals.md).
 
 ## 4. Why
-[From source] Notes cover core concepts, state management, LLM and tool integration, conditional routing, memory, human-in-the-loop, multi-agent graphs, RAG, deployment and debugging. **[Added]** Explicit graphs give control, resumability and testability that free-running loops lack.
+This document covers core concepts, state management, LLM and tool integration, conditional routing, memory, human-in-the-loop, multi-agent graphs, RAG, deployment and debugging. Explicit graphs give control, resumability and testability that free-running loops lack.
 
 ## 5. What it is
 **Plain language.** A flowchart you can run: boxes (nodes) do work, arrows (edges) decide what comes next, and a shared notebook (state) travels along.
@@ -116,4 +116,4 @@ Checkpoints contain conversation data: encrypt and set retention; authenticate t
 - LangGraph documentation (langchain-ai.github.io/langgraph, verify)
 
 ## 18. Gaps identified and filled
-**[From source]** LangGraph concepts and projects. **[Added]** durable alternatives, security, testing.
+**Also covered:** durable alternatives, security, testing.

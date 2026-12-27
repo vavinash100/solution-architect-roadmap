@@ -1,6 +1,6 @@
 # 01 AI agents and agentic AI fundamentals
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
+> Information reflects December 2026. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
 
 ## 1. Title and learning goals
 - Define an agent and list its components (LLM, tools, memory, planning).
@@ -14,14 +14,14 @@
 [AI and ML Foundations 07](../14%20AI%20and%20ML%20Foundations/07-LLMs-Transformers-Prompting-and-Fine-Tuning.md); [AI Solution Architecture 02](../19%20AI%20Solution%20Architecture/02-Agent-Patterns-and-Orchestration.md).
 
 ## 4. Why
-[From source] Notes define agents (perceive, reason, plan, act), list types (rule-based, model-based, goal-based, utility-based, learning), architecture, memory, tool use, monitoring and deployment. **[Added]** Guidance on when not to use autonomy.
+Notes define agents (perceive, reason, plan, act), list types (rule-based, model-based, goal-based, utility-based, learning), architecture, memory, tool use, monitoring and deployment. Guidance on when not to use autonomy.
 
 ## 5. What it is
 **Plain language.** A program that uses a model to decide what to do next and uses tools to do it, until a goal is reached.
 **Technical definition.** An agent = LLM (reasoning) + tools (actions) + memory (short-term context, long-term store) + planner/loop + guardrails. *Agentic AI* is the broader approach of goal-directed, tool-using systems.
 
 ## 6. How it works
-[From source] loop: perceive → reason → plan → act → observe → repeat.
+loop: perceive → reason → plan → act → observe → repeat.
 
 ![Animated diagram: 6. How it works](../images/18-01-1.svg)
 
@@ -35,7 +35,7 @@ flowchart LR
 
 </details>
 Patterns: **ReAct** (reason and act interleaved), **plan-and-execute** (plan first, then run steps), **reflection** (self-critique), **tool routing**, **human-in-the-loop** (approval).
-Agent type table [From source]: rule-based (no memory), model-based (internal state), goal-based (search/plan), utility-based (trade-offs), learning (improves from experience).
+Agent type table: rule-based (no memory), model-based (internal state), goal-based (search/plan), utility-based (trade-offs), learning (improves from experience).
 
 ## 7. Need and when to use it
 Use agents for open-ended, multi-step tasks with variable paths. **Use workflows** for predictable steps; they are cheaper, testable and safer.
@@ -119,4 +119,4 @@ Excessive agency is the main risk ([AI Security 07](../15%20AI%20Security/07-Sec
 - OWASP Agentic Top 10 (genai.owasp.org)
 
 ## 18. Gaps identified and filled
-**[From source]** agent concepts, types, architecture. **[Added]** patterns, limits, security link.
+**Also covered:** patterns, limits, security link.

@@ -1,6 +1,6 @@
 # 03 LangChain essentials
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
+> Information reflects December 2026. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
 
 ## 1. Title and learning goals
 - Use models, prompts, chains, memory, tools and retrievers.
@@ -14,7 +14,7 @@
 [RAG 01](../17%20RAG%20and%20Vector%20Databases/01-RAG-Fundamentals-and-Pipeline.md); basic Python.
 
 ## 4. Why
-[From source] Notes cover setup, LLM integrations, prompts, chains, agents, memory, tools, document loaders, text splitters, embeddings, RAG applications and best practices. **[Added]** Version churn: LangChain APIs have changed repeatedly; stable chains today are built with the LCEL pipe syntax and agents with LangGraph (verify current guidance).
+This document covers setup, LLM integrations, prompts, chains, agents, memory, tools, document loaders, text splitters, embeddings, RAG applications and best practices. Version churn: LangChain APIs have changed repeatedly; stable chains today are built with the LCEL pipe syntax and agents with LangGraph (verify current guidance).
 
 ## 5. What it is
 **Plain language.** A toolkit of building blocks for apps that call language models.
@@ -110,4 +110,4 @@ Community integrations are third-party code: review dependencies; do not pass se
 - LangChain GitHub releases
 
 ## 18. Gaps identified and filled
-**[From source]** LangChain topics. **[Added]** version caveats, alternatives, security.
+**Also covered:** version caveats, alternatives, security.

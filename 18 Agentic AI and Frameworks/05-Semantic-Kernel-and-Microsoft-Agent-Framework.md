@@ -1,6 +1,6 @@
 # 05 Semantic Kernel: Microsoft's SDK for AI orchestration, and its path to Microsoft Agent Framework
 
-> Information reflects December 2026. Semantic Kernel (SK) is in a transition: Microsoft describes Microsoft Agent Framework as its successor. Class names and package names below are sketches: verify against current documentation. No prices or limits are stated. **[Added]** topic. Azure first.
+> Information reflects December 2026. Semantic Kernel (SK) is in a transition: Microsoft describes Microsoft Agent Framework as its successor. Class names and package names below are sketches: verify against current documentation. No prices or limits are stated. Azure first.
 
 ## 1. Title and learning goals
 - Explain what Semantic Kernel is and the problems it solves.
@@ -199,8 +199,8 @@ flowchart TB
 - Related here: [AI agents](01-AI-Agents-and-Agentic-AI-Fundamentals.md), [Multi-agent systems](02-Multi-Agent-Systems.md), [MCP](../16%20MCP/README.md).
 
 ## 18. Gaps identified and filled
-- **[Added]** Whole topic: Semantic Kernel was not covered before.
-- **[Added]** Explicit successor status so readers do not start new projects on a maintenance-direction SDK without checking.
+- **Also covered:** Semantic Kernel was not covered before.
+- **Also covered:** Explicit successor status so readers do not start new projects on a maintenance-direction SDK without checking.
 - Not verified here: exact current package names and versions, and the stated Semantic Kernel support horizon. Marked "verify".
 
 **Self-review checklist:** 18 sections present ☑ diagrams labelled ☑ acronyms defined ☑ no prices or limits invented ☑ no secrets in examples ☑ unverified links marked "verify" ☑ date stated (December 2026) ☑
