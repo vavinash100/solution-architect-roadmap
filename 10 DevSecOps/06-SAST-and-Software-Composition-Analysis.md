@@ -1,6 +1,6 @@
 # 06 SAST and software composition analysis (SCA)
 
-> Information reflects December 2026. Source: pages 9–10.
+> Information reflects December 2026.
 
 ## 1. Title and learning goals
 - Understand what static analysis and dependency scanning find.
@@ -14,7 +14,7 @@
 [03 OWASP and secure coding](03-OWASP-Top-10-and-Secure-Coding.md), [02 Pipeline](02-Secure-Pipeline-and-Tooling.md).
 
 ## 4. Why
-[From source] Own code and third-party code both carry vulnerabilities; most applications are mostly dependencies. **[Added]** Supply chain failures are now a top-three category in the OWASP 2025 list.
+Own code and third-party code both carry vulnerabilities; most applications are mostly dependencies. Supply chain failures are now a top-three category in the OWASP 2025 list.
 
 ## 5. What it is
 **Plain language.** SAST reads your source for risky patterns; SCA lists your libraries and flags known-vulnerable versions.
@@ -151,4 +151,4 @@ SAST; SCA; SBOM; CVE; transitive dependency; reachability; EPSS; KEV; dependency
 - GitHub Docs: Code scanning, Dependabot (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Pages 9–10. **[Added]** Reachability triage, SBOM, dependency confusion.
+**Also covered:** Reachability triage, SBOM, dependency confusion.

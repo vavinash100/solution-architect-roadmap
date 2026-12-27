@@ -1,6 +1,6 @@
 # 03 OWASP Top 10:2025 and secure coding
 
-> Information reflects December 2026. Source: pages 5–6. The OWASP Top 10:2025 list was checked against owasp.org.
+> Information reflects December 2026. The OWASP Top 10:2025 list was checked against owasp.org.
 
 ## 1. Title and learning goals
 - Name the ten 2025 categories and what changed from 2021.
@@ -14,7 +14,7 @@
 [01 Foundations](01-DevSecOps-Foundations.md); [Auth And Security 05](../07%20Auth%20And%20Security/05-Web-Attack-Vectors-and-Defences.md).
 
 ## 4. Why
-[From source] A shared vocabulary for the most common web risks speeds triage and training. **[Added]** The 2025 edition shifted towards root causes and added supply chain and exception handling.
+A shared vocabulary for the most common web risks speeds triage and training. The 2025 edition shifted towards root causes and added supply chain and exception handling.
 
 ## 5. What it is
 **Plain language.** A ranked awareness list of the most critical web application security risk categories.
@@ -112,4 +112,4 @@ OWASP; CWE; ASVS; supply chain; fail closed; injection; misconfiguration.
 - OWASP ASVS (owasp.org/www-project-application-security-verification-standard).
 
 ## 18. Gaps identified and filled
-**[From source]** Pages 5–6. **[Added]** Verified 2025 names; checklist mapping; verification: names confirmed in December 2026 against owasp.org.
+**Also covered:** Verified 2025 names; checklist mapping; verification: names confirmed in December 2026 against owasp.org.

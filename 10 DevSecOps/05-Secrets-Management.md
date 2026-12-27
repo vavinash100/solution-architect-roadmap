@@ -1,6 +1,6 @@
 # 05 Secrets management and secret scanning
 
-> Information reflects December 2026. Source: page 8 (gitleaks pre-commit). **Verify:** the source pins gitleaks `rev: v8.30.1`; the README retrieved showed `v8.24.2`. Check the releases page for the current tag before pinning.
+> Information reflects December 2026. **Verify:** examples often pin gitleaks `rev: v8.30.1`; the README retrieved showed `v8.24.2`. Check the releases page for the current tag before pinning.
 
 ## 1. Title and learning goals
 - Prevent secrets from entering Git and respond when one leaks.
@@ -14,7 +14,7 @@
 [02 Pipeline](02-Secure-Pipeline-and-Tooling.md); [Auth And Security 04](../07%20Auth%20And%20Security/04-Service-and-API-Security.md).
 
 ## 4. Why
-[From source] Once a secret is committed, it lives in history and forks; bots scrape public repos within minutes. **[Added]** Deleting the commit is not remediation; the secret must be revoked.
+Once a secret is committed, it lives in history and forks; bots scrape public repos within minutes. Deleting the commit is not remediation; the secret must be revoked.
 
 ## 5. What it is
 **Plain language.** Keeping passwords, keys and tokens out of code and catching them if they slip in.
@@ -115,4 +115,4 @@ Secret; entropy; push protection; rotation; managed identity; allow-list; histor
 - gitleaks repository README (github.com/gitleaks/gitleaks).
 
 ## 18. Gaps identified and filled
-**[From source]** Page 8. **[Added]** Leak runbook, rotation, version pin caveat.
+**Also covered:** Leak runbook, rotation, version pin caveat.

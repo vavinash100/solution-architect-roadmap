@@ -1,6 +1,6 @@
 # 09 Testing strategy: what to test, where, and what blocks a release
 
-> Information reflects December 2026. **[Added]** topic. Azure and GitHub first. No prices or limits are stated: check current pricing.
+> Information reflects December 2026. Azure and GitHub first. No prices or limits are stated: check current pricing.
 
 ## 1. Title and learning goals
 - Choose test levels from risk, not habit.
@@ -251,4 +251,4 @@ flowchart LR
 - playwright.dev (verify)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document. Testing was spread across the roadmap with no single strategy. Links marked "verify" were not opened.
+**Also covered:** Testing was spread across the roadmap with no single strategy. Links marked "verify" were not opened.

@@ -1,6 +1,6 @@
 # 04 Threat modelling (STRIDE)
 
-> Information reflects December 2026. Source: page 7.
+> Information reflects December 2026.
 
 ## 1. Title and learning goals
 - Run a lightweight threat-modelling session.
@@ -14,7 +14,7 @@
 [01 Foundations](01-DevSecOps-Foundations.md); [System Design 17](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md).
 
 ## 4. Why
-[From source] Many flaws are design flaws no scanner can find. **[Added]** An hour of modelling early avoids weeks of rework.
+Many flaws are design flaws no scanner can find. An hour of modelling early avoids weeks of rework.
 
 ## 5. What it is
 **Plain language.** Asking "what can go wrong?" before building.
@@ -121,4 +121,4 @@ Threat; vulnerability; risk; DFD; trust boundary; STRIDE; mitigation; residual r
 - Threat Modeling Manifesto (threatmodelingmanifesto.org).
 
 ## 18. Gaps identified and filled
-**[From source]** Page 7. **[Added]** Worked ticketing example, LINDDUN, tracking.
+**Also covered:** Worked ticketing example, LINDDUN, tracking.

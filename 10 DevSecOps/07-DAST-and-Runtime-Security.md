@@ -1,6 +1,6 @@
 # 07 DAST and runtime security (shift right)
 
-> Information reflects December 2026. Source: page 11 (OWASP ZAP); runtime items **[Added]**.
+> Information reflects December 2026.
 
 ## 1. Title and learning goals
 - Run dynamic scans against a running app safely.
@@ -14,7 +14,7 @@
 [06 SAST and SCA](06-SAST-and-Software-Composition-Analysis.md), [Auth And Security 05](../07%20Auth%20And%20Security/05-Web-Attack-Vectors-and-Defences.md).
 
 ## 4. Why
-[From source] Some flaws only appear when the app runs (misconfiguration, auth flows, headers). **[Added]** Runtime visibility catches what pre-release tests miss.
+Some flaws only appear when the app runs (misconfiguration, auth flows, headers). Runtime visibility catches what pre-release tests miss.
 
 ## 5. What it is
 **Plain language.** DAST attacks a running copy like a hacker would; runtime security watches production for attacks.
@@ -150,4 +150,4 @@ DAST; ZAP; WAF; SIEM; SOAR; CWPP; RASP; incident response; playbook; SARIF.
 - Microsoft Learn: Microsoft Sentinel documentation (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Page 11. **[Added]** Runtime/shift-right, SIEM playbook, authorisation.
+**Also covered:** Runtime/shift-right, SIEM playbook, authorisation.

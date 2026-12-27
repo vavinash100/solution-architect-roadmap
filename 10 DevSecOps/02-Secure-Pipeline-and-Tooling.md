@@ -1,6 +1,6 @@
 # 02 Secure pipeline and tooling map
 
-> Information reflects December 2026. GitHub Actions + Azure first. Source: pages 4 and 12. **Source typo corrected:** page 12 YAML has `on: [pusb, pull_request]`; it must be `push`.
+> Information reflects December 2026. GitHub Actions + Azure first.
 
 ## 1. Title and learning goals
 - Map each security tool to a pipeline stage.
@@ -14,7 +14,7 @@
 [01 Foundations](01-DevSecOps-Foundations.md).
 
 ## 4. Why
-[From source] Tools only help when wired into a repeatable flow with clear pass/fail. **[Added]** Pin and least-privilege your CI itself; it is an attack target.
+Tools only help when wired into a repeatable flow with clear pass/fail. Pin and least-privilege your CI itself; it is an attack target.
 
 ## 5. What it is
 **Plain language.** One automated path from commit to production with security checks at each stop.
@@ -132,4 +132,4 @@ CI/CD; SBOM; cosign; Sigstore; OIDC federation; admission controller; quality ga
 - SLSA framework (slsa.dev, verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Pages 4 and 12. **[Added]** Signing, admission policy, pinning, typo fix.
+**Also covered:** Signing, admission policy, pinning, typo fix.

@@ -1,6 +1,6 @@
 # 01 DevSecOps foundations: shift left, shift right, CIA and risk
 
-> Information reflects December 2026. Azure/GitHub first. Source: DevSecOps pages 1–3.
+> Information reflects December 2026. Azure/GitHub first.
 
 ## 1. Title and learning goals
 - Explain DevSecOps and what "shift left" and "shift right" mean.
@@ -14,7 +14,7 @@
 [System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md), [System Design 19 Deployment](../05%20System%20Design%20Concepts/19-Deployment-Evolution-and-Cost.md). Next: [02 Pipeline and tooling](02-Secure-Pipeline-and-Tooling.md).
 
 ## 4. Why
-[From source] Security added at the end finds problems when they are most expensive to fix; teams ship faster than separate security reviews can follow. **[Added]** Automation turns security checks into the same fast feedback as unit tests.
+Security added at the end finds problems when they are most expensive to fix; teams ship faster than separate security reviews can follow. Automation turns security checks into the same fast feedback as unit tests.
 
 ## 5. What it is
 **Plain language.** Building security into every step of delivering software, owned by everyone.
@@ -113,6 +113,6 @@ DevSecOps; shift left/right; CIA triad; CVSS; EPSS; KEV; SAST; DAST; SCA; policy
 - FIRST CVSS (first.org/cvss).
 
 ## 18. Gaps identified and filled
-**[From source]** Pages 1–3. **[Added]** Prioritisation beyond CVSS, metrics, policy as code.
+**Also covered:** Prioritisation beyond CVSS, metrics, policy as code.
 
 **See also:** [08 Secure SDLC and NIST SSDF](08-Secure-SDLC-and-NIST-SSDF.md).

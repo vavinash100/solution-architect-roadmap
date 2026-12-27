@@ -1,6 +1,6 @@
 # 08 Secure SDLC (SSDLC) and the NIST Secure Software Development Framework
 
-> Information reflects December 2026. Information reflects December 2026. **Web-checked (Dec 2026):** NIST SP 800-218 v1.1 (Feb 2022) is still the final SSDF; draft v1.2 (SP 800-218 Rev. 1) was published 17 Dec 2025 and its comment period closed 30 Jan 2026; SP 800-218A (July 2024) is the generative-AI community profile. Practice IDs below are from v1.1; v1.2 may renumber or add (sources differ on whether the new update practice is PS.4 or PW.10: verify). Tool names marked "verify" were not checked.
+> Information reflects December 2026. **Web-checked (Dec 2026):** NIST SP 800-218 v1.1 (Feb 2022) is still the final SSDF; draft v1.2 (SP 800-218 Rev. 1) was published 17 Dec 2025 and its comment period closed 30 Jan 2026; SP 800-218A (July 2024) is the generative-AI community profile. Practice IDs below are from v1.1; v1.2 may renumber or add (sources differ on whether the new update practice is PS.4 or PW.10: verify). Tool names marked "verify" were not checked.
 
 ## 1. Title and learning goals
 - Explain what a Secure SDLC is and how security fits each phase of delivery.
@@ -14,7 +14,7 @@
 [01 DevSecOps foundations](01-DevSecOps-Foundations.md); then read 02–07 as the detailed 'how' for each activity here.
 
 ## 4. Why
-Security bolted on at the end finds problems when they are most expensive to fix. A Secure SDLC (SSDLC; you wrote 'SSLDC') builds security into every phase so defects are prevented or caught early, and gives you evidence for customers and regulators. **[Added]** Customers and governments increasingly ask suppliers to show SSDF-aligned practices, and many frameworks require evidence of secure development.
+Security bolted on at the end finds problems when they are most expensive to fix. A Secure SDLC (SSDLC; you wrote 'SSLDC') builds security into every phase so defects are prevented or caught early, and gives you evidence for customers and regulators. Customers and governments increasingly ask suppliers to show SSDF-aligned practices, and many frameworks require evidence of secure development.
 
 ## 5. What it is
 **Building-inspection analogy (novice).** A building is inspected at the plan stage (is the design safe?), during construction (are the welds good?), before opening (fire drill) and after (maintenance, incident response). A **Secure SDLC** adds those inspections to software delivery. **SDLC** = the stages software goes through; **SSDLC** = the same stages with security tasks in each.
@@ -215,4 +215,4 @@ Treat the pipeline as production: separate duties, short-lived credentials (work
 - Microsoft Security Development Lifecycle (microsoft.com/securityengineering/sdl, verify)
 
 ## 18. Gaps identified and filled
-**[From source]** DevSecOps documents 01–07 cover the individual practices. **[Added]** the Secure SDLC as a whole: phases, SSDF groups and practice IDs, maturity ladder, evidence trail, cloud tool mapping, gap-assessment exercise, and the status of SSDF v1.2 and SP 800-218A.
+**Also covered:** the Secure SDLC as a whole: phases, SSDF groups and practice IDs, maturity ladder, evidence trail, cloud tool mapping, gap-assessment exercise, and the status of SSDF v1.2 and SP 800-218A.
