@@ -1,5 +1,8 @@
 # 08 How models reason and run efficiently: reasoning models, caching, quantisation, experts and distillation
 
+**Step 129 of 194** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 4 h
+
+
 > Information reflects December 2026. Azure first. **Web-checked (Dec 2026):** reasoning model behaviour in Azure OpenAI, and prompt caching, on Microsoft Learn. Model support, parameters and limits change often: verify for the model you deploy. No prices are stated.
 
 ## 1. Title and learning goals
@@ -225,3 +228,6 @@ Reasoning token; reasoning effort; chain of thought; KV cache; prompt (prefix) c
 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
+
+---
+**Previous:** [LLMs: transformers, prompting and fine-tuning](07-LLMs-Transformers-Prompting-and-Fine-Tuning.md) · **Next:** [RAG fundamentals and pipeline](../17%20RAG%20and%20Vector%20Databases/01-RAG-Fundamentals-and-Pipeline.md) · [Learning path](../LEARNING-PATH.md)

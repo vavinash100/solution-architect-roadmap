@@ -1,5 +1,8 @@
 # 02 ML algorithms and model evaluation
 
+**Step 123 of 194** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -121,3 +124,6 @@ Do not use protected attributes unjustifiably; keep audit trail of training data
 
 ## 18. Gaps identified and filled
 **Also covered:** decision flow, thresholds, imbalance handling, platform mapping.
+
+---
+**Previous:** [AI landscape and the machine learning lifecycle](01-AI-Landscape-and-ML-Lifecycle.md) · **Next:** [Deep learning and neural networks](03-Deep-Learning-and-Neural-Networks.md) · [Learning path](../LEARNING-PATH.md)

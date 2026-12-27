@@ -1,5 +1,8 @@
 # 05 Data science workflow and MLOps
 
+**Step 126 of 194** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -116,3 +119,6 @@ Authenticate prediction APIs; log inputs without personal data; document model p
 
 ## 18. Gaps identified and filled
 **Also covered:** MLOps automation, monitoring, governance.
+
+---
+**Previous:** [Natural language processing and text representation](04-NLP-and-Text-Representation.md) · **Next:** [Generative AI models and types](06-Generative-AI-Models-and-Types.md) · [Learning path](../LEARNING-PATH.md)
