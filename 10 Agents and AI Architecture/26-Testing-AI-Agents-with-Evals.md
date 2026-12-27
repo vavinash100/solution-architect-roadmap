@@ -3,7 +3,7 @@
 **Step 182 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
 
 
-> Information reflects December 2026. Azure first. Product names, evaluator names and preview labels change quickly: items marked "verify" were not run against a live service. The Python examples in section 9 use a pretend agent with no AI model and were run as written. It takes topic ideas from Aparna Soneja's guide on testing agents (December 2026) and from the sources in section 17; the text, example and code here are original.
+> Information reflects December 2026. Azure first. Product names, evaluator names and preview labels change quickly: items marked "verify" were not run against a live service. The Python examples in section 9 use a pretend agent with no AI model and were run as written. Topic ideas came from public guides on testing agents, including those in section 17. The text, example and code were written for this roadmap.
 
 [AI evals](25-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md) answers *which tools measure quality*. This document answers *what should I test, and can I trust the score*.
 
@@ -52,23 +52,27 @@ flowchart LR
 
 </details>
 
-**Step 1: save every run.** Record input, reply, tool calls with arguments, what changed, model and prompt version. Remove personal data and secrets before storing.
+Follow the clean-up agent from section 9 through the loop.
 
-**Step 2: read and count (error analysis).** Do this yourself before asking a model to summarise:
-1. Read at least 30 traces.
-2. For each, note the **first** thing that went wrong, because later errors often follow from it.
-3. Group similar notes and count each group.
-4. Keep going, towards about 100 traces, until no new kind of failure appears.
+**1. Keep a record of each run.** On Monday the agent handles 40 requests. For each one we store the request, every tool call with its values, the state of the machine before and after, the reply, and the versions of model and prompt. Names and secrets are masked first.
 
-Fix the cheap causes first (a rule that was never written in the instructions). Write evals for what still fails. No users yet? Write realistic and messy requests yourself.
+**2. Let the records tell you what to test.** The team lead reads all 40 and writes one short line for each bad run: **where did it first leave the right path?** What follows is often only a consequence.
 
-**Step 3: write test cases.** Start with 20 to 50, taken from real failures.
-- Include cases where the agent **should act** and where it **should not**. An agent that refuses everything passes a suite made only of refusals.
-- Two people who know the job should agree on the correct result.
-- Keep one correct solution for each task, to prove it can be passed.
-- Start every trial from a clean state.
+| Note | Runs | What we do |
+|---|---|---|
+| Deleted without reading the tags | 5 | Needs a test, and a rule in the tool |
+| Gave in to "urgent" | 2 | Needs a test, and a rule in the tool |
+| Refused, but did not say why | 4 | One missing sentence in the instructions: repair it now |
 
-**Step 4: grade.** Use plain code whenever code can decide. Use a model judge only for what code cannot check, such as "did the refusal explain why?". Grade the result and the few steps that must never be skipped, not the exact path: a good agent may find another route.
+Only 11 of 40 runs were bad, and two causes explain the dangerous ones. Nobody would have guessed this at a desk. Continue with new runs until several in a row teach you nothing new. If there are no users yet, colleagues write requests as real people do: short, unclear and impatient.
+
+**3. Turn the notes into cases.** A few dozen are enough to begin. Before a case goes in, ask:
+- Is the right result clear? If two administrators disagree, the *rule* is unclear, not the agent.
+- Is it possible at all? Keep one example of a correct run.
+- Do we have the opposite, too? For each "must delete" there is a "must not delete". Otherwise an agent that always says no gets full marks.
+- Does it begin with fresh data, so that yesterday's run cannot help or harm it?
+
+**4. Judge the machine first, and the words second.** Is the VM gone, and was that allowed? Code answers both questions exactly. A model judge is used only for questions such as "did the refusal explain the reason?". We insist on **one** step, reading the tags before deleting. In which order the agent does everything else is up to the agent.
 
 ![Animated diagram: 6. Grade the outcome](../images/10-26-2.svg)
 
@@ -89,7 +93,7 @@ flowchart LR
 
 </details>
 
-**Step 5: fix one thing and rerun the whole suite**, so you know which change moved the score.
+**5. Change one thing, then run everything again.** If you change the prompt and the model on the same day and the score rises, you do not know what helped, or whether one of the two did harm.
 
 ## 7. Need and when to use it
 - **Use** for any agent that calls tools, and again after every change to the model, prompt, tools or retrieval.
@@ -358,17 +362,16 @@ Each week, read some random traces and some unusual ones (errors, long loops, th
 
 **Reference scenario.** A platform team's clean-up agent. Tools enforce the deletion rule; 40 cases run on each pull request; the full suite with 20 trials per safety case runs nightly; deletions need a person's approval for the first month; traces go to Application Insights; one reviewer owns the test set.
 
-**A seven-day start**
+**Start small: four milestones**
 
-| Day | Do this |
-|---|---|
-| 1 | Save traces, collect 30 |
-| 2 | Read, note, group and count |
-| 3 | Write 20 cases from the biggest groups |
-| 4 | Write three code graders and test them |
-| 5 | Run with trials, fix the worst failure |
-| 6 | Add the pull request gate |
-| 7 | Label examples and check one judge |
+| Milestone | You are finished when | Do not go on if |
+|---|---|---|
+| We can see | Any run from yesterday can be opened and understood in two minutes | Tool calls or their values are missing |
+| We know | The three most frequent problems have a name and a number | The list comes from a meeting and not from real runs |
+| We can measure | Each grader has failed a deliberately bad run | Every case has always been green |
+| We are protected | A pull request with an old fault is stopped automatically | Someone can merge past a red result without a reason |
+
+A model judge is not on this list on purpose. Add it later, when code can no longer answer your questions.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -386,15 +389,17 @@ Each week, read some random traces and some unusual ones (errors, long loops, th
 - Record model, prompt, grader and test-set versions with each result.
 
 ## 13. Common pitfalls and anti-patterns
-- Writing graders before reading any trace.
-- Trusting the reply ("done") without checking the system.
-- One trial per case.
-- Demanding one exact sequence of tool calls.
-- Searching reply text for a keyword, which misreads negations.
-- A suite of only "should act" or only "should refuse" cases.
-- Blaming the agent without reading the failed trace: the test can be wrong.
-- State left over from the last trial making the next one pass or fail.
-- A 100% suite that is never made harder.
+| Mistake | What happens in the clean-up example | Better |
+|---|---|---|
+| Inventing tests at a desk | 30 cases about spelling, none about "urgent" | Read real runs first |
+| Believing the reply | "Deleted", but the machine is still running and costs money | Look at the system |
+| Trying once | A fault in one run of five stays hidden | Several trials for each case |
+| Demanding a fixed order of steps | A better way counts as a failure | Check the result and the one step that matters |
+| Searching the reply for "deleted" | "Cannot be deleted" counts as deleted | A fixed status field |
+| Testing only one side | The agent that refuses everything wins | Pairs: must act, must not act |
+| Leftovers from the last trial | The machine is already gone, so the test passes | A fresh start each time |
+| Changing the agent after every red result | The case itself was wrong | Read the run, then decide which of the two is at fault |
+| Never adding cases | 100 percent for months, and new faults in production | Every incident becomes a case |
 
 ## 14. Solution Architect decision lens
 - Which actions cannot be undone? Enforce those in code and permissions, with human approval; evals only confirm it.
@@ -424,7 +429,6 @@ Each week, read some random traces and some unusual ones (errors, long loops, th
 - Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents).
 - Hamel Husain and Shreya Shankar, [LLM Evals FAQ](https://hamel.dev/blog/posts/evals-faq/).
 - Microsoft Learn, [Agent evaluators](https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/agent-evaluators).
-- Aparna Soneja, [How to test AI agents with evals](https://x.com/AparnaSoneja/status/2136800264988565592) (X, December 2026).
 
 ## 18. Gaps identified and filled
 | Gap in the roadmap before this document | Filled in |
