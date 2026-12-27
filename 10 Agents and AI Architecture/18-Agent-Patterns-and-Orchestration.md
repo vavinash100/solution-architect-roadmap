@@ -1,0 +1,122 @@
+# 18 Agent patterns and orchestration
+
+**Step 162 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
+> Information reflects December 2026. Agent frameworks change quickly; names below are examples (verify current status).
+
+## 1. Title and learning goals
+- Distinguish workflows from agents.
+- Choose single-agent vs multi-agent designs.
+- Add human approval, limits and observability.
+
+## 2. Level path
+- **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[LLM and RAG](01-LLM-Application-Architecture-and-RAG.md); [Tools, resources, prompts](10-Tools-Resources-and-Prompts.md); [Securing AI agents](15-Securing-AI-Agents.md).
+
+## 4. Why
+Many tasks need several steps and tools. More autonomy gives more power and more risk.
+
+## 5. What it is
+**Plain language.** A workflow follows a fixed script; an agent decides its own next step, using tools, until the goal is met.
+**Technical definition.** An agent loop: model reasons → calls a tool → observes result → repeats, within limits. *Orchestration*: control flow around it.
+
+## 6. How it works
+Patterns, from least to most autonomous:
+1. Prompt chain (fixed steps).
+2. Routing (classify, then choose a path).
+3. Parallelisation (independent sub-tasks).
+4. Orchestrator-workers (a lead model delegates).
+5. Autonomous agent loop with tools.
+Controls: step/time/token limits, tool allow-lists, per-tool approval for risky actions, idempotent tools, state persisted for resume, full tracing.
+
+![Animated diagram: 6. How it works](../images/10-18-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart TD
+    Goal --> Plan[Model decides next step] --> Tool{Tool call?}
+    Tool -->|read-only| Run[Execute] --> Obs[Observe result] --> Plan
+    Tool -->|risky write| Human[Human approval] --> Run
+    Plan -->|done or limit| Final[Answer + trace]
+```
+
+</details>
+
+## 7. Need and when to use it
+Use an agent when steps cannot be predicted. **Use a workflow** when they can: cheaper, testable, safer. Begin simple.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other |
+|---|---|---|---|---|
+| Agent service | Foundry Agent Service (verify) | Amazon Bedrock AgentCore | Gemini Enterprise Agent Platform (formerly Vertex AI) | self-hosted |
+| Frameworks | Microsoft Agent Framework (verify), Semantic Kernel | Strands (verify) | ADK (verify) | LangGraph, others |
+| Tool protocol | MCP (APIM as gateway) | MCP | MCP | MCP |
+| Durable workflows | Durable Functions, Logic Apps | Step Functions | Workflows | Temporal |
+
+## 9. How to use it (hands-on, Azure first)
+1. Define the goal and the minimum tools; write each tool with a narrow schema.
+2. Implement a loop with `max_steps` and a token budget.
+3. Mark write tools "approval required"; implement an approval step (Teams message, portal).
+4. Persist state (Cosmos DB or Durable Functions) so a crash resumes.
+5. Trace every step with OpenTelemetry; run test scenarios including prompt-injection attempts.
+6. Use a managed identity per agent; scope RBAC to what the tools need.
+
+## 10. Architecture patterns and a reference scenario
+Support triage agent:
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/10-18-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+    Ticket --> Router[Classifier] --> Agent[Agent: search KB, read order]
+    Agent -->|refund request| Approve[Human approval] --> Refund[Refund API]
+    Agent --> Reply[Draft reply] --> Agent2[Human reviews before send]
+```
+
+</details>
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Limits, retries, resumable state. |
+| Security | Least-privilege identity, injection controls, approvals. |
+| Cost | Loops multiply tokens; cap them. |
+| Operations | Tracing, evaluation, versioned prompts. |
+| Performance | Parallel tool calls; smaller models for routing. |
+
+## 12. Security, governance and cost
+Excessive agency (OWASP LLM06) is the main risk; log all actions; kill switch; owner per agent; budget alerts.
+
+## 13. Common pitfalls and anti-patterns
+- Autonomous agent where a workflow suffices.
+- Unlimited loops.
+- One powerful shared credential.
+- No evaluation before releasing new tools.
+- Letting the model approve its own actions.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** autonomy vs predictability; speed vs oversight. **Ask:** What is the worst action possible? Who approves? How do we replay a failure? **Checklist:** [ ] pattern justified [ ] limits [ ] approvals [ ] identity [ ] tracing [ ] evaluation.
+
+## 15. Glossary
+Agent; workflow; tool; orchestrator; handoff; human-in-the-loop; excessive agency; trace; guardrail.
+
+## 16. Self-check questions and an exercise
+1. Workflow vs agent?
+2. Which actions need approval?
+3. How to bound cost?
+**Exercise.** Convert an agent design into a workflow where possible.
+**Answers.** 1) Fixed vs model-chosen steps. 2) Irreversible, costly or external-facing. 3) Step, time and token budgets. Exercise: identify predictable sequences and hard-code them.
+
+## 17. Further reading
+- Anthropic: "Building effective agents" (verify link); OWASP Agentic Top 10; Microsoft Learn agent docs (verify).
+
+## 18. Gaps identified and filled
+**Verify:** product names, features and links change often; check current official documentation.
+
+---
+**Previous:** [Agents that use a computer](17-Computer-Use-Agents.md) · **Next:** [LLMOps, evaluation and responsible AI](19-LLMOps-Evaluation-and-Responsible-AI.md) · [Learning path](../LEARNING-PATH.md)

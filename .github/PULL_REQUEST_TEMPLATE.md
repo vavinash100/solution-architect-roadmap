@@ -8,4 +8,4 @@
 - [ ] 18-section structure kept, date stated
 - [ ] No prices, limits, secrets or copied text
 - [ ] Mermaid diagrams preview correctly on GitHub
-- [ ] Relative links work and folder README totals updated
+- [ ] Relative links work and stage README and TOPICS.md updated

@@ -31,57 +31,33 @@ You do not need prior architecture experience. Every document starts at novice l
 3. Read the **Novice** sections first, then Practitioner, then Architect (section 2 of each document tells you which).
 4. Do the **hands-on** section in a sandbox subscription with a budget alert, and delete the resources afterwards.
 5. Answer the **self-check questions** before reading the answers, and do the **checkpoint** at the end of each stage.
-6. Write one [decision record](templates/architecture-decision-record.md) per stage, and finish with the [capstones](21%20Solution%20Architect%20Practice/11-Capstone-Case-Studies.md).
+6. Write one [decision record](templates/architecture-decision-record.md) per stage, and finish with the [capstones](11%20Architect%20Practice%20and%20Capstones/09-Capstone-Case-Studies.md).
 
 ## The roadmap
 | Stage | You learn | Steps | Hours |
 |---|---|---|---|
-| [1. Start here](LEARNING-PATH.md#stage-1-start-here) | What an architect works with: the cloud, code, data, HTTP and trade-offs. | 1 to 11 | 35 |
-| [2. Core Azure](LEARNING-PATH.md#stage-2-core-azure) | The Azure building blocks and the rules around them. | 12 to 23 | 44.5 |
-| [3. System design](LEARNING-PATH.md#stage-3-system-design) | How systems stay fast, correct and available as they grow. | 24 to 44 | 67 |
-| [4. APIs, identity and security](LEARNING-PATH.md#stage-4-apis-identity-and-security) | Good APIs, and who may call them. | 45 to 60 | 48 |
-| [5. Building applications](LEARNING-PATH.md#stage-5-building-applications) | Data services, .NET and the front end, seen as an architect. | 61 to 74 | 59 |
-| [6. Integration and microservices](LEARNING-PATH.md#stage-6-integration-and-microservices) | Splitting systems and connecting the parts safely. | 75 to 90 | 54 |
-| [7. Containers, delivery and DevSecOps](LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) | Running and releasing safely. | 91 to 108 | 58 |
-| [8. Data, hybrid, migration and other clouds](LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) | The wider enterprise picture. | 109 to 123 | 51 |
-| [9. AI foundations and RAG](LEARNING-PATH.md#stage-9-ai-foundations-and-rag) | How models work, and how to ground them in your data. | 124 to 144 | 69 |
-| [10. Agents and AI architecture](LEARNING-PATH.md#stage-10-agents-and-ai-architecture) | Tools, agents, MCP, evaluation and running AI in production. | 145 to 171 | 84.5 |
-| [11. Architect practice and capstones](LEARNING-PATH.md#stage-11-architect-practice-and-capstones) | The work around the design: money, people, decisions. | 172 to 184 | 44 |
-| [12. Interview preparation](LEARNING-PATH.md#stage-12-interview-preparation) | Practise explaining and deciding aloud. | 185 to 204 | 60 |
+| [1. Start here](01%20Start%20Here/README.md) | What an architect works with: the cloud, code, data, HTTP and trade-offs. | 1 to 11 | 35 |
+| [2. Core Azure](02%20Core%20Azure/README.md) | The Azure building blocks and the rules around them. | 12 to 23 | 44.5 |
+| [3. System design](03%20System%20Design/README.md) | How systems stay fast, correct and available as they grow. | 24 to 44 | 67 |
+| [4. APIs, identity and security](04%20APIs%20Identity%20and%20Security/README.md) | Good APIs, and who may call them. | 45 to 60 | 48 |
+| [5. Building applications](05%20Building%20Applications/README.md) | Data services, .NET and the front end, seen as an architect. | 61 to 74 | 59 |
+| [6. Integration and microservices](06%20Integration%20and%20Microservices/README.md) | Splitting systems and connecting the parts safely. | 75 to 90 | 54 |
+| [7. Containers, delivery and DevSecOps](07%20Containers%20Delivery%20and%20DevSecOps/README.md) | Running and releasing safely. | 91 to 108 | 58 |
+| [8. Data, hybrid, migration and other clouds](08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/README.md) | The wider enterprise picture. | 109 to 123 | 51 |
+| [9. AI foundations and RAG](09%20AI%20Foundations%20and%20RAG/README.md) | How models work, and how to ground them in your data. | 124 to 144 | 69 |
+| [10. Agents and AI architecture](10%20Agents%20and%20AI%20Architecture/README.md) | Tools, agents, MCP, evaluation and running AI in production. | 145 to 171 | 84.5 |
+| [11. Architect practice and capstones](11%20Architect%20Practice%20and%20Capstones/README.md) | The work around the design: money, people, decisions. | 172 to 184 | 44 |
+| [12. Interview preparation](12%20Interview%20Preparation/README.md) | Practise explaining and deciding aloud. | 185 to 204 | 60 |
 
-## Library by topic
-The folders group documents by subject, for looking things up. For the reading order, use the learning path.
-
-| # | Folder | Docs | Hours |
-|---|---|---|---|
-| 1 | [01 Cloud Architecture Foundations](01%20Cloud%20Architecture%20Foundations/README.md) | 19 | 72.5 |
-| 2 | [02 Azure Platform Deep Dives](02%20Azure%20Platform%20Deep%20Dives/README.md): SQL, Cosmos DB, Functions, AVD, API Management, Logic Apps, scheduled jobs | 9 | 39 |
-| 3 | [03 DotNET on Azure](03%20DotNET%20on%20Azure/README.md): platform, ASP.NET Core, EF Core, resilience, Aspire and Blazor | 5 | 24 |
-| 4 | [04 Engineering Fundamentals](04%20Engineering%20Fundamentals/README.md): Git, Python, SQL, DSA, front end with React and Angular | 8 | 31 |
-| 5 | [05 System Design Concepts](05%20System%20Design%20Concepts/README.md) | 26 | 83 |
-| 6 | [06 API Design](06%20API%20Design/README.md) | 9 | 22 |
-| 7 | [07 Auth And Security](07%20Auth%20And%20Security/README.md) | 9 | 28 |
-| 8 | [08 Microservices](08%20Microservices/README.md) | 9 | 22 |
-| 9 | [09 Containers and Kubernetes](09%20Containers%20and%20Kubernetes/README.md) | 4 | 17 |
-| 10 | [10 DevSecOps](10%20DevSecOps/README.md) | 10 | 28 |
-| 11 | [11 Data and Integration Architecture](11%20Data%20and%20Integration%20Architecture/README.md) | 8 | 28 |
-| 12 | [12 Migration and Platform Topics](12%20Migration%20and%20Platform%20Topics/README.md) | 3 | 8 |
-| 13 | [13 AWS for Solution Architects](13%20AWS%20for%20Solution%20Architects/README.md) | 3 | 11 |
-| 14 | [14 AI and ML Foundations](14%20AI%20and%20ML%20Foundations/README.md) | 8 | 31 |
-| 15 | [15 RAG and Vector Databases](15%20RAG%20and%20Vector%20Databases/README.md) | 6 | 20 |
-| 16 | [16 Agentic AI and Frameworks](16%20Agentic%20AI%20and%20Frameworks/README.md) | 8 | 27 |
-| 17 | [17 MCP](17%20MCP/README.md) | 7 | 17.5 |
-| 18 | [18 AI Solution Architecture](18%20AI%20Solution%20Architecture/README.md) | 7 | 22 |
-| 19 | [19 AI Systems Design and Guardrails](19%20AI%20Systems%20Design%20and%20Guardrails/README.md) | 6 | 22 |
-| 20 | [20 AI Security](20%20AI%20Security/README.md) | 7 | 18 |
-| 21 | [21 Solution Architect Practice](21%20Solution%20Architect%20Practice/README.md): role, business case, RFPs, governance, certifications, capstones with worked answers | 15 | 50 |
-| 22 | [22 Interview Preparation](22%20Interview%20Preparation/README.md) | 18 | 53 |
+## Folders and topics
+Each stage has its own folder, and the files inside are numbered in reading order, so you can also browse the repository from top to bottom. To look something up by subject, such as Kubernetes or MCP, use [documents by topic](TOPICS.md).
 
 ## Repository layout
 ```text
 .
 ├── LEARNING-PATH.md                reading order: 204 steps, routes and progress checklist
-├── 01 ... 22 .../                  documents by topic, each folder with an index
+├── TOPICS.md                       the same documents grouped by subject
+├── 01 ... 12 .../                  one folder per stage, files numbered in reading order
 ├── templates/                      decision record, design, review, RFP and cost templates
 ├── docs/                           changelog, service changes, sources and corrections, open gaps
 ├── CONTRIBUTING.md  CODE_OF_CONDUCT.md  LICENSE  CITATION.cff

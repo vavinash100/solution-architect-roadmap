@@ -1,0 +1,91 @@
+# 08 What is the Model Context Protocol (MCP)?
+
+**Step 152 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 1.5 h
+
+
+> Information reflects December 2026. The latest stable MCP specification at that date is **2026-07-28** (checked on modelcontextprotocol.io and Microsoft's MCP security guide). Older material describes earlier versions; differences are flagged.
+
+## 1. Title and learning goals
+- Explain the N×M integration problem MCP solves.
+- Describe MCP in one paragraph for a stakeholder.
+- Decide when MCP is the right integration choice.
+
+## 2. Level path
+- **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[REST vs GraphQL vs gRPC](../04%20APIs%20Identity%20and%20Security/08-REST-vs-GraphQL-vs-gRPC.md); [Foundations and attack surface](../09%20AI%20Foundations%20and%20RAG/15-AI-Security-Foundations-and-Attack-Surface.md).
+
+## 4. Why
+Without a standard, every AI application needs a custom connector for every tool or data source (N apps × M systems). With MCP it becomes N + M. It also gives one place to apply identity, policy and audit.
+
+## 5. What it is
+**Plain language.** A common plug shape that lets AI apps connect to tools and data in a uniform way.
+**Analogy.** USB-C for AI integrations.
+**Technical definition.** An open protocol using JSON-RPC 2.0 messages between *hosts/clients* (AI applications) and *servers* that expose *tools*, *resources* and *prompts*.
+
+## 6. How it works
+1. An AI application (host) runs one MCP client per server.
+2. Each server describes its capabilities.
+3. The model decides to call a tool; the host asks the user/policy; the client sends the request; the server executes and returns a result.
+4. The result goes back into the model's context.
+
+![Animated: Why MCP exists: N × M connectors become N + M](../images/10-08-1.svg)
+
+## 7. Need and when to use it
+Use MCP when several AI clients need the same tools, or when you want a governed tool layer. **Prefer a plain API call** when a single app needs a single stable integration and no model-chosen tool use.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open-source |
+|---|---|---|---|---|
+| MCP hosting / governance | API Management (REST API → MCP server; existing MCP server proxy), API Center registry, Functions/Container Apps hosting | Bedrock AgentCore gateway (verify), Lambda hosting | Cloud Run hosting (verify managed offerings) | MCP SDKs (TypeScript, Python, C#, Go…) |
+| Other tool-calling approaches | OpenAPI tools in Foundry agents, function calling | Bedrock action groups | Vertex AI function calling | LangChain tools, OpenAI function calling |
+
+## 9. How to use it (hands-on, Azure first)
+1. Try an existing MCP server in an MCP-capable client (for example VS Code with GitHub Copilot, Claude) to see tools listed.
+2. Use MCP Inspector to connect and call tools (`npx @modelcontextprotocol/inspector`, verify).
+3. Next, expose a REST API in APIM as an MCP server (see [Building an MCP server](12-Building-an-MCP-Server.md)).
+- AWS/GCP: host your server on Lambda/Cloud Run.
+
+## 10. Architecture patterns and a reference scenario
+![Animated: Where MCP sits in an enterprise](../images/10-08-2.svg)
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Servers become dependencies; add timeouts. |
+| Security | New attack surface (see 06). |
+| Cost | Fewer bespoke integrations. |
+| Operations | Central catalogue and monitoring. |
+| Performance | Tool catalogue size affects context use. |
+
+## 12. Security, governance and cost
+Approved server list, review before use, per-user authorisation, logging. Check current pricing for gateways.
+
+## 13. Common pitfalls and anti-patterns
+- Exposing every API endpoint as a tool.
+- Treating MCP servers as trusted code.
+- No ownership or catalogue.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** standardisation vs new surface area. **Ask:** Which clients? Which data? Who approves servers? **Checklist:** [ ] use case [ ] catalogue [ ] auth [ ] audit.
+
+## 15. Glossary
+MCP; host; client; server; tool; resource; prompt; JSON-RPC; N×M problem.
+
+## 16. Self-check questions and an exercise
+1. What problem does MCP solve?
+2. What message format does it use?
+3. When skip MCP?
+**Exercise.** List three tools a support assistant would need via MCP.
+**Answers.** 1) Many-to-many custom integrations. 2) JSON-RPC 2.0. 3) Single fixed integration. Exercise: find order, check status, create ticket (with approval).
+
+## 17. Further reading
+- modelcontextprotocol.io (checked).
+- Microsoft Learn: API Management MCP server overview (learn.microsoft.com/azure/api-management/mcp-server-overview, checked).
+
+## 18. Gaps identified and filled
+**Also covered:** Spec date, governance view. **Verify:** product names for AWS/GCP.
+
+---
+**Previous:** [Semantic Kernel and Microsoft Agent Framework](07-Semantic-Kernel-and-Microsoft-Agent-Framework.md) · **Next:** [Architecture: host, client, server](09-MCP-Architecture-Host-Client-Server.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,0 +1,124 @@
+# 06 Data science workflow and MLOps
+
+**Step 129 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 4 h
+
+
+> Information reflects December 2026. Azure first.
+
+## 1. Title and learning goals
+- Run an end-to-end data science project.
+- Explain MLOps: CI/CD for models, registry, monitoring.
+- Deploy a model as an API.
+
+## 2. Level path
+- **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
+
+## 3. Prerequisites
+[Lifecycle](02-AI-Landscape-and-ML-Lifecycle.md), [Algorithms](03-ML-Algorithms-and-Model-Evaluation.md); [CI/CD](../02%20Core%20Azure/07-CI-CD-and-Deployment-Strategies.md).
+
+## 4. Why
+Data science notes: cleaning, EDA, feature engineering, statistics, time series, deployment with Flask/FastAPI/Docker. The AI Engineering notes stress production, not notebooks. Most model value is lost between notebook and production without MLOps.
+
+## 5. What it is
+**Plain language.** Making model-building repeatable, tested and monitored like any software.
+**Technical definition.** *MLOps*: data and model versioning, automated training pipelines, model registry, staged deployment (shadow, canary), monitoring for data drift, concept drift and performance, and retraining triggers.
+
+## 6. How it works
+![Animated diagram: 6. How it works](../images/09-06-1.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+    Code[Git: code + config] --> CI[CI: tests, lint] --> Pipe[Training pipeline] --> Reg[(Model registry)] --> Stage[Staging endpoint] --> Prod[Production endpoint]
+    Prod --> Mon[Monitor: drift, latency, quality] -->|trigger| Pipe
+    Data[(Versioned data)] --> Pipe
+```
+
+</details>
+1. Package training as a pipeline (components with inputs/outputs).
+2. Register each model with metrics and lineage.
+3. Gate promotion on evaluation thresholds.
+4. Deploy behind an API (FastAPI container or managed endpoint).
+5. Monitor and retrain.
+
+## 7. Need and when to use it
+Any model used by a business process. **Do not** over-engineer a one-off analysis.
+
+## 8. Alternatives comparison
+| Capability | Azure | AWS | GCP | Other / open source |
+|---|---|---|---|---|
+| Pipelines + registry | Azure ML pipelines and registry | SageMaker Pipelines | Vertex AI Pipelines | MLflow, Kubeflow, DVC |
+| Online serving | Managed online endpoints, Container Apps, AKS | SageMaker endpoints | Vertex endpoints | BentoML, KServe |
+| Monitoring | Azure ML model monitoring, App Insights | SageMaker Model Monitor | Vertex Model Monitoring | Evidently |
+
+Choose the platform where your data and identity already live.
+
+## 9. How to use it (hands-on, Azure first)
+1. Wrap the model in FastAPI:
+```python
+from fastapi import FastAPI
+import joblib
+app = FastAPI(); model = joblib.load('model.pkl')
+@app.post('/predict')
+def predict(x: list[float]): return {'score': float(model.predict_proba([x])[0][1])}
+```
+2. Build a container, push to Azure Container Registry, deploy to Container Apps (see [Compute choices](../02%20Core%20Azure/04-Compute-Choices.md)).
+3. Add Application Insights; alert on latency and error rate.
+4. Schedule a retraining pipeline.
+
+## 10. Architecture patterns and a reference scenario
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/09-06-2.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    Users --> APIM[API Management] --> Svc[Model API on Container Apps] --> Feat[(Feature store / DB)]
+    Svc --> AI[App Insights + drift jobs]
+```
+
+</details>
+
+## 11. Well-Architected view
+| Pillar | Effect |
+|---|---|
+| Reliability | Canary deployments, rollback to previous model. |
+| Security | Auth on endpoints; scan images; protect model files. |
+| Cost Optimization | Autoscale; batch where real time is unneeded. |
+| Operational Excellence | Pipelines as code; model cards. |
+| Performance Efficiency | Right-size inference; cache. |
+
+## 12. Security, governance and cost
+Authenticate prediction APIs; log inputs without personal data; document model purpose, limits (model card); approvals before release.
+
+## 13. Common pitfalls and anti-patterns
+- Training/serving skew (different feature code).
+- No drift monitoring.
+- Manual model hand-off by email.
+- Retraining without evaluation gates.
+
+## 14. Solution Architect decision lens
+**Trade-offs:** automation effort vs release speed. **Stakeholder questions:** Who owns the model in production? How often does data change? **Checklist:** [ ] pipeline [ ] registry [ ] gates [ ] monitoring [ ] rollback.
+
+## 15. Glossary
+- MLOps; pipeline; registry; feature store; drift; shadow deployment; canary; model card; training-serving skew.
+
+## 16. Self-check questions and an exercise
+1. What is data drift?
+2. Why version data?
+3. What is shadow deployment?
+
+**Exercise.** Design promotion criteria from staging to production for a credit model.
+
+**Answers.** 1) Input distribution changes from training. 2) To reproduce and audit models. 3) New model receives live traffic but its output is not used. Exercise: metric thresholds, fairness checks, approval, canary %, rollback trigger.
+
+## 17. Further reading
+- Microsoft Learn: MLOps with Azure Machine Learning (verify)
+- Google MLOps whitepaper (verify)
+
+## 18. Gaps identified and filled
+**Also covered:** MLOps automation, monitoring, governance.
+
+---
+**Previous:** [Natural language processing and text representation](05-NLP-and-Text-Representation.md) · **Next:** [Generative AI models and types](07-Generative-AI-Models-and-Types.md) · [Learning path](../LEARNING-PATH.md)
