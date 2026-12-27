@@ -1,6 +1,6 @@
 # 07 Securing AI agents (OWASP Agentic Top 10, 2026)
 
-> Information reflects December 2026. **[Added]** Source page 3 only names the agentic list; this document expands it. ASI01 "Agent Goal Hijack" was confirmed; verify the other ASI names on genai.owasp.org.
+> Information reflects December 2026. ASI01 "Agent Goal Hijack" was confirmed; verify the other ASI names on genai.owasp.org.
 
 ## 1. Title and learning goals
 - Explain what makes agents riskier than chatbots.
@@ -14,7 +14,7 @@
 [06 LLM Top 10](06-OWASP-LLM-Top-10-and-Prompt-Injection.md); [MCP 06 Security](../16%20MCP/06-MCP-Security.md).
 
 ## 4. Why
-Agents plan, remember and act with delegated authority, so one hijacked goal can cause real actions at machine speed. **[Added]** Multi-agent systems add trust questions between agents.
+Agents plan, remember and act with delegated authority, so one hijacked goal can cause real actions at machine speed. Multi-agent systems add trust questions between agents.
 
 ## 5. What it is
 **Plain language.** An agent is an AI that decides steps and uses tools to get things done on your behalf.
@@ -119,4 +119,4 @@ Agent; tool; delegated authority; on-behalf-of (OBO); goal hijack; memory poison
 - Microsoft Learn: Foundry Agent Service (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Page 3 reference to the agentic list. **[Added]** Full control set and example architecture.
+**Also covered:** Full control set and example architecture.

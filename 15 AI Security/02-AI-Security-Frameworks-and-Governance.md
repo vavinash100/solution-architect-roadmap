@@ -1,6 +1,6 @@
 # 02 AI security frameworks and governance
 
-> Information reflects December 2026. Source: page 3. Names checked: OWASP LLM Top 10 (2025) and OWASP Top 10 for Agentic Applications (2026, published 9 December 2025).
+> Information reflects December 2026. Names checked: OWASP LLM Top 10 (2025) and OWASP Top 10 for Agentic Applications (2026, published 9 December 2025).
 
 ## 1. Title and learning goals
 - Know the main frameworks and what each is for.
@@ -14,7 +14,7 @@
 [01 Foundations](01-AI-Security-Foundations-and-Attack-Surface.md).
 
 ## 4. Why
-[From source] Teams need shared language and evidence for risk, audit and regulation. **[Added]** Frameworks overlap; choosing one per purpose avoids duplicate work.
+Teams need shared language and evidence for risk, audit and regulation. Frameworks overlap; choosing one per purpose avoids duplicate work.
 
 ## 5. What it is
 **Plain language.** Published checklists and standards for AI risk.
@@ -113,4 +113,4 @@ OWASP; MITRE ATLAS; NIST AI RMF; ISO/IEC 42001; EU AI Act; risk tier; AI managem
 - EU AI Act text via eur-lex.europa.eu (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Page 3. **[Added]** Purpose mapping, register, verification note for ASI names.
+**Also covered:** Purpose mapping, register, verification note for ASI names.

@@ -1,6 +1,6 @@
 # 05 Model attacks and AI privacy
 
-> Information reflects December 2026. Source: pages 7–8 (extraction, inversion, membership inference, evasion; privacy).
+> Information reflects December 2026.
 
 ## 1. Title and learning goals
 - Describe model extraction, inversion, membership inference and evasion.
@@ -14,7 +14,7 @@
 [03 Threat modelling](03-Threat-Modelling-AI-Systems.md).
 
 ## 4. Why
-[From source] Models can leak what they learned and be copied or fooled through their public interface. **[Added]** Privacy regulation applies to training data and prompts that contain personal data.
+Models can leak what they learned and be copied or fooled through their public interface. Privacy regulation applies to training data and prompts that contain personal data.
 
 ## 5. What it is
 **Plain language.** Attackers can steal a model by querying it, work out whether a person's record was in training, reconstruct private inputs, or craft inputs that fool it.
@@ -113,4 +113,4 @@ Model extraction; model inversion; membership inference; adversarial example; di
 - OWASP LLM02 Sensitive Information Disclosure (genai.owasp.org).
 
 ## 18. Gaps identified and filled
-**[From source]** Pages 7–8. **[Added]** Deletion challenge, tooling, DPIA.
+**Also covered:** Deletion challenge, tooling, DPIA.

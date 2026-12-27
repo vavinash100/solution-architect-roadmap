@@ -1,16 +1,16 @@
 # AI Security: learning path
 
-> Information reflects December 2026. Azure first (Microsoft Foundry). Source: 10-page AI Security set (Tech Fusionist).
+> Information reflects December 2026. Azure first (Microsoft Foundry).
 
-| # | Document | Source pages | Study time |
-|---|---|---|---|
-| 01 | [Foundations and attack surface](01-AI-Security-Foundations-and-Attack-Surface.md) | 1–2 | 2 h |
-| 02 | [Frameworks and governance](02-AI-Security-Frameworks-and-Governance.md) | 3 | 2 h |
-| 03 | [Threat modelling AI systems](03-Threat-Modelling-AI-Systems.md) | 4 | 2 h |
-| 04 | [Data poisoning and model supply chain](04-Data-Poisoning-and-Model-Supply-Chain.md) | 5–6 | 3 h |
-| 05 | [Model attacks and AI privacy](05-Model-Attacks-and-AI-Privacy.md) | 7–8 | 3 h |
-| 06 | [OWASP LLM Top 10 and prompt injection](06-OWASP-LLM-Top-10-and-Prompt-Injection.md) | 9–10 | 3 h |
-| 07 | [Securing AI agents](07-Securing-AI-Agents.md) | added | 3 h |
+| # | Document | Study time |
+|---|---|---|
+| 01 | [Foundations and attack surface](01-AI-Security-Foundations-and-Attack-Surface.md) | 2 h |
+| 02 | [Frameworks and governance](02-AI-Security-Frameworks-and-Governance.md) | 2 h |
+| 03 | [Threat modelling AI systems](03-Threat-Modelling-AI-Systems.md) | 2 h |
+| 04 | [Data poisoning and model supply chain](04-Data-Poisoning-and-Model-Supply-Chain.md) | 3 h |
+| 05 | [Model attacks and AI privacy](05-Model-Attacks-and-AI-Privacy.md) | 3 h |
+| 06 | [OWASP LLM Top 10 and prompt injection](06-OWASP-LLM-Top-10-and-Prompt-Injection.md) | 3 h |
+| 07 | [Securing AI agents](07-Securing-AI-Agents.md) | 3 h |
 
 Total about 18 hours. Prerequisites: [DevSecOps](../10%20DevSecOps/README.md) 01 and 04, [Auth And Security](../07%20Auth%20And%20Security/README.md).
 

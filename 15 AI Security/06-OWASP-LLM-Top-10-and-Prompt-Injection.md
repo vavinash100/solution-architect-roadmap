@@ -1,6 +1,6 @@
 # 06 OWASP LLM Top 10 (2025) and prompt injection
 
-> Information reflects December 2026. Source: pages 9–10. The 2025 list names were checked against public summaries of the OWASP GenAI project; confirm on genai.owasp.org.
+> Information reflects December 2026. The 2025 list names were checked against public summaries of the OWASP GenAI project; confirm on genai.owasp.org.
 
 ## 1. Title and learning goals
 - Name the ten LLM risks and map controls.
@@ -14,7 +14,7 @@
 [02 Frameworks](02-AI-Security-Frameworks-and-Governance.md), [03 Threat modelling](03-Threat-Modelling-AI-Systems.md).
 
 ## 4. Why
-[From source] Prompt injection tops the list because models cannot reliably separate instructions from data. **[Added]** No single filter fixes it; design so that a compromised model cannot do serious damage.
+Prompt injection tops the list because models cannot reliably separate instructions from data. No single filter fixes it; design so that a compromised model cannot do serious damage.
 
 ## 5. What it is
 **Plain language.** An attacker hides instructions in the input (or in a document the model reads) so the model obeys them.
@@ -119,4 +119,4 @@ Prompt injection; jailbreak; indirect injection; excessive agency; system prompt
 - Microsoft Learn: Prompt Shields (learn.microsoft.com/azure/ai-services/openai/concepts/content-filter-prompt-shields).
 
 ## 18. Gaps identified and filled
-**[From source]** Pages 9–10. **[Added]** Control mapping, privilege separation, test approach.
+**Also covered:** Control mapping, privilege separation, test approach.

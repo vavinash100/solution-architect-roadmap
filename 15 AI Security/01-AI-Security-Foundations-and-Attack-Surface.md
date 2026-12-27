@@ -1,6 +1,6 @@
 # 01 AI security foundations and attack surface
 
-> Information reflects December 2026. Azure first (Microsoft Foundry, formerly Azure AI Foundry). Source: AI Security pages 1–2.
+> Information reflects December 2026. Azure first (Microsoft Foundry, formerly Azure AI Foundry).
 
 ## 1. Title and learning goals
 - Describe the AI system lifecycle and where it can be attacked.
@@ -14,7 +14,7 @@
 [System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md); [DevSecOps 01](../10%20DevSecOps/01-DevSecOps-Foundations.md). Next: [02 Frameworks](02-AI-Security-Frameworks-and-Governance.md).
 
 ## 4. Why
-[From source] AI adds new assets (training data, models, prompts, embeddings, tools) and new failure modes on top of normal application risks. **[Added]** Most real incidents combine a classic flaw (over-privileged tool, leaked key) with an AI-specific one (prompt injection).
+AI adds new assets (training data, models, prompts, embeddings, tools) and new failure modes on top of normal application risks. Most real incidents combine a classic flaw (over-privileged tool, leaked key) with an AI-specific one (prompt injection).
 
 ## 5. What it is
 **Plain language.** Securing everything around an AI system: the data it learns from, the model, the prompts, the tools it can use and the people who use it.
@@ -119,4 +119,4 @@ Model; inference; fine-tuning; RAG; embedding; agent; guardrail; red teaming; at
 - NIST AI RMF (nist.gov/itl/ai-risk-management-framework).
 
 ## 18. Gaps identified and filled
-**[From source]** Pages 1–2. **[Added]** Lifecycle map, Prompt Shields check, tooling table.
+**Also covered:** Lifecycle map, Prompt Shields check, tooling table.

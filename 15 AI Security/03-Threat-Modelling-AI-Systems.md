@@ -1,6 +1,6 @@
 # 03 Threat modelling AI systems
 
-> Information reflects December 2026. Source: page 4 (STRIDE for AI).
+> Information reflects December 2026.
 
 ## 1. Title and learning goals
 - Apply STRIDE to AI-specific components.
@@ -14,7 +14,7 @@
 [01 Foundations](01-AI-Security-Foundations-and-Attack-Surface.md); [DevSecOps 04 Threat modelling](../10%20DevSecOps/04-Threat-Modelling.md).
 
 ## 4. Why
-[From source] Standard models miss AI-only threats. **[Added]** Retrieval, tools and memory create new trust boundaries.
+Standard models miss AI-only threats. Retrieval, tools and memory create new trust boundaries.
 
 ## 5. What it is
 **Plain language.** The usual "what can go wrong" exercise, with extra questions for data, models and prompts.
@@ -114,4 +114,4 @@ STRIDE; indirect prompt injection; ACL trimming; denial of wallet; red teaming; 
 - Microsoft: Threat modeling AI/ML systems (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Page 4. **[Added]** Worked refund-bot example, test ideas.
+**Also covered:** Worked refund-bot example, test ideas.

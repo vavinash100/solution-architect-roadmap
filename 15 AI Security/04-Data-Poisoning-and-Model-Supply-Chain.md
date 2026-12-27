@@ -1,6 +1,6 @@
 # 04 Data poisoning and model supply chain
 
-> Information reflects December 2026. Source: pages 5–6.
+> Information reflects December 2026.
 
 ## 1. Title and learning goals
 - Explain poisoning and backdoor attacks.
@@ -14,7 +14,7 @@
 [03 Threat modelling](03-Threat-Modelling-AI-Systems.md); [DevSecOps 06 SCA](../10%20DevSecOps/06-SAST-and-Software-Composition-Analysis.md).
 
 ## 4. Why
-[From source] Models inherit the quality and safety of their data and artefacts; downloaded weights can carry malicious code. **[Added]** Serialised model formats (for example Python pickle) can execute code on load.
+Models inherit the quality and safety of their data and artefacts; downloaded weights can carry malicious code. Serialised model formats (for example Python pickle) can execute code on load.
 
 ## 5. What it is
 **Plain language.** Poisoning corrupts what the model learns; supply-chain attacks hide in the files and libraries you download.
@@ -108,4 +108,4 @@ Poisoning; backdoor; provenance; pickle; safetensors; ML-BOM; lineage; registry.
 - Hugging Face safetensors docs (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Pages 5–6. **[Added]** Safe formats, registries, RAG ingestion control.
+**Also covered:** Safe formats, registries, RAG ingestion control.
