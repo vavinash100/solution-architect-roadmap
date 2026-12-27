@@ -1,6 +1,6 @@
 # Scenario questions: data, integration and migration
 
-**Step 191 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 2 h
+**Step 205 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 2 h
 
 
 > Information reflects December 2026. All 7 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
@@ -99,7 +99,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Builds two-way sync with last write wins.
 
-**Study:** [Data and Integration Architecture: Integration Architecture Patterns](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/03-Integration-Architecture-Patterns.md)
+**Study:** [Data and Integration Architecture: Integration Architecture Patterns](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/04-Integration-Architecture-Patterns.md)
 
 </details>
 
@@ -120,7 +120,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Inserts straight into production tables.
 
-**Study:** [Data and Integration Architecture: Streaming and Real Time Data Architecture](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/02-Streaming-and-Real-Time-Data-Architecture.md)
+**Study:** [Data and Integration Architecture: Streaming and Real Time Data Architecture](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/03-Streaming-and-Real-Time-Data-Architecture.md)
 
 </details>
 
@@ -141,7 +141,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Plans to refactor everything first.
 
-**Study:** [Migration and Platform Topics: Cloud Migration and Modernisation](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/08-Cloud-Migration-and-Modernisation.md)
+**Study:** [Migration and Platform Topics: Cloud Migration and Modernisation](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/09-Cloud-Migration-and-Modernisation.md)
 
 </details>
 
@@ -162,7 +162,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Takes a backup and restores it during the window.
 
-**Study:** [Migration and Platform Topics: Cloud Migration and Modernisation](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/08-Cloud-Migration-and-Modernisation.md)
+**Study:** [Migration and Platform Topics: Cloud Migration and Modernisation](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/09-Cloud-Migration-and-Modernisation.md)
 
 </details>
 
@@ -183,7 +183,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Deletes one database row.
 
-**Study:** [Migration and Platform Topics: Compliance Privacy and Data Residency](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/09-Compliance-Privacy-and-Data-Residency.md)
+**Study:** [Migration and Platform Topics: Compliance Privacy and Data Residency](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/13-Compliance-Privacy-and-Data-Residency.md)
 
 </details>
 
@@ -204,7 +204,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Sends every safety decision to the cloud.
 
-**Study:** [Data and Integration Architecture: Hybrid Edge and IoT Architecture](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/07-Hybrid-Edge-and-IoT-Architecture.md)
+**Study:** [Data and Integration Architecture: Hybrid Edge and IoT Architecture](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/08-Hybrid-Edge-and-IoT-Architecture.md)
 
 </details>
 

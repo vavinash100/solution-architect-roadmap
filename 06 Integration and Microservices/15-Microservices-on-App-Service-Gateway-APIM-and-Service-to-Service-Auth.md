@@ -1,6 +1,6 @@
 # 15 Microservices on Azure App Service: Application Gateway, Front Door, API Management and service-to-service authentication
 
-**Step 89 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
+**Step 93 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** App Service built-in authentication ("Easy Auth") can restrict callers by client application, by identity and by tenant. The `roles` claim is emitted for service principals, the `groups` claim is not, so app roles are the supported way to authorise managed identities, and assigning an app role to a managed identity is done through Microsoft Graph, PowerShell or CLI rather than the portal. API Management has `validate-jwt`, `validate-azure-ad-token` and `authentication-managed-identity` policies. Standard v2 and Premium v2 tiers add outbound VNet integration, Premium v2 adds VNet injection, and several tiers support inbound private endpoints. **Front Door Premium can reach App Service and API Management origins privately through Private Link, and Front Door adds an `X-Azure-FDID` header that an origin should check. Private endpoint support for the API Management Standard v2 tier as a Front Door origin was in limited preview in one page checked, so verify the current status.** **Application Gateway JWT validation exists but was labelled Preview with no SLA in the page copy checked (Nov 2026), so this design does not depend on it.** Code, CLI and policy snippets use placeholders only and are marked "verify" where exact syntax matters. No prices or limits are quoted: check current pricing.
@@ -16,7 +16,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[API Gateway](06-API-Gateway.md), [SSO, OAuth2, OIDC, JWT and API keys](../04%20APIs%20Identity%20and%20Security/10-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md), [Tokens](../04%20APIs%20Identity%20and%20Security/11-Tokens-Access-ID-Refresh-and-Silent-Authentication.md) and [Traffic management](13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md). You should know what a JWT, an access token and a VNet are.
+[API Gateway](06-API-Gateway.md), [SSO, OAuth2, OIDC, JWT and API keys](../04%20APIs%20Identity%20and%20Security/11-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md), [Tokens](../04%20APIs%20Identity%20and%20Security/12-Tokens-Access-ID-Refresh-and-Silent-Authentication.md) and [Traffic management](13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md). You should know what a JWT, an access token and a VNet are.
 
 ## 4. Why
 You have 6 to 7 small services that must call each other and share data. Three questions follow, and getting them wrong is how most internal breaches and outages start:
@@ -546,7 +546,7 @@ sequenceDiagram
 - **Front Door origin protection.** Prefer Private Link. Otherwise check `X-Azure-FDID` as well as the service tag, since the tag covers every Front Door customer. Approve private endpoint connections only for your own profile.
 - **Network is a layer, not the proof.** Never skip token validation because a service is "private".
 - **Logging.** Log the caller identity (`oid` or `appid`) and the role used for every decision. Never log tokens.
-- **Governance.** Tag apps by owner. Use Azure Policy to deny public network access and require managed identity on App Service ([Azure governance: management groups, Policy, RBAC and ARM internals](../02%20Core%20Azure/12-Azure-Governance-Policy-RBAC-and-ARM-Internals.md)).
+- **Governance.** Tag apps by owner. Use Azure Policy to deny public network access and require managed identity on App Service ([Azure governance: management groups, Policy, RBAC and ARM internals](../02%20Core%20Azure/13-Azure-Governance-Policy-RBAC-and-ARM-Internals.md)).
 - **Cost.** Put several small services on one plan until isolation or scale says otherwise. Track plan utilisation. Do not assume any price: check current pricing for App Service, Application Gateway and API Management.
 
 ## 13. Common pitfalls and anti-patterns

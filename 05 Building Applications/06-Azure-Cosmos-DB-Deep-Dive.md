@@ -1,6 +1,6 @@
 # 06 Azure Cosmos DB deep dive: partitioning, request units, consistency, change feed and cost
 
-**Step 66 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+**Step 69 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
 
 
 > Information reflects December 2026. Written from the Cosmos DB data model and consistency documentation, which is stable; request-unit charges, limits and regional features change and are marked "verify". No prices or limits are stated. Deepens the NoSQL row in [Storage and data services](../02%20Core%20Azure/05-Storage-and-Data-Services-Choices.md) and pairs with [Replication, CAP and eventual consistency](../03%20System%20Design/08-Replication-CAP-and-Eventual-Consistency.md).

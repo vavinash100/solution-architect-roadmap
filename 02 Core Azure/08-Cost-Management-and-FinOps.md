@@ -1,6 +1,6 @@
 # 08 Cost management and FinOps
 
-**Step 19 of 204** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 2 h
+**Step 19 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 2 h
 
 
 > Information reflects December 2026. Do not rely on any price in this document: none are stated; always check current pricing.
@@ -42,6 +42,8 @@ flowchart LR
 </details>
 
 ### In short: FOCUS and sustainability
+**Full document:** [Sustainable architecture and cost data with FOCUS](09-Sustainable-Architecture-and-Cost-Data-with-FOCUS.md) (step 20).
+
 **FOCUS** (FinOps Open Cost and Usage Specification) gives cloud bills the same column names and meanings across providers. It helps when you compare or combine Azure, AWS and GCP costs in one report.
 
 **Sustainability** uses the same habits as cost control: remove idle resources, right-size, scale to zero, and store less. Extra steps are choosing a region with cleaner electricity and running flexible batch work when the grid is cleaner. The **Software Carbon Intensity** measure is a rate, not a total: `((energy × grid carbon intensity) + hardware share) per unit`, for example per 1,000 orders. Report it next to unit cost. Azure and the other providers offer carbon reports for your usage (verify current tools).
@@ -157,4 +159,4 @@ Budget owners; monthly review; anomaly alerts; log-ingestion and egress are freq
 **Verify:** product names, features and links change often; check current official documentation.
 
 ---
-**Previous:** [CI/CD and deployment strategies](07-CI-CD-and-Deployment-Strategies.md) · **Next:** [Well-Architected and disaster recovery](09-Well-Architected-Framework-and-Disaster-Recovery.md) · [Learning path](../LEARNING-PATH.md)
+**Previous:** [CI/CD and deployment strategies](07-CI-CD-and-Deployment-Strategies.md) · **Next:** [Sustainable architecture and cost data with FOCUS](09-Sustainable-Architecture-and-Cost-Data-with-FOCUS.md) · [Learning path](../LEARNING-PATH.md)

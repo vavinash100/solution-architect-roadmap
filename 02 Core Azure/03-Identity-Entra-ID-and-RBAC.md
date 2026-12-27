@@ -1,9 +1,9 @@
 # 03 The Azure identity platform: Entra ID, applications, managed identities, Conditional Access and RBAC in practice
 
-**Step 14 of 204** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
+**Step 14 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
 
 
-> Information reflects December 2026. Azure feature names, SKU capabilities and limits change: items marked "verify" were not checked against live documentation this round. No prices or limits are stated. RBAC design, custom roles and Policy are covered in depth in [Governance](12-Azure-Governance-Policy-RBAC-and-ARM-Internals.md); hybrid and external identity in [Hybrid and external identity: Entra Connect, B2B, External ID, devices](../04%20APIs%20Identity%20and%20Security/16-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md).
+> Information reflects December 2026. Azure feature names, SKU capabilities and limits change: items marked "verify" were not checked against live documentation this round. No prices or limits are stated. RBAC design, custom roles and Policy are covered in depth in [Governance](13-Azure-Governance-Policy-RBAC-and-ARM-Internals.md); hybrid and external identity in [Hybrid and external identity: Entra Connect, B2B, External ID, devices](../04%20APIs%20Identity%20and%20Security/17-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md).
 
 ## 1. Title and learning goals
 - Describe the Entra ID object model: tenants, users, groups, administrative units, applications and service principals.
@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-**Read first:** [Cloud fundamentals and shared responsibility](../01%20Start%20Here/01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../04%20APIs%20Identity%20and%20Security/10-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) (step 54).
+**Read first:** [Cloud fundamentals and shared responsibility](../01%20Start%20Here/01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../04%20APIs%20Identity%20and%20Security/11-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) (step 57).
 
 ## 4. Why
 Identity is the control plane of a cloud estate: it decides who may do what, and it is the path most breaches take. For a Microsoft-focused architect it is also the layer that connects Azure to Microsoft 365, to SaaS applications and to partners, so decisions here reach far beyond Azure resources.
@@ -26,7 +26,7 @@ Identity is the control plane of a cloud estate: it decides who may do what, and
 | Object | What it is | Notes |
 |---|---|---|
 | Tenant | One instance of Entra ID: the boundary of your directory | An Azure subscription trusts exactly one tenant at a time |
-| User | A person: cloud-only, synchronised from Active Directory, or a guest | Guests come from B2B ([Hybrid and external identity: Entra Connect, B2B, External ID, devices](../04%20APIs%20Identity%20and%20Security/16-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md)) |
+| User | A person: cloud-only, synchronised from Active Directory, or a guest | Guests come from B2B ([Hybrid and external identity: Entra Connect, B2B, External ID, devices](../04%20APIs%20Identity%20and%20Security/17-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md)) |
 | Group | Security or Microsoft 365, assigned or dynamic (membership by rule) | Assign access to groups, never to individuals |
 | Administrative unit | A slice of the directory for delegated administration | Lets a regional team manage only their users |
 | **Application registration** | The definition of an application: redirect URIs, exposed scopes, app roles, certificates and secrets | Lives in the tenant where the application is developed |

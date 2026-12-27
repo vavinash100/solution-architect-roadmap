@@ -1,6 +1,6 @@
 # Scenario questions: working as a Solution Architect
 
-**Step 193 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 2 h
+**Step 207 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 2 h
 
 
 > Information reflects December 2026. All 7 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
@@ -120,7 +120,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Uses the title to overrule.
 
-**Study:** [Solution Architect Practice: Solution Architect Role and Enterprise Architecture](../02%20Core%20Azure/11-Solution-Architect-Role-and-Enterprise-Architecture.md)
+**Study:** [Solution Architect Practice: Solution Architect Role and Enterprise Architecture](../02%20Core%20Azure/12-Solution-Architect-Role-and-Enterprise-Architecture.md)
 
 </details>
 
@@ -162,7 +162,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Gives a tour of the diagram.
 
-**Study:** [Cloud Architecture Foundations: Architecture Documentation and Stakeholder Skills](../02%20Core%20Azure/10-Architecture-Documentation-and-Stakeholder-Skills.md)
+**Study:** [Cloud Architecture Foundations: Architecture Documentation and Stakeholder Skills](../02%20Core%20Azure/11-Architecture-Documentation-and-Stakeholder-Skills.md)
 
 </details>
 

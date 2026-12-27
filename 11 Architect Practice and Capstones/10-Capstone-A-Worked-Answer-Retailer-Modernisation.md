@@ -1,6 +1,6 @@
 # 10 Capstone A worked answer: retailer modernisation
 
-**Step 181 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
+**Step 195 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
 
 
 > Information reflects December 2026. Azure first. This is **one good answer, not the only one**. The customer is fictional and every number is a stated assumption. Try [the brief](09-Capstone-Case-Studies.md) yourself first.
@@ -13,7 +13,7 @@
 - **Novice:** sections 4 to 6. **Practitioner:** 7 to 11. **Architect:** 10 to 14, and compare with your own pack.
 
 ## 3. Prerequisites
-[Migration](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/08-Cloud-Migration-and-Modernisation.md), [messaging](../06%20Integration%20and%20Microservices/01-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) and [disaster recovery](../02%20Core%20Azure/09-Well-Architected-Framework-and-Disaster-Recovery.md).
+[Migration](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/09-Cloud-Migration-and-Modernisation.md), [messaging](../06%20Integration%20and%20Microservices/01-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) and [disaster recovery](../02%20Core%20Azure/10-Well-Architected-Framework-and-Disaster-Recovery.md).
 
 ## 4. Why
 **The brief.** 200 stores, an on-premises ERP (enterprise resource planning system) and tills, an online shop built as one old application, and seasonal peaks ten times normal. Goals: a scalable shop, nightly analytics, and leaving the data centre in 18 months.

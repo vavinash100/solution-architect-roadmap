@@ -1,6 +1,6 @@
 # 13 Traffic management: Front Door vs Application Gateway vs API Management vs Load Balancer vs Traffic Manager, plus a networking primer
 
-**Step 87 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
+**Step 91 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft's load-balancing guidance (Front Door, Application Gateway, Load Balancer, Traffic Manager, API Management) and the Application Gateway V1 retirement. AWS and GCP equivalents come from general knowledge and are marked "verify". No prices or limits are stated: check current pricing and service limits. Builds on [Azure networking fundamentals](../02%20Core%20Azure/02-Azure-Networking-Fundamentals.md).
@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-None for Part A. Part B (networking primer) is the foundation; if it is new to you, read it first. See also [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../04%20APIs%20Identity%20and%20Security/10-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) for what a gateway checks.
+None for Part A. Part B (networking primer) is the foundation; if it is new to you, read it first. See also [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../04%20APIs%20Identity%20and%20Security/11-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) for what a gateway checks.
 
 ## 4. Why
 Every internet-facing system needs something between users and servers, and Azure offers five overlapping services for it. Choosing wrongly gives slow failover, missing security, or paying for two things that do the same job. The networking primer is the vocabulary you need to follow any architecture review.
@@ -197,7 +197,7 @@ flowchart LR
 **Part A: gateways and balancers**
 1. **Regional web balancing:** create two App Service or Container App instances in one region; create an Application Gateway v2 (WAF_v2) in its own subnet `snet-agw` of a VNet; add a backend pool, HTTP settings, health probe, and a path rule `/api/*` to pool B (placeholders everywhere, no secrets).
 2. **Global entry:** create a Front Door Standard/Premium profile; add the Application Gateway public hostname as an origin; add a second origin in another region; configure health probe, priority/weight and a WAF policy in Prevention mode after a Detection-mode trial.
-3. **API governance:** create an API Management instance; import an OpenAPI definition; add policies `validate-jwt` (see [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../04%20APIs%20Identity%20and%20Security/10-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md)), `rate-limit-by-key`, and a Product requiring a subscription; lock the backend so only APIM can call it.
+3. **API governance:** create an API Management instance; import an OpenAPI definition; add policies `validate-jwt` (see [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../04%20APIs%20Identity%20and%20Security/11-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md)), `rate-limit-by-key`, and a Product requiring a subscription; lock the backend so only APIM can call it.
 4. **Layer 4:** deploy two VMs in an availability zone setup behind a Standard internal Load Balancer; add a health probe on the app port and a rule for TCP 1433/3306/443 as needed.
 5. **DNS routing:** create a Traffic Manager profile with *Priority* routing and two endpoints; set a low TTL; stop the primary and measure how long clients take to move (this demonstrates DNS delay).
 6. **Failure drills:** disable one origin; watch Front Door health; return 500 from one backend; confirm WAF blocks a simple SQL-injection test string against your own test site only.

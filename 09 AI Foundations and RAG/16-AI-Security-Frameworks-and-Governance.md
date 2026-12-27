@@ -1,6 +1,6 @@
 # 16 AI security frameworks and governance
 
-**Step 139 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 2 h
+**Step 151 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 2 h
 
 
 > Information reflects December 2026. Names checked: OWASP LLM Top 10 (2025) and OWASP Top 10 for Agentic Applications (2026, published 9 December 2025).

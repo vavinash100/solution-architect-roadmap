@@ -1,6 +1,6 @@
 # 11 Idempotency and de-duplication in microservices
 
-**Step 85 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
+**Step 89 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
 
 
 > Information reflects December 2026. Azure first. Companion to [Idempotency and retries](../03%20System%20Design/12-Idempotency-and-Retries.md); this document focuses on service boundaries.

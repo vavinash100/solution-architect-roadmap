@@ -1,6 +1,6 @@
 # 14 Front-end architecture decisions: sign-in, BFF, performance, accessibility and hosting
 
-**Step 74 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 3 h
+**Step 77 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 3 h
 
 
 > Information reflects December 2026. Azure first.
@@ -9,10 +9,10 @@
 Make and defend the front-end decisions that a Solution Architect is asked about.
 
 ## 2. Level path
-Architect. Read after steps 71 to 73.
+Architect. Read after steps 74 to 76.
 
 ## 3. Prerequisites
-[React](12-React-Essentials-for-Architects.md) or [Angular](13-Angular-Essentials-for-Architects.md); [Tokens: access, ID, refresh and silent authentication](../04%20APIs%20Identity%20and%20Security/11-Tokens-Access-ID-Refresh-and-Silent-Authentication.md).
+[React](12-React-Essentials-for-Architects.md) or [Angular](13-Angular-Essentials-for-Architects.md); [Tokens: access, ID, refresh and silent authentication](../04%20APIs%20Identity%20and%20Security/12-Tokens-Access-ID-Refresh-and-Silent-Authentication.md).
 
 ## 4. Why
 Framework choice gets the attention. Sign-in, API shape, speed and ownership cause most of the later cost.
@@ -41,6 +41,8 @@ Framework choice gets the attention. Sign-in, API shape, speed and ownership cau
 Cookies bring cross-site request forgery (CSRF) risk, so use anti-forgery protection for requests that change data.
 
 ### In short: offline-first, PWA and localisation
+**Full document:** [Mobile application architecture](15-Mobile-Application-Architecture.md) (step 78).
+
 - **Progressive web app (PWA):** a website that can be installed and work offline using a *service worker*. Choose it when you need reach and only light device features.
 - **Native or cross-platform app** (.NET MAUI, React Native, Flutter): choose it for heavy device use, background work or store presence.
 - **Offline-first:** save to a local database, show the result at once, and send changes from a queue when the network returns. Give each change a unique id so that a resend is harmless. Decide the conflict rule early: last write wins, merge, or ask the user.
@@ -150,6 +152,4 @@ Name an owner for the design system, the browser support list, dependency update
 **Also covered:** this whole document.
 
 ---
-**Stage 5 checkpoint.** Build a small API with health checks, tracing and one retry policy, and break the database on purpose.
-
-**Previous:** [Angular essentials](13-Angular-Essentials-for-Architects.md) · **Next:** [Azure messaging and eventing: Event Grid, Event Hubs, Service Bus](../06%20Integration%20and%20Microservices/01-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) · [Learning path](../LEARNING-PATH.md)
+**Previous:** [Angular essentials](13-Angular-Essentials-for-Architects.md) · **Next:** [Mobile application architecture](15-Mobile-Application-Architecture.md) · [Learning path](../LEARNING-PATH.md)

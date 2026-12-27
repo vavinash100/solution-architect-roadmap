@@ -1,9 +1,9 @@
 # 01 Azure messaging and eventing: Event Grid, Event Hubs, Service Bus and Storage Queues
 
-**Step 75 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
+**Step 79 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
 
 
-> Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [Serverless and event-driven](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/04-Serverless-and-Event-Driven-Architecture-on-Azure.md) and [Event-driven communication](09-Event-Driven-Communication.md).
+> Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [Serverless and event-driven](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/05-Serverless-and-Event-Driven-Architecture-on-Azure.md) and [Event-driven communication](09-Event-Driven-Communication.md).
 
 ## 1. Title and learning goals
 - Tell an event from a message and a command, and know why it matters.
@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-**Read first:** [Resources, URLs, HTTP methods](../01%20Start%20Here/10-Resources-URLs-and-HTTP-Methods.md). **Later, to go deeper:** [Event-driven communication](09-Event-Driven-Communication.md) (step 83).
+**Read first:** [Resources, URLs, HTTP methods](../01%20Start%20Here/10-Resources-URLs-and-HTTP-Methods.md). **Later, to go deeper:** [Event-driven communication](09-Event-Driven-Communication.md) (step 87).
 
 ## 4. Why
 Distributed systems talk through messages. The wrong service gives lost events, duplicated orders, or a bill for streaming capacity you do not need. Interview and design reviews constantly ask 'Event Grid or Service Bus or Event Hubs?'. The answer is rarely 'one': they complement each other.
@@ -278,4 +278,4 @@ Prefer Entra ID and managed identity to SAS keys; scope permissions per queue/to
 **Also covered:** the full comparison of Event Grid, Event Hubs, Service Bus and Storage Queues, namespaces and MQTT, delivery semantics, dead-lettering, idempotency, decision flow, patterns and lab.
 
 ---
-**Previous:** [Front-end architecture decisions](../05%20Building%20Applications/14-Front-End-Architecture-Decisions.md) · **Next:** [Azure Functions and Durable Functions: hosting plans and orchestration patterns](02-Azure-Functions-and-Durable-Functions-Deep-Dive.md) · [Learning path](../LEARNING-PATH.md)
+**Previous:** [Mobile application architecture](../05%20Building%20Applications/15-Mobile-Application-Architecture.md) · **Next:** [Azure Functions and Durable Functions: hosting plans and orchestration patterns](02-Azure-Functions-and-Durable-Functions-Deep-Dive.md) · [Learning path](../LEARNING-PATH.md)

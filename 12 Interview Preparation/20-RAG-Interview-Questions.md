@@ -1,6 +1,6 @@
 # 20 RAG interview questions
 
-**Step 204 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 2 h
+**Step 218 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 2 h
 
 
 > Information reflects December 2026. Answers are study summaries, not model answers to memorise.

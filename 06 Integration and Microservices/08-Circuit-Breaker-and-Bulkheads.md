@@ -1,6 +1,6 @@
 # 08 Circuit breaker and bulkheads
 
-**Step 82 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
+**Step 86 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
 
 
 > Information reflects December 2026. Azure first.
@@ -57,7 +57,7 @@ flowchart LR
 | Gateway-level | APIM `retry`/backend circuit breaker policy | API Gateway timeouts | Apigee | Kong |
 
 ## 9. How to use it (hands-on, Azure first)
-1. .NET config as in step 37 (`AddStandardResilienceHandler`).
+1. .NET config as in step 38 (`AddStandardResilienceHandler`).
 2. Dapr resiliency policy (YAML):
 ```yaml
 apiVersion: dapr.io/v1alpha1

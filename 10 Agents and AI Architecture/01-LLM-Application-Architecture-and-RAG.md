@@ -1,6 +1,6 @@
 # 01 LLM application architecture and RAG
 
-**Step 145 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
+**Step 157 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
 
 
 > Information reflects December 2026. Azure first. Product names in the AI space change often (for example Azure AI Foundry is now called Microsoft Foundry); check current names before building (verify).

@@ -1,6 +1,6 @@
 # 10 Aspire and Blazor: composing distributed .NET applications and choosing a web UI model
 
-**Step 70 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+**Step 73 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Aspire is now branded **Aspire**, not ".NET Aspire", and Microsoft describes it as a code-first orchestration and observability layer for distributed applications, centred on an app model that defines services, resources and connections. Its versioning has decoupled from .NET majors: 13.x shipped through 2026 and 17.0.0 was published on 18 November 2026. Aspire 13.2 (March 2026) added writing the app host in TypeScript, and 13.4 added Python, Java and Go app hosts. Some 13.5.x package versions carry a high-severity vulnerability advisory, so pin a current version. Blazor render modes were introduced in .NET 8 and are web-checked below. Template options and API names marked "verify" were not checked.
@@ -284,7 +284,7 @@ Patterns: *app model as the single source of composition truth*; *service defaul
 | Performance Efficiency | Static rendering is the fastest first load; Interactive Server adds a round trip per interaction; WebAssembly adds a download once and then runs locally. Choose per component rather than per application. |
 
 ## 12. Security, governance and cost
-Nothing secret may be in a Blazor WebAssembly application: the assemblies are downloaded and readable, so authorisation decisions and data filtering stay on the server, and the client calls an API that enforces them. For Interactive Server, the circuit runs on the server, so authorisation is server-side by default, but the connection still needs authentication at establishment and re-evaluation when a token expires ([Tokens: access, ID, refresh and silent authentication](../04%20APIs%20Identity%20and%20Security/11-Tokens-Access-ID-Refresh-and-Silent-Authentication.md)). For Aspire, pin versions and scan packages, review generated infrastructure for public exposure and missing private networking, and keep development-time dashboards off production networks unless you have deliberately secured them.
+Nothing secret may be in a Blazor WebAssembly application: the assemblies are downloaded and readable, so authorisation decisions and data filtering stay on the server, and the client calls an API that enforces them. For Interactive Server, the circuit runs on the server, so authorisation is server-side by default, but the connection still needs authentication at establishment and re-evaluation when a token expires ([Tokens: access, ID, refresh and silent authentication](../04%20APIs%20Identity%20and%20Security/12-Tokens-Access-ID-Refresh-and-Silent-Authentication.md)). For Aspire, pin versions and scan packages, review generated infrastructure for public exposure and missing private networking, and keep development-time dashboards off production networks unless you have deliberately secured them.
 
 ## 13. Common pitfalls and anti-patterns
 - Following a tutorial written for ".NET Aspire 9" against a current 17.x release.

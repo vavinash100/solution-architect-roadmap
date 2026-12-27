@@ -1,6 +1,6 @@
 # 01 Kubernetes and AKS essentials
 
-**Step 91 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 4 h
+**Step 95 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 4 h
 
 
 > Information reflects December 2026. Supports [Service mesh](06-Service-Mesh.md). Kubernetes versions and AKS features change often (verify).

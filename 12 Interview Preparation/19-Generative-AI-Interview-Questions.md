@@ -1,6 +1,6 @@
 # 19 Generative AI interview questions
 
-**Step 203 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+**Step 217 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
 
 
 > Information reflects December 2026. Answers are study summaries, not model answers to memorise.

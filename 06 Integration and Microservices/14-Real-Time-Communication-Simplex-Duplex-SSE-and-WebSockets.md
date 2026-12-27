@@ -1,9 +1,9 @@
 # 14 Real-time communication: simplex, half-duplex, full-duplex, polling, SSE and WebSockets
 
-**Step 88 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 3 h
+**Step 92 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 3 h
 
 
-> Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [API architecture styles](../04%20APIs%20Identity%20and%20Security/09-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md).
+> Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [API architecture styles](../04%20APIs%20Identity%20and%20Security/10-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md).
 
 ## 1. Title and learning goals
 - Explain simplex, half-duplex and full-duplex with everyday and network examples.
@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[API architecture styles](../04%20APIs%20Identity%20and%20Security/09-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md); [Networking primer](13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md) helps.
+[API architecture styles](../04%20APIs%20Identity%20and%20Security/10-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md); [Networking primer](13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md) helps.
 
 ## 4. Why
 Chat, live dashboards, collaborative editing, trading screens, delivery tracking and LLM token streaming all need data to move *without the user refreshing*. The classic web model (client asks, server answers) cannot push. Choosing between polling, SSE and WebSockets decides cost, scale and complexity. 'Duplex' vocabulary also appears in interviews and exams.
@@ -216,7 +216,7 @@ sequenceDiagram
 2. **WebSocket echo:** create a small ASP.NET Core SignalR hub (or Node `ws` server) that broadcasts every message to all clients; open two browser tabs.
 3. **Managed service:** create Azure SignalR Service (Free tier for labs, check current availability), connect the app, and scale the app to two instances: confirm messages still reach both tabs.
 4. **Reconnection:** add exponential backoff with jitter on the client; include a `lastEventId`; on reconnect, fetch missed messages from a store.
-5. **Auth:** authenticate before connecting (cookie or short-lived token from [Tokens: access, ID, refresh and silent authentication](../04%20APIs%20Identity%20and%20Security/11-Tokens-Access-ID-Refresh-and-Silent-Authentication.md)); check `Origin`; avoid long-lived tokens in URLs because they leak into logs; re-check authorisation when the token expires.
+5. **Auth:** authenticate before connecting (cookie or short-lived token from [Tokens: access, ID, refresh and silent authentication](../04%20APIs%20Identity%20and%20Security/12-Tokens-Access-ID-Refresh-and-Silent-Authentication.md)); check `Origin`; avoid long-lived tokens in URLs because they leak into logs; re-check authorisation when the token expires.
 6. **Behind a gateway:** place the app behind Application Gateway or Front Door and verify the WebSocket path and idle timeouts (verify defaults; send ping frames).
 7. **Load test** 1,000 simulated connections (for example k6 or Artillery) and note memory per connection.
 - AWS: API Gateway WebSocket API + Lambda. GCP: Cloud Run + Firestore listeners.

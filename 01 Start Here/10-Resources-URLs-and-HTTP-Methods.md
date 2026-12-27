@@ -1,6 +1,6 @@
 # 10 Resources, URLs and HTTP methods
 
-**Step 10 of 204** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
+**Step 10 of 218** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
 
 > Information reflects December 2026. Azure first.
 
@@ -104,7 +104,7 @@ c) GET  /orders/42/sendReceipt
 - a mobile app needs many different views in one call: GraphQL may help;
 - the server must push messages: look at WebSocket or server-sent events.
 
-[REST vs GraphQL vs gRPC](../04%20APIs%20Identity%20and%20Security/08-REST-vs-GraphQL-vs-gRPC.md) compares them.
+[REST vs GraphQL vs gRPC](../04%20APIs%20Identity%20and%20Security/09-REST-vs-GraphQL-vs-gRPC.md) compares them.
 
 **Be practical.** If nobody can agree on the noun, a clear and documented action such as `POST /orders/42/recalculate` is better than a clever name.
 
@@ -257,7 +257,7 @@ Idempotency-Key: 5b1f0c9e-6d1e-4b0e-9a36-2f0d2f8f7c11
    The server stores the key together with the order. When it sees the key again, it returns the first answer and creates nothing.
 6. **The detail that people miss.** Save the key and the order in **one database transaction**. Otherwise two attempts at the same moment can both get through.
 
-You will build this fully in [Idempotency and retries](../03%20System%20Design/12-Idempotency-and-Retries.md) (step 35).
+You will build this fully in [Idempotency and retries](../03%20System%20Design/12-Idempotency-and-Retries.md) (step 36).
 
 ### A second failure: the helpful robot
 An internal page had the link `GET /orders/42/approve`. A browser add-on that loads links in advance opened the page and approved forty orders. **Lesson:** a `GET` must never change anything. Someone, or something, will follow it.

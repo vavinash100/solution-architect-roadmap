@@ -1,6 +1,6 @@
 # 04 SQL and relational databases (MySQL)
 
-**Step 4 of 204** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 6 h
+**Step 4 of 218** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 6 h
 
 > Information reflects December 2026. Azure first.
 
@@ -15,7 +15,7 @@ You will be able to:
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-None. To run the examples, use any MySQL 8 server: a local install, or a container with `docker run --name shop-db -e MYSQL_ROOT_PASSWORD=<choose-one> -p 3306:3306 -d mysql:8.4`. **Later, to go deeper:** [Data modelling and database choice](../03%20System%20Design/05-Data-Modelling-and-Database-Choice.md) (step 28).
+None. To run the examples, use any MySQL 8 server: a local install, or a container with `docker run --name shop-db -e MYSQL_ROOT_PASSWORD=<choose-one> -p 3306:3306 -d mysql:8.4`. **Later, to go deeper:** [Data modelling and database choice](../03%20System%20Design/05-Data-Modelling-and-Database-Choice.md) (step 29).
 
 ## 4. Why
 The shop started with a spreadsheet of orders. Then two people edited it at the same time, one order was lost, and "Pune" was typed in four different ways. A relational database solves exactly these problems: many people can work at once, the rules are enforced, and any question can be asked later, even one nobody planned for.

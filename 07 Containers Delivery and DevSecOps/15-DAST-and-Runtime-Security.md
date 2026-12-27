@@ -1,6 +1,6 @@
 # 15 DAST and runtime security (shift right)
 
-**Step 105 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+**Step 109 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
 
 
 > Information reflects December 2026.
@@ -14,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[SAST and SCA](14-SAST-and-Software-Composition-Analysis.md), [Web attack vectors and defences](../04%20APIs%20Identity%20and%20Security/15-Web-Attack-Vectors-and-Defences.md).
+[SAST and SCA](14-SAST-and-Software-Composition-Analysis.md), [Web attack vectors and defences](../04%20APIs%20Identity%20and%20Security/16-Web-Attack-Vectors-and-Defences.md).
 
 ## 4. Why
 Some flaws only appear when the app runs (misconfiguration, auth flows, headers). Runtime visibility catches what pre-release tests miss.

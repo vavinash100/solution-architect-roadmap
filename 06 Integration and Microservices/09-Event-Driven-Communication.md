@@ -1,6 +1,6 @@
 # 09 Event-driven communication
 
-**Step 83 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
+**Step 87 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
 
 
 > Information reflects December 2026. Azure first.
@@ -62,7 +62,7 @@ flowchart LR
 { "specversion": "1.0", "type": "com.example.order.confirmed.v1", "source": "/orders",
   "id": "<uuid>", "time": "2027-01-10T10:00:00Z", "data": { "orderId": "<id>", "seatIds": ["<id>"] } }
 ```
-2. Create a Service Bus topic with two subscriptions (see step 33).
+2. Create a Service Bus topic with two subscriptions (see step 34).
 3. Consumer uses an inbox table keyed by `id`.
 4. Monitor subscription backlog and DLQ.
 - AWS: EventBridge bus + rules. GCP: Pub/Sub topic + subscriptions.

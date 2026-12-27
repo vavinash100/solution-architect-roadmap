@@ -1,6 +1,6 @@
 # 11 Capstone B worked answer: regulated document assistant
 
-**Step 182 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
+**Step 196 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
 
 
 > Information reflects December 2026. Azure first. This is **one good answer, not the only one**. The customer is fictional and every number is a stated assumption. This is a design exercise, not legal or clinical advice.
@@ -13,7 +13,7 @@
 - **Novice:** sections 4 to 6. **Practitioner:** 7 to 11. **Architect:** 10 to 14.
 
 ## 3. Prerequisites
-[RAG in production](../09%20AI%20Foundations%20and%20RAG/21-RAG-in-Production-Security-and-Operations.md), [evals](../10%20Agents%20and%20AI%20Architecture/23-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md) and [compliance](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/09-Compliance-Privacy-and-Data-Residency.md).
+[RAG in production](../09%20AI%20Foundations%20and%20RAG/21-RAG-in-Production-Security-and-Operations.md), [evals](../10%20Agents%20and%20AI%20Architecture/25-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md) and [compliance](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/13-Compliance-Privacy-and-Data-Residency.md).
 
 ## 4. Why
 **The brief.** A healthcare provider wants an assistant over clinical guidelines and internal policies. Data stays in the region, and staff may only see documents they are allowed to open.

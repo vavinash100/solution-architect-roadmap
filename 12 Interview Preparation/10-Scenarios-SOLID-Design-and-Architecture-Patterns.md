@@ -1,6 +1,6 @@
 # Scenario questions: SOLID, design patterns and architectural patterns
 
-**Step 194 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+**Step 208 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
 
 
 > Information reflects December 2026. 16 scenarios on when to apply a principle or pattern, what to consider and when not to. Written for practice; not collected from real interviews, and not a description of how any real company builds its system.

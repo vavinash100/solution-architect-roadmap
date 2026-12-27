@@ -1,6 +1,6 @@
 # 07 Latency, throughput and capacity budgets
 
-**Step 7 of 204** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 3 h
+**Step 7 of 218** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 3 h
 
 
 > Information reflects December 2026. Check current pricing and service limits before you rely on them. Azure is the primary reference; AWS and Google Cloud (GCP) equivalents are given where they help.

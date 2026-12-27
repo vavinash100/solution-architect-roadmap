@@ -1,6 +1,6 @@
 # 02 ASP.NET Core application architecture: hosting, dependency injection, configuration, minimal APIs and Entra ID
 
-**Step 62 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+**Step 65 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** the .NET support policy. A major version ships every November and is designated LTS or STS at release; LTS gets three years of patches, STS two; even-numbered versions are LTS. .NET 10 shipped 11 November 2025 as LTS, supported to 14 November 2028. .NET 8 and .NET 9 both reached end of support on 10 November 2026. Patches arrive monthly on the second Tuesday. Library versions and feature details marked "verify" were not checked. Template defaults and package names marked "verify" were not checked. No prices are stated.
@@ -149,7 +149,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization(options =>
     options.AddPolicy("OrdersRead", p => p.RequireClaim("scp", "orders.read")));
 ```
-The distinction to teach the team: **401 means the token was not valid; 403 means it was valid but insufficient.** Conflating them makes support calls much longer. Background and service-to-service callers use app roles rather than scopes, because there is no user. See [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../04%20APIs%20Identity%20and%20Security/10-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) and [Tokens: access, ID, refresh and silent authentication](../04%20APIs%20Identity%20and%20Security/11-Tokens-Access-ID-Refresh-and-Silent-Authentication.md).
+The distinction to teach the team: **401 means the token was not valid; 403 means it was valid but insufficient.** Conflating them makes support calls much longer. Background and service-to-service callers use app roles rather than scopes, because there is no user. See [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../04%20APIs%20Identity%20and%20Security/11-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) and [Tokens: access, ID, refresh and silent authentication](../04%20APIs%20Identity%20and%20Security/12-Tokens-Access-ID-Refresh-and-Silent-Authentication.md).
 
 **5. Cross-cutting concerns worth wiring from day one.**
 | Concern | Mechanism |
@@ -158,7 +158,7 @@ The distinction to teach the team: **401 means the token was not valid; 403 mean
 | Error handling | One exception-handling middleware producing RFC 9457 problem details; never leak stack traces |
 | Health | `MapHealthChecks` with a liveness endpoint that checks nothing external and a readiness endpoint that checks dependencies |
 | Rate limiting | The built-in rate limiting middleware, as a safety net behind the gateway's own limits |
-| Versioning | Decide before the first consumer exists ([Versioning, webhooks, docs](../04%20APIs%20Identity%20and%20Security/07-Versioning-Webhooks-and-Documentation.md)) |
+| Versioning | Decide before the first consumer exists ([Versioning, webhooks, docs](../04%20APIs%20Identity%20and%20Security/08-Versioning-Webhooks-and-Documentation.md)) |
 | Documentation | Generate OpenAPI from the code and publish it; keep it in the pipeline so it cannot drift |
 | Background work | `IHostedService` or `BackgroundService` for in-process work; a queue and a separate worker for anything that must survive a restart |
 

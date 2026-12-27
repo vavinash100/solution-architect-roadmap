@@ -1,6 +1,6 @@
 # 09 How models reason and run efficiently: reasoning models, caching, quantisation, experts and distillation
 
-**Step 132 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 4 h
+**Step 144 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 4 h
 
 
 > Information reflects December 2026. Azure first. **Web-checked (Dec 2026):** reasoning model behaviour in Azure OpenAI, and prompt caching, on Microsoft Learn. Model support, parameters and limits change often: verify for the model you deploy. No prices are stated.

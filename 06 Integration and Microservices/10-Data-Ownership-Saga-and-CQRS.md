@@ -1,6 +1,6 @@
 # 10 Data ownership, saga and CQRS
 
-**Step 84 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 3 h
+**Step 88 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 3 h
 
 
 > Information reflects December 2026. Azure first.
@@ -54,7 +54,7 @@ flowchart LR
 
 ## 9. How to use it (hands-on, Azure first)
 1. Create separate databases per service with separate identities.
-2. Implement the saga using Durable Functions (step 36 sample).
+2. Implement the saga using Durable Functions (step 37 sample).
 3. Build a projector function: on `OrderConfirmed`, upsert into Cosmos `order-summaries` keyed by `orderId`.
 4. Test replay: delete the read model, rebuild from events.
 - AWS: Step Functions + DynamoDB Streams. GCP: Workflows + Firestore.

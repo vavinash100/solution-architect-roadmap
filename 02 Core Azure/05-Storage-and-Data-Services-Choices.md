@@ -1,6 +1,6 @@
 # 05 Azure storage and data services in depth: blobs, files, disks, redundancy, lifecycle, databases and analytics
 
-**Step 16 of 204** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
+**Step 16 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
 
 
 > Information reflects December 2026. Azure SKU names, series letters, tier capabilities and limits change often: items marked "verify" were not checked against live documentation this round. No prices or limits are stated: use the pricing calculator and the service limits pages. Azure Cache for Redis Basic, Standard and Premium retire on 30 September 2028: use Azure Managed Redis for new work (checked earlier in this project). Database deep dives: [Azure SQL](../05%20Building%20Applications/04-Azure-SQL-Database-and-Managed-Instance-Deep-Dive.md) and [Cosmos DB](../05%20Building%20Applications/06-Azure-Cosmos-DB-Deep-Dive.md).
@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-**Read first:** [Cloud fundamentals and shared responsibility](../01%20Start%20Here/01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [Data modelling and database choice](../03%20System%20Design/05-Data-Modelling-and-Database-Choice.md) (step 28).
+**Read first:** [Cloud fundamentals and shared responsibility](../01%20Start%20Here/01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [Data modelling and database choice](../03%20System%20Design/05-Data-Modelling-and-Database-Choice.md) (step 29).
 
 ## 4. Why
 Storage is where the data lives, where most of the compliance obligations sit and where silent cost growth happens. It is also the layer with the most look-alike options: four ways to store a file, five redundancy settings and three different things that all sound like backup.
@@ -137,7 +137,7 @@ Account keys are the storage equivalent of a root password: full control, no att
 |---|---|
 | Relational, transactional, familiar SQL | Azure SQL Database, or PostgreSQL and MySQL Flexible Server ([deep dive](../05%20Building%20Applications/04-Azure-SQL-Database-and-Managed-Instance-Deep-Dive.md)) |
 | Global, low-latency, schema-flexible, very high throughput | Cosmos DB ([deep dive](../05%20Building%20Applications/06-Azure-Cosmos-DB-Deep-Dive.md)) |
-| Caching, sessions, leaderboards, rate limiting | Azure Managed Redis ([Azure services quick reference and in-memory data grids](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/15-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md)) |
+| Caching, sessions, leaderboards, rate limiting | Azure Managed Redis ([Azure services quick reference and in-memory data grids](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/23-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md)) |
 | Full-text and vector search, hybrid retrieval | Azure AI Search |
 | Lakehouse, warehouse, business intelligence | Microsoft Fabric; Databricks for heavy Spark |
 | Logs and time series at scale with fast queries | Azure Data Explorer, Log Analytics |
@@ -161,7 +161,7 @@ flowchart TD
 ```
 
 </details>
-The trap is the dependencies: a database pinned to one region whose diagnostic logs, backups or a managed service's metadata sit elsewhere. See [Compliance, privacy and data residency](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/09-Compliance-Privacy-and-Data-Residency.md).
+The trap is the dependencies: a database pinned to one region whose diagnostic logs, backups or a managed service's metadata sit elsewhere. See [Compliance, privacy and data residency](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/13-Compliance-Privacy-and-Data-Residency.md).
 
 ## 7. Need and when to use it
 **Use blob** for anything object-shaped, with lifecycle rules from day one. **Use Files** only where something must mount a share; a cloud-native design usually wants blob instead. **Use managed disks** only for what is attached to a virtual machine. **Use Data Lake Gen2** when analytics will read directories and need access control at that level. **Use ZRS or GZRS** for production data. **Avoid** account keys, public blob access, Archive for anything read more than rarely, redundancy as a substitute for backup, and one storage account holding everything from telemetry to regulated records, because its settings then have to satisfy the strictest case.

@@ -1,6 +1,6 @@
 # 11 Status codes and errors (RFC 9457)
 
-**Step 11 of 204** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
+**Step 11 of 218** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
 
 > Information reflects December 2026. Azure first. RFC 9457 obsoletes RFC 7807 (checked).
 
@@ -261,7 +261,7 @@ flowchart LR
 3. **Signal.** The number of requests goes **up** while the number of successful orders goes **down**.
 4. **Stop it now.** Limit the calls at the gateway with 429 and `Retry-After`, so that the system can breathe.
 5. **Fix it.** Answer 503 with `Retry-After: 30` when a dependency is down. In the app, wait longer after each attempt, add randomness, and give up after a few tries.
-6. **Prevent it.** Add a circuit breaker, which stops calling a system that is failing ([Circuit breakers, resilience, DR](../03%20System%20Design/14-Circuit-Breakers-Resilience-and-Disaster-Recovery.md), step 37).
+6. **Prevent it.** Add a circuit breaker, which stops calling a system that is failing ([Circuit breakers, resilience, DR](../03%20System%20Design/14-Circuit-Breakers-Resilience-and-Disaster-Recovery.md), step 38).
 
 ### A second failure: the error that said too much
 A login page answered "This email does not exist" or "Wrong password". An attacker tried a million addresses and got a list of real customers. **Fix:** the same sentence and the same status for both: "Email or password is not correct."

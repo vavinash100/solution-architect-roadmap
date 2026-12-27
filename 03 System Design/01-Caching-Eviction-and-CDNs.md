@@ -1,6 +1,6 @@
 # 01 Caching, eviction and CDNs
 
-**Step 24 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+**Step 25 of 218** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
 
 
 > Information reflects December 2026. Azure Redis naming was checked: Azure Cache for Redis is being retired in favour of Azure Managed Redis.
@@ -179,4 +179,4 @@ flowchart LR
 **Verify:** current Azure Managed Redis CLI commands and SKU names.
 
 ---
-**Previous:** [Azure governance: management groups, Policy, RBAC and ARM internals](../02%20Core%20Azure/12-Azure-Governance-Policy-RBAC-and-ARM-Internals.md) · **Next:** [Application architecture and boundaries](02-Application-Architecture-and-Boundaries.md) · [Learning path](../LEARNING-PATH.md)
+**Previous:** [Azure governance: management groups, Policy, RBAC and ARM internals](../02%20Core%20Azure/13-Azure-Governance-Policy-RBAC-and-ARM-Internals.md) · **Next:** [Application architecture and boundaries](02-Application-Architecture-and-Boundaries.md) · [Learning path](../LEARNING-PATH.md)

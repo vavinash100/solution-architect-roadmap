@@ -1,6 +1,6 @@
 # 13 Angular essentials for full-stack developers and architects
 
-**Step 73 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 3 h
+**Step 76 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 3 h
 
 
 > Information reflects December 2026 (Angular 22).
@@ -167,7 +167,7 @@ bootstrapApplication(App, {
   providers: [provideRouter(routes), provideHttpClient(withInterceptors([authInterceptor]))],
 });
 ```
-A guard improves the user experience only. The API must still authorise every call ([Token issuance, scopes, audience and API access control](../04%20APIs%20Identity%20and%20Security/12-Token-Issuance-Scopes-Audience-and-API-Access-Control.md)).
+A guard improves the user experience only. The API must still authorise every call ([Token issuance, scopes, audience and API access control](../04%20APIs%20Identity%20and%20Security/13-Token-Issuance-Scopes-Audience-and-API-Access-Control.md)).
 
 ## 10. Architecture patterns and a reference scenario
 Organise by feature, load each feature lazily, keep data access in services, keep components small. A workspace with shared libraries (Angular CLI or Nx) suits several applications.

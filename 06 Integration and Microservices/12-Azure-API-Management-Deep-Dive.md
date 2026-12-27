@@ -1,6 +1,6 @@
 # 12 Azure API Management deep dive: the front door for your APIs
 
-**Step 86 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
+**Step 90 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
 
 
 > Information reflects December 2026. Tier and multi-region facts were checked on Microsoft Learn in December 2026. No prices or limits are stated: check current pricing and the limits page.
@@ -16,7 +16,7 @@
 - **Novice:** sections 4 to 6 and 15. **Practitioner:** 7 to 9, 13 and 16. **Architect:** 10 to 14.
 
 ## 3. Prerequisites
-HTTP basics, [API gateway pattern](06-API-Gateway.md), and [tokens, scopes and audience](../04%20APIs%20Identity%20and%20Security/12-Token-Issuance-Scopes-Audience-and-API-Access-Control.md).
+HTTP basics, [API gateway pattern](06-API-Gateway.md), and [tokens, scopes and audience](../04%20APIs%20Identity%20and%20Security/13-Token-Issuance-Scopes-Audience-and-API-Access-Control.md).
 
 ## 4. Why
 When ten teams publish APIs, each one ends up writing its own authentication checks, rate limits, logging and versioning, and each does it differently. A gateway moves those cross-cutting jobs to one place. Consumers get one address and one catalogue, and you can change or move a backend without changing the callers.

@@ -1,6 +1,6 @@
 # Scenario questions: identity, security and DevSecOps
 
-**Step 189 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+**Step 203 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
 
 
 > Information reflects December 2026. All 10 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
@@ -99,7 +99,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Says the gateway already validates tokens.
 
-**Study:** [Auth And Security: Token Issuance Scopes Audience and API Access Control](../04%20APIs%20Identity%20and%20Security/12-Token-Issuance-Scopes-Audience-and-API-Access-Control.md)
+**Study:** [Auth And Security: Token Issuance Scopes Audience and API Access Control](../04%20APIs%20Identity%20and%20Security/13-Token-Issuance-Scopes-Audience-and-API-Access-Control.md)
 
 </details>
 
@@ -120,7 +120,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Passes the first token straight through.
 
-**Study:** [Auth And Security: OAuth2 OIDC and Access Control](../04%20APIs%20Identity%20and%20Security/04-OAuth2-OIDC-and-Access-Control.md)
+**Study:** [Auth And Security: OAuth2 OIDC and Access Control](../04%20APIs%20Identity%20and%20Security/05-OAuth2-OIDC-and-Access-Control.md)
 
 </details>
 
@@ -162,7 +162,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Assumes disabling the account ends every session at once.
 
-**Study:** [Auth And Security: Tokens Access ID Refresh and Silent Authentication](../04%20APIs%20Identity%20and%20Security/11-Tokens-Access-ID-Refresh-and-Silent-Authentication.md)
+**Study:** [Auth And Security: Tokens Access ID Refresh and Silent Authentication](../04%20APIs%20Identity%20and%20Security/12-Tokens-Access-ID-Refresh-and-Silent-Authentication.md)
 
 </details>
 
@@ -246,7 +246,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Blocks one IP address.
 
-**Study:** [Auth And Security: Web Attack Vectors and Defences](../04%20APIs%20Identity%20and%20Security/15-Web-Attack-Vectors-and-Defences.md)
+**Study:** [Auth And Security: Web Attack Vectors and Defences](../04%20APIs%20Identity%20and%20Security/16-Web-Attack-Vectors-and-Defences.md)
 
 </details>
 
@@ -267,7 +267,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Fixes the one query only.
 
-**Study:** [Data and Integration Architecture: Multi Tenant SaaS Architecture](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/05-Multi-Tenant-SaaS-Architecture.md)
+**Study:** [Data and Integration Architecture: Multi Tenant SaaS Architecture](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/06-Multi-Tenant-SaaS-Architecture.md)
 
 </details>
 

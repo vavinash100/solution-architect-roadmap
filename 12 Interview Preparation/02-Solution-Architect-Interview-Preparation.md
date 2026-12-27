@@ -1,6 +1,6 @@
 # 02 Solution Architect interview preparation
 
-**Step 186 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+**Step 200 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
 
 
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.

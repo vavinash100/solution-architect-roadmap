@@ -1,6 +1,6 @@
 # 03 Context engineering
 
-**Step 147 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+**Step 159 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
 
 
 > Information reflects December 2026. Azure first.
@@ -181,4 +181,4 @@ flowchart TB
 **Verify:** memory product names and status.
 
 ---
-**Previous:** [AI agents and agentic AI fundamentals](02-AI-Agents-and-Agentic-AI-Fundamentals.md) · **Next:** [Multi-agent systems](04-Multi-Agent-Systems.md) · [Learning path](../LEARNING-PATH.md)
+**Previous:** [AI agents and agentic AI fundamentals](02-AI-Agents-and-Agentic-AI-Fundamentals.md) · **Next:** [Agent memory](04-Agent-Memory.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,6 +1,6 @@
 # 01 System design for AI apps: scaling, caching, deployment and interview guide
 
-**Step 185 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 4 h
+**Step 199 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 4 h
 
 
 > Information reflects December 2026. Azure first.
@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Components](../10%20Agents%20and%20AI%20Architecture/21-LLM-and-Agentic-System-Components.md); [requirements](../01%20Start%20Here/06-Requirements-and-Trade-offs.md).
+[Components](../10%20Agents%20and%20AI%20Architecture/23-LLM-and-Agentic-System-Components.md); [requirements](../01%20Start%20Here/06-Requirements-and-Trade-offs.md).
 
 ## 4. Why
 The 20-section notes include LLM app architecture, prompt/chunking/vector DB design, model deployment and scaling, agents, tool calling, observability, cost, and an interview guide. Real architect interviews and RFP reviews use the same structure.
@@ -26,7 +26,7 @@ The 20-section notes include LLM app architecture, prompt/chunking/vector DB des
 ## 6. How it works
 1. Clarify: users, use case, accuracy, latency, data sensitivity, budget.
 2. Estimate: requests/s, tokens per request (input + output), storage for vectors, GPU or API limits.
-3. Draw components ([LLM and agentic system components deep dive](../10%20Agents%20and%20AI%20Architecture/21-LLM-and-Agentic-System-Components.md)).
+3. Draw components ([LLM and agentic system components deep dive](../10%20Agents%20and%20AI%20Architecture/23-LLM-and-Agentic-System-Components.md)).
 4. Deep dive: retrieval quality, caching, concurrency, streaming, tool safety.
 5. Scale: horizontal API tier, queue long jobs, batch embeddings, autoscale model endpoints, regional deployments.
 6. Operate: observability, evaluation, rollout, cost controls.
@@ -149,7 +149,7 @@ Authentication, tenant isolation, prompt-injection defences, PII redaction, audi
 ## 17. Further reading
 - System Design Concepts [README](../TOPICS.md#system-design-concepts)
 - Azure Architecture Center AI guidance (verify)
-- Practise with [LLM and agentic system components deep dive](../10%20Agents%20and%20AI%20Architecture/21-LLM-and-Agentic-System-Components.md) and [LLM application architecture and RAG](../10%20Agents%20and%20AI%20Architecture/01-LLM-Application-Architecture-and-RAG.md) open beside you, and then without them.
+- Practise with [LLM and agentic system components deep dive](../10%20Agents%20and%20AI%20Architecture/23-LLM-and-Agentic-System-Components.md) and [LLM application architecture and RAG](../10%20Agents%20and%20AI%20Architecture/01-LLM-Application-Architecture-and-RAG.md) open beside you, and then without them.
 
 ## 18. Gaps identified and filled
 **Also covered:** estimation method, case studies.

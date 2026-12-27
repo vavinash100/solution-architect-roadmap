@@ -1,6 +1,6 @@
 # 02 Hashing, encryption and key management
 
-**Step 46 of 204** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+**Step 48 of 218** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
 
 
 > Information reflects December 2026. Azure first.
@@ -45,6 +45,8 @@ flowchart LR
 </details>
 
 ### In short: post-quantum cryptography
+**Full document:** [Post-quantum readiness and crypto agility](03-Post-Quantum-Readiness-and-Crypto-Agility.md) (step 49).
+
 A large quantum computer could break RSA and elliptic-curve cryptography, which protect key exchange and signatures today. AES-256 and SHA-256 are affected far less. The risk already exists for data that must stay secret for many years, because someone can record it now and decrypt it later.
 
 NIST published the first standards in August 2024: **ML-KEM** (FIPS 203) for key exchange, and **ML-DSA** (FIPS 204) and **SLH-DSA** (FIPS 205) for signatures.
@@ -137,4 +139,4 @@ Separate duties (key admins vs users); audit key use; policy to require CMK for 
 **Also covered:** Rotation/recovery, CMK governance, nonce rules.
 
 ---
-**Previous:** [Requests, responses, pagination](01-Requests-Responses-and-Pagination.md) · **Next:** [Sessions vs JWTs](03-Sessions-vs-JWTs.md) · [Learning path](../LEARNING-PATH.md)
+**Previous:** [Requests, responses, pagination](01-Requests-Responses-and-Pagination.md) · **Next:** [Post-quantum readiness and crypto agility](03-Post-Quantum-Readiness-and-Crypto-Agility.md) · [Learning path](../LEARNING-PATH.md)

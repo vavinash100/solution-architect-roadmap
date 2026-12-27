@@ -1,6 +1,6 @@
 # 16 Multi-region architecture: active-passive, active-active and failover
 
-**Step 90 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
+**Step 94 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
 
 
 > Information reflects December 2026. Azure first. Service behaviour around regions changes: check the reliability guide for each service. No prices or limits are stated.
@@ -16,7 +16,7 @@
 - **Novice:** sections 4 to 6 and 15. **Practitioner:** 7 to 9, 13 and 16. **Architect:** 10 to 14.
 
 ## 3. Prerequisites
-[Well-Architected and disaster recovery](../02%20Core%20Azure/09-Well-Architected-Framework-and-Disaster-Recovery.md) and [traffic management](13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md).
+[Well-Architected and disaster recovery](../02%20Core%20Azure/10-Well-Architected-Framework-and-Disaster-Recovery.md) and [traffic management](13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md).
 
 ## 4. Why
 Availability zones protect against a datacentre failing inside a region. They do not protect against a whole region or a region-wide service problem, and they do not put your application near users on another continent. A second region can do both, at the price of money and complexity.

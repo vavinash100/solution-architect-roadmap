@@ -1,6 +1,6 @@
 # 17 Secure SDLC (SSDLC) and the NIST Secure Software Development Framework
 
-**Step 107 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+**Step 111 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** NIST SP 800-218 v1.1 (Feb 2022) is still the final SSDF; draft v1.2 (SP 800-218 Rev. 1) was published 17 Dec 2025 and its comment period closed 30 Jan 2026; SP 800-218A (July 2024) is the generative-AI community profile. Practice IDs below are from v1.1; v1.2 may renumber or add (sources differ on whether the new update practice is PS.4 or PW.10: verify). Tool names marked "verify" were not checked.
@@ -181,7 +181,7 @@ Patterns: *shift-left plus shift-right*, *policy as code*, *paved road templates
 | Performance Efficiency | Incremental scans, caching and parallel stages keep pipelines fast so developers do not bypass them. |
 
 ## 12. Security, governance and cost
-Treat the pipeline as production: separate duties, short-lived credentials (workload identity federation), no long-lived secrets in CI, pinned and verified third-party actions, isolated build agents, signed commits where appropriate, audit logs retained. Define who may accept risk and record the decision with an expiry date. Align data handling to [Compliance, privacy and residency](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/09-Compliance-Privacy-and-Data-Residency.md).
+Treat the pipeline as production: separate duties, short-lived credentials (workload identity federation), no long-lived secrets in CI, pinned and verified third-party actions, isolated build agents, signed commits where appropriate, audit logs retained. Define who may accept risk and record the decision with an expiry date. Align data handling to [Compliance, privacy and residency](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/13-Compliance-Privacy-and-Data-Residency.md).
 
 ## 13. Common pitfalls and anti-patterns
 - Buying scanners without triage ownership (alert fatigue).

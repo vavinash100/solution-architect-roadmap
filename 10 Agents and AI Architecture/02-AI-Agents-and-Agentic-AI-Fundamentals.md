@@ -1,6 +1,6 @@
 # 02 AI agents and agentic AI fundamentals
 
-**Step 146 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
+**Step 158 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
 
 
 > Information reflects December 2026. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-**Read first:** [LLMs: transformers, prompting and fine-tuning](../09%20AI%20Foundations%20and%20RAG/08-LLMs-Transformers-Prompting-and-Fine-Tuning.md). **Later, to go deeper:** [Agent patterns and orchestration](18-Agent-Patterns-and-Orchestration.md) (step 162).
+**Read first:** [LLMs: transformers, prompting and fine-tuning](../09%20AI%20Foundations%20and%20RAG/08-LLMs-Transformers-Prompting-and-Fine-Tuning.md). **Later, to go deeper:** [Agent patterns and orchestration](20-Agent-Patterns-and-Orchestration.md) (step 176).
 
 ## 4. Why
 Notes define agents (perceive, reason, plan, act), list types (rule-based, model-based, goal-based, utility-based, learning), architecture, memory, tool use, monitoring and deployment. Guidance on when not to use autonomy.
@@ -55,7 +55,7 @@ flowchart LR
 
 Anthropic reported that in its own systems agents used about 4 times the tokens of a chat, and multi-agent systems about 15 times. It also reported its multi-agent research system scoring 90.2% better than a single agent on an internal research evaluation, and noted that tasks with shared context or many dependencies, including most coding, suit it less. These are one company's measurements, not a general rule.
 
-**When to move from one agent to several:** there are too many tools for it to choose well; its context fills and quality falls; parts can run independently (research, checking several sources); or parts need different permissions. Keep actions that change data with one owner, because parallel writers can make conflicting assumptions. Route fixed steps with ordinary code rather than a model. See [Multi-agent systems](04-Multi-Agent-Systems.md).
+**When to move from one agent to several:** there are too many tools for it to choose well; its context fills and quality falls; parts can run independently (research, checking several sources); or parts need different permissions. Keep actions that change data with one owner, because parallel writers can make conflicting assumptions. Route fixed steps with ordinary code rather than a model. See [Multi-agent systems](05-Multi-Agent-Systems.md).
 
 ## 6. How it works
 loop: perceive → reason → plan → act → observe → repeat.
@@ -75,6 +75,8 @@ Patterns: **ReAct** (reason and act interleaved), **plan-and-execute** (plan fir
 Agent type table: rule-based (no memory), model-based (internal state), goal-based (search/plan), utility-based (trade-offs), learning (improves from experience).
 
 ### In short: context engineering and memory
+**Full document:** [Context engineering](03-Context-Engineering.md) (step 159) and [Agent memory](04-Agent-Memory.md) (step 160).
+
 **Context engineering** means choosing what the model sees at each step: rules, the task, the right tools, a few relevant facts, and short results from earlier steps. More text is not better: it costs more and can hide the important part.
 
 | Memory | Holds | Example | Watch |
@@ -147,7 +149,7 @@ Scenario: IT-helpdesk agent resets passwords only after human approval.
 | Performance Efficiency | Parallel tool calls; small models for routing. |
 
 ## 12. Security, governance and cost
-Excessive agency is the main risk ([Securing AI agents](15-Securing-AI-Agents.md)); separate identities per agent; kill switch; audit log.
+Excessive agency is the main risk ([Securing AI agents](17-Securing-AI-Agents.md)); separate identities per agent; kill switch; audit log.
 
 ## 13. Common pitfalls and anti-patterns
 - Autonomous agent where a workflow works.

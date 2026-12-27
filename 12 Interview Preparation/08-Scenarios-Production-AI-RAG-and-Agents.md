@@ -1,6 +1,6 @@
 # Scenario questions: production AI, RAG, agents and MCP
 
-**Step 192 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+**Step 206 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
 
 
 > Information reflects December 2026. All 9 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
@@ -162,7 +162,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Switches to the cheapest model with no evaluation.
 
-**Study:** [AI Solution Architecture: LLMOps Evaluation and Responsible AI](../10%20Agents%20and%20AI%20Architecture/19-LLMOps-Evaluation-and-Responsible-AI.md)
+**Study:** [AI Solution Architecture: LLMOps Evaluation and Responsible AI](../10%20Agents%20and%20AI%20Architecture/21-LLMOps-Evaluation-and-Responsible-AI.md)
 
 </details>
 
@@ -183,7 +183,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Changes the deployment name in production and waits.
 
-**Study:** [AI Systems Design and Guardrails: AI Evals Azure AWS GCP Ragas DeepEval](../10%20Agents%20and%20AI%20Architecture/23-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md)
+**Study:** [AI Systems Design and Guardrails: AI Evals Azure AWS GCP Ragas DeepEval](../10%20Agents%20and%20AI%20Architecture/25-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md)
 
 </details>
 
@@ -204,7 +204,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Exposes one tool that runs any query.
 
-**Study:** [MCP: MCP Security](../10%20Agents%20and%20AI%20Architecture/13-MCP-Security.md)
+**Study:** [MCP: MCP Security](../10%20Agents%20and%20AI%20Architecture/14-MCP-Security.md)
 
 </details>
 

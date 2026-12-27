@@ -1,6 +1,6 @@
 # 07 Azure Monitor and observability in practice
 
-**Step 67 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 3 h
+**Step 70 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 3 h
 
 
 > Information reflects December 2026. Concepts in [Observability and SLOs](../03%20System%20Design/17-Observability-and-SLOs.md).

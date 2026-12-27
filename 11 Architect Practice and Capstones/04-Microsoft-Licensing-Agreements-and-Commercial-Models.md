@@ -1,6 +1,6 @@
 # 04 Microsoft licensing and commercial models for architects: EA, MCA, CSP, Azure Hybrid Benefit, reservations and MACC
 
-**Step 175 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
+**Step 189 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft is gradually moving Enterprise Agreement customers to the Microsoft Customer Agreement; Software Assurance benefits including Azure Hybrid Benefit are not available in CSP and are not a standard MCA-E feature; Azure reservation exchanges for savings-plan-eligible services end on 1 February 2027; reservations and savings plans are not refunded for unused term. **Commercial terms change frequently and vary by country, segment and negotiation. Nothing here is pricing or legal advice: confirm every term with your Microsoft account team or licensing partner, and take professional advice on contracts.** No prices or discount percentages are stated.
@@ -153,7 +153,7 @@ The order matters: committing to the wrong size for three years locks in a mista
 1. **Price your own design:** take one architecture you have drawn in this learning set and build it in the Azure pricing calculator. Record the assumptions, not just the total.
 2. **Model the levers:** produce four totals for the same design: list price; with right-sizing; with Azure Hybrid Benefit applied where eligible; with a one-year and a three-year commitment on the steady tier. The spread is the conversation you take to the business.
 3. **Find the unclaimed benefit:** in a real or sample subscription, use Azure Advisor cost recommendations and the Cost Management reservation recommendations to list eligible but unapplied Azure Hybrid Benefit and commitment opportunities.
-4. **Tag for ownership:** confirm every resource carries an owner and cost-centre tag, enforced by policy ([Azure governance: management groups, Policy, RBAC and ARM internals](../02%20Core%20Azure/12-Azure-Governance-Policy-RBAC-and-ARM-Internals.md)), and build a cost view per team.
+4. **Tag for ownership:** confirm every resource carries an owner and cost-centre tag, enforced by policy ([Azure governance: management groups, Policy, RBAC and ARM internals](../02%20Core%20Azure/13-Azure-Governance-Policy-RBAC-and-ARM-Internals.md)), and build a cost view per team.
 5. **Set a budget with alerts** on a non-production subscription, plus auto-shutdown on development VMs, and measure the saving after two weeks.
 6. **Write the one-page commercial summary** an architect should attach to a design: assumptions, levers applied, levers available, commitments proposed, and the risks if the agreement changes.
 7. **Check the exchange deadline:** list any reservations for services covered by savings plans and note the 1 February 2027 change to exchanges when planning renewals.

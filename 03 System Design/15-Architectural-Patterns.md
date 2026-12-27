@@ -1,6 +1,6 @@
 # 15 Architectural patterns: reusable solutions to recurring system-level problems
 
-**Step 38 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 5 h
+**Step 39 of 218** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 5 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** the Azure Architecture Center cloud design patterns catalog presents its patterns as technology-agnostic, usable on Azure, other clouds, on-premises and hybrid. It frames patterns against the fallacies of distributed computing (the network is reliable, latency is zero, bandwidth is infinite), and a *Rate Limiting* pattern article was added in June 2026. Pattern names follow that catalog where one exists. Items tagged (for example Transactional Outbox, Inbox, BFF variants) come from the wider literature. No prices or limits are quoted; numbers in code are illustrative placeholders.
@@ -89,12 +89,12 @@ Architecture rarely invents new solutions. It **recognises a recurring problem a
 
 | Pattern | Problem | Solution in one line | Azure example | Watch out for |
 |---|---|---|---|---|
-| **Federated Identity** | Users and apps should not keep separate credentials | Delegate authentication to a trusted identity provider | Entra ID, external ID providers (see [Auth](../04%20APIs%20Identity%20and%20Security/10-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md)) | Dependency on the identity provider |
+| **Federated Identity** | Users and apps should not keep separate credentials | Delegate authentication to a trusted identity provider | Entra ID, external ID providers (see [Auth](../04%20APIs%20Identity%20and%20Security/11-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md)) | Dependency on the identity provider |
 | **Gatekeeper** | Exposed service must be shielded from hostile input | A hardened front component validates and forwards | WAF, API Management, a dedicated gateway | Gatekeeper compromise exposes everything behind it |
 | **Valet Key** | Client needs temporary direct access to a resource | Issue a scoped, time-limited token for the resource | SAS token or user delegation SAS (prefer identity-based access) | Over-broad or long-lived tokens |
 | **External Configuration Store** | Config in deployment packages is hard to change | Central config service | App Configuration + Key Vault | Secret handling. Cache and refresh |
 
-**F. AI-era patterns.** The catalog now also points to **orchestration patterns for multi-agent AI systems**. See [Multi-agent systems](../10%20Agents%20and%20AI%20Architecture/04-Multi-Agent-Systems.md). They are the same idea (coordination, hand-off, supervision) applied to LLM agents.
+**F. AI-era patterns.** The catalog now also points to **orchestration patterns for multi-agent AI systems**. See [Multi-agent systems](../10%20Agents%20and%20AI%20Architecture/05-Multi-Agent-Systems.md). They are the same idea (coordination, hand-off, supervision) applied to LLM agents.
 
 ## 6. How it works
 **1. Finding the right pattern: start from the symptom, not the name.**

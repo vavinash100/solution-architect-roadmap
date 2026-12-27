@@ -1,6 +1,6 @@
 # 05 Data access in .NET: EF Core, Dapper, migrations, performance and resilience against Azure SQL
 
-**Step 65 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+**Step 68 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
 
 
 > Information reflects December 2026. EF Core ships and is supported alongside the .NET version it targets, so the version policy in [The .NET platform for architects: runtimes, versions, project types, hosting](01-NET-Platform-Fundamentals-for-Architects.md) applies to it. Provider behaviour, package names and API details marked "verify" were not checked this round. No prices are stated.

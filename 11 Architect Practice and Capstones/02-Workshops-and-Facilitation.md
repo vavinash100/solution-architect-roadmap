@@ -1,6 +1,6 @@
 # 02 Workshops and facilitation
 
-**Step 173 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 2 h
+**Step 187 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 2 h
 
 
 > Information reflects December 2026. Azure first.
@@ -15,7 +15,7 @@ You will be able to:
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Quality attribute requirements](01-Quality-Attribute-Requirements.md), [Documentation and stakeholder skills](../02%20Core%20Azure/10-Architecture-Documentation-and-Stakeholder-Skills.md).
+[Quality attribute requirements](01-Quality-Attribute-Requirements.md), [Documentation and stakeholder skills](../02%20Core%20Azure/11-Architecture-Documentation-and-Stakeholder-Skills.md).
 
 ## 4. Why
 The knowledge an architect needs is spread over many people: sales, operations, security, finance and developers. Interviews collect it one view at a time. A well-run workshop puts the views side by side, so conflicts appear in week 1 and not at go-live.

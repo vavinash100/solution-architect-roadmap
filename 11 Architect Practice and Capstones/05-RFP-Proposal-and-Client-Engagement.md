@@ -1,6 +1,6 @@
 # 05 RFPs, proposals and client engagement
 
-**Step 176 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
+**Step 190 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
 
 
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Business case](03-Business-Case-TCO-and-Estimation.md); [Architecture documentation and stakeholder skills](../02%20Core%20Azure/10-Architecture-Documentation-and-Stakeholder-Skills.md).
+[Business case](03-Business-Case-TCO-and-Estimation.md); [Architecture documentation and stakeholder skills](../02%20Core%20Azure/11-Architecture-Documentation-and-Stakeholder-Skills.md).
 
 ## 4. Why
 Pre-sales and consulting architects win or lose work on clarity of scope, honesty about assumptions and credibility of the design.

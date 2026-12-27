@@ -1,6 +1,6 @@
 # 06 Architecture governance and technical debt
 
-**Step 177 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
+**Step 191 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
 
 
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Role and EA](../02%20Core%20Azure/11-Solution-Architect-Role-and-Enterprise-Architecture.md); [landing zones](../02%20Core%20Azure/01-Azure-Landing-Zones-and-Governance.md).
+[Role and EA](../02%20Core%20Azure/12-Solution-Architect-Role-and-Enterprise-Architecture.md); [landing zones](../02%20Core%20Azure/01-Azure-Landing-Zones-and-Governance.md).
 
 ## 4. Why
 Without governance, designs drift; with too much, delivery stalls. Architects balance both.

@@ -1,6 +1,6 @@
 # Real-time case study: e-commerce platform
 
-**Step 195 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+**Step 209 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
 
 
 > Information reflects December 2026. A practice design for an online shop, with 5 real-time challenges. Written for practice; not collected from real interviews, and not a description of how any real company builds its system.

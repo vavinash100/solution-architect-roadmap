@@ -1,6 +1,6 @@
 # 03 Design patterns and principles: code-level building blocks with C# and Python examples
 
-**Step 63 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+**Step 66 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
 
 
 > Information reflects December 2026. The 23 classic design patterns come from the 1994 book *Design Patterns* by Gamma, Helm, Johnson and Vlissides (the "Gang of Four", GoF). That catalogue is stable. Enterprise patterns (Repository, Unit of Work, Specification, Options, Result) and the SOLID principles are tagged from the wider literature. .NET class names reflect .NET 10 LTS (supported to November 2028 per the earlier web check in [The .NET platform for architects: runtimes, versions, project types, hosting](01-NET-Platform-Fundamentals-for-Architects.md)) and are marked "verify" where an exact API matters. No prices or limits are quoted. This document was **not** web-researched for this round because the subject is stable, so treat library names and licences as "verify".
@@ -526,7 +526,7 @@ flowchart TB
 - **Singleton and shared state.** A singleton holding user-specific state serves one user's data to another. Hold no per-request data in singletons.
 - **Prototype and deep copy.** Copying objects can copy secrets or tenant identifiers into the wrong place. Review what is copied.
 - **Command pattern and audit.** Commands as objects make audit trails easy. Record who issued what.
-- **Deserialisation.** Pattern-heavy plugin designs often deserialise unknown types. Restrict to known types ([Web attack vectors](../04%20APIs%20Identity%20and%20Security/15-Web-Attack-Vectors-and-Defences.md)).
+- **Deserialisation.** Pattern-heavy plugin designs often deserialise unknown types. Restrict to known types ([Web attack vectors](../04%20APIs%20Identity%20and%20Security/16-Web-Attack-Vectors-and-Defences.md)).
 - **Dependency risk.** Third-party pattern libraries (mediators, decorators, mappers) can change licence or lose maintenance. Check current licence terms and maintenance status before adopting, and prefer language features where adequate.
 - **Cost.** No cloud cost arises from the patterns themselves. The cost is engineering time: unnecessary abstraction is the expensive part.
 

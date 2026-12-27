@@ -1,6 +1,6 @@
 # 19 Incident management and post-incident review
 
-**Step 42 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+**Step 43 of 218** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
 
 
 > Information reflects December 2026. Azure first.
@@ -195,4 +195,4 @@ Actions: each with owner, date and type (prevent, detect, reduce impact)
 **Verify:** product names, retirements and CLI flags.
 
 ---
-**Previous:** [Error budgets and site reliability](18-Error-Budgets-and-Site-Reliability.md) · **Next:** [Deployment, evolution and cost](20-Deployment-Evolution-and-Cost.md) · [Learning path](../LEARNING-PATH.md)
+**Previous:** [Error budgets and site reliability](18-Error-Budgets-and-Site-Reliability.md) · **Next:** [Chaos engineering and fault injection](20-Chaos-Engineering-and-Fault-Injection.md) · [Learning path](../LEARNING-PATH.md)

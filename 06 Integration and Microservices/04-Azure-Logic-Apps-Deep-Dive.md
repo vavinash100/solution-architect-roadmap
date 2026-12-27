@@ -1,6 +1,6 @@
 # 04 Azure Logic Apps deep dive: workflows, connectors, hosting and error handling
 
-**Step 78 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
+**Step 82 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** the Consumption and Standard comparison, stateful and stateless workflows, hybrid deployment, retry policies, run-after settings, and Recurrence and Sliding Window behaviour, all on Microsoft Learn. Connector lists, limits, preview status and regional availability change: verify before you design to them. No prices are stated.

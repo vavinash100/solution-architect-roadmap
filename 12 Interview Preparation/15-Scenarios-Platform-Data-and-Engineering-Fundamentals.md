@@ -1,6 +1,6 @@
 # Scenario questions: platform, data and engineering fundamentals
 
-**Step 199 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 4 h
+**Step 213 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 4 h
 
 
 > Information reflects December 2026. All 14 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
@@ -177,7 +177,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Opens RDP to the internet.
 
-**Study:** [Azure Platform Deep Dives: Azure Virtual Desktop and Windows 365](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/11-Azure-Virtual-Desktop-and-Windows-365.md)
+**Study:** [Azure Platform Deep Dives: Azure Virtual Desktop and Windows 365](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/19-Azure-Virtual-Desktop-and-Windows-365.md)
 
 </details>
 
@@ -197,7 +197,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Renames the bucket.
 
-**Study:** [AWS for Solution Architects: Amazon S3 Storage Security and Cost](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/13-Amazon-S3-Storage-Security-and-Cost.md)
+**Study:** [AWS for Solution Architects: Amazon S3 Storage Security and Cost](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/21-Amazon-S3-Storage-Security-and-Cost.md)
 
 </details>
 
@@ -217,7 +217,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Claims they are identical.
 
-**Study:** [AWS for Solution Architects: AWS Global Infrastructure IAM EC2 and VPC](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/12-AWS-Global-Infrastructure-IAM-EC2-and-VPC.md)
+**Study:** [AWS for Solution Architects: AWS Global Infrastructure IAM EC2 and VPC](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/20-AWS-Global-Infrastructure-IAM-EC2-and-VPC.md)
 
 </details>
 

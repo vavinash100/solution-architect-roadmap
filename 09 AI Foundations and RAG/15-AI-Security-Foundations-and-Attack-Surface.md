@@ -1,6 +1,6 @@
 # 15 AI security foundations and attack surface
 
-**Step 138 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 2 h
+**Step 150 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 2 h
 
 
 > Information reflects December 2026. Azure first (Microsoft Foundry, formerly Azure AI Foundry).

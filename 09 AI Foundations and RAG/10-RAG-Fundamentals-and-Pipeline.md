@@ -1,6 +1,6 @@
 # 10 RAG fundamentals and pipeline
 
-**Step 133 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+**Step 145 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
 
 
 > Information reflects December 2026. Azure first.
@@ -82,7 +82,7 @@ Use for private, large or changing knowledge and when citations matter. **Avoid*
 2. Create an Azure AI Search index (text + vector fields) via the import wizard.
 3. Query: embed → `vector + keyword` search, `top=5`.
 4. Send chunks + question to a chat model; ask for answers only from context with citations.
-5. Evaluate on 20 questions (step 135).
+5. Evaluate on 20 questions (step 147).
 ```python
 ctx = "\n\n".join(c['text'] for c in chunks)
 prompt = f"Answer only from the context. Say 'not found' otherwise.\nContext:\n{ctx}\nQuestion: {q}"

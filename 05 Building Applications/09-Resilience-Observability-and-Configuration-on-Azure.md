@@ -1,6 +1,6 @@
 # 09 Making .NET production-ready on Azure: resilience, observability, configuration, secrets and feature flags
 
-**Step 69 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+**Step 72 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft.Extensions.Http.Resilience and Microsoft.Extensions.Resilience are built on Polly v8, developed with the Polly community; Microsoft.Extensions.Http.Resilience is the successor to Microsoft.Extensions.Http.Polly and is recommended for new projects; AddStandardResilienceHandler stacks several strategies in order (overall timeout, retry, rate limiter, circuit breaker, attempt timeout), and AddStandardHedgingHandler adds hedging. Package versions and option names change: verify before use. No prices are stated.

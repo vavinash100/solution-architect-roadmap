@@ -1,6 +1,6 @@
 # 03 Architectural styles: choosing the overall shape of a system
 
-**Step 26 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 4 h
+**Step 27 of 218** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 4 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** the Azure Architecture Center architecture-styles guide describes a style as a family of architectures that share certain characteristics, and lists N-tier, Web-Queue-Worker, Microservices, Event-driven, Big data and Big compute. The other styles here (modular monolith, service-based, hexagonal, microkernel, space-based, pipeline, peer-to-peer) come from the wider architecture literature and are tagged. Examples use a fictional online shop. No prices or limits are quoted; check current pricing.
@@ -62,7 +62,7 @@ The next two documents cover the other rows: [Architectural patterns](15-Archite
 
 **Also in the Azure guide (web-checked):** **Big data** (batch and stream pipelines, with managed services such as Microsoft Fabric simplifying the platform) and **Big compute** (simulation, risk modelling, rendering, using services such as Azure Batch). These are specialised for workloads with that profile. **Peer-to-peer** (no central server; each node is client and server) is a further style, relevant to blockchain and file sharing and rare in business architecture.
 
-**Note on space-based and Azure.** There is no single Azure product called a space-based platform. In-memory data grid ideas appear in [Azure services quick reference and in-memory data grids](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/15-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md). Treat any "space-based on Azure" design as a custom assembly and justify it carefully.
+**Note on space-based and Azure.** There is no single Azure product called a space-based platform. In-memory data grid ideas appear in [Azure services quick reference and in-memory data grids](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/23-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md). Treat any "space-based on Azure" design as a custom assembly and justify it carefully.
 
 **Styles versus principles.** *Domain-Driven Design* is not a style. It is a way of finding the **boundaries** (bounded contexts) that a modular monolith, service-based or microservices style then implements. See [Foundations and decomposition](../06%20Integration%20and%20Microservices/05-Microservices-Foundations-and-Decomposition.md).
 
@@ -311,7 +311,7 @@ flowchart LR
 
 </details>
 
-Each step was triggered by a **measured pain**, not by fashion. That is the habit to build. The full end-to-end version of this thinking is the [Ticketing capstone](21-Ticketing-Capstone.md).
+Each step was triggered by a **measured pain**, not by fashion. That is the habit to build. The full end-to-end version of this thinking is the [Ticketing capstone](22-Ticketing-Capstone.md).
 
 **Combining styles is normal.** Pattern catalogue for what to add at each step: [Architectural patterns](15-Architectural-Patterns.md) (Strangler Fig for extraction, Queue-Based Load Leveling for stage 1, Competing Consumers for the worker).
 

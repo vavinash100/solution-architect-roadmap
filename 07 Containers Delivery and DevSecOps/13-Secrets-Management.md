@@ -1,6 +1,6 @@
 # 13 Secrets management and secret scanning
 
-**Step 103 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 2 h
+**Step 107 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 2 h
 
 
 > Information reflects December 2026. **Verify:** examples often pin gitleaks `rev: v8.30.1`; the README retrieved showed `v8.24.2`. Check the releases page for the current tag before pinning.
@@ -14,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Pipeline](09-Secure-Pipeline-and-Tooling.md); [Service and API security](../04%20APIs%20Identity%20and%20Security/14-Service-and-API-Security.md).
+[Pipeline](09-Secure-Pipeline-and-Tooling.md); [Service and API security](../04%20APIs%20Identity%20and%20Security/15-Service-and-API-Security.md).
 
 ## 4. Why
 Once a secret is committed, it lives in history and forks; bots scrape public repos within minutes. Deleting the commit is not remediation; the secret must be revoked.

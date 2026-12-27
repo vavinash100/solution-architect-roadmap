@@ -1,6 +1,6 @@
 # Scenario questions: cloud and Azure architecture
 
-**Step 187 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+**Step 201 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
 
 
 > Information reflects December 2026. All 10 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
@@ -225,7 +225,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Agrees immediately, or refuses without options.
 
-**Study:** [AWS for Solution Architects: Azure AWS GCP Service Map and Choosing a Cloud](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/14-Azure-AWS-GCP-Service-Map-and-Choosing-a-Cloud.md)
+**Study:** [AWS for Solution Architects: Azure AWS GCP Service Map and Choosing a Cloud](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/22-Azure-AWS-GCP-Service-Map-and-Choosing-a-Cloud.md)
 
 </details>
 

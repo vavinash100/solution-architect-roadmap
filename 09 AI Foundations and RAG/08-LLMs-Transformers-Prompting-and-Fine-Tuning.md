@@ -1,6 +1,6 @@
 # 08 LLMs: transformers, prompting and fine-tuning
 
-**Step 131 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 5 h
+**Step 143 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 5 h
 
 
 > Information reflects December 2026. Azure first.
@@ -188,7 +188,7 @@ flowchart TB
 | Reliability | Retry/backoff on rate limits; fallback model. |
 | Security | Prompt injection and data leakage controls ([OWASP LLM Top 10 and prompt injection](20-OWASP-LLM-Top-10-and-Prompt-Injection.md)). |
 | Cost Optimization | Tokens are the cost unit: shorten prompts, cache, route (check pricing). |
-| Operational Excellence | Evaluation sets in CI ([LLMOps, evaluation and responsible AI](../10%20Agents%20and%20AI%20Architecture/19-LLMOps-Evaluation-and-Responsible-AI.md)). |
+| Operational Excellence | Evaluation sets in CI ([LLMOps, evaluation and responsible AI](../10%20Agents%20and%20AI%20Architecture/21-LLMOps-Evaluation-and-Responsible-AI.md)). |
 | Performance Efficiency | Streaming; smaller models for simple tasks. |
 
 ## 12. Security, governance and cost

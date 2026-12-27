@@ -2,20 +2,20 @@
 
 Updated 27 December 2026.
 
-## Short introduction exists, deep dive still open
-| Topic | Short version |
-|---|---|
-| Microsoft Fabric, data mesh, data contracts, master data | step 109 |
-| Power Platform, Microsoft Graph and Copilot extensibility | step 118 |
-| Compliance in practice: DPDP, GDPR, PCI DSS, HIPAA | step 117 |
-| Sustainability and FOCUS | step 19 |
-| Post-quantum cryptography | step 46 |
-| Agent memory and agent-to-agent protocols | steps 146, 148 |
+## Kept short on purpose
+| Topic | Short version | Why |
+|---|---|---|
+| Microsoft Fabric | step 113 | The product changes quickly. The introduction covers what an architect has to decide |
+| Power Platform, Microsoft Graph and Copilot extensibility | step 130 | The same reason |
 
-## Not yet written
-- Industry architectures: financial services, healthcare, public sector.
-- Specialised workloads: SAP on Azure, Azure VMware Solution, high-performance computing.
-- Chaos engineering in depth.
-- Mobile application architecture in depth.
+## On hold
 - One end-to-end Azure project that grows with the roadmap.
-- One-page decision guides and a 12-week study plan.
+
+## Worth checking again
+| Topic | Why | Where |
+|---|---|---|
+| Chaos Studio Workspaces | In preview | step 44 |
+| Memory in Foundry Agent Service | In preview | step 160 |
+| Microsoft's post-quantum plan | Announced for late January 2027 | step 49 |
+| HIPAA Security Rule | Still only proposed | step 128 |
+| India's DPDP duties | Main duties apply from 13 May 2027 | step 126 |

@@ -1,6 +1,6 @@
 # Scenario questions: design, security, delivery and AI topics
 
-**Step 200 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 4 h
+**Step 214 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 4 h
 
 
 > Information reflects December 2026. All 19 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
@@ -177,7 +177,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Picks one for everything.
 
-**Study:** [API Design: REST vs GraphQL vs gRPC](../04%20APIs%20Identity%20and%20Security/08-REST-vs-GraphQL-vs-gRPC.md)
+**Study:** [API Design: REST vs GraphQL vs gRPC](../04%20APIs%20Identity%20and%20Security/09-REST-vs-GraphQL-vs-gRPC.md)
 
 </details>
 
@@ -257,7 +257,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Builds SAML parsing by hand.
 
-**Study:** [Auth And Security: SSO SAML OAuth2 OIDC JWT and API Keys Explained](../04%20APIs%20Identity%20and%20Security/10-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md)
+**Study:** [Auth And Security: SSO SAML OAuth2 OIDC JWT and API Keys Explained](../04%20APIs%20Identity%20and%20Security/11-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md)
 
 </details>
 
@@ -337,7 +337,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Buys a stronger firewall only.
 
-**Study:** [Data and Integration Architecture: Zero Trust Security Architecture](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/06-Zero-Trust-Security-Architecture.md)
+**Study:** [Data and Integration Architecture: Zero Trust Security Architecture](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/07-Zero-Trust-Security-Architecture.md)
 
 </details>
 
@@ -397,7 +397,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Says more agents are smarter.
 
-**Study:** [Agentic AI and Frameworks: Multi Agent Systems](../10%20Agents%20and%20AI%20Architecture/04-Multi-Agent-Systems.md)
+**Study:** [Agentic AI and Frameworks: Multi Agent Systems](../10%20Agents%20and%20AI%20Architecture/05-Multi-Agent-Systems.md)
 
 </details>
 
@@ -417,7 +417,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Chooses by popularity.
 
-**Study:** [Agentic AI and Frameworks: Semantic Kernel and Microsoft Agent Framework](../10%20Agents%20and%20AI%20Architecture/07-Semantic-Kernel-and-Microsoft-Agent-Framework.md)
+**Study:** [Agentic AI and Frameworks: Semantic Kernel and Microsoft Agent Framework](../10%20Agents%20and%20AI%20Architecture/08-Semantic-Kernel-and-Microsoft-Agent-Framework.md)
 
 </details>
 
@@ -437,7 +437,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Wraps the notebook in an API.
 
-**Study:** [AI Solution Architecture: AI Development Lifecycle AIDLC](../10%20Agents%20and%20AI%20Architecture/26-AI-Development-Lifecycle-AIDLC.md)
+**Study:** [AI Solution Architecture: AI Development Lifecycle AIDLC](../10%20Agents%20and%20AI%20Architecture/28-AI-Development-Lifecycle-AIDLC.md)
 
 </details>
 

@@ -1,6 +1,6 @@
 # 08 DevSecOps foundations: shift left, shift right, CIA and risk
 
-**Step 98 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 2 h
+**Step 102 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 2 h
 
 
 > Information reflects December 2026. Azure/GitHub first.
@@ -14,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Security](../03%20System%20Design/16-Security-and-Trust-Boundaries.md), [Deployment](../03%20System%20Design/20-Deployment-Evolution-and-Cost.md).
+[Security](../03%20System%20Design/16-Security-and-Trust-Boundaries.md), [Deployment](../03%20System%20Design/21-Deployment-Evolution-and-Cost.md).
 
 ## 4. Why
 Security added at the end finds problems when they are most expensive to fix; teams ship faster than separate security reviews can follow. Automation turns security checks into the same fast feedback as unit tests.

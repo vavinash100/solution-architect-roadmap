@@ -1,6 +1,6 @@
 # 03 Scheduled and background jobs: timer triggers, Quartz.NET, Hangfire and the alternatives
 
-**Step 77 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
+**Step 81 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Azure Functions timer trigger, Logic Apps Recurrence and Sliding Window, Container Apps jobs, Hangfire licensing, and the Quartz.NET release lines and clustering. Other products are described from general knowledge: verify before you design to them. No prices are stated.

@@ -1,6 +1,6 @@
 # 05 Data modelling and database choice
 
-**Step 28 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+**Step 29 of 218** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
 
 
 > Information reflects December 2026. Check current pricing and limits. Azure first.

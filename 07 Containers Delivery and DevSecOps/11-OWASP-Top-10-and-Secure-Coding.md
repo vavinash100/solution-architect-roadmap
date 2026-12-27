@@ -1,6 +1,6 @@
 # 11 OWASP Top 10:2025 and secure coding
 
-**Step 101 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+**Step 105 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
 
 
 > Information reflects December 2026. The OWASP Top 10:2025 list was checked against owasp.org.
@@ -14,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Foundations](08-DevSecOps-Foundations.md); [Web attack vectors and defences](../04%20APIs%20Identity%20and%20Security/15-Web-Attack-Vectors-and-Defences.md).
+[Foundations](08-DevSecOps-Foundations.md); [Web attack vectors and defences](../04%20APIs%20Identity%20and%20Security/16-Web-Attack-Vectors-and-Defences.md).
 
 ## 4. Why
 A shared vocabulary for the most common web risks speeds triage and training. The 2025 edition shifted towards root causes and added supply chain and exception handling.

@@ -1,6 +1,6 @@
 # Scenario questions: system design, APIs and microservices
 
-**Step 188 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+**Step 202 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
 
 
 > Information reflects December 2026. All 10 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
@@ -99,7 +99,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Relies on a read followed by a separate write.
 
-**Study:** [System Design Concepts: Ticketing Capstone](../03%20System%20Design/21-Ticketing-Capstone.md)
+**Study:** [System Design Concepts: Ticketing Capstone](../03%20System%20Design/22-Ticketing-Capstone.md)
 
 </details>
 
@@ -267,7 +267,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Renames it and emails afterwards.
 
-**Study:** [API Design: Versioning Webhooks and Documentation](../04%20APIs%20Identity%20and%20Security/07-Versioning-Webhooks-and-Documentation.md)
+**Study:** [API Design: Versioning Webhooks and Documentation](../04%20APIs%20Identity%20and%20Security/08-Versioning-Webhooks-and-Documentation.md)
 
 </details>
 

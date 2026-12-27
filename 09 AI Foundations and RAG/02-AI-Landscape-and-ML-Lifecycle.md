@@ -1,6 +1,6 @@
 # 02 AI landscape and the machine learning lifecycle
 
-**Step 125 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+**Step 137 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
 
 
 > Information reflects December 2026. Azure first.
@@ -82,7 +82,7 @@ Use ML when rules are too complex to write, data exists, and an error rate is to
 ## 9. How to use it (hands-on, Azure first)
 1. Create an Azure Machine Learning workspace: `az ml workspace create -n mlw-learn -g rg-learn -l westeurope` (verify extension `ml`).
 2. Start a compute instance, open a notebook, load a sample CSV with pandas.
-3. Train a baseline (see step 126) and log metrics with MLflow.
+3. Train a baseline (see step 138) and log metrics with MLflow.
 4. Delete compute when idle (cost).
 - AWS: SageMaker Studio. GCP: Vertex AI Workbench.
 

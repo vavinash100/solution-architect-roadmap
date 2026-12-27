@@ -1,6 +1,6 @@
 # 01 Requests, responses and pagination
 
-**Step 45 of 204** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 2 h
+**Step 47 of 218** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 2 h
 
 
 > Information reflects December 2026. Azure first.
@@ -155,4 +155,4 @@ Do not trust sort field names; parameterise queries; do not leak total counts if
 **Also covered:** Keyset SQL, signed cursor, money handling.
 
 ---
-**Previous:** [Ticketing capstone](../03%20System%20Design/21-Ticketing-Capstone.md) · **Next:** [Hashing, encryption, key management](02-Hashing-Encryption-and-Key-Management.md) · [Learning path](../LEARNING-PATH.md)
+**Previous:** [Ticketing capstone](../03%20System%20Design/22-Ticketing-Capstone.md) · **Next:** [Hashing, encryption, key management](02-Hashing-Encryption-and-Key-Management.md) · [Learning path](../LEARNING-PATH.md)

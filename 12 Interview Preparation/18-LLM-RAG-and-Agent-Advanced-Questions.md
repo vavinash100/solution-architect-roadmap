@@ -1,6 +1,6 @@
 # 18 LLM, RAG, agents and AI system design: advanced interview questions
 
-**Step 202 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 4 h
+**Step 216 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 4 h
 
 
 > Information reflects December 2026. Answers are study summaries, not model answers to memorise.

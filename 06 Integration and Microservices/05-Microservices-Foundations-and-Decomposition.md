@@ -1,6 +1,6 @@
 # 05 Microservices foundations and decomposition
 
-**Step 79 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
+**Step 83 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
 
 
 > Information reflects December 2026. Azure first.
@@ -75,7 +75,7 @@ The shop is one application, a *monolith*, with twelve developers. Someone sugge
 
 ## 9. How to use it (hands-on, Azure first)
 1. Pick one capability (Notifications). Create a repo, Dockerfile and pipeline for it.
-2. Deploy to Container Apps (see step 25).
+2. Deploy to Container Apps (see step 26).
 3. Put APIM in front and route `/notifications/*` to it.
 4. Move its data into its own database; migrate with expand/contract.
 5. Add health endpoints `/healthz` and `/readyz`, OpenTelemetry.

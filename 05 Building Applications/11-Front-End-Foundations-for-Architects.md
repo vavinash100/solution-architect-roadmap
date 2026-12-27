@@ -1,6 +1,6 @@
 # 11 Front-end foundations for architects: browser, TypeScript, SPA, SSR and APIs
 
-**Step 71 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 3 h
+**Step 74 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 3 h
 
 
 > Information reflects December 2026.

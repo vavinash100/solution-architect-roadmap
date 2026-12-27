@@ -1,6 +1,6 @@
 # 13 Azure certifications and career roadmap
 
-**Step 184 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 2 h
+**Step 198 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 2 h
 
 
 > Information reflects December 2026. Certification names, codes and prerequisites change often (exams are retired and replaced): verify every item on Microsoft Learn before booking. Not career advice. Information reflects December 2026.
@@ -31,14 +31,14 @@ Suggested path (verify codes):
 |---|---|---|
 | Foundation | AZ-900 Azure Fundamentals | steps 1, 12 |
 | Admin core | AZ-104 Azure Administrator | steps 13–19, 67 |
-| Architect | AZ-305 Azure Solutions Architect Expert | Stages 3, 6 and 8, steps 20 and 21 |
-| Security | SC-500 Cloud and AI Security Engineer (replaced AZ-500, retired 31 August 2026), SC-100 Cybersecurity Architect | Stages 4 and 7, step 114 |
+| Architect | AZ-305 Azure Solutions Architect Expert | Stages 3, 6 and 8, steps 21 and 22 |
+| Security | SC-500 Cloud and AI Security Engineer (replaced AZ-500, retired 31 August 2026), SC-100 Cybersecurity Architect | Stages 4 and 7, step 119 |
 | AI | AI-901 (Azure AI Fundamentals exam, replaced AI-900), AI-103 Azure AI Apps and Agents Developer (replaced AI-102, retired 30 June 2026) | Stages 9 and 10 |
 | Data | DP-600/DP-700 (Fabric) or successors | Data Platform |
-| Developer (optional) | AI-200 Azure AI Cloud Developer (replaced AZ-204, retired 31 July 2026) | Stage 5, steps 15, 23, 123 |
+| Developer (optional) | AI-200 Azure AI Cloud Developer (replaced AZ-204, retired 31 July 2026) | Stage 5, steps 15, 24, 135 |
 | DevOps | AZ-400 | steps 17 and 18, Platform |
-| Multi-cloud | AWS Solutions Architect Associate/Professional; Google Professional Cloud Architect | steps 120 and 121 |
-| Enterprise | TOGAF Foundation/Certified | step 22 |
+| Multi-cloud | AWS Solutions Architect Associate/Professional; Google Professional Cloud Architect | steps 132 and 133 |
+| Enterprise | TOGAF Foundation/Certified | step 23 |
 
 ![Animated diagram: 6. How it works](../images/11-13-1.svg)
 

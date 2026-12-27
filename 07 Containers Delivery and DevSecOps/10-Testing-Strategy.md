@@ -1,6 +1,6 @@
 # 10 Testing strategy: what to test, where, and what blocks a release
 
-**Step 100 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+**Step 104 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
 
 
 > Information reflects December 2026. Azure and GitHub first. No prices or limits are stated: check current pricing.

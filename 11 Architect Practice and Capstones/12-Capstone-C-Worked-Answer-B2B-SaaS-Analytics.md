@@ -1,6 +1,6 @@
 # 12 Capstone C worked answer: B2B SaaS analytics product
 
-**Step 183 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
+**Step 197 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
 
 
 > Information reflects December 2026. Azure first. This is **one good answer, not the only one**. The company is fictional and every number is a stated assumption.
@@ -13,7 +13,7 @@
 - **Novice:** sections 4 to 6. **Practitioner:** 7 to 11. **Architect:** 10 to 14.
 
 ## 3. Prerequisites
-[Multi-tenant SaaS](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/05-Multi-Tenant-SaaS-Architecture.md), [streaming](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/02-Streaming-and-Real-Time-Data-Architecture.md) and [FinOps](../02%20Core%20Azure/08-Cost-Management-and-FinOps.md).
+[Multi-tenant SaaS](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/06-Multi-Tenant-SaaS-Architecture.md), [streaming](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/03-Streaming-and-Real-Time-Data-Architecture.md) and [FinOps](../02%20Core%20Azure/08-Cost-Management-and-FinOps.md).
 
 ## 4. Why
 **The brief.** 3,000 business customers, tiered plans and dashboards per customer. Enterprise customers require dedicated data and their own encryption keys.

@@ -1,6 +1,6 @@
 # 09 Capstone case studies: three architecture packs
 
-**Step 180 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 8 h
+**Step 194 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 8 h
 
 
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
@@ -14,14 +14,14 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-Complete most folders; start with [ticketing capstone](../03%20System%20Design/21-Ticketing-Capstone.md).
+Complete most folders; start with [ticketing capstone](../03%20System%20Design/22-Ticketing-Capstone.md).
 
 ## 4. Why
 Integrating concepts is the real skill. These cases force choices among the topics studied.
 
 ## 5. What it is
 **Plain language.** Three practice projects, each described as a customer brief you must design.
-**Technical definition.** Each case supplies a brief, constraints and prompts; you deliver an architecture pack (see [Architecture documentation and stakeholder skills](../02%20Core%20Azure/10-Architecture-Documentation-and-Stakeholder-Skills.md)).
+**Technical definition.** Each case supplies a brief, constraints and prompts; you deliver an architecture pack (see [Architecture documentation and stakeholder skills](../02%20Core%20Azure/11-Architecture-Documentation-and-Stakeholder-Skills.md)).
 
 ## 6. How it works
 Pack contents:
@@ -43,8 +43,8 @@ flowchart LR
 ```
 
 </details>
-**Case A: Retailer modernisation.** 200 stores, on-prem ERP and POS, e-commerce on a monolith, peak seasonal traffic x10. Goals: online scalability, nightly analytics, exit the datacentre in 18 months. Topics: migration ([Cloud migration and modernisation](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/08-Cloud-Migration-and-Modernisation.md)), landing zone, integration, data platform, hybrid connectivity, DR.
-**Case B: Regulated document assistant.** A healthcare provider wants a RAG assistant over clinical guidelines and internal policies; data must stay in-region; staff only see documents they may access. Topics: RAG, guardrails, compliance ([Compliance, privacy and data residency](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/09-Compliance-Privacy-and-Data-Residency.md)), Zero Trust, AI security, LLMOps.
+**Case A: Retailer modernisation.** 200 stores, on-prem ERP and POS, e-commerce on a monolith, peak seasonal traffic x10. Goals: online scalability, nightly analytics, exit the datacentre in 18 months. Topics: migration ([Cloud migration and modernisation](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/09-Cloud-Migration-and-Modernisation.md)), landing zone, integration, data platform, hybrid connectivity, DR.
+**Case B: Regulated document assistant.** A healthcare provider wants a RAG assistant over clinical guidelines and internal policies; data must stay in-region; staff only see documents they may access. Topics: RAG, guardrails, compliance ([Compliance, privacy and data residency](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/13-Compliance-Privacy-and-Data-Residency.md)), Zero Trust, AI security, LLMOps.
 **Case C: B2B SaaS analytics product.** 3,000 customers, tiered pricing, per-tenant dashboards, enterprise customers require dedicated data and customer-managed keys. Topics: multi-tenancy, data platform, API design, observability, FinOps, platform engineering.
 
 **Worked answers (try first, then compare):** [A](10-Capstone-A-Worked-Answer-Retailer-Modernisation.md), [B](11-Capstone-B-Worked-Answer-Regulated-Document-Assistant.md), [C](12-Capstone-C-Worked-Answer-B2B-SaaS-Analytics.md). Use the [templates](../templates/README.md) for your own pack.
@@ -135,7 +135,7 @@ Use fictional data only; do not use real customer information in practice packs.
 
 ## 17. Further reading
 - [Azure Architecture Center case studies](https://learn.microsoft.com/azure/architecture/browse/) and reference architectures (verify)
-- step 44 ticketing capstone
+- step 46 ticketing capstone
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

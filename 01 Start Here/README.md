@@ -2,7 +2,7 @@
 
 What an architect works with: the cloud, code, data, HTTP and trade-offs.
 
-Steps 1 to 11 of 204, about 35 hours. Read them in order.
+Steps 1 to 11 of 218, about 35 hours. Read them in order.
 
 | # | Step | Document | Study time |
 |---|---|---|---|

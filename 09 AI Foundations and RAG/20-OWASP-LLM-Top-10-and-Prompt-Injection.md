@@ -1,6 +1,6 @@
 # 20 OWASP LLM Top 10 (2025) and prompt injection
 
-**Step 143 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+**Step 155 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
 
 
 > Information reflects December 2026. The 2025 list names were checked against public summaries of the OWASP GenAI project; confirm on genai.owasp.org.
@@ -109,7 +109,7 @@ Principle: assume the model may be fully compromised by injected text; limit wha
 ### Worked failure walkthrough: the answer that became a script
 1. **What happened.** The assistant showed product descriptions. A supplier had written `<img src=x onerror=...>` in a description, and the model repeated it in its answer.
 2. **The page** displayed the answer as HTML. The script ran in the browser of every visitor who asked about this product.
-3. **Which risk is this?** LLM05, *improper output handling*. The model was only the messenger. It is the good old XSS from [Web attack vectors and defences](../04%20APIs%20Identity%20and%20Security/15-Web-Attack-Vectors-and-Defences.md).
+3. **Which risk is this?** LLM05, *improper output handling*. The model was only the messenger. It is the good old XSS from [Web attack vectors and defences](../04%20APIs%20Identity%20and%20Security/16-Web-Attack-Vectors-and-Defences.md).
 4. **Fix.** Treat a model's answer like the text of a stranger: show it as text, allow only simple formatting, and never pass it to a database, a command line or `eval`.
 5. **Prevent.** A test in which the model "answers" with a script, and the page must display it as text.
 

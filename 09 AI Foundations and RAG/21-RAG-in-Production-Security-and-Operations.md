@@ -1,6 +1,6 @@
 # 21 RAG in production: security and operations
 
-**Step 144 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+**Step 156 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
 
 
 > Information reflects December 2026. Azure first.
@@ -93,7 +93,7 @@ flowchart TB
 
 **Scenario 5: the model provider throttles or fails (429, 5xx).** Retry with backoff and `Retry-After`, queue non-interactive work, fall back to a second deployment or region where allowed, and show a clear message to users. Monitor token usage and set budgets.
 
-**Scenario 6: quality quietly degrades.** A new embedding model, chunk size or prompt changes recall. **Defence:** run the [evaluation set](../10%20Agents%20and%20AI%20Architecture/23-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md) before each change and on sampled production traffic; keep a golden dataset; track groundedness and retrieval relevance as release gates.
+**Scenario 6: quality quietly degrades.** A new embedding model, chunk size or prompt changes recall. **Defence:** run the [evaluation set](../10%20Agents%20and%20AI%20Architecture/25-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md) before each change and on sampled production traffic; keep a golden dataset; track groundedness and retrieval relevance as release gates.
 
 ![Animated diagram: Animated diagram: debugging a wrong RAG answer](../images/09-21-3.svg)
 

@@ -1,6 +1,6 @@
 # 04 Azure compute in depth: virtual machines, App Service, Container Apps, AKS, Functions and Batch
 
-**Step 15 of 204** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
+**Step 15 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
 
 
 > Information reflects December 2026. Azure SKU names, series letters, tier capabilities and limits change often: items marked "verify" were not checked against live documentation this round. No prices or limits are stated: use the pricing calculator and the service limits pages. Deep dives: [Container Apps](../07%20Containers%20Delivery%20and%20DevSecOps/04-Azure-Container-Apps-Deep-Dive.md) and [Functions](../06%20Integration%20and%20Microservices/02-Azure-Functions-and-Durable-Functions-Deep-Dive.md).
@@ -14,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-**Read first:** [Cloud fundamentals and shared responsibility](../01%20Start%20Here/01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [Deployment, evolution and cost](../03%20System%20Design/20-Deployment-Evolution-and-Cost.md) (step 43).
+**Read first:** [Cloud fundamentals and shared responsibility](../01%20Start%20Here/01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [Deployment, evolution and cost](../03%20System%20Design/21-Deployment-Evolution-and-Cost.md) (step 45).
 
 ## 4. Why
 Compute choice decides operations effort, scaling behaviour, cost shape and how easily you can move later. Teams routinely over-choose: Kubernetes for three services, virtual machines for a stateless web application. The cost shows up as an operations burden that nobody budgeted.
@@ -320,7 +320,7 @@ Decide and document who patches what for every compute service, because that lin
 ## 18. Gaps identified and filled
 **Also covered:** virtual machine families and disks, scale sets and zone design, App Service tiers and their feature gates, the honest AKS test, three scaling models, patching ownership per service, cost levers per service, migration paths in both directions, and a mixed-estate reference architecture.
 
-**See also:** [Azure Container Apps deep dive](../07%20Containers%20Delivery%20and%20DevSecOps/04-Azure-Container-Apps-Deep-Dive.md) and [Azure services quick reference](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/15-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md).
+**See also:** [Azure Container Apps deep dive](../07%20Containers%20Delivery%20and%20DevSecOps/04-Azure-Container-Apps-Deep-Dive.md) and [Azure services quick reference](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/23-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md).
 
 **See also:** [The .NET platform for architects: runtimes, versions, project types, hosting](../05%20Building%20Applications/01-NET-Platform-Fundamentals-for-Architects.md) for how .NET applications are packaged and hosted across these options.
 

@@ -1,6 +1,6 @@
 # 01 Quality attribute requirements
 
-**Step 172 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
+**Step 186 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
 
 
 > Information reflects December 2026. Azure first.
@@ -15,7 +15,7 @@ You will be able to:
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Requirements and trade-offs](../01%20Start%20Here/06-Requirements-and-Trade-offs.md), [The Solution Architect role](../02%20Core%20Azure/11-Solution-Architect-Role-and-Enterprise-Architecture.md).
+[Requirements and trade-offs](../01%20Start%20Here/06-Requirements-and-Trade-offs.md), [The Solution Architect role](../02%20Core%20Azure/12-Solution-Architect-Role-and-Enterprise-Architecture.md).
 
 ## 4. Why
 Features say what a system does. Quality attributes say how well it does it, and they drive most of the architecture: the number of regions, the database, the security model and the bill. A requirement nobody can test ("the system must be scalable") cannot be designed for, priced or accepted.
@@ -181,4 +181,4 @@ flowchart TB
 **Verify:** tool options and the current ISO edition.
 
 ---
-**Previous:** [Microsoft Foundry: the platform for AI apps and agents](../10%20Agents%20and%20AI%20Architecture/27-Microsoft-Foundry-Platform.md) · **Next:** [Workshops and facilitation](02-Workshops-and-Facilitation.md) · [Learning path](../LEARNING-PATH.md)
+**Previous:** [Microsoft Foundry: the platform for AI apps and agents](../10%20Agents%20and%20AI%20Architecture/29-Microsoft-Foundry-Platform.md) · **Next:** [Workshops and facilitation](02-Workshops-and-Facilitation.md) · [Learning path](../LEARNING-PATH.md)

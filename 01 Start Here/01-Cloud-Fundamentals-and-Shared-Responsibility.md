@@ -1,6 +1,6 @@
 # 01 Cloud fundamentals and the shared responsibility model
 
-**Step 1 of 204** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
+**Step 1 of 218** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
 
 > Information reflects December 2026. Azure first.
 
@@ -109,7 +109,7 @@ Start from the top of this list and stop at the first one that works:
 
 Every step down gives you more control and more work: patches, backups, monitoring and night calls.
 
-**When the cloud may not fit:** a machine in a factory that must work without internet, a law that keeps data in a place with no region, or a steady workload on hardware you already own. Mixed answers are common ([Hybrid, edge and IoT architecture](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/07-Hybrid-Edge-and-IoT-Architecture.md) comes later).
+**When the cloud may not fit:** a machine in a factory that must work without internet, a law that keeps data in a place with no region, or a steady workload on hardware you already own. Mixed answers are common ([Hybrid, edge and IoT architecture](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/08-Hybrid-Edge-and-IoT-Architecture.md) comes later).
 
 ## 8. Alternatives comparison
 | Idea | Azure | AWS | GCP | Other |
@@ -192,7 +192,7 @@ flowchart LR
 4. **Contain (minutes).** Turn off public access. Replace any keys that were in the files. Do not delete anything yet: you need the logs.
 5. **Understand (hours).** Use the storage logs to see what was read, and by whom. If logging was never turned on, you cannot know. That is a finding too.
 6. **Tell people.** Data protection laws may require you to inform customers or a regulator within a fixed time. Call the legal contact on day one.
-7. **Prevent.** Use Azure Policy to block public storage in every subscription, so the safe choice no longer depends on memory ([Azure governance in depth](../02%20Core%20Azure/12-Azure-Governance-Policy-RBAC-and-ARM-Internals.md)).
+7. **Prevent.** Use Azure Policy to block public storage in every subscription, so the safe choice no longer depends on memory ([Azure governance in depth](../02%20Core%20Azure/13-Azure-Governance-Policy-RBAC-and-ARM-Internals.md)).
 
 ### A second failure: the wrong kind of protection
 The shop runs two virtual machines in the same zone and calls it "highly available". The zone loses power and both stop. **Lesson:** two copies help only if they do not share the thing that fails. Spread them over zones.

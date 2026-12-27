@@ -1,6 +1,6 @@
 # 01 When to use AI, and when something simpler is better
 
-**Step 124 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+**Step 136 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
 
 
 > Information reflects December 2026. A decision guide rather than a product guide. No prices or limits are stated: check current pricing.
@@ -15,7 +15,7 @@
 - **Novice:** sections 4 to 7 and 15. **Practitioner:** 9, 13 and 16. **Architect:** 8 and 10 to 14.
 
 ## 3. Prerequisites
-None. **Later, to go deeper:** [AI landscape and the machine learning lifecycle](02-AI-Landscape-and-ML-Lifecycle.md) (step 125).
+None. **Later, to go deeper:** [AI landscape and the machine learning lifecycle](02-AI-Landscape-and-ML-Lifecycle.md) (step 137).
 
 ## 4. Why
 "Can we use AI?" is often asked before "what is the problem?". A model adds cost, delay, uncertain output and new risks. Sometimes that is well worth it. An architect's job is to say which case this is, with evidence.
@@ -122,7 +122,7 @@ baseline = evaluate(rules_extract, cases)
 candidate = evaluate(model_extract, cases)
 print(f"rules {baseline:.0%}  model {candidate:.0%}")
 ```
-`rules_extract`, `model_extract` and `cases` are your own. For free-text output use [evaluation tools](../10%20Agents%20and%20AI%20Architecture/23-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md), not equality.
+`rules_extract`, `model_extract` and `cases` are your own. For free-text output use [evaluation tools](../10%20Agents%20and%20AI%20Architecture/25-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md), not equality.
 
 5. Work out cost per case: model tokens, search, hosting and the minutes a person spends checking.
 6. Decide against the pass mark you agreed before step 3.
@@ -241,4 +241,4 @@ flowchart LR
 **Also covered:** The roadmap explained how to build AI systems but not when to decline. Links marked "verify" were not opened.
 
 ---
-**Previous:** [Azure services quick reference and in-memory data grids](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/15-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md) · **Next:** [AI landscape and the machine learning lifecycle](02-AI-Landscape-and-ML-Lifecycle.md) · [Learning path](../LEARNING-PATH.md)
+**Previous:** [Azure services quick reference and in-memory data grids](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/23-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md) · **Next:** [AI landscape and the machine learning lifecycle](02-AI-Landscape-and-ML-Lifecycle.md) · [Learning path](../LEARNING-PATH.md)

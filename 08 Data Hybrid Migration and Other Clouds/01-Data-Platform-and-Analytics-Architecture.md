@@ -1,6 +1,6 @@
 # 01 Data platform and analytics architecture
 
-**Step 109 of 204** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
+**Step 113 of 218** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
 
 
 > Information reflects December 2026. Azure first; verify product names and features, which change often.
@@ -43,6 +43,8 @@ flowchart LR
 5. Serve to BI, APIs and ML; govern with catalogue, quality rules and access control.
 
 ### In short: Fabric, data mesh, data contracts and master data
+**Full document:** [Data mesh, data contracts and master data](02-Data-Mesh-Data-Contracts-and-Master-Data.md) (step 114).
+
 **Microsoft Fabric** is one analytics service with one storage layer, **OneLake**. Its main parts are Data Factory (move data), Lakehouse and Warehouse (store and query), Real-Time Intelligence (streams) and Power BI (reports). You buy shared **capacity**, so one heavy job can slow other users: separate critical reporting from experiments. **Mirroring** copies operational databases into OneLake without building a pipeline. Microsoft points new warehouse work to Fabric, while Synapse remains supported for existing estates.
 
 **Data mesh** means each business domain owns and publishes its data as a product, on a shared platform with common rules. It suits large organisations with many domains. A small company should keep one central team.
@@ -161,4 +163,4 @@ Classify and mask personal data; separate raw (restricted) from curated; retenti
 **Also covered:** platform architecture, beyond SQL and data science basics.
 
 ---
-**Previous:** [Platform engineering and internal developer platforms](../07%20Containers%20Delivery%20and%20DevSecOps/18-Platform-Engineering-and-Internal-Developer-Platforms.md) · **Next:** [Streaming and real-time data architecture](02-Streaming-and-Real-Time-Data-Architecture.md) · [Learning path](../LEARNING-PATH.md)
+**Previous:** [Platform engineering and internal developer platforms](../07%20Containers%20Delivery%20and%20DevSecOps/18-Platform-Engineering-and-Internal-Developer-Platforms.md) · **Next:** [Data mesh, data contracts and master data](02-Data-Mesh-Data-Contracts-and-Master-Data.md) · [Learning path](../LEARNING-PATH.md)

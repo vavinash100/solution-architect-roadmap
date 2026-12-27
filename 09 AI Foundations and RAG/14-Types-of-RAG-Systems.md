@@ -1,6 +1,6 @@
 # 14 Types of RAG systems: the 25 variants and how to choose
 
-**Step 137 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+**Step 149 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
 
 
 > Information reflects December 2026. Names in this area are informal and overlap: several labels are used differently in papers and by vendors, so treat the list as a **vocabulary of techniques**, not 25 separate products. Papers and tools marked "verify" were not web-checked.
@@ -208,7 +208,7 @@ A *semantic layer*, where terms such as "revenue" are defined once, improves acc
 ```mermaid
 flowchart TD
     S[RAG answers are not good enough] --> E{Do you have a test set and metrics?}
-    E -->|no| T[Build one first: see step 135]
+    E -->|no| T[Build one first: see step 147]
     E -->|yes| P{What fails?}
     P -->|retrieval misses| H[Hybrid, rewriting, chunking, reranker]
     P -->|wrong or unsupported answers| C[Citations, grading, corrective step]
@@ -276,7 +276,7 @@ Patterns: *router + specialised pipelines*, *retrieve-grade-generate-check*, *ca
 | Performance Efficiency | Use hybrid and reranking for quality per millisecond; limit candidate counts; precompute summaries for hierarchical retrieval. |
 
 ## 12. Security, governance and cost
-Retrieved text is untrusted input (indirect prompt injection); apply access control at retrieval, not only at the UI; log citations for audit; federated and agentic variants widen the attack surface (see [MCP security](../10%20Agents%20and%20AI%20Architecture/13-MCP-Security.md) and [AI Security](../TOPICS.md#ai-security)); store user feedback and memories under retention and deletion rules.
+Retrieved text is untrusted input (indirect prompt injection); apply access control at retrieval, not only at the UI; log citations for audit; federated and agentic variants widen the attack surface (see [MCP security](../10%20Agents%20and%20AI%20Architecture/14-MCP-Security.md) and [AI Security](../TOPICS.md#ai-security)); store user feedback and memories under retention and deletion rules.
 
 ## 13. Common pitfalls and anti-patterns
 - Adopting a named variant because it is trending.
