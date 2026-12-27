@@ -56,7 +56,7 @@ Every LLM app; most critical with tools, private data or untrusted content.
 | Capability | Azure | AWS | GCP | Other |
 |---|---|---|---|---|
 | Injection detection | Prompt Shields (direct and indirect), Spotlighting | Bedrock Guardrails | Model Armor (verify) | NeMo Guardrails, Llama Guard, Lakera |
-| Output safety | Content Safety filters | Guardrails | Vertex safety | OpenAI-style moderation APIs |
+| Output safety | Content Safety filters | Guardrails | Vertex AI safety | OpenAI-style moderation APIs |
 | Red-teaming | PyRIT | Bedrock evaluations | Vertex evals | Garak, Promptfoo |
 
 ## 9. How to use it (hands-on, Azure first)

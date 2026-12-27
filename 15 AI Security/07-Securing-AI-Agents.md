@@ -51,7 +51,7 @@ Any agentic workflow. Start with narrow scope and expand with evidence.
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other |
 |---|---|---|---|---|
-| Agent platform | Microsoft Foundry Agent Service, Copilot Studio | Bedrock Agents / AgentCore (verify) | Vertex AI Agent Builder | LangGraph, Semantic Kernel, AutoGen (verify) |
+| Agent platform | Microsoft Foundry Agent Service, Copilot Studio | Amazon Bedrock AgentCore | Gemini Enterprise Agent Platform (formerly Vertex AI) | LangGraph, Microsoft Agent Framework |
 | Agent identity | Entra ID (agent identities; verify naming), managed identities | IAM roles | Service accounts | SPIFFE |
 | Sandbox execution | Container Apps dynamic sessions | Lambda/Fargate sandboxes | Cloud Run jobs | gVisor, Firecracker |
 | Tool governance | API Management as MCP/tool gateway, API Center | API Gateway | Apigee | MCP gateways |
