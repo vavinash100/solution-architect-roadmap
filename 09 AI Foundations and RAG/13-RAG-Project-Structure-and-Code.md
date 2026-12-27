@@ -23,6 +23,8 @@ The notes provide a project layout (config/settings.py, data/documents, loaders,
 **Plain language.** A tidy folder layout where each file does one job, so the project can be tested and changed.
 **Technical definition.** Layered modules with configuration from environment variables, dependency injection of the model and store, and a thin entry point.
 
+**Analogy.** A workshop with labelled drawers. You find the hammer in the dark. If everything lies in one box, you can still work, until a second person wants to help.
+
 ## 6. How it works
 ```text
 rag-project/
@@ -49,6 +51,40 @@ flowchart LR
 
 </details>
 Flow: ingest() loads → chunks → embeds → stores; ask(q) retrieves → builds prompt → calls LLM → prints answer and sources.
+
+### Walk through it: why these pieces?
+After three months, someone says: "We must change from Ollama to Azure." Look at what must be touched:
+
+| Structure | What changes |
+|---|---|
+| Everything in one file of 600 lines | You search for every call, and you miss one |
+| As shown above | One file, `src/llm.py`, and one line in the settings |
+
+This works because the rest of the program knows only a small **promise**: "give me a text, and I return a text".
+```python
+from typing import Protocol
+
+
+class ChatModel(Protocol):
+    def answer(self, prompt: str) -> str: ...
+
+
+class FakeModel:
+    """For tests: no network, no cost, always the same answer."""
+    def answer(self, prompt: str) -> str:
+        return "not found" if "refund" not in prompt.lower() else "30 days [policy.pdf]"
+
+
+def ask(question: str, context: list[str], model: ChatModel) -> str:
+    joined = "\n".join(context)
+    return model.answer(f"Answer only from this text:\n{joined}\n\nQuestion: {question}")
+
+
+assert ask("How long?", ["Refund within 30 days"], FakeModel()) == "30 days [policy.pdf]"
+```
+The `FakeModel` is worth a lot. You can test the cutting, the searching and the prompt in milliseconds, without paying for a model.
+
+**What to test without a model:** the pieces have the right size, a table is not cut in half, a document without a date is refused, a user without rights finds nothing.
 
 ## 7. Need and when to use it
 Use this layout for prototypes and small services; move to a framework or managed service when scale or governance demands. **Avoid** committing `.env`.
@@ -86,6 +122,15 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: it worked until Tuesday
+1. **What happened.** On Tuesday the project failed on the server. Nobody had changed the code.
+2. **Why.** `requirements.txt` said only `langchain`, with no version. The server installed a new one that night, in which a function had a new name.
+3. **Contain.** Go back to yesterday's container image. (There was one. Lucky.)
+4. **Fix.** Write exact versions, best with a lock file, and update on purpose, with tests.
+5. **Prevent.** Build once and move the **same image** from test to production. Never install on the production server.
+
+**A second failure: ingesting twice.** Someone ran `ingest` a second time, and now every text was in the index twice. All five results were the same sentence. **Fix:** give each piece an id made from the file and its position, so that a second run replaces instead of adding.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -128,6 +173,8 @@ flowchart TB
 
 ## 17. Further reading
 - Chroma documentation; Ollama documentation (verify)
+
+- [Develop a RAG solution, a design guide](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** adapters, deployment, security.

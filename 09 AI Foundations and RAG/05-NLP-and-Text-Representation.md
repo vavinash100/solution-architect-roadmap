@@ -23,6 +23,8 @@ This document covers preprocessing, TF-IDF, Word2Vec/GloVe, n-grams, RNN/LSTM an
 **Plain language.** Turning human language into something a computer can compare and learn from.
 **Technical definition.** *Tokenisation*, *stemming/lemmatisation*, *stop-word removal*; representations: *bag-of-words*, *TF-IDF* (term frequency × inverse document frequency), *word embeddings* (dense vectors, Word2Vec, GloVe), *contextual embeddings* (transformers).
 
+**Analogy.** Two ways to compare books. You can count the words that both use: "this one says *ship* 40 times, and so does that one". Or you can put books with a similar **meaning** on the same shelf, even if they use different words. The first is TF-IDF. The second is an embedding.
+
 ## 6. How it works
 1. Clean text: lowercase, remove noise, tokenise.
 2. Represent: sparse (BoW, TF-IDF) or dense (embeddings).
@@ -40,6 +42,28 @@ flowchart LR
 
 </details>
 Attention lets each token weigh other tokens: scores = softmax(QKᵀ/√d)·V.
+
+### Walk through it: from words to numbers
+Three messages arrive at the shop:
+
+1. "My parcel is late"
+2. "Where is my package?"
+3. "My invoice is wrong"
+
+**Counting words.** Messages 1 and 3 share "my" and "is". Messages 1 and 2 also share "my" and "is", but not *parcel* and *package*. By counting, all three look about equally alike. That is not helpful.
+
+**TF-IDF** makes frequent words such as "my" unimportant and rare words important. That is better: *parcel* and *invoice* now count. But *parcel* and *package* still have nothing in common for the computer.
+
+**Embeddings** turn each message into a list of numbers. Messages with a similar meaning get similar numbers, so 1 and 2 are now close to each other, and 3 is far away.
+
+**Is the old way useless?** No. For exact words such as an order number, an error code or a name, counting words is often better. This is why good search systems use **both** ([Chunking, embeddings and vector databases](11-Chunking-Embeddings-and-Vector-Databases.md)).
+
+| Task | Start with |
+|---|---|
+| Sort tickets into five groups, with thousands of examples | TF-IDF with a simple model: cheap, fast, easy to explain |
+| Sort them with very few examples | A language model |
+| Find similar texts | Embeddings |
+| Find an exact code | Word search |
 
 ## 7. Need and when to use it
 Classic NLP (TF-IDF + logistic regression) for simple classification with little data; transformers/APIs for semantics. **Avoid** training language models from scratch.
@@ -74,6 +98,15 @@ flowchart LR
 ```
 
 </details>
+
+### Worked failure walkthrough: the missing "not"
+1. **What happened.** A program sorted reviews into good and bad. "This pen is **not** good" was counted as good.
+2. **Why.** The cleaning step removed small, frequent words, the *stop words*. "Not" is on that list.
+3. **Signal.** The number of good reviews did not fit the number of returns.
+4. **Fix.** Keep words that change the meaning: *not, never, without*. Look at pairs of words, or use a model that reads whole sentences.
+5. **Prevent.** Collect 50 difficult examples, with negation, irony, spelling mistakes and two languages in one sentence. Test them after every change.
+
+**A second failure: only English was tested.** In India people write "Parcel abhi tak nahi aaya". The model had never seen this. **Fix:** test with real messages from real customers.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -120,6 +153,8 @@ Text often contains personal data: redact, set retention, choose region.
 ## 17. Further reading
 - Jurafsky & Martin, Speech and Language Processing (verify)
 - spaCy docs
+
+- [Hugging Face course, natural language processing](https://huggingface.co/learn) (free, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** managed services, privacy, evaluation.

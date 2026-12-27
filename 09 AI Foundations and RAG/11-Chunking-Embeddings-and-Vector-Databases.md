@@ -23,6 +23,8 @@ This document covers chunking strategies, embedding models, vector DBs (Chroma, 
 **Plain language.** Cut documents into sensible pieces, turn each into a list of numbers capturing meaning, and store them for similarity search.
 **Technical definition.** *Chunking* (fixed-size with overlap, recursive/heading-aware, semantic); *embedding* vectors (hundreds to thousands of dimensions); similarity: cosine, dot product, Euclidean; *ANN* (approximate nearest neighbour) indexes: HNSW, IVF, product quantisation.
 
+**Analogy.** Cutting a cookbook. If you cut after every ten lines, a recipe is torn apart: the ingredients are on one card and the oven temperature on another. If you never cut, you hand someone the whole book when they ask for the oven temperature. Cut **between the recipes**, and write the name of the recipe on every card.
+
 ## 6. How it works
 1. Parse documents (tables and headings preserved).
 2. Chunk (for example 300–800 tokens with 10–20% overlap; tune on your data).
@@ -42,6 +44,44 @@ flowchart LR
 
 </details>
 Changing the embedding model means re-embedding everything.
+
+### Walk through it: how "similar" becomes a number
+Real vectors have hundreds of numbers. Here are three, invented for this example: *about returning*, *about money*, *about animals*.
+```python
+import math
+
+
+def similarity(a, b):
+    dot = sum(x * y for x, y in zip(a, b))
+    return dot / (math.dist(a, [0] * len(a)) * math.dist(b, [0] * len(b)))
+
+
+question = [0.9, 0.3, 0.0]              # "Can I send my book back?"
+chunks = {
+    "Refunds are possible within 30 days": [0.8, 0.5, 0.0],
+    "We ship to all cities in India": [0.1, 0.2, 0.0],
+    "Our office dog is called Bruno": [0.0, 0.0, 1.0],
+}
+for text, vector in sorted(chunks.items(), key=lambda c: -similarity(question, c[1])):
+    print(f"{similarity(question, vector):.2f}  {text}")
+```
+```text
+0.97  Refunds are possible within 30 days
+0.71  We ship to all cities in India
+0.00  Our office dog is called Bruno
+```
+The question and the best text share **no important word**, and they still match, because their numbers point in the same direction.
+
+**Notice the second line.** 0.71 looks high, but the text is not useful. There is **always** a "best" match, even when nothing fits. So set a lower limit, or let the model say "not found".
+
+**How large should a piece be?**
+
+| Text | Good cut |
+|---|---|
+| Questions and answers | One pair per piece |
+| Contract | One clause, with its number and heading |
+| Manual | One section, with the title of the chapter added |
+| Table | Keep the header row with every part |
 
 ## 7. Need and when to use it
 Vector search for semantic queries; keep keyword search for exact IDs/codes. **Avoid** huge dimensions or fine chunking without evidence they help.
@@ -78,6 +118,14 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: error code E-4471
+1. **What happened.** An engineer asked, "What does E-4471 mean?" The assistant explained E-4417.
+2. **Why.** For an embedding, both are "some error code", so they are almost the same. It knows meaning, not exact characters.
+3. **Fix.** **Hybrid search:** a word search finds the exact code, the vector search finds the meaning, and both lists are combined.
+4. **Prevent.** Put exact things in your test questions: codes, product numbers, names, paragraph numbers.
+
+**A second failure: the new model and the old index.** The team changed the embedding model for the questions but not for the stored texts. The numbers now came from two different "languages", and the results were random. **Rule:** a new embedding model means a new index for everything. Build it beside the old one, compare, and then switch.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -125,6 +173,8 @@ Embeddings can leak information about source text: protect the index like the do
 ## 17. Further reading
 - pgvector README
 - Azure AI Search vector search docs (verify)
+
+- [Vector search in Azure AI Search](https://learn.microsoft.com/azure/search/vector-search-overview) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** ANN, hybrid, store selection, deletion.

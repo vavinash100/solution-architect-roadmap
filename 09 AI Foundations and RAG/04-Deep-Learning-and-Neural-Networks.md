@@ -23,6 +23,8 @@ Deep Learning notes: neuron, forward propagation, loss functions, backpropagatio
 **Plain language.** Many simple units arranged in layers; training nudges their weights to reduce errors.
 **Technical definition.** A neuron computes `a = f(w·x + b)`; layers stack neurons; *loss* measures error; *backpropagation* applies the chain rule to get gradients; *gradient descent* (SGD, Adam) updates weights.
 
+**Analogy.** Tuning an old radio. You turn the button a little, listen whether the noise gets less, and turn a little more. A neural network has millions of buttons (**weights**). *Loss* is the noise, and *gradient descent* is the turning.
+
 ## 6. How it works
 1. Forward pass: inputs → hidden layers → output.
 2. Compute loss (MSE for regression, cross-entropy for classification).
@@ -42,6 +44,38 @@ flowchart LR
 
 </details>
 Activations: ReLU (default hidden), sigmoid (binary output), softmax (multi-class), tanh.
+
+### Walk through it: a network with one weight
+The computer should learn that the right answer is always 3 times the input. It begins with a wrong guess: 0.
+```python
+examples = [(1, 3), (2, 6), (3, 9)]
+weight, step = 0.0, 0.05
+
+for epoch in range(1, 6):
+    slope = sum(2 * (weight * x - y) * x for x, y in examples) / len(examples)
+    weight -= step * slope
+    loss = sum((weight * x - y) ** 2 for x, y in examples) / len(examples)
+    print(f"round {epoch}: weight {weight:.2f}, error {loss:.2f}")
+```
+```text
+round 1: weight 1.40, error 11.95
+round 2: weight 2.15, error 3.40
+round 3: weight 2.54, error 0.97
+round 4: weight 2.76, error 0.27
+round 5: weight 2.87, error 0.08
+```
+Nobody told it the number 3. It found the direction in which the error gets smaller, and took small steps. Large models do the same with billions of weights. That is why they need so much computing power, and why nobody can point to "the weight that knows cats".
+
+**The step size matters.** Too small: it takes for ever. Too large: it jumps over the goal, and the error grows. Try `step = 0.3` and see what happens.
+
+**What does an architect decide?** Rarely the layers. Mostly this:
+
+| Question | Usual answer |
+|---|---|
+| Do we train a network from zero? | Almost never |
+| Do we adapt an existing one? | Sometimes, with a few thousand good examples |
+| Do we use a ready-made service? | Usually the best start |
+| Do we need a GPU for using it? | For large models, yes; small ones often run without |
 
 ## 7. Need and when to use it
 Use DL for unstructured data (images, audio, text) and very large datasets. **Avoid** for small tabular data where gradient boosting wins and is cheaper.
@@ -74,6 +108,15 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: the GPU that ran all weekend
+1. **What happened.** On Friday afternoon a training job crashed after ten minutes. The expensive machine with four GPUs kept running until Monday.
+2. **Signal.** The cost alert, on Monday morning.
+3. **Contain.** Stop the machine. Check for other machines that do nothing.
+4. **Fix.** Use a training cluster with a **minimum of zero machines**. It starts for a job and disappears after it.
+5. **Prevent.** A maximum run time for every job, checkpoints every 30 minutes so that a crash does not cost everything, and a short test on a small part of the data before the long run.
+
+**A second failure: the network learned the wrong thing.** A model for "wolf or dog" was very good, until someone saw that all wolf photos had snow in the background. It had learned snow. **Fix:** look at the mistakes, and at *why* it decides, not only at the score.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -124,6 +167,8 @@ Treat model files as code (supply chain); restrict who can download models; cont
 ## 17. Further reading
 - Stanford CS231n and fast.ai course (verify)
 - pytorch.org tutorials
+
+- [Neural networks, a visual introduction](https://www.3blue1brown.com/topics/neural-networks) (3Blue1Brown, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** GPU, cost, serving and governance considerations.

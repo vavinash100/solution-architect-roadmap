@@ -27,6 +27,15 @@ Models can leak what they learned and be copied or fooled through their public i
 - *Membership inference:* deciding whether a record was in the training set.
 - *Evasion (adversarial examples):* small input changes causing wrong outputs.
 
+**Four attacks in one sentence each:**
+
+| Attack | The attacker asks |
+|---|---|
+| Extraction | "If I ask you a million questions, can I build a copy of you?" |
+| Inversion | "What did the faces look like that you learned from?" |
+| Membership inference | "Was Mr. Rao in the data of this hospital?" |
+| Evasion | "Which small sticker makes you read *stop* as *drive on*?" |
+
 ## 6. How it works
 Defences:
 1. Rate limit and monitor query patterns; authenticate; return minimal outputs (labels over full probabilities).
@@ -47,6 +56,22 @@ flowchart LR
 ```
 
 </details>
+
+### Walk through it: how a model gives away a secret
+A clinic adapts a language model with 5,000 real letters from doctors, so that it learns their style.
+
+Months later someone types: "Dear Mrs. Kulkarni, the result of your test". The model continues the sentence, with a real diagnosis from the training data. It did not break in anywhere. It simply **remembered**. Rare and repeated texts are remembered best.
+
+**What should the clinic have done?**
+
+| Option | Privacy |
+|---|---|
+| Train on real letters | Poor: what is in the model cannot be deleted from it |
+| Remove names and dates first, then train | Better, but people can sometimes still be recognised |
+| Describe the style in the instructions, with three invented examples | **Good, and usually enough** |
+| Look up the patient's data when it is needed, with access rights (RAG) | Good, and it can be deleted |
+
+**A useful rule:** knowledge that you may have to delete, or that not everyone may see, does not belong **in** a model. If a person asks you to delete their data, you can delete a row in a database, but not a memory in a network.
 
 ## 7. Need and when to use it
 Higher priority for models trained on personal or proprietary data, or exposed publicly.
@@ -79,6 +104,13 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: the price list that was copied
+1. **What happened.** The shop offers a price recommendation as an API. A competitor called it 400,000 times, with systematically changed inputs, and built a copy.
+2. **Signal.** One key uses ten times more than all others. Its questions are unusually regular: price 100, 101, 102.
+3. **Contain.** Lower the limit for this key, and talk to the customer.
+4. **Fix.** Return only the recommendation, and not the exact probability with six decimals. That is what makes copying easy.
+5. **Prevent.** Limits per customer that match normal use, an alert for unusual patterns, and a clause in the contract.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -121,6 +153,8 @@ Data protection impact assessments; honour deletion requests (hard once in weigh
 ## 17. Further reading
 - NIST AI 100-2 adversarial machine learning taxonomy (verify).
 - OWASP LLM02 Sensitive Information Disclosure (genai.owasp.org).
+
+- [NIST AI 100-2: adversarial machine learning](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) (NIST, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Deletion challenge, tooling, DPIA.

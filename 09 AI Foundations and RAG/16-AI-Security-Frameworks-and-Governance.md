@@ -29,6 +29,8 @@ Teams need shared language and evidence for risk, audit and regulation. Framewor
 - **ISO/IEC 42001:** AI management system standard (certifiable).
 - **EU AI Act:** regulation with risk tiers and obligations; after the 2026 Digital Omnibus, high-risk obligations apply from 2 December 2027 for stand-alone systems and 2 August 2028 for those embedded in products ([European Parliament](https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-omnibus-on-ai)).
 
+**Analogy.** Rules for a car. The driving licence, the yearly inspection, the traffic law and the maker's manual are four different things, with different purposes. You need all of them at some point, but not all at once.
+
 ## 6. How it works
 | Purpose | Use |
 |---|---|
@@ -51,6 +53,26 @@ flowchart TB
 ```
 
 </details>
+
+### Walk through it: which one does the shop need?
+The shop has two AI systems: an assistant for questions, and a model that sorts **job applications**.
+
+1. **Write down what you have.** Many companies fail here: nobody knows how many AI tools are used.
+2. **How bad can it be?** The assistant can annoy someone. The job tool can take away a chance in life. Under the EU AI Act, tools for hiring belong to the *high-risk* group, if the shop hires people in the EU.
+3. **Choose the effort to match.**
+
+| | Assistant | Job applications |
+|---|---|---|
+| OWASP list as a checklist | Yes | Yes |
+| Tell people that they talk to an AI | Yes | Yes |
+| A person makes the final decision | Only for refunds | **Always** |
+| Test whether groups are treated equally | A small test | A thorough one, repeated |
+| Documents for the authorities | No | Yes |
+| Legal advice | Short | Before you start |
+
+4. **Give each system an owner,** with a name and a date for the next review.
+
+**The honest question for the second system:** do we need it at all? Sorting 40 applications a month by hand takes a morning.
 
 ## 7. Need and when to use it
 Use governance frameworks when you need audit evidence; OWASP and ATLAS for day-to-day engineering. **Do not** treat compliance as security.
@@ -79,6 +101,13 @@ flowchart LR
 ```
 
 </details>
+
+### Worked failure walkthrough: a binder full of rules
+1. **What happened.** A company had an AI policy of 60 pages, signed by the management. An auditor asked: "Show me **one** system and how you apply it."
+2. **Silence.** The list of systems was eight months old. Three tools were missing, and one had been switched off long ago.
+3. **Why.** The rules lived in a document, and the work lived somewhere else.
+4. **Fix.** Turn the 60 pages into ten checks that run in the normal process: no release without an entry in the list, without a test result and without an owner.
+5. **Prevent.** Every quarter, choose one system at random and follow it from the idea to today. If you cannot, repair the process and not the binder.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -120,6 +149,8 @@ Assign accountable owners; keep records for audits; privacy impact assessments; 
 ## 17. Further reading
 - genai.owasp.org (checked); atlas.mitre.org (verify); nist.gov AI RMF.
 - EU AI Act text via eur-lex.europa.eu (verify).
+
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and [MITRE ATLAS](https://atlas.mitre.org/) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Purpose mapping, register, verification note for ASI names.

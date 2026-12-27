@@ -23,6 +23,8 @@ The 50-page notes cover history, model types, applications, limitations, GAN/dif
 **Plain language.** Systems that create new text, images, audio, video or code that resemble their training data.
 **Technical definition.** *Autoregressive* (predict next token: GPT, Llama), *diffusion* (denoise noise into an image), *GAN* (generator vs discriminator), *VAE* (latent space), *multimodal* (text+image+audio).
 
+**Analogy.** Two artists. The first writes a story word by word and always asks, "what would come next?" That is an **autoregressive** model, used for text. The second has a photo covered with snow and removes the snow little by little, until a picture appears. That is a **diffusion** model, used for images.
+
 ## 6. How it works
 | Model | Idea | Typical use | Weakness |
 |---|---|---|---|
@@ -42,6 +44,24 @@ flowchart LR
 ```
 
 </details>
+
+### Walk through it: how a sentence is made
+You ask: "The capital of France is".
+
+1. The model gives every possible next piece of text a probability: *Paris* 92 percent, *a* 2 percent, *located* 1 percent, and so on.
+2. It chooses one. With a low **temperature** it nearly always takes the most likely. With a high one it sometimes surprises you.
+3. The chosen piece is added, and everything starts again.
+
+Now ask: "The capital of the country Zubrowka is". This country is invented. The model still gives every next piece a probability and still chooses one. **It does not have a drawer called "I do not know".** That is where hallucinations come from: not from a fault, but from the way it works.
+
+**What follows from this?**
+
+| Because | You should |
+|---|---|
+| It produces likely text, not checked facts | Give it the facts (RAG) and ask for sources |
+| The same question can get different answers | Test with many examples, not with one |
+| It writes wrong things in a confident tone | Let a person check whatever is important |
+| Each piece costs time and money | Ask for short answers |
 
 ## 7. Need and when to use it
 Use generative AI for drafting, summarising, search, code assistance, content variation. **Avoid** for decisions needing guaranteed accuracy without review.
@@ -74,6 +94,14 @@ flowchart LR
 ```
 
 </details>
+
+### Worked failure walkthrough: the invented discount
+1. **What happened.** The shop's chat assistant told a customer: "Students get 20 percent off." There is no such discount.
+2. **Why.** Many shops have a student discount, so the sentence is *likely*.
+3. **The customer** had a screenshot and insisted. The shop paid. In similar cases, courts have held companies to what their assistant said.
+4. **Contain.** Turn off answers about prices, and send these questions to a person.
+5. **Fix.** Prices and discounts come **only** from the shop's own system through a tool. If the system returns nothing, the answer is: "I cannot find such an offer."
+6. **Prevent.** A list of 100 questions, including ones about offers that do not exist. The right answer to those is "no", and this is tested before each release.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -119,6 +147,8 @@ Copyright and licence of training data/outputs; watermarking and provenance for 
 ## 17. Further reading
 - Hugging Face diffusion course (verify)
 - Microsoft Responsible AI Standard (verify)
+
+- [Transparency and responsible AI for generative models](https://learn.microsoft.com/azure/foundry/responsible-ai/openai/overview) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** gateway pattern, selection guidance, licences.

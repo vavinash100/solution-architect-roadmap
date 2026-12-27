@@ -23,6 +23,8 @@ This document covers advanced retrieval, optimisation, evaluation metrics and fa
 **Plain language.** Techniques to find better passages and ways to prove the answers are good.
 **Technical definition.** *Query rewriting*, *multi-query*, *HyDE* (hypothetical document embeddings), *parent-child retrieval*, *MMR* (diversity), *cross-encoder reranking*, *contextual compression*. Metrics: retrieval (recall@K, precision@K, MRR, nDCG), generation (faithfulness/groundedness, answer relevance, correctness).
 
+**Analogy.** Hiring. The first search is reading 500 applications quickly and keeping 30. **Reranking** is reading those 30 with care and inviting 5. You would not read 500 with care, and you would not decide after a quick look.
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/09-12-1.svg)
 
@@ -41,6 +43,41 @@ Failure analysis:
 | Right doc retrieved, wrong answer | Prompt or too much noise | Rerank, compress, instruct |
 | Invented answer | Weak grounding | Require citations, 'not found' path |
 | Stale answer | Index not refreshed | Incremental ingestion |
+
+### Walk through it: measure before you improve
+Three questions, and we know which piece of text holds the answer:
+```python
+golden = {                              # question -> the chunk that holds the answer
+    "How long can I return a book?": "refund-1",
+    "Do you ship to Goa?": "ship-2",
+    "What does error E42 mean?": "manual-7",
+}
+found = {                               # what the search returned, best first
+    "How long can I return a book?": ["refund-1", "ship-2", "faq-3"],
+    "Do you ship to Goa?": ["faq-3", "ship-2", "refund-1"],
+    "What does error E42 mean?": ["faq-3", "refund-1", "faq-9"],
+}
+
+hits = sum(golden[q] in found[q][:3] for q in golden)
+rank = sum(1 / (found[q].index(golden[q]) + 1) if golden[q] in found[q] else 0 for q in golden)
+print(f"recall@3 {hits / len(golden):.2f}   MRR {rank / len(golden):.2f}")
+```
+```text
+recall@3 0.67   MRR 0.50
+```
+- **Recall@3 = 0.67:** for two of three questions, the right piece was among the first three.
+- **MRR = 0.50:** the right piece stood in place 1, in place 2, and nowhere: (1 + 0.5 + 0) / 3.
+
+**Now you know what to do.** Question 2 needs better *sorting*: a reranker. Question 3 was not *found* at all: a code, so add word search. Without these numbers you would perhaps have bought a bigger language model, and nothing would have changed.
+
+**Which technique for which problem?**
+
+| Problem | Technique |
+|---|---|
+| People ask differently from how the documents are written | Query rewriting |
+| The right text is found, but far down | Reranking |
+| Five results say the same thing | MMR, for variety |
+| A small piece is found, but its surroundings are missing | Parent-child: find small, give large |
 
 ## 7. Need and when to use it
 Add techniques only when evaluation shows a specific failure. **Avoid** stacking all techniques by default (latency and cost).
@@ -73,6 +110,14 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: five improvements at once
+1. **What happened.** The team added a reranker, new pieces, a new prompt, query rewriting and a new model in one week. The answers became better, and three times slower and more expensive.
+2. **The problem.** Nobody knew which of the five had helped.
+3. **Fix.** Go back and change **one thing at a time**, with the same 50 questions. The result: the new pieces and the word search brought nearly everything. The query rewriting brought nothing and cost one second for every question.
+4. **Prevent.** A table with one line per experiment: what changed, recall, quality, time, cost. No line, no change in production.
+
+**A second failure: the judge who loved long answers.** A language model graded the answers and always preferred the longer one. **Fix:** let people grade 30 answers and compare. If they and the judge often disagree, change the judge's instructions first.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -119,6 +164,8 @@ Do not log full personal content; secure the evaluation data; test access-contro
 ## 17. Further reading
 - RAGAS documentation (verify)
 - Azure AI Search relevance docs (verify)
+
+- [Evaluate and monitor RAG quality](https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** failure table, ablation process.

@@ -23,6 +23,16 @@ This document covers AI history (Turing 1950, Dartmouth 1956, deep learning boom
 **Plain language.** AI is the broad goal of machines doing tasks that need intelligence; ML is learning patterns from data instead of writing rules; DL is ML with many-layer neural networks.
 **Technical definition.** *Narrow AI* (today's systems), *general AI* (research), *super AI* (hypothetical). ML types: *supervised* (labelled data), *unsupervised* (find structure), *semi-supervised*, *reinforcement* (reward-driven).
 
+**Three ways to tell a computer that an email is spam:**
+
+| Way | How | Good when |
+|---|---|---|
+| **Rules** | "If it contains *free money*, it is spam" | The rules are few and clear |
+| **Machine learning** | Show it 100,000 emails with the right answer; it finds the pattern | There are many examples, and no one can write the rules |
+| **A ready-made language model** | Ask: "Is this spam? Answer yes or no" | You need a quick start, or have few examples |
+
+**Analogy.** Rules are a recipe. Machine learning is a child who learns what a dog is by seeing many dogs. Nobody ever explains "four legs and fur", and that is also why the child may call a cat a dog.
+
 ## 6. How it works
 workflow, with operations steps:
 1. Define the business problem and success metric.
@@ -43,6 +53,18 @@ flowchart LR
 ```
 
 </details>
+
+### Walk through it: which customers will leave?
+The shop loses customers and wants to know who will be next.
+
+1. **The question first.** "Leaving" must be defined: no order for 90 days. And what will you *do* with the answer? Send a voucher. If there is nothing you would do, stop here.
+2. **The data.** Two years of orders, visits and complaints. For each customer you know today whether they left. That is the **label**.
+3. **The trap.** Someone adds "number of vouchers received". Vouchers were only sent to people who had already left, so the model looks perfect in the test and is useless in real life. This is **data leakage**: the answer is hidden in the question.
+4. **Start simple.** A rule such as "has not visited for 30 days" is the *baseline*. The model must beat it, or you do not need the model.
+5. **Try it small.** Half of the risky customers receive a voucher, and the other half do not. Did more of the first half stay?
+6. **Watch it.** Customers change, and the model does not. After some months it gets worse (*drift*), and you train it again.
+
+**Most of the work is in steps 1 to 3,** not in the model.
 
 ## 7. Need and when to use it
 Use ML when rules are too complex to write, data exists, and an error rate is tolerable. **Do not** use ML for exact, rule-based logic (tax calculation), without data, or when you cannot explain or audit the decision but must.
@@ -77,6 +99,13 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: right in the test, wrong in the shop
+1. **What happened.** The model found 92 percent of leaving customers in the test. In real use it found fewer than half.
+2. **Signal.** Nobody noticed for five months, because nobody measured it after the launch.
+3. **Look for the reason.** The model was trained on data up to June. In July the shop opened in three new cities, with younger customers who order differently.
+4. **Fix.** Train again with new data, and compare results **per city**, not only the average.
+5. **Prevent.** After the launch, compare predictions with reality every month. Set the limit in advance: "below 70 percent we train again". Keep the simple rule as a fallback.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -124,6 +153,8 @@ Data minimisation, consent and retention; fairness checks; model and data lineag
 ## 17. Further reading
 - Microsoft Learn: Azure Machine Learning documentation (verify)
 - Google 'Rules of Machine Learning' (verify)
+
+- [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) (Google, free, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Lifecycle operations, platform comparison, cost and governance.

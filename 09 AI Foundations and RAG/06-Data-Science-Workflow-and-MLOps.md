@@ -23,6 +23,10 @@ Data science notes: cleaning, EDA, feature engineering, statistics, time series,
 **Plain language.** Making model-building repeatable, tested and monitored like any software.
 **Technical definition.** *MLOps*: data and model versioning, automated training pipelines, model registry, staged deployment (shadow, canary), monitoring for data drift, concept drift and performance, and retraining triggers.
 
+**Analogy.** A cook at home and a restaurant kitchen. At home, one good meal is enough. A restaurant must cook the same meal 200 times, on a day when the cook is ill, and be able to say where the fish came from. **A notebook is the kitchen at home. MLOps is the restaurant.**
+
+**What is different from normal software?** Three things can change, not one: the code, the **data** and the **model**. If you do not know all three versions, you cannot repeat a result.
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/09-06-1.svg)
 
@@ -41,6 +45,23 @@ flowchart LR
 3. Gate promotion on evaluation thresholds.
 4. Deploy behind an API (FastAPI container or managed endpoint).
 5. Monitor and retrain.
+
+### Walk through it: a new model goes live safely
+1. **Train** in a pipeline. It writes down: code version, data version, settings and result.
+2. **Compare** with the model that is live now, on the same test data. If it is not better, stop.
+3. **Register** it as version 8, "candidate".
+4. **Shadow.** Version 8 receives the same requests as version 7, but customers only see version 7. Compare the answers for a week.
+5. **Canary.** 5 percent of customers get version 8. Watch the technical numbers **and** the business number.
+6. **All.** Version 7 stays ready, so that you can go back in minutes.
+
+**What to watch after that:**
+
+| Watch | Example | Notice within |
+|---|---|---|
+| Technology | Slow, errors | Minutes |
+| Inputs | Suddenly 30 percent have no age | Hours |
+| Predictions | It says "yes" twice as often as usual | A day |
+| Reality | How many were right? | Weeks: the truth arrives late |
 
 ## 7. Need and when to use it
 Any model used by a business process. **Do not** over-engineer a one-off analysis.
@@ -79,6 +100,15 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: two programs, two truths
+1. **What happened.** A model for delivery times was good in the test and one hour wrong in production.
+2. **Why.** In training, a Python script worked out "hours since the order". In the live system, a C# program did the same, but in another time zone. The model received numbers that it had never seen.
+3. **Signal.** The live inputs had a different average from the training inputs. A simple comparison would have shown it on the first day.
+4. **Fix.** Work out the feature in **one** place that both use.
+5. **Prevent.** Take 100 real requests, send them through both ways, and compare the numbers. Run this as an automatic test.
+
+This is called **training-serving skew**, and it is one of the most common mistakes in machine learning projects.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -124,6 +154,8 @@ Authenticate prediction APIs; log inputs without personal data; document model p
 ## 17. Further reading
 - Microsoft Learn: MLOps with Azure Machine Learning (verify)
 - Google MLOps whitepaper (verify)
+
+- [MLOps on Azure Machine Learning](https://learn.microsoft.com/azure/machine-learning/concept-model-management-and-deployment) (Microsoft Learn, verify) and [Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml) (Google, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** MLOps automation, monitoring, governance.
