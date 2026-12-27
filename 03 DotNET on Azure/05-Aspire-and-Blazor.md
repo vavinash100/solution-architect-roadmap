@@ -1,5 +1,8 @@
 # 05 Aspire and Blazor: composing distributed .NET applications and choosing a web UI model
 
+**Step 68 of 194** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** Aspire is now branded **Aspire**, not ".NET Aspire", and Microsoft describes it as a code-first orchestration and observability layer for distributed applications, centred on an app model that defines services, resources and connections. Its versioning has decoupled from .NET majors: 13.x shipped through 2026 and 17.0.0 was published on 18 November 2026. Aspire 13.2 (March 2026) added writing the app host in TypeScript, and 13.4 added Python, Java and Go app hosts. Some 13.5.x package versions carry a high-severity vulnerability advisory, so pin a current version. Blazor render modes were introduced in .NET 8 and are web-checked below. Template options and API names marked "verify" were not checked.
 
 ## 1. Title and learning goals
@@ -315,3 +318,6 @@ Nothing secret may be in a Blazor WebAssembly application: the assemblies are do
 
 ## 18. Gaps identified and filled
 **Also covered:** what Aspire is and is not with its December 2026 branding, versioning and polyglot app-host changes, the app model and service discovery, service defaults as a portable pattern, the boundary between generated and governed infrastructure, all four Blazor render modes with their runtime costs, a per-component decision flow, the security consequences of client-side execution, and where Blazor sits against JavaScript frameworks.
+
+---
+**Previous:** [Production readiness: resilience, observability, configuration, secrets, feature flags](04-Resilience-Observability-and-Configuration-on-Azure.md) · **Next:** [Front-end foundations: browser, TypeScript, SPA and SSR](../04%20Engineering%20Fundamentals/05-Front-End-Foundations-for-Architects.md) · [Learning path](../LEARNING-PATH.md)

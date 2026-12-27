@@ -1,5 +1,8 @@
 # 03 Data access in .NET: EF Core, Dapper, migrations, performance and resilience against Azure SQL
 
+**Step 63 of 194** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+
+
 > Information reflects December 2026. EF Core ships and is supported alongside the .NET version it targets, so the version policy in [01](01-NET-Platform-Fundamentals-for-Architects.md) applies to it. Provider behaviour, package names and API details marked "verify" were not checked this round. No prices are stated.
 
 ## 1. Title and learning goals
@@ -296,3 +299,6 @@ Use Entra ID authentication with a managed identity rather than a connection-str
 
 ## 18. Gaps identified and filled
 **Also covered:** the unit-of-work model, the performance fault catalogue with fixes, the read-path decision flow, transient-fault handling with its transaction caveat, optimistic concurrency, three migration strategies with expand and contract, connection pooling under autoscale, identity-based database access, and the EF Core with Dapper pattern.
+
+---
+**Previous:** [Azure SQL: Database, Managed Instance, tiers, resilience and security](../02%20Azure%20Platform%20Deep%20Dives/01-Azure-SQL-Database-and-Managed-Instance-Deep-Dive.md) · **Next:** [Azure Cosmos DB: partitioning, request units, consistency, change feed](../02%20Azure%20Platform%20Deep%20Dives/02-Azure-Cosmos-DB-Deep-Dive.md) · [Learning path](../LEARNING-PATH.md)

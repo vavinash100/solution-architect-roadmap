@@ -1,5 +1,8 @@
 # 04 Making .NET production-ready on Azure: resilience, observability, configuration, secrets and feature flags
 
+**Step 67 of 194** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft.Extensions.Http.Resilience and Microsoft.Extensions.Resilience are built on Polly v8, developed with the Polly community; Microsoft.Extensions.Http.Resilience is the successor to Microsoft.Extensions.Http.Polly and is recommended for new projects; AddStandardResilienceHandler stacks several strategies in order (overall timeout, retry, rate limiter, circuit breaker, attempt timeout), and AddStandardHedgingHandler adds hedging. Package versions and option names change: verify before use. No prices are stated.
 
 ## 1. Title and learning goals
@@ -323,3 +326,6 @@ Reach configuration and secrets with a managed identity so nothing is stored. Gi
 
 ## 18. Gaps identified and filled
 **Also covered:** the standard resilience handler and each strategy with its failure mode, jitter and layered-retry analysis, where resilience does not belong, OpenTelemetry wiring and trace correlation, logging rules, App Configuration and Key Vault with managed identity, refresh without restart, and feature-flag rollout with removal discipline.
+
+---
+**Previous:** [Logging, OpenTelemetry and observability tools](../01%20Cloud%20Architecture%20Foundations/20-Logging-OpenTelemetry-and-Observability-Tooling.md) · **Next:** [Aspire and Blazor: composing distributed applications and choosing a web UI model](05-Aspire-and-Blazor.md) · [Learning path](../LEARNING-PATH.md)
