@@ -47,7 +47,7 @@ Use for cloud selection, migration planning and cross-team conversations. **Avoi
 |---|---|---|---|---|
 | Compute VMs | Virtual Machines | EC2 | Compute Engine | KVM |
 | Containers (managed K8s) | AKS | EKS | GKE | OpenShift |
-| Serverless containers | Container Apps | Fargate / App Runner | Cloud Run | Knative |
+| Serverless containers | Container Apps | Fargate / Amazon ECS Express Mode | Cloud Run | Knative |
 | Functions | Azure Functions | Lambda | Cloud Functions | OpenFaaS |
 | Object storage | Blob Storage | S3 | Cloud Storage | MinIO |
 | Relational DB | Azure SQL, PostgreSQL/MySQL Flexible | RDS, Aurora | Cloud SQL, AlloyDB, Spanner | PostgreSQL |
@@ -58,8 +58,8 @@ Use for cloud selection, migration planning and cross-team conversations. **Avoi
 | Secrets/keys | Key Vault | Secrets Manager, KMS | Secret Manager, Cloud KMS | Vault |
 | IaC | Bicep, ARM | CloudFormation, CDK | Config Connector, Terraform | Terraform, Pulumi |
 | Monitoring | Azure Monitor, App Insights | CloudWatch, X-Ray | Cloud Monitoring/Logging | Prometheus, Grafana |
-| Data warehouse | Fabric, Synapse | Redshift | BigQuery | Snowflake, Databricks |
-| AI platform | Microsoft Foundry, Azure ML | Bedrock, SageMaker | Vertex AI | Hugging Face |
+| Data warehouse | Fabric (Synapse for existing estates) | Redshift | BigQuery | Snowflake, Databricks |
+| AI platform | Microsoft Foundry, Azure ML | Bedrock, SageMaker | Gemini Enterprise Agent Platform (formerly Vertex AI) | Hugging Face |
 | Security posture | Defender for Cloud, Sentinel | Security Hub, GuardDuty | Security Command Center | Wiz, Prisma (verify) |
 
 **Choose Azure** for Microsoft/Entra/M365 integration and hybrid; **AWS** for breadth, maturity and ecosystem; **GCP** for BigQuery/Kubernetes/data-AI strengths. Verify each mapping against current documentation: names and feature parity vary.
