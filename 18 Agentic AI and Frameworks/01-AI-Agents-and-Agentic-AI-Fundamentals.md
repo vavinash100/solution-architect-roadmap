@@ -71,13 +71,25 @@ flowchart LR
 Patterns: **ReAct** (reason and act interleaved), **plan-and-execute** (plan first, then run steps), **reflection** (self-critique), **tool routing**, **human-in-the-loop** (approval).
 Agent type table: rule-based (no memory), model-based (internal state), goal-based (search/plan), utility-based (trade-offs), learning (improves from experience).
 
+### In short: context engineering and memory
+**Context engineering** means choosing what the model sees at each step: rules, the task, the right tools, a few relevant facts, and short results from earlier steps. More text is not better: it costs more and can hide the important part.
+
+| Memory | Holds | Example | Watch |
+|---|---|---|---|
+| Working | The current task | Steps done so far | Summarise when long |
+| Episodic | Past events | "Last reset failed on 3 May" | Needs dates |
+| Semantic | Facts | "Prefers email" | Can become wrong |
+| Procedural | How to do things | A saved runbook | Review before use |
+
+Treat stored memory as untrusted input: a bad instruction saved today can act tomorrow. Keep it per user, let people see and delete it, and set an expiry.
+
 ## 7. Need and when to use it
 Use agents for open-ended, multi-step tasks with variable paths. **Use workflows** for predictable steps; they are cheaper, testable and safer.
 
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Agent service | Foundry Agent Service (verify), Copilot Studio | Bedrock Agents / AgentCore (verify) | Vertex AI Agent Builder (verify) | LangGraph, CrewAI, AutoGen |
+| Agent service | Foundry Agent Service (verify), Copilot Studio | Amazon Bedrock AgentCore | Gemini Enterprise Agent Platform (formerly Vertex AI) | LangGraph, CrewAI |
 | Tool protocol | MCP, OpenAPI tools, function calling | MCP, action groups | MCP, extensions | MCP |
 | Memory store | Cosmos DB, AI Search, Redis | DynamoDB, OpenSearch | Firestore, Vertex | Postgres, Redis |
 

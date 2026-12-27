@@ -99,7 +99,7 @@ var kernel = builder.Build();
 ## 8. Alternatives comparison
 | Capability | Azure / Microsoft | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Application-level AI orchestration SDK | Semantic Kernel (maintenance direction), Microsoft Agent Framework (new work) | Strands Agents SDK, Bedrock Agents (verify) | Agent Development Kit (verify) | LangChain, LangGraph, LlamaIndex |
+| Application-level AI orchestration SDK | Semantic Kernel (maintenance direction), Microsoft Agent Framework (new work) | Strands Agents SDK, Amazon Bedrock AgentCore | Agent Development Kit (verify) | LangChain, LangGraph, LlamaIndex |
 | Managed agent hosting | Foundry Agent Service | Bedrock AgentCore (verify) | Vertex AI Agent Engine (verify) | Self-hosted on Kubernetes |
 | Tool standard | MCP and OpenAPI plugins | MCP | MCP | MCP |
 | Provider abstraction | Connectors; `Microsoft.Extensions.AI` | Bedrock Converse API | Vertex AI SDK | LiteLLM |
