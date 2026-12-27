@@ -1,5 +1,8 @@
 # 04 Power Platform and Microsoft 365 for architects: a short guide
 
+**Step 115 of 194** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 2 h
+
+
 > Information reflects December 2026. A short overview, not a deep dive. Product names and licensing in this area change often: verify before you commit.
 
 ## 1. Title and learning goals
@@ -102,3 +105,6 @@ Dataverse; environment; solution; connector; data policy (DLP); maker; Microsoft
 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
+
+---
+**Previous:** [Compliance, privacy and data residency](02-Compliance-Privacy-and-Data-Residency.md) · **Next:** [Azure Virtual Desktop and Windows 365](../02%20Azure%20Platform%20Deep%20Dives/04-Azure-Virtual-Desktop-and-Windows-365.md) · [Learning path](../LEARNING-PATH.md)

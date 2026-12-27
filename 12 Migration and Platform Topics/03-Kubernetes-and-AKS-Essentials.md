@@ -1,5 +1,8 @@
 # 03 Kubernetes and AKS essentials
 
+**Step 91 of 194** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 4 h
+
+
 > Information reflects December 2026. Supports [Microservices 07](../08%20Microservices/07-Service-Mesh.md). Kubernetes versions and AKS features change often (verify).
 
 ## 1. Title and learning goals
@@ -159,3 +162,5 @@ Pod; node; deployment; service; ingress; namespace; HPA; KEDA; GitOps; workload 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
 
+---
+**Previous:** [Kubernetes services, ingress, configuration and scaling](../09%20Containers%20and%20Kubernetes/02-Kubernetes-Services-Ingress-Configuration-and-Scaling.md) · **Next:** [Azure Container Apps deep dive](../01%20Cloud%20Architecture%20Foundations/15-Azure-Container-Apps-Deep-Dive.md) · [Learning path](../LEARNING-PATH.md)
