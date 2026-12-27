@@ -166,7 +166,7 @@ AWS and Google Cloud publish equivalent frameworks.
 - **Layer 4 / Layer 7:** transport-level vs HTTP-level routing.
 - **Health probe:** a check that decides whether a backend receives traffic.
 - **Draining:** letting active requests finish before removing an instance.
-- **Availability zone:** an isolated datacenter location within a region.
+- **Availability zone:** one or more datacentres in a region with their own power, cooling and network.
 
 ## 16. Self-check questions and an exercise
 1. Why can adding web servers fail to fix slow checkouts?

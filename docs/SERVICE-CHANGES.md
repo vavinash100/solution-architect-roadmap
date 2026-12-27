@@ -6,6 +6,7 @@ Checked against public documentation in December 2026. Dates can change: confirm
 | Service or feature | Status | Use instead |
 |---|---|---|
 | NGINX in the AKS application routing add-on | Security patches ended November 2026; the community project was retired in March 2026 | Application routing with the Gateway API, or Application Gateway for Containers |
+| MySQL 8.0 on Azure Database for MySQL | Community support ended 30 April 2026; extended support terms apply later | MySQL 8.4 |
 | kubenet networking in AKS | Retires 31 March 2028 | Azure CNI Overlay |
 | Azure Cache for Redis: Enterprise tiers | Retires at the end of March 2027 | Azure Managed Redis |
 | Azure Cache for Redis: Basic, Standard, Premium | Closed to new customers on 1 April 2026, retires 30 September 2028 | Azure Managed Redis |

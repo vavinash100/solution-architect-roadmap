@@ -2,6 +2,16 @@
 
 History of additions and the facts verified against public documentation. Information reflects **December 2026**.
 
+## Stage 1 rewritten for beginners, 27 December 2026
+| Change | Where |
+|---|---|
+| Seven short documents rewritten: plain explanations, one running example (a small online shop), worked failures, full glossaries and working links | Steps 1 to 5, 10 and 11 |
+| Seven new diagrams of failures and worked examples | Same steps |
+| Python, SQL, Git and C# examples run, with real output shown | Steps 2 to 5, 10 and 11 |
+| Availability zone definition corrected: one or more datacentres | Steps 1 and 8 |
+| AWS CodeCommit is open to new customers again (November 2025); Google Cloud Functions is now called Cloud Run functions | Steps 2 and 107, and service comparison tables |
+| MySQL 8.0 community support ended in April 2026; new work should start on 8.4 | Step 4 |
+
 ## Folders follow the reading order, 27 December 2026
 | Change | Where |
 |---|---|

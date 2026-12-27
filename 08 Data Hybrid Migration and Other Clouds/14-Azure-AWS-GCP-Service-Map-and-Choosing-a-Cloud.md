@@ -51,7 +51,7 @@ Use for cloud selection, migration planning and cross-team conversations. **Avoi
 | Compute VMs | Virtual Machines | EC2 | Compute Engine | KVM |
 | Containers (managed K8s) | AKS | EKS | GKE | OpenShift |
 | Serverless containers | Container Apps | Fargate / Amazon ECS Express Mode | Cloud Run | Knative |
-| Functions | Azure Functions | Lambda | Cloud Functions | OpenFaaS |
+| Functions | Azure Functions | Lambda | Cloud Run functions | OpenFaaS |
 | Object storage | Blob Storage | S3 | Cloud Storage | MinIO |
 | Relational DB | Azure SQL, PostgreSQL/MySQL Flexible | RDS, Aurora | Cloud SQL, AlloyDB, Spanner | PostgreSQL |
 | NoSQL | Cosmos DB | DynamoDB | Firestore, Bigtable | MongoDB |

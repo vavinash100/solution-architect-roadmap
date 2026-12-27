@@ -168,7 +168,8 @@ sequenceDiagram
 - Kleppmann, *Designing Data-Intensive Applications* (book).
 
 ## 18. Gaps identified and filled
-**Also covered:** Integration walk-through, defendable decisions, drill list, cross-cloud map.**Verify:** waiting-room product options on each cloud.
+**Also covered:** Integration walk-through, defendable decisions, drill list, cross-cloud map.
+**Verify:** waiting-room product options on each cloud.
 
 ---
 **Stage 3 checkpoint.** Finish the ticketing capstone (step 44) and explain what happens when each dependency fails.

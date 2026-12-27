@@ -48,7 +48,7 @@ Use for spiky, event-driven, glue and background tasks. **Avoid** for long-runni
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Functions | Azure Functions (Flex Consumption, Premium; verify plans) | Lambda | Cloud Functions / Cloud Run functions | OpenFaaS, Knative |
+| Functions | Azure Functions (Flex Consumption, Premium; verify plans) | Lambda | Cloud Run functions, Cloud Run | OpenFaaS, Knative |
 | Workflow state | Durable Functions, Logic Apps | Step Functions | Workflows | Temporal |
 | Event routing | Event Grid | EventBridge | Eventarc | CloudEvents + Knative |
 | Serverless containers | Container Apps (scale to zero, jobs) | Fargate, Amazon ECS Express Mode | Cloud Run | Knative |

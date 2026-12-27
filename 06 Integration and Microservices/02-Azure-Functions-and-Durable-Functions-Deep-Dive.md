@@ -205,7 +205,7 @@ Deeper reading: [Logic Apps](04-Azure-Logic-Apps-Deep-Dive.md) and [Scheduled an
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Serverless functions | Azure Functions: Consumption, Flex Consumption, Premium, Dedicated, Container Apps hosting | AWS Lambda with provisioned concurrency and SnapStart | Cloud Run functions, Cloud Functions | Knative, OpenFaaS, Fission |
+| Serverless functions | Azure Functions: Consumption, Flex Consumption, Premium, Dedicated, Container Apps hosting | AWS Lambda with provisioned concurrency and SnapStart | Cloud Run functions | Knative, OpenFaaS, Fission |
 | Durable workflow in code | Durable Functions, Durable Task Scheduler (verify) | Step Functions | Workflows | Temporal, Cadence, Camunda |
 | Low-code workflow | Logic Apps Standard and Consumption, Power Automate | Step Functions with connectors, AppFlow | Application Integration, Workflows | n8n, Zapier, Make |
 | Event triggers | Event Grid, Service Bus, Event Hubs, Blob, Cosmos DB change feed, Timer | EventBridge, SQS, SNS, Kinesis, S3, DynamoDB Streams | Eventarc, Pub/Sub, Cloud Storage triggers, Firestore triggers | Kafka, NATS, KEDA scalers |

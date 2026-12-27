@@ -3,7 +3,7 @@
 **Step 7 of 204** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 3 h
 
 
-> Information reflects June 2026. Check current pricing and service limits before you rely on them. Azure is the primary reference; AWS and Google Cloud (GCP) equivalents are given where they help.
+> Information reflects December 2026. Check current pricing and service limits before you rely on them. Azure is the primary reference; AWS and Google Cloud (GCP) equivalents are given where they help.
 
 ## 1. Title and learning goals
 
@@ -76,7 +76,7 @@ Worked example of Little's Law: 1,000 requests per second with an average time i
 
 ## 8. Alternatives comparison
 
-The table compares managed services for measuring latency, throughput and load. Names are as of June 2026. Verify them against each provider's current documentation.
+The table compares managed services for measuring latency, throughput and load. Names are as of December 2026. Verify them against each provider's current documentation.
 
 | Capability | Azure | AWS | GCP | Other or open-source |
 |---|---|---|---|---|

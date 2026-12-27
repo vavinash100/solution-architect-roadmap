@@ -27,7 +27,7 @@ Architects are expected to recognise 150+ service names and place each in one se
 |---|---|---|---|---|
 | Virtual Machines | Rentable servers with full OS control | Lift-and-shift, special software | EC2 | Compute Engine |
 | App Service | Managed hosting for web apps and APIs | Standard web apps, little ops | Elastic Beanstalk, Amazon ECS Express Mode | App Engine, Cloud Run |
-| Functions | Run small code on events, pay per use | Glue, triggers, light APIs | Lambda | Cloud Functions |
+| Functions | Run small code on events, pay per use | Glue, triggers, light APIs | Lambda | Cloud Run functions |
 | Container Apps | Serverless containers with KEDA scaling | Microservices, workers, jobs ([Azure Container Apps deep dive](../07%20Containers%20Delivery%20and%20DevSecOps/04-Azure-Container-Apps-Deep-Dive.md)) | Amazon ECS Express Mode, Fargate | Cloud Run |
 | AKS | Managed Kubernetes | Platform teams needing Kubernetes | EKS | GKE |
 | Batch | Large parallel compute jobs | HPC, rendering, simulations | AWS Batch | Batch |

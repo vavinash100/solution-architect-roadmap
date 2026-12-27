@@ -1,6 +1,6 @@
 # Solution Architect Learning Roadmap
 
-**A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 204 documents, about 674 study hours and 590+ diagrams. AWS and GCP equivalents are in every topic.**
+**A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 204 documents, about 674 study hours and 600+ diagrams. AWS and GCP equivalents are given wherever a cloud service is involved.**
 
 **Author:** Avinash Vadagaynavar  |  **Information reflects:** December 2026  |  **License:** [MIT](LICENSE)
 
@@ -17,9 +17,9 @@ You do not need prior architecture experience. Every document starts at novice l
 ## What makes it different
 | Feature | What you get |
 |---|---|
-| **Azure first, cloud neutral** | Each topic has an alternatives table: Azure, AWS, GCP and other, with guidance on when another option is the better choice |
+| **Azure first, cloud neutral** | Technical topics have an alternatives table: Azure, AWS, GCP and other, with guidance on when another option is the better choice |
 | **One teaching structure** | Every document has the same **18 sections**: goals, level path, prerequisites, why, what, how it works (with diagram), when to use it, alternatives, hands-on, patterns and a reference scenario, Well-Architected view, security and cost, pitfalls, decision lens, glossary, self-check questions with answers, further reading and gaps |
-| **Visual** | 590+ animated diagrams that explain each flow step by step, with Mermaid source in the documents |
+| **Visual** | 600+ animated diagrams that explain each flow step by step, with Mermaid source in the documents |
 | **Honest about facts** | Prices and limits are never quoted ("check current pricing"). Links and commands that were not verified are marked **verify** |
 | **Architect decisions, not just features** | Each document ends with a Solution Architect decision lens: trade-offs, questions to ask and what to check |
 | **Hands-on** | Azure CLI, Bicep, C#, Python, YAML and policy examples with placeholders only. No secrets or real credentials |
