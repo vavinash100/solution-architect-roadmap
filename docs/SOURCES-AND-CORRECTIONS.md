@@ -20,11 +20,10 @@ All 30 unique PDFs are image-only pages, so OCR was run on every page (635 image
 ## Topics found but not fully covered
 | Topic | Reason | Where handled |
 |---|---|---|
-| System Design tweet cards 21–25 | Missing from the folder | Covered by the PDF pages plus [Added] documents |
+| System Design tweet cards 21–25 | Missing from the folder | Covered by the PDF pages plus new documents |
 | Microservices cards 1/10, 5/10, 7/10 | Missing; numbering inconsistent | Foundations (01) and Data Ownership (06) fill the gaps |
 | `GanAI.pdf` (50 pages) | Largest PDF; read via headings and samples | Condensed into AI and ML Foundations 06 |
 | Interview PDFs (Q&A) | Questions are numerous; only representative sets were written | Interview Preparation answers 10 core questions each and links to study documents |
 | DSA notes (Java code) | Code-heavy; examples converted to Python/complexity guidance | Engineering Fundamentals 03 |
 | Cloud-provider pricing, quotas and limits | Change frequently | Never stated; "check current pricing" |
-
 
