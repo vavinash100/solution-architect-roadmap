@@ -53,7 +53,7 @@ Use pooled models for many small tenants; silo for compliance or large customers
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Tenant identity | Entra ID multitenant apps, Entra External ID (verify; Azure AD B2C closed to new customers) | Cognito | Identity Platform | Keycloak, Auth0 |
+| Tenant identity | Entra ID multitenant apps, Entra External ID (Azure AD B2C is closed to new customers) | Cognito | Identity Platform | Keycloak, Auth0 |
 | Data isolation | Azure SQL row-level security, elastic pools, Cosmos partition keys | RDS RLS, DynamoDB tenant keys, Aurora | Cloud SQL, Spanner, Firestore | PostgreSQL RLS |
 | Tenant routing/quotas | Front Door, APIM | API Gateway usage plans | Apigee | Kong, Envoy |
 | Tenant onboarding | Deployment Stacks, Bicep + pipelines | CloudFormation StackSets | Terraform | Terraform, Crossplane |
