@@ -22,18 +22,20 @@
 | 16 | [Circuit breakers, resilience, DR](16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md) | Breaker states, RTO/RPO | 3 h |
 | 17 | [Security and trust boundaries](17-Security-and-Trust-Boundaries.md) | AuthN/AuthZ, zero trust, STRIDE | 3 h |
 | 18 | [Observability and SLOs](18-Observability-and-SLOs.md) | Telemetry, burn-rate alerts | 3 h |
-| 19 | [Deployment, evolution and cost](19-Deployment-Evolution-and-Cost.md) | Canary, expand/contract, FinOps | 3 h |
-| 20 | [Ticketing capstone](20-Ticketing-Capstone.md) | End-to-end integration | 4 h |
-| 21 | [Architectural styles](21-Architectural-Styles.md) | Monolith to serverless, layered vs hexagonal, choosing a style, evolution | 4 h |
-| 22 | [Architectural patterns](22-Architectural-Patterns.md) | About 40 patterns by problem: Strangler Fig, CQRS, Claim Check, Sidecar, rate limiting, with C# | 5 h |
-| 23 | [Design patterns and principles](23-Design-Patterns-and-Principles.md) | SOLID, the 23 GoF patterns, enterprise patterns, C# and Python examples, three-scale map | 5 h |
+| 19 | [Error budgets and site reliability](19-Error-Budgets-and-Site-Reliability.md) | Burn rate, policy, toil | 3 h |
+| 20 | [Incident management and post-incident review](20-Incident-Management-and-Post-Incident-Review.md) | Severity, roles, mitigation, blameless review | 3 h |
+| 21 | [Deployment, evolution and cost](21-Deployment-Evolution-and-Cost.md) | Canary, expand/contract, FinOps | 3 h |
+| 22 | [Architectural styles](22-Architectural-Styles.md) | Monolith to serverless, layered vs hexagonal, choosing a style, evolution | 4 h |
+| 23 | [Architectural patterns](23-Architectural-Patterns.md) | About 40 patterns by problem: Strangler Fig, CQRS, Claim Check, Sidecar, rate limiting, with C# | 5 h |
+| 24 | [Design patterns and principles](24-Design-Patterns-and-Principles.md) | SOLID, the 23 GoF patterns, enterprise patterns, C# and Python examples, three-scale map | 5 h |
+| 25 | [Ticketing capstone](25-Ticketing-Capstone.md) | End-to-end integration | 4 h |
 
-**Total about 73 hours.** Recommended order is the numeric order, **except that 21 to 23 are best read right after 06**: they give the vocabulary (style, pattern, design pattern) that 07 to 20 then use. Read 21 first, then 22 after 12 to 16, and 23 any time after 21. Dependencies: 05 needs 02 and 04; 09 needs 07 and 08; 12 to 15 build on each other; 20 needs everything.
+**Total about 79 hours.** Recommended order is the numeric order, **except that 22 to 24 (styles, patterns, design patterns) are best read right after 06**: they give the vocabulary the later documents use. Do the capstone (25) last. Dependencies: 05 needs 02 and 04; 09 needs 07 and 08; 12 to 15 build on each other; 19 and 20 build on 18.
 
 ## Gaps
-- Documents 21 to 23 add the three levels of design vocabulary: architectural styles, architectural patterns and design patterns.
+- Documents 22 to 24 add the three levels of design vocabulary: architectural styles, architectural patterns and design patterns.
 - Document-level gaps filled are listed in section 18 of each document.
 - Statuses to verify: Azure Redis naming (checked December 2026: Azure Cache for Redis is being retired in favour of Azure Managed Redis), CLI flags, all "verify" links.
 
 ## Status
-Written: 23 of 23.
+Written: 25 of 25.

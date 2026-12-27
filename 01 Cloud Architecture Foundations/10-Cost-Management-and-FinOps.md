@@ -138,5 +138,5 @@ FinOps; tag; budget; reservation; savings plan; spot; rightsizing; egress; unit 
 - finops.org framework; Microsoft Learn: Cost Management documentation (verify).
 
 ## 18. Gaps identified and filled
-This document was written to fill a gap in the roadmap.
+**Verify:** product names, features and links change often; check current official documentation.
 

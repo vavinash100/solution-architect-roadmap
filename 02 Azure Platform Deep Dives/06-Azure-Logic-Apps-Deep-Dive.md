@@ -11,7 +11,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Cloud 14 Messaging and eventing](../01%20Cloud%20Architecture%20Foundations/14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) and [03 Functions and Durable Functions](03-Azure-Functions-and-Durable-Functions-Deep-Dive.md) help.
+[Azure Deep Dives 08 Messaging and eventing](08-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) and [03 Functions and Durable Functions](03-Azure-Functions-and-Durable-Functions-Deep-Dive.md) help.
 
 ## 4. Why
 Much enterprise work is joining systems that already exist: a CRM, an ERP, email, files, a queue. Writing and maintaining code for each connection is slow. Logic Apps gives you ready-made connectors, retries and a record of every run, so the effort goes into the business steps.
@@ -222,4 +222,4 @@ Workflow; trigger; action; connector (built-in and managed); connection; run his
 - [Recurring schedules](https://learn.microsoft.com/azure/logic-apps/concepts-schedule-automated-recurring-tasks-workflows)
 
 ## 18. Gaps identified and filled
-This document was written to fill a gap in the roadmap.
+**Verify:** product names, features and links change often; check current official documentation.

@@ -138,7 +138,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Deletes the pod repeatedly.
 
-**Study:** [09 Containers and Kubernetes: Kubernetes Architecture Pods and Workload Controllers](../09%20Containers%20and%20Kubernetes/01-Kubernetes-Architecture-Pods-and-Workload-Controllers.md)
+**Study:** [09 Containers and Kubernetes: Kubernetes Architecture Pods and Workload Controllers](../09%20Containers%20and%20Kubernetes/02-Kubernetes-Architecture-Pods-and-Workload-Controllers.md)
 
 </details>
 
@@ -180,7 +180,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Says base64 protects them.
 
-**Study:** [09 Containers and Kubernetes: Kubernetes Services Ingress Configuration and Scaling](../09%20Containers%20and%20Kubernetes/02-Kubernetes-Services-Ingress-Configuration-and-Scaling.md)
+**Study:** [09 Containers and Kubernetes: Kubernetes Services Ingress Configuration and Scaling](../09%20Containers%20and%20Kubernetes/03-Kubernetes-Services-Ingress-Configuration-and-Scaling.md)
 
 </details>
 

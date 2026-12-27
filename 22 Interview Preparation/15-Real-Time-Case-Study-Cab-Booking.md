@@ -199,9 +199,9 @@ State the constraint, two options, your choice, what you give up and the signal 
 **Answers.** 1) Usually the split into many services: a modular monolith keeps the boundaries with less to operate. 2) State it with money or trust lost, then point to the scenario that covers it.
 
 ## 17. Further reading
-- [Architectural styles](../05%20System%20Design%20Concepts/21-Architectural-Styles.md)
-- [Architectural patterns](../05%20System%20Design%20Concepts/22-Architectural-Patterns.md)
-- [Design patterns and principles](../05%20System%20Design%20Concepts/23-Design-Patterns-and-Principles.md)
+- [Architectural styles](../05%20System%20Design%20Concepts/22-Architectural-Styles.md)
+- [Architectural patterns](../05%20System%20Design%20Concepts/23-Architectural-Patterns.md)
+- [Design patterns and principles](../05%20System%20Design%20Concepts/24-Design-Patterns-and-Principles.md)
 
 ## 18. Gaps identified and filled
 **Also covered:** Scenario practice for design choices and real-time challenges.

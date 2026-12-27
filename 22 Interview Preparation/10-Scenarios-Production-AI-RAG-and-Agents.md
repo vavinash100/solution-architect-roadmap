@@ -75,7 +75,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Fine-tunes the model on the policy.
 
-**Study:** [17 RAG and Vector Databases: RAG in Production Security and Operations](../17%20RAG%20and%20Vector%20Databases/05-RAG-in-Production-Security-and-Operations.md)
+**Study:** [15 RAG and Vector Databases: RAG in Production Security and Operations](../15%20RAG%20and%20Vector%20Databases/05-RAG-in-Production-Security-and-Operations.md)
 
 </details>
 
@@ -96,7 +96,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Adds an instruction to the system prompt.
 
-**Study:** [17 RAG and Vector Databases: RAG in Production Security and Operations](../17%20RAG%20and%20Vector%20Databases/05-RAG-in-Production-Security-and-Operations.md)
+**Study:** [15 RAG and Vector Databases: RAG in Production Security and Operations](../15%20RAG%20and%20Vector%20Databases/05-RAG-in-Production-Security-and-Operations.md)
 
 </details>
 
@@ -117,7 +117,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Relies on filtering alone.
 
-**Study:** [15 AI Security: OWASP LLM Top 10 and Prompt Injection](../15%20AI%20Security/06-OWASP-LLM-Top-10-and-Prompt-Injection.md)
+**Study:** [20 AI Security: OWASP LLM Top 10 and Prompt Injection](../20%20AI%20Security/06-OWASP-LLM-Top-10-and-Prompt-Injection.md)
 
 </details>
 
@@ -138,7 +138,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Only raises the budget alert.
 
-**Study:** [18 Agentic AI and Frameworks: AI Agents and Agentic AI Fundamentals](../18%20Agentic%20AI%20and%20Frameworks/01-AI-Agents-and-Agentic-AI-Fundamentals.md)
+**Study:** [16 Agentic AI and Frameworks: AI Agents and Agentic AI Fundamentals](../16%20Agentic%20AI%20and%20Frameworks/01-AI-Agents-and-Agentic-AI-Fundamentals.md)
 
 </details>
 
@@ -159,7 +159,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Switches to the cheapest model with no evaluation.
 
-**Study:** [19 AI Solution Architecture: LLMOps Evaluation and Responsible AI](../19%20AI%20Solution%20Architecture/03-LLMOps-Evaluation-and-Responsible-AI.md)
+**Study:** [18 AI Solution Architecture: LLMOps Evaluation and Responsible AI](../18%20AI%20Solution%20Architecture/03-LLMOps-Evaluation-and-Responsible-AI.md)
 
 </details>
 
@@ -180,7 +180,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Changes the deployment name in production and waits.
 
-**Study:** [20 AI Systems Design and Guardrails: AI Evals Azure AWS GCP Ragas DeepEval](../20%20AI%20Systems%20Design%20and%20Guardrails/05-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md)
+**Study:** [19 AI Systems Design and Guardrails: AI Evals Azure AWS GCP Ragas DeepEval](../19%20AI%20Systems%20Design%20and%20Guardrails/05-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md)
 
 </details>
 
@@ -201,7 +201,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Exposes one tool that runs any query.
 
-**Study:** [16 MCP: MCP Security](../16%20MCP/06-MCP-Security.md)
+**Study:** [17 MCP: MCP Security](../17%20MCP/06-MCP-Security.md)
 
 </details>
 
@@ -222,7 +222,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Says yes because AI is a priority.
 
-**Study:** [19 AI Solution Architecture: When to Use AI](../19%20AI%20Solution%20Architecture/07-When-to-Use-AI.md)
+**Study:** [18 AI Solution Architecture: When to Use AI](../18%20AI%20Solution%20Architecture/07-When-to-Use-AI.md)
 
 </details>
 
@@ -243,7 +243,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Swaps in a larger model first.
 
-**Study:** [17 RAG and Vector Databases: Advanced Retrieval Evaluation and Optimisation](../17%20RAG%20and%20Vector%20Databases/03-Advanced-Retrieval-Evaluation-and-Optimisation.md)
+**Study:** [15 RAG and Vector Databases: Advanced Retrieval Evaluation and Optimisation](../15%20RAG%20and%20Vector%20Databases/03-Advanced-Retrieval-Evaluation-and-Optimisation.md)
 
 </details>
 

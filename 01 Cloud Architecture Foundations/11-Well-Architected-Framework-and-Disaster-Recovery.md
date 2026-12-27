@@ -158,5 +158,5 @@ Pillar; RPO; RTO; BCP; failover; failback; warm standby; pilot light; game day; 
 - Microsoft Learn: Azure Well-Architected Framework (learn.microsoft.com/azure/well-architected, verify); AWS and Google equivalents.
 
 ## 18. Gaps identified and filled
-This document was written to fill a gap in the roadmap.
+**Verify:** product names, features and links change often; check current official documentation.
 

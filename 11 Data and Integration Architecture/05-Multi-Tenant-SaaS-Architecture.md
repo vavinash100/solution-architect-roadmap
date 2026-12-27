@@ -120,5 +120,5 @@ Cross-tenant leakage is the top risk: enforce at multiple layers, test continuou
 - AWS SaaS Lens (verify)
 
 ## 18. Gaps identified and filled
-This document was written to fill a gap in the roadmap.
+**Verify:** product names, features and links change often; check current official documentation.
 

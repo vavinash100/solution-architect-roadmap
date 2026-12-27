@@ -45,12 +45,12 @@ Total about 53 hours. Use each scenario document after studying the folders it c
 | 12 Migration and Platform Topics | 09 |
 | 13 AWS for Solution Architects | 05, 17 |
 | 14 AI and ML Foundations | 01, 03 |
-| 15 AI Security | 10, 18 |
-| 16 MCP | 10 |
-| 17 RAG and Vector Databases | 04, 10 |
-| 18 Agentic AI and Frameworks | 02, 10, 18 |
-| 19 AI Solution Architecture | 10, 18 |
-| 20 AI Systems Design and Guardrails | 02, 10 |
+| 20 AI Security | 10, 18 |
+| 17 MCP | 10 |
+| 15 RAG and Vector Databases | 04, 10 |
+| 16 Agentic AI and Frameworks | 02, 10, 18 |
+| 18 AI Solution Architecture | 10, 18 |
+| 19 AI Systems Design and Guardrails | 02, 10 |
 | 21 Solution Architect Practice | 11, 17 |
 
 Coverage is by topic area. It does not mean every page of every study document has its own question.

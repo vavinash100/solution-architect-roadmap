@@ -304,4 +304,4 @@ Cron; NCRONTAB; trigger; misfire (a run that could not start on time); catch-up 
 - [Quartz.NET documentation](https://www.quartz-scheduler.net/documentation/)
 
 ## 18. Gaps identified and filled
-This document was written to fill a gap in the roadmap.
+**Verify:** product names, features and links change often; check current official documentation.

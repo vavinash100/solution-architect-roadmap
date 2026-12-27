@@ -140,7 +140,7 @@ flowchart LR
 | Dependency slow | p95 latency, breaker metric | Breaker, fallback, scale the dependency |
 | Zone failure | Platform health | Zone-redundant services keep running; check capacity |
 | Region failure | Health probes, Service Health | Declare DR, promote replica, follow runbook |
-| Bad deployment | Error rate after release | Roll back or swap slot; see [deployment strategies](../01%20Cloud%20Architecture%20Foundations/19-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md) |
+| Bad deployment | Error rate after release | Roll back or swap slot; see [deployment strategies](../01%20Cloud%20Architecture%20Foundations/17-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md) |
 | Data corruption | Integrity checks, user reports | Point-in-time restore to a new database, validate, switch |
 
 **Test it.** Run a game day twice a year: simulate regional failure in a non-production copy, time the real RTO, record RPO, fix the runbook. An untested DR plan is a hope, not a plan.

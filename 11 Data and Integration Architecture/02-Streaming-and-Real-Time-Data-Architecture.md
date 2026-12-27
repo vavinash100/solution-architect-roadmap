@@ -114,5 +114,5 @@ Authenticate producers; encrypt; PII in events; retention policy aligned with pr
 - Kleppmann, 'Designing Data-Intensive Applications' (book)
 
 ## 18. Gaps identified and filled
-This document was written to fill a gap in the roadmap.
+**Verify:** product names, features and links change often; check current official documentation.
 

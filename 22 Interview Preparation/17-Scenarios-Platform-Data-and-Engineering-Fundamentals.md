@@ -94,7 +94,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Adds more log lines to every service.
 
-**Study:** [01 Cloud Architecture Foundations: Logging OpenTelemetry and Observability Tooling](../01%20Cloud%20Architecture%20Foundations/20-Logging-OpenTelemetry-and-Observability-Tooling.md)
+**Study:** [01 Cloud Architecture Foundations: Logging OpenTelemetry and Observability Tooling](../01%20Cloud%20Architecture%20Foundations/18-Logging-OpenTelemetry-and-Observability-Tooling.md)
 
 </details>
 
@@ -234,7 +234,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Promises a percentage from memory.
 
-**Study:** [21 Solution Architect Practice: Microsoft Licensing Agreements and Commercial Models](../21%20Solution%20Architect%20Practice/08-Microsoft-Licensing-Agreements-and-Commercial-Models.md)
+**Study:** [21 Solution Architect Practice: Microsoft Licensing Agreements and Commercial Models](../21%20Solution%20Architect%20Practice/09-Microsoft-Licensing-Agreements-and-Commercial-Models.md)
 
 </details>
 

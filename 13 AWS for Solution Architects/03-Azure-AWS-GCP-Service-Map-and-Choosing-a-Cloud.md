@@ -123,5 +123,5 @@ Different IAM models; keep consistent least privilege, logging and key custody p
 - Google Cloud: compare AWS and Azure services to Google Cloud (verify)
 
 ## 18. Gaps identified and filled
-This document was written to fill a gap in the roadmap.
+**Verify:** product names, features and links change often; check current official documentation.
 

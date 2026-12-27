@@ -11,7 +11,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Cloud 05 Compute choices](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md); [Cloud 14 Messaging and eventing](../01%20Cloud%20Architecture%20Foundations/14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) helps.
+[Cloud 05 Compute choices](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md); [Azure Deep Dives 08 Messaging and eventing](08-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) helps.
 
 ## 4. Why
 Functions is the default glue of an Azure estate: it reacts to events, runs schedules and fills the gaps between services. The hosting plan decides cold start, networking, timeout and cost, and most teams pick it once and never revisit it. The plan landscape changed: Flex Consumption is now the recommended serverless plan, which makes older guidance misleading.
@@ -36,7 +36,7 @@ Functions is the default glue of an Azure estate: it reacts to events, runs sche
 | **Flex Consumption** | Yes | Virtual-network integration supported | Default 30 minutes, effectively unbounded maximum | Linux, code only (no containers); per-function scaling; a regional memory limit applies per subscription; the recommended serverless plan |
 | **Premium** | No (keeps warm instances) | Virtual network | Default 30 minutes, effectively unbounded | No cold start, enhanced performance, Linux or Windows, containers supported |
 | **Dedicated (App Service plan)** | No | Virtual network | Default 30 minutes, unbounded | Runs on Basic, Standard, Premium or Isolated App Service plans; reuse spare capacity; App Service Environment for isolation. Free and Shared tiers are not supported |
-| **Container Apps** | Yes | Virtual network | Default 30 minutes | Containerised functions beside other microservices ([Cloud 15](../01%20Cloud%20Architecture%20Foundations/15-Azure-Container-Apps-Deep-Dive.md)) |
+| **Container Apps** | Yes | Virtual network | Default 30 minutes | Containerised functions beside other microservices ([Azure Deep Dives 09](09-Azure-Container-Apps-Deep-Dive.md)) |
 
 **Two deadlines to act on** ([Microsoft Learn](https://learn.microsoft.com/azure/azure-functions/functions-versions)):
 

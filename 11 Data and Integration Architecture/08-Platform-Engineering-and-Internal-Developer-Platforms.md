@@ -46,17 +46,19 @@ Use when many teams duplicate effort or compliance needs consistency. **Avoid** 
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Developer portal | Backstage on AKS/Container Apps, Microsoft Dev Box, Azure Deployment Environments | Backstage, Proton (verify status) | Backstage | Port, Cortex, Humanitec |
-| Self-service environments | Azure Deployment Environments | Service Catalog | Infrastructure Manager (verify) | Terraform Cloud, Crossplane |
+| Developer portal | Backstage on AKS/Container Apps (developer workstations: Windows 365) | Backstage, Proton (verify status) | Backstage | Port, Cortex, Humanitec |
+| Self-service environments | Bicep with Azure Verified Modules, run by GitHub or Azure DevOps workflows | Service Catalog | Infrastructure Manager (verify) | Terraform Cloud, Crossplane |
 | GitOps | Flux, Azure DevOps/GitHub | Argo CD, Flux | Config Sync, Argo CD | Argo CD |
 | Policy | Azure Policy, Defender for Cloud | Config, SCPs | Org Policy | OPA/Gatekeeper, Kyverno |
 
 Reuse your Git/CI platform and landing zone; add a portal only when the catalogue and templates prove their value.
 
 ## 9. How to use it (hands-on, Azure first)
+> **Retirements, checked December 2026:** **Azure Deployment Environments retires on 22 February 2027.** Do not start new work on it. If you use it, inventory environments, catalogs, identities and role assignments, move provisioning to Bicep or ARM templates run by CI/CD workflows, and clean up before that date. No single replacement product is offered. **Microsoft Dev Box** has a separate retirement date of 18 September 2028. See [Microsoft's notice](https://learn.microsoft.com/azure/deployment-environments/maintenance-mode).
+
 1. Choose one golden path (for example containerised API).
 2. Create a template repository: app skeleton, Dockerfile, Bicep, pipeline with OIDC, observability defaults, `CODEOWNERS`.
-3. Use Azure Deployment Environments or a pipeline to create dev/test environments on demand with expiry (cost control).
+3. Use a pipeline that runs Bicep (ideally Azure Verified Modules) to create dev/test environments on demand with expiry (cost control).
 4. Register services in a catalogue with owner, tier and runbook.
 5. Track DORA metrics and survey developers quarterly.
 
@@ -114,5 +116,5 @@ Platform is high-privilege infrastructure: protect pipeline identities, template
 - backstage.io docs
 
 ## 18. Gaps identified and filled
-This document was written to fill a gap in the roadmap.
+**Verify:** product names, features and links change often; check current official documentation.
 

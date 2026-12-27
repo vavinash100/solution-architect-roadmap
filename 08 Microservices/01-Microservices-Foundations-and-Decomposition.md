@@ -119,4 +119,4 @@ Microservice; bounded context; strangler fig; distributed monolith; contract; se
 ## 18. Gaps identified and filled
 **Also covered:** Overview, decomposition, strangler pattern, platform prerequisites.
 
-**See also:** [System Design 21 Architectural styles](../05%20System%20Design%20Concepts/21-Architectural-Styles.md) for where microservices sit among the other styles, and [22 Architectural patterns](../05%20System%20Design%20Concepts/22-Architectural-Patterns.md) for Strangler Fig and Anti-Corruption Layer.
+**See also:** [System Design 22 Architectural styles](../05%20System%20Design%20Concepts/22-Architectural-Styles.md) for where microservices sit among the other styles, and [23 Architectural patterns](../05%20System%20Design%20Concepts/23-Architectural-Patterns.md) for Strangler Fig and Anti-Corruption Layer.

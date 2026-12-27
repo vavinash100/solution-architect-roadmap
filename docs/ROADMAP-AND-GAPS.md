@@ -1,8 +1,8 @@
 # Open gaps and suggested next topics
 
 ## Suggested next topics (not yet written)
-- Front-end, web and mobile architecture and performance.
-- Testing and quality engineering (contract, performance, chaos).
+- Mobile architecture and web performance in depth.
+- Chaos engineering in depth.
 - Industry architectures (financial services, healthcare, public sector).
 - Low-code / Power Platform governance.
 - Sustainability and green software.
@@ -12,4 +12,4 @@
 
 
 ## Still open from the Microsoft and Azure gap review
-Power Platform and Dataverse; Microsoft 365, Graph and Copilot extensibility; Azure Integration Services as a suite; specialised workloads (SAP, Azure VMware Solution, HPC); a Microsoft Fabric deep dive; security operations with Defender and Sentinel; testing, performance and chaos engineering; sustainability and accessibility.
+Power Platform and Dataverse; Microsoft 365, Graph and Copilot extensibility; Azure Integration Services as a suite; specialised workloads (SAP, Azure VMware Solution, HPC); a Microsoft Fabric deep dive; chaos engineering in depth; sustainability and accessibility.

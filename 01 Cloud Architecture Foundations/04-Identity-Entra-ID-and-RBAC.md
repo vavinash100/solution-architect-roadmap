@@ -1,6 +1,6 @@
 # 04 The Azure identity platform: Entra ID, applications, managed identities, Conditional Access and RBAC in practice
 
-> Information reflects December 2026. Azure feature names, SKU capabilities and limits change: items marked "verify" were not checked against live documentation this round. No prices or limits are stated. RBAC design, custom roles and Policy are covered in depth in [17 Governance](17-Azure-Governance-Policy-RBAC-and-ARM-Internals.md); hybrid and external identity in [18](18-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md).
+> Information reflects December 2026. Azure feature names, SKU capabilities and limits change: items marked "verify" were not checked against live documentation this round. No prices or limits are stated. RBAC design, custom roles and Policy are covered in depth in [15 Governance](15-Azure-Governance-Policy-RBAC-and-ARM-Internals.md); hybrid and external identity in [16](16-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md).
 
 ## 1. Title and learning goals
 - Describe the Entra ID object model: tenants, users, groups, administrative units, applications and service principals.
@@ -23,7 +23,7 @@ Identity is the control plane of a cloud estate: it decides who may do what, and
 | Object | What it is | Notes |
 |---|---|---|
 | Tenant | One instance of Entra ID: the boundary of your directory | An Azure subscription trusts exactly one tenant at a time |
-| User | A person: cloud-only, synchronised from Active Directory, or a guest | Guests come from B2B ([18](18-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md)) |
+| User | A person: cloud-only, synchronised from Active Directory, or a guest | Guests come from B2B ([16](16-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md)) |
 | Group | Security or Microsoft 365, assigned or dynamic (membership by rule) | Assign access to groups, never to individuals |
 | Administrative unit | A slice of the directory for delegated administration | Lets a regional team manage only their users |
 | **Application registration** | The definition of an application: redirect URIs, exposed scopes, app roles, certificates and secrets | Lives in the tenant where the application is developed |

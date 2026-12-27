@@ -275,7 +275,7 @@ flowchart LR
 |---|---|---|
 | **Direct service to service** (private endpoint plus MI token) | Default for most synchronous calls | Fewer hops and lower latency. Policies are enforced in each service |
 | **Through APIM** (internal calls routed via the gateway) | You need central rate limiting, logging or a single audit point between services | Extra hop and cost. The gateway becomes a dependency of every call |
-| **Asynchronous with Service Bus** | Sharing data or notifying without needing an immediate answer | Authenticate with MI and Azure RBAC roles, no app roles needed. See [Cloud 14](../01%20Cloud%20Architecture%20Foundations/14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) |
+| **Asynchronous with Service Bus** | Sharing data or notifying without needing an immediate answer | Authenticate with MI and Azure RBAC roles, no app roles needed. See [Azure Deep Dives 08](../02%20Azure%20Platform%20Deep%20Dives/08-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) |
 
 **Sharing data between services.** Do **not** share a database or a database login. Either call the owning service's API (synchronous), or publish an event and let consumers keep their own copy (asynchronous, [Microservices 06](06-Data-Ownership-Saga-and-CQRS.md)).
 
@@ -543,7 +543,7 @@ sequenceDiagram
 - **Front Door origin protection.** Prefer Private Link. Otherwise check `X-Azure-FDID` as well as the service tag, since the tag covers every Front Door customer. Approve private endpoint connections only for your own profile.
 - **Network is a layer, not the proof.** Never skip token validation because a service is "private".
 - **Logging.** Log the caller identity (`oid` or `appid`) and the role used for every decision. Never log tokens.
-- **Governance.** Tag apps by owner. Use Azure Policy to deny public network access and require managed identity on App Service ([Cloud 17](../01%20Cloud%20Architecture%20Foundations/17-Azure-Governance-Policy-RBAC-and-ARM-Internals.md)).
+- **Governance.** Tag apps by owner. Use Azure Policy to deny public network access and require managed identity on App Service ([Cloud 15](../01%20Cloud%20Architecture%20Foundations/15-Azure-Governance-Policy-RBAC-and-ARM-Internals.md)).
 - **Cost.** Put several small services on one plan until isolation or scale says otherwise. Track plan utilisation. Do not assume any price: check current pricing for App Service, Application Gateway and API Management.
 
 ## 13. Common pitfalls and anti-patterns

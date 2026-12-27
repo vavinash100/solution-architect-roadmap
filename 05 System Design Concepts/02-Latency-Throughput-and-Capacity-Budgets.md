@@ -65,7 +65,7 @@ Worked example of Little's Law: 1,000 requests per second with an average time i
 ## 7. Need and when to use it
 
 **Typical uses**
-- Setting service-level objectives (SLOs) for user-facing latency (see [28 Observability and SLOs](18-Observability-and-SLOs.md), to be written).
+- Setting service-level objectives (SLOs) for user-facing latency (see [18 Observability and SLOs](18-Observability-and-SLOs.md), to be written).
 - Sizing a new service before you buy or reserve capacity.
 - Explaining why a change to a slow database query improves the user experience more than adding servers.
 
@@ -187,7 +187,7 @@ The base is the Azure Well-Architected Framework (WAF) pillars. AWS and Google C
 - **Averages only.** A mean of 120 ms can hide a p99 of 4 seconds. Always report p95 and p99 with the sample size.
 - **Adding percentiles from different services.** The end-to-end p99 cannot be calculated by adding the p99 of each service. Measure the full request distribution instead.
 - **Testing with a cold cache.** The first minutes after a deploy look worse than normal. Warm the cache before you measure, and test a cold start separately.
-- **Ignoring connection limits.** A slow dependency fills the connection pool even when requests per second stay flat. See [10 Connection pooling](08-Indexing-and-Connection-Pooling.md) (to be written).
+- **Ignoring connection limits.** A slow dependency fills the connection pool even when requests per second stay flat. See [08 Connection pooling](08-Indexing-and-Connection-Pooling.md) (to be written).
 - **One traffic number.** Capacity is a budget, not a single number. Include bursts, cold caches and the loss of one node.
 
 ## 14. Solution Architect decision lens

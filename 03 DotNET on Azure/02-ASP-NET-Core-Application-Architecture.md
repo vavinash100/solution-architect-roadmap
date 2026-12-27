@@ -297,4 +297,4 @@ Validate the token in the API itself, not only at the gateway, because an intern
 ## 18. Gaps identified and filled
 **Also covered:** the host and pipeline model with ordering consequences, dependency injection lifetimes and the captive dependency failure, minimal APIs against controllers, solution structure with dependency direction, Entra ID protection with the 401 and 403 distinction, configuration precedence and the options pattern, health probe separation, and a production reference architecture.
 
-**See also:** [System Design 23 Design patterns and principles](../05%20System%20Design%20Concepts/23-Design-Patterns-and-Principles.md) for the patterns behind middleware, dependency injection and the options pattern.
+**See also:** [System Design 24 Design patterns and principles](../05%20System%20Design%20Concepts/24-Design-Patterns-and-Principles.md) for the patterns behind middleware, dependency injection and the options pattern.

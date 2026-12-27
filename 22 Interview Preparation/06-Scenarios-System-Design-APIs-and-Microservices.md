@@ -96,7 +96,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Relies on a read followed by a separate write.
 
-**Study:** [05 System Design Concepts: Ticketing Capstone](../05%20System%20Design%20Concepts/20-Ticketing-Capstone.md)
+**Study:** [05 System Design Concepts: Ticketing Capstone](../05%20System%20Design%20Concepts/25-Ticketing-Capstone.md)
 
 </details>
 

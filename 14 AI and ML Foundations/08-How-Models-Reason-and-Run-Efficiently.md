@@ -222,4 +222,4 @@ Reasoning token; reasoning effort; chain of thought; KV cache; prompt (prefix) c
 - 'Distilling the Knowledge in a Neural Network' (arXiv 1503.02531)
 
 ## 18. Gaps identified and filled
-This document was written to fill a gap in the roadmap.
+**Verify:** product names, features and links change often; check current official documentation.

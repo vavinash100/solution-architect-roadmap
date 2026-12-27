@@ -1,6 +1,6 @@
 # AWS for Solution Architects: learning path
 
-> Information reflects December 2026. Created from the author's `AWS.pdf` notes (20 pages, mostly S3) plus an Azure/AWS/GCP service map.
+> Information reflects December 2026.
 
 | # | Document | Study time |
 |---|---|---|

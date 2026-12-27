@@ -233,7 +233,7 @@ Flags separate *deploy* from *release*, which is what makes a rollback instant. 
 
 ## 9. How to use it (hands-on, Azure first)
 
-> **Update, December 2026:** for new ASP.NET Core apps Microsoft now recommends the Microsoft OpenTelemetry Distro (`Microsoft.OpenTelemetry`). Existing `UseAzureMonitor()` setups keep working. See [Logging, OpenTelemetry and tools](../01%20Cloud%20Architecture%20Foundations/20-Logging-OpenTelemetry-and-Observability-Tooling.md).
+> **Update, December 2026:** for new ASP.NET Core apps Microsoft now recommends the Microsoft OpenTelemetry Distro (`Microsoft.OpenTelemetry`). Existing `UseAzureMonitor()` setups keep working. See [Logging, OpenTelemetry and tools](../01%20Cloud%20Architecture%20Foundations/18-Logging-OpenTelemetry-and-Observability-Tooling.md).
 1. **Add resilience and prove it.** Add `AddStandardResilienceHandler` to a typed client, point it at a test endpoint you can make slow and fail, and watch retries and the breaker in the logs.
 2. **Break it deliberately:** remove the jitter, start 100 concurrent clients against a dependency you have made fail, and watch the synchronised retry storm. Restore jitter and repeat.
 3. **Stacked retries:** add retry at the client, the gateway and the service, then count the actual calls for one failure. Decide which layer owns it and remove the others.

@@ -1,6 +1,6 @@
 # 05 Azure compute in depth: virtual machines, App Service, Container Apps, AKS, Functions and Batch
 
-> Information reflects December 2026. Azure SKU names, series letters, tier capabilities and limits change often: items marked "verify" were not checked against live documentation this round. No prices or limits are stated: use the pricing calculator and the service limits pages. Deep dives: [15 Container Apps](15-Azure-Container-Apps-Deep-Dive.md) and [Azure Platform Deep Dives 03 Functions](../02%20Azure%20Platform%20Deep%20Dives/03-Azure-Functions-and-Durable-Functions-Deep-Dive.md).
+> Information reflects December 2026. Azure SKU names, series letters, tier capabilities and limits change often: items marked "verify" were not checked against live documentation this round. No prices or limits are stated: use the pricing calculator and the service limits pages. Deep dives: [09 Container Apps](../02%20Azure%20Platform%20Deep%20Dives/09-Azure-Container-Apps-Deep-Dive.md) and [Azure Platform Deep Dives 03 Functions](../02%20Azure%20Platform%20Deep%20Dives/03-Azure-Functions-and-Durable-Functions-Deep-Dive.md).
 
 ## 1. Title and learning goals
 - Place every Azure compute service on the control-versus-effort spectrum and choose from requirements.
@@ -11,7 +11,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[01 Cloud fundamentals](01-Cloud-Fundamentals-and-Shared-Responsibility.md) and [System Design 19 Deployment, evolution and cost](../05%20System%20Design%20Concepts/19-Deployment-Evolution-and-Cost.md).
+[01 Cloud fundamentals](01-Cloud-Fundamentals-and-Shared-Responsibility.md) and [System Design 21 Deployment, evolution and cost](../05%20System%20Design%20Concepts/21-Deployment-Evolution-and-Cost.md).
 
 ## 4. Why
 Compute choice decides operations effort, scaling behaviour, cost shape and how easily you can move later. Teams routinely over-choose: Kubernetes for three services, virtual machines for a stateless web application. The cost shows up as an operations burden that nobody budgeted.
@@ -151,7 +151,7 @@ The migration from infrastructure to platform services is largely a transfer of 
 | Scale to zero | Container Apps, Functions, Batch pools |
 | Spot instances | Scale sets, AKS node pools, Batch, interruptible work |
 | Reservations and savings plans | Steady VM, App Service and AKS node baseline |
-| Azure Hybrid Benefit | Windows Server and SQL Server on VMs and some platform services ([SA Practice 08](../21%20Solution%20Architect%20Practice/08-Microsoft-Licensing-Agreements-and-Commercial-Models.md)) |
+| Azure Hybrid Benefit | Windows Server and SQL Server on VMs and some platform services ([SA Practice 09](../21%20Solution%20Architect%20Practice/09-Microsoft-Licensing-Agreements-and-Commercial-Models.md)) |
 | Burstable B-series | Low average load with occasional peaks |
 | Ephemeral OS disks | Stateless scale-set and AKS nodes |
 
@@ -296,6 +296,6 @@ Decide and document who patches what for every compute service, because that lin
 ## 18. Gaps identified and filled
 **Also covered:** virtual machine families and disks, scale sets and zone design, App Service tiers and their feature gates, the honest AKS test, three scaling models, patching ownership per service, cost levers per service, migration paths in both directions, and a mixed-estate reference architecture.
 
-**See also:** [15 Azure Container Apps deep dive](15-Azure-Container-Apps-Deep-Dive.md) and [16 Azure services quick reference](16-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md).
+**See also:** [09 Azure Container Apps deep dive](../02%20Azure%20Platform%20Deep%20Dives/09-Azure-Container-Apps-Deep-Dive.md) and [14 Azure services quick reference](14-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md).
 
 **See also:** [DotNET on Azure 01](../03%20DotNET%20on%20Azure/01-NET-Platform-Fundamentals-for-Architects.md) for how .NET applications are packaged and hosted across these options.

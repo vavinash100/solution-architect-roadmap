@@ -157,4 +157,4 @@ flowchart TB
 **Also covered:** Modular monolith guidance, compute mapping, CLI example, architecture tests, anti-patterns.
 **Verify:** CLI flags; Container Apps feature names.
 
-**See also:** [21 Architectural styles](21-Architectural-Styles.md), [22 Architectural patterns](22-Architectural-Patterns.md) and [23 Design patterns and principles](23-Design-Patterns-and-Principles.md).
+**See also:** [22 Architectural styles](22-Architectural-Styles.md), [23 Architectural patterns](23-Architectural-Patterns.md) and [24 Design patterns and principles](24-Design-Patterns-and-Principles.md).
