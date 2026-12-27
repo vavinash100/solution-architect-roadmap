@@ -11,7 +11,8 @@
 | 05 | [Data science workflow and MLOps](05-Data-Science-Workflow-and-MLOps.md) | 4 h |
 | 06 | [Generative AI models and types](06-Generative-AI-Models-and-Types.md) | 4 h |
 | 07 | [LLMs: transformers, prompting and fine-tuning](07-LLMs-Transformers-Prompting-and-Fine-Tuning.md) | 5 h |
+| 08 | [How models reason and run efficiently: reasoning, caching, quantisation, experts, distillation](08-How-Models-Reason-and-Run-Efficiently.md) | 4 h |
 
-Total about 27 hours. Suggested order: 01 → 02 → 03 → 04 → 05 → 06 → 07. Follow with [RAG and Vector Databases](../17%20RAG%20and%20Vector%20Databases/README.md).
+Total about 31 hours. Suggested order: 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08. Follow with [RAG and Vector Databases](../17%20RAG%20and%20Vector%20Databases/README.md).
 
-**Status:** Written 7 of 7. CLI flags, API versions and links marked "verify" were not checked against live documentation.
+**Status:** Written 8 of 8. CLI flags, API versions and links marked "verify" were not checked against live documentation.
