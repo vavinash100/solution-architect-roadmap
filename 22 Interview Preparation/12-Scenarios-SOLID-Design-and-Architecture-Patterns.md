@@ -1,6 +1,6 @@
 # Scenario questions: SOLID, design patterns and architectural patterns
 
-> Information reflects December 2026. **[Added]** 16 scenarios on when to apply a principle or pattern, what to consider and when not to. Written for practice; not collected from real interviews, and not a description of how any real company builds its system.
+> Information reflects December 2026. 16 scenarios on when to apply a principle or pattern, what to consider and when not to. Written for practice; not collected from real interviews, and not a description of how any real company builds its system.
 
 ## 1. Title and learning goals
 - Apply each SOLID principle to a concrete code problem.
@@ -366,7 +366,6 @@ public sealed class Checkout(IEnumerable<IPaymentMethod> methods)
 
 </details>
 
-
 ## 11. Well-Architected view
 | Pillar | What to mention |
 |---|---|
@@ -404,4 +403,4 @@ State the constraint, two options, your choice, what you give up and the signal 
 - [Design patterns and principles](../05%20System%20Design%20Concepts/23-Design-Patterns-and-Principles.md)
 
 ## 18. Gaps identified and filled
-**[Added]** Scenario practice for design choices and real-time challenges.
+**Also covered:** Scenario practice for design choices and real-time challenges.

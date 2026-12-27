@@ -1,6 +1,6 @@
 # 01 AI engineering, ML and deep learning interview questions
 
-> Information reflects December 2026. Source: your interview Q&A PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Answers are study summaries, not model answers to memorise.
+> Information reflects December 2026. Answers are study summaries, not model answers to memorise.
 
 ## 1. Title and learning goals
 - Answer core AI engineering and ML/DL questions clearly in 2–3 minutes each.
@@ -14,7 +14,7 @@
 [AI and ML Foundations README](../14%20AI%20and%20ML%20Foundations/README.md).
 
 ## 4. Why
-[From source] The source notes organise interview preparation as: AI engineering foundations, Python, ML basics, deep-learning essentials, neural networks and backpropagation, transformers, RNNs. **[Added]** Interviewers test judgement and trade-offs, not definitions alone; this document turns the notes into answer frames tied to the roadmap.
+Interview preparation is usually organised as: AI engineering foundations, Python, ML basics, deep-learning essentials, neural networks and backpropagation, transformers, RNNs. Interviewers test judgement and trade-offs, not definitions alone; this document turns these into answer frames tied to the roadmap.
 
 ## 5. What it is
 **Plain language.** A revision sheet of likely questions with short, correct answers.
@@ -113,4 +113,4 @@ Do not use real company or customer data in practice answers; never share confid
 - Official documentation per service (verify links in those documents)
 
 ## 18. Gaps identified and filled
-**[From source]** question topics. **[Added]** answer frame, links to study documents, trade-off emphasis.
+**Also covered:** answer frame, links to study documents, trade-off emphasis.

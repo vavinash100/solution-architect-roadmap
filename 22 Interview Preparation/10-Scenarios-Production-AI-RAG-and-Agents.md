@@ -1,6 +1,6 @@
 # Scenario questions: production AI, RAG, agents and MCP
 
-> Information reflects December 2026. **[Added]** All 9 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
+> Information reflects December 2026. All 9 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
 
 ## 1. Title and learning goals
 - Answer 9 situation-based questions on RAG, agents, MCP, evaluation, AI security and AI cost.
@@ -285,4 +285,4 @@ Interviewers listen for what you would ask, what you would do first and what you
 The study documents linked under each scenario.
 
 ## 18. Gaps identified and filled
-**[Added]** The earlier interview documents were mainly short AI questions. This document adds situation-based questions on RAG, agents, MCP, evaluation, AI security and AI cost.
+**Also covered:** The earlier interview documents were mainly short AI questions. This document adds situation-based questions on RAG, agents, MCP, evaluation, AI security and AI cost.

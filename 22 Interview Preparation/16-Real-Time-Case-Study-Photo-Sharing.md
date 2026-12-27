@@ -1,6 +1,6 @@
 # Real-time case study: photo sharing app (Instagram style)
 
-> Information reflects December 2026. **[Added]** A practice design for a photo sharing app like Instagram, with 5 real-time challenges. Written for practice; not collected from real interviews, and not a description of how any real company builds its system.
+> Information reflects December 2026. A practice design for a photo sharing app like Instagram, with 5 real-time challenges. Written for practice; not collected from real interviews, and not a description of how any real company builds its system.
 
 ## 1. Title and learning goals
 - Design a photo sharing app like Instagram from requirements to patterns.
@@ -166,7 +166,6 @@ Use a pattern only when you can name the problem it solves here. Each choice bel
 
 </details>
 
-
 ## 11. Well-Architected view
 | Pillar | What to mention |
 |---|---|
@@ -204,4 +203,4 @@ State the constraint, two options, your choice, what you give up and the signal 
 - [Design patterns and principles](../05%20System%20Design%20Concepts/23-Design-Patterns-and-Principles.md)
 
 ## 18. Gaps identified and filled
-**[Added]** Scenario practice for design choices and real-time challenges.
+**Also covered:** Scenario practice for design choices and real-time challenges.
