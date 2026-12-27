@@ -1,5 +1,8 @@
 # Scenario questions: platform, data and engineering fundamentals
 
+**Step 189 of 194** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 4 h
+
+
 > Information reflects December 2026. All 14 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
 
 ## 1. Title and learning goals
@@ -377,3 +380,6 @@ The study documents linked under each scenario.
 
 ## 18. Gaps identified and filled
 **Also covered:** The earlier interview documents were mainly short AI questions. This document adds situation-based questions on infrastructure as code, observability, Azure data and compute services, AWS basics, licensing and engineering fundamentals.
+
+---
+**Previous:** [Real-time case study: photo sharing app (Instagram style)](16-Real-Time-Case-Study-Photo-Sharing.md) · **Next:** [Scenario questions: design, security, delivery and AI topics](18-Scenarios-Design-Security-Delivery-and-AI-Gaps.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # Scenario questions: SOLID, design patterns and architectural patterns
 
+**Step 184 of 194** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+
+
 > Information reflects December 2026. 16 scenarios on when to apply a principle or pattern, what to consider and when not to. Written for practice; not collected from real interviews, and not a description of how any real company builds its system.
 
 ## 1. Title and learning goals
@@ -404,3 +407,6 @@ State the constraint, two options, your choice, what you give up and the signal 
 
 ## 18. Gaps identified and filled
 **Also covered:** Scenario practice for design choices and real-time challenges.
+
+---
+**Previous:** [Scenario questions: working as a Solution Architect](11-Scenarios-Solution-Architect-Practice.md) · **Next:** [Real-time case study: e-commerce platform](13-Real-Time-Case-Study-E-Commerce.md) · [Learning path](../LEARNING-PATH.md)

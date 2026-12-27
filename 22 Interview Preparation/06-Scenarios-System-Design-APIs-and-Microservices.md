@@ -1,5 +1,8 @@
 # Scenario questions: system design, APIs and microservices
 
+**Step 178 of 194** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+
+
 > Information reflects December 2026. All 10 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
 
 ## 1. Title and learning goals
@@ -307,3 +310,6 @@ The study documents linked under each scenario.
 
 ## 18. Gaps identified and filled
 **Also covered:** The earlier interview documents were mainly short AI questions. This document adds situation-based questions on system design, API design and microservices.
+
+---
+**Previous:** [Scenario questions: cloud and Azure architecture](05-Scenarios-Cloud-and-Azure-Architecture.md) · **Next:** [Scenario questions: identity, security and DevSecOps](07-Scenarios-Identity-Security-and-DevSecOps.md) · [Learning path](../LEARNING-PATH.md)

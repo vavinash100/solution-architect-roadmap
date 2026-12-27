@@ -1,5 +1,8 @@
 # Scenario questions: data, integration and migration
 
+**Step 181 of 194** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 2 h
+
+
 > Information reflects December 2026. All 7 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
 
 ## 1. Title and learning goals
@@ -244,3 +247,6 @@ The study documents linked under each scenario.
 
 ## 18. Gaps identified and filled
 **Also covered:** The earlier interview documents were mainly short AI questions. This document adds situation-based questions on data platforms, integration, hybrid, migration and compliance.
+
+---
+**Previous:** [Scenario questions: .NET, containers and front end](08-Scenarios-DotNET-Containers-and-Front-End.md) · **Next:** [Scenario questions: production AI, RAG, agents and MCP](10-Scenarios-Production-AI-RAG-and-Agents.md) · [Learning path](../LEARNING-PATH.md)
