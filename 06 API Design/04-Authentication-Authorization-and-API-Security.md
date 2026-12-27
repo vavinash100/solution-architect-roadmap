@@ -1,5 +1,8 @@
 # 04 Authentication, authorisation and API security
 
+**Step 47 of 194** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+
+
 > Information reflects December 2026. Azure first. Deepens with [Auth And Security](../07%20Auth%20And%20Security/README.md).
 
 ## 1. Title and learning goals
@@ -126,3 +129,6 @@ BOLA/IDOR; mass assignment; SSRF; OAuth scope; JWT; least privilege; allow-list.
 **Also covered:** Policy engines, egress control, test matrix.
 
 **See also:** [DotNET on Azure 02](../03%20DotNET%20on%20Azure/02-ASP-NET-Core-Application-Architecture.md) for protecting an ASP.NET Core API with Entra ID.
+
+---
+**Previous:** [OAuth 2.0, OIDC, access control](../07%20Auth%20And%20Security/03-OAuth2-OIDC-and-Access-Control.md) · **Next:** [Reliability, caching, async, bulk](05-Reliability-Caching-Async-and-Bulk.md) · [Learning path](../LEARNING-PATH.md)

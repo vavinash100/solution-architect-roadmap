@@ -1,5 +1,8 @@
 # 03 Requests, responses and pagination
 
+**Step 43 of 194** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -108,3 +111,6 @@ Pagination; offset; cursor/keyset; envelope; sparse fieldset; ISO 8601.
 
 ## 18. Gaps identified and filled
 **Also covered:** Keyset SQL, signed cursor, money handling.
+
+---
+**Previous:** [Ticketing capstone](../05%20System%20Design%20Concepts/20-Ticketing-Capstone.md) · **Next:** [Hashing, encryption, key management](../07%20Auth%20And%20Security/01-Hashing-Encryption-and-Key-Management.md) · [Learning path](../LEARNING-PATH.md)

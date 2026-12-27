@@ -1,5 +1,8 @@
 # 02 Status codes and errors (RFC 9457)
 
+**Step 11 of 194** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
+
+
 > Information reflects December 2026. Azure first. RFC 9457 obsoletes RFC 7807 (checked).
 
 ## 1. Title and learning goals
@@ -122,3 +125,8 @@ Status code; Problem Details; 4xx/5xx; `Retry-After`; validation error; correlat
 
 ## 18. Gaps identified and filled
 **Also covered:** Decision flow, 404-vs-403, source contradiction note.
+
+---
+**Stage 1 checkpoint.** Explain what happens between typing a web address and seeing the page, and estimate requests per second for a small shop.
+
+**Previous:** [Resources, URLs, HTTP methods](01-Resources-URLs-and-HTTP-Methods.md) · **Next:** [Azure landing zones and governance](../01%20Cloud%20Architecture%20Foundations/02-Azure-Landing-Zones-and-Governance.md) · [Learning path](../LEARNING-PATH.md)

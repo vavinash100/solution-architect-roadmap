@@ -1,5 +1,8 @@
 # 08 API architecture styles: SOAP, REST, GraphQL, gRPC, WebSocket and Webhook
 
+**Step 51 of 194** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+
+
 > Information reflects December 2026. two infographics you added (Top 6 API Architecture Styles; The Modern AI Ecosystem: Tools). Tool lists change monthly: I did not web-check each product, so names, features and licences marked "verify" must be confirmed before you rely on them. No prices or limits are stated. Extends [07 REST vs GraphQL vs gRPC](07-REST-vs-GraphQL-vs-gRPC.md) and [06 Webhooks](06-Versioning-Webhooks-and-Documentation.md).
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[01 Resources, URLs and HTTP methods](01-Resources-URLs-and-HTTP-Methods.md). Helpful: [Auth 06](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md).
+**Read first:** [Resources, URLs, HTTP methods](01-Resources-URLs-and-HTTP-Methods.md). **Later, to go deeper:** [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) (step 52).
 
 ## 4. Why
 'Which API style?' is one of the most common architecture questions. Wrong choices show up as slow mobile apps (over-fetching), brittle partner integrations (polling instead of webhooks) or unusable browser clients (gRPC without a proxy). The source covers six styles; this document also adds server-sent events (SSE), polling and long polling, which are the usual alternatives to WebSocket and Webhook.
@@ -261,3 +264,6 @@ Validate and size-limit all inputs; GraphQL: depth/complexity limits and disable
 
 ## 18. Gaps identified and filled
 **Also covered:** SSE/polling, decision flow, security per style, cloud mapping, webhook signature/idempotency design, correction of the GraphQL real-time example, and a reference scenario combining all styles.
+
+---
+**Previous:** [REST vs GraphQL vs gRPC](07-REST-vs-GraphQL-vs-gRPC.md) · **Next:** [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) · [Learning path](../LEARNING-PATH.md)

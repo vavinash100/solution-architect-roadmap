@@ -1,5 +1,8 @@
 # 07 REST vs GraphQL vs gRPC
 
+**Step 50 of 194** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -116,3 +119,6 @@ REST; GraphQL; gRPC; Protobuf; BFF; resolver; subscription; HTTP/2.
 **Also covered:** Security limits, BFF pattern, cloud mapping. **Verify:** APIM gRPC support level.
 
 **See also:** [08 API architecture styles including SOAP, WebSocket and Webhook](08-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md) and [09 Real-time communication](09-Real-Time-Communication-Simplex-Duplex-SSE-and-WebSockets.md).
+
+---
+**Previous:** [Versioning, webhooks, docs](06-Versioning-Webhooks-and-Documentation.md) · **Next:** [API architecture styles: SOAP, REST, GraphQL, gRPC, WebSocket, Webhook](08-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md) · [Learning path](../LEARNING-PATH.md)
