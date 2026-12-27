@@ -1,5 +1,8 @@
 # 03 Azure, AWS and GCP service map and choosing a cloud
 
+**Step 119 of 194** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
+
+
 > Information reflects December 2026. This document consolidates the equivalents for the Azure-first roadmap. Information reflects December 2026; service names change, verify before use.
 
 ## 1. Title and learning goals
@@ -125,3 +128,5 @@ Different IAM models; keep consistent least privilege, logging and key custody p
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
 
+---
+**Previous:** [Amazon S3: storage classes, security, lifecycle and cost](02-Amazon-S3-Storage-Security-and-Cost.md) · **Next:** [Azure services quick reference and in-memory data grids](../01%20Cloud%20Architecture%20Foundations/16-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md) · [Learning path](../LEARNING-PATH.md)

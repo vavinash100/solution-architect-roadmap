@@ -1,5 +1,8 @@
 # 01 AWS global infrastructure, IAM, EC2 and VPC
 
+**Step 117 of 194** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -114,3 +117,6 @@ MFA on root and admins; SCPs via Organizations; CloudTrail on; avoid wildcards i
 
 ## 18. Gaps identified and filled
 **Also covered:** Azure mapping, landing-zone translation.
+
+---
+**Previous:** [Azure Virtual Desktop and Windows 365](../02%20Azure%20Platform%20Deep%20Dives/04-Azure-Virtual-Desktop-and-Windows-365.md) · **Next:** [Amazon S3: storage classes, security, lifecycle and cost](02-Amazon-S3-Storage-Security-and-Cost.md) · [Learning path](../LEARNING-PATH.md)

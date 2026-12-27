@@ -1,5 +1,8 @@
 # 02 Amazon S3: storage classes, security, lifecycle and cost
 
+**Step 118 of 194** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -117,3 +120,6 @@ Public-bucket leaks are a classic incident: enforce account-level Block Public A
 
 ## 18. Gaps identified and filled
 **Also covered:** Azure/GCP mapping, security emphasis.
+
+---
+**Previous:** [AWS global infrastructure, IAM, EC2 and VPC](01-AWS-Global-Infrastructure-IAM-EC2-and-VPC.md) · **Next:** [Azure, AWS and GCP service map and choosing a cloud](03-Azure-AWS-GCP-Service-Map-and-Choosing-a-Cloud.md) · [Learning path](../LEARNING-PATH.md)
