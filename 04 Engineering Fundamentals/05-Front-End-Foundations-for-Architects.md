@@ -77,7 +77,7 @@ A server-rendered page with a little JavaScript is enough for simple forms and c
 | Capability | Azure | AWS | GCP | Other |
 |---|---|---|---|---|
 | Static hosting with CDN | Static Web Apps; Storage static website with Front Door | Amplify; S3 with CloudFront | Firebase Hosting; Cloud Storage with Cloud CDN | Vercel, Netlify, Cloudflare |
-| SSR hosting | App Service, Container Apps | Amplify, App Runner or ECS | Cloud Run, App Hosting | Vercel |
+| SSR hosting | App Service, Container Apps | Amplify, Amazon ECS Express Mode or ECS | Cloud Run, App Hosting | Vercel |
 | Framework choice | React, Angular, Blazor | same | same | Vue, Svelte |
 
 ## 9. How to use it (hands-on)

@@ -37,6 +37,12 @@ Framework choice gets the attention. Sign-in, API shape, speed and ownership cau
 
 Cookies bring cross-site request forgery (CSRF) risk, so use anti-forgery protection for requests that change data.
 
+### In short: offline-first, PWA and localisation
+- **Progressive web app (PWA):** a website that can be installed and work offline using a *service worker*. Choose it when you need reach and only light device features.
+- **Native or cross-platform app** (.NET MAUI, React Native, Flutter): choose it for heavy device use, background work or store presence.
+- **Offline-first:** save to a local database, show the result at once, and send changes from a queue when the network returns. Give each change a unique id so that a resend is harmless. Decide the conflict rule early: last write wins, merge, or ask the user.
+- **Localisation:** keep text out of code, store times in UTC, format dates, numbers and money by locale, allow text to grow, and support right-to-left scripts if needed. This is much harder to add later.
+
 ## 7. Need and when to use it
 
 | Situation | Choose |
@@ -52,7 +58,7 @@ Cookies bring cross-site request forgery (CSRF) risk, so use anti-forgery protec
 | Capability | Azure | AWS | GCP | Other |
 |---|---|---|---|---|
 | Static front end | Static Web Apps | Amplify, S3 with CloudFront | Firebase Hosting | Cloudflare Pages |
-| BFF | Container Apps, App Service, Functions (.NET with YARP) | Lambda, App Runner | Cloud Run | Any server framework |
+| BFF | Container Apps, App Service, Functions (.NET with YARP) | Lambda, Amazon ECS Express Mode | Cloud Run | Any server framework |
 | Edge and firewall | Front Door with WAF | CloudFront with AWS WAF | Cloud CDN with Cloud Armor | Cloudflare |
 | Real-user monitoring | Application Insights | CloudWatch RUM | Firebase Performance | Sentry, Datadog |
 
