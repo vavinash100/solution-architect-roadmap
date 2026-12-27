@@ -2,7 +2,7 @@
 
 Running and releasing safely.
 
-Steps 95 to 112 of 218, about 58 hours. Read them in order.
+Steps 95 to 112 of 219, about 58 hours. Read them in order.
 
 | # | Step | Document | Study time |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # 07 Service discovery and load balancing
 
-**Step 85 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
+**Step 85 of 219** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
 
 
 > Information reflects December 2026. Azure first.

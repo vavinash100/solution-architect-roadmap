@@ -1,6 +1,6 @@
 # 19 Model attacks and AI privacy
 
-**Step 154 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+**Step 154 of 219** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
 
 
 > Information reflects December 2026.

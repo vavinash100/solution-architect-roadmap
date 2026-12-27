@@ -1,6 +1,6 @@
 # 13 Token issuance, scopes, audience validation and controlling who can call which API
 
-**Step 59 of 218** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 5 h
+**Step 59 of 219** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 5 h
 
 
 > Information reflects December 2026. Azure (Microsoft Entra ID) first. All IDs, secrets and tokens below are placeholders.

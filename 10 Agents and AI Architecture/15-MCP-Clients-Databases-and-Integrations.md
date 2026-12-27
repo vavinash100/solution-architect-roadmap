@@ -1,6 +1,6 @@
 # 15 MCP clients, databases, file systems and integrations
 
-**Step 171 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+**Step 171 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
 
 
 > Information reflects December 2026. The notes follow the older handshake-based protocol; see [Transports and request flow](12-Transports-and-Request-Flow.md) for spec 2026-07-28. Azure first.

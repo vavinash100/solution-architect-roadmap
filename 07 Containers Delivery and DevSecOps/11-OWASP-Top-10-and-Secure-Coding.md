@@ -1,6 +1,6 @@
 # 11 OWASP Top 10:2025 and secure coding
 
-**Step 105 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+**Step 105 of 219** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
 
 
 > Information reflects December 2026. The OWASP Top 10:2025 list was checked against owasp.org.

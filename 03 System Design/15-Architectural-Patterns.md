@@ -1,6 +1,6 @@
 # 15 Architectural patterns: reusable solutions to recurring system-level problems
 
-**Step 39 of 218** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 5 h
+**Step 39 of 219** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 5 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** the Azure Architecture Center cloud design patterns catalog presents its patterns as technology-agnostic, usable on Azure, other clouds, on-premises and hybrid. It frames patterns against the fallacies of distributed computing (the network is reliable, latency is zero, bandwidth is infinite), and a *Rate Limiting* pattern article was added in June 2026. Pattern names follow that catalog where one exists. Items tagged (for example Transactional Outbox, Inbox, BFF variants) come from the wider literature. No prices or limits are quoted; numbers in code are illustrative placeholders.

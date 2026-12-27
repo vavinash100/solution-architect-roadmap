@@ -1,6 +1,6 @@
 # 20 AWS global infrastructure, IAM, EC2 and VPC
 
-**Step 132 of 218** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
+**Step 132 of 219** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
 
 
 > Information reflects December 2026. Azure first.

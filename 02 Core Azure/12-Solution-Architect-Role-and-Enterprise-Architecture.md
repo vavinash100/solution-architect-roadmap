@@ -1,6 +1,6 @@
 # 12 The Solution Architect role and enterprise architecture (TOGAF)
 
-**Step 23 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
+**Step 23 of 219** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
 
 
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.

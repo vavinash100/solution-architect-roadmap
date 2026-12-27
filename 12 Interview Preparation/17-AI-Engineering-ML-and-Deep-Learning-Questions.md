@@ -1,6 +1,6 @@
 # 17 AI engineering, ML and deep learning interview questions
 
-**Step 215 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+**Step 215 of 219** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
 
 
 > Information reflects December 2026. Answers are study summaries, not model answers to memorise.

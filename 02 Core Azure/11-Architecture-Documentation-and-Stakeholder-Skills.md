@@ -1,6 +1,6 @@
 # 11 Architecture documentation and stakeholder skills
 
-**Step 22 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 2.5 h
+**Step 22 of 219** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 2.5 h
 
 
 > Information reflects December 2026. Referenced by [Requirements and trade-offs](../01%20Start%20Here/06-Requirements-and-Trade-offs.md).

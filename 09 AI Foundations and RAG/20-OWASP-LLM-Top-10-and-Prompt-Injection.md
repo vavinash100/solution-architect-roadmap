@@ -1,6 +1,6 @@
 # 20 OWASP LLM Top 10 (2025) and prompt injection
 
-**Step 155 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+**Step 155 of 219** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
 
 
 > Information reflects December 2026. The 2025 list names were checked against public summaries of the OWASP GenAI project; confirm on genai.owasp.org.

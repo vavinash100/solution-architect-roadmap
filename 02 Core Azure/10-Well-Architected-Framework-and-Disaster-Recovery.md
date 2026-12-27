@@ -1,6 +1,6 @@
 # 10 Well-Architected Framework and disaster recovery
 
-**Step 21 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
+**Step 21 of 219** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
 
 
 > Information reflects December 2026. Builds on [Circuit breakers, resilience, DR](../03%20System%20Design/14-Circuit-Breakers-Resilience-and-Disaster-Recovery.md). Every document in this roadmap uses the five pillars below.

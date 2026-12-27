@@ -1,6 +1,6 @@
 # 13 Traffic management: Front Door vs Application Gateway vs API Management vs Load Balancer vs Traffic Manager, plus a networking primer
 
-**Step 91 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
+**Step 91 of 219** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft's load-balancing guidance (Front Door, Application Gateway, Load Balancer, Traffic Manager, API Management) and the Application Gateway V1 retirement. AWS and GCP equivalents come from general knowledge and are marked "verify". No prices or limits are stated: check current pricing and service limits. Builds on [Azure networking fundamentals](../02%20Core%20Azure/02-Azure-Networking-Fundamentals.md).

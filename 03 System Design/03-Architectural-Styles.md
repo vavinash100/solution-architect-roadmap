@@ -1,6 +1,6 @@
 # 03 Architectural styles: choosing the overall shape of a system
 
-**Step 27 of 218** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 4 h
+**Step 27 of 219** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 4 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** the Azure Architecture Center architecture-styles guide describes a style as a family of architectures that share certain characteristics, and lists N-tier, Web-Queue-Worker, Microservices, Event-driven, Big data and Big compute. The other styles here (modular monolith, service-based, hexagonal, microkernel, space-based, pipeline, peer-to-peer) come from the wider architecture literature and are tagged. Examples use a fictional online shop. No prices or limits are quoted; check current pricing.

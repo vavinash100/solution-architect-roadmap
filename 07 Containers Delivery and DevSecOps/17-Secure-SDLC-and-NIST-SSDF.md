@@ -1,6 +1,6 @@
 # 17 Secure SDLC (SSDLC) and the NIST Secure Software Development Framework
 
-**Step 111 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+**Step 111 of 219** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** NIST SP 800-218 v1.1 (Feb 2022) is still the final SSDF; draft v1.2 (SP 800-218 Rev. 1) was published 17 Dec 2025 and its comment period closed 30 Jan 2026; SP 800-218A (July 2024) is the generative-AI community profile. Practice IDs below are from v1.1; v1.2 may renumber or add (sources differ on whether the new update practice is PS.4 or PW.10: verify). Tool names marked "verify" were not checked.

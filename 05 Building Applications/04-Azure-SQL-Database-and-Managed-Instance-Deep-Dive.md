@@ -1,6 +1,6 @@
 # 04 Azure SQL deep dive: Database, Managed Instance, SQL on VM, tiers, resilience and security
 
-**Step 67 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+**Step 67 of 219** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Azure SQL purchasing models and service tiers on Microsoft Learn. Hardware generations, limits and regional availability change often and are marked "verify". No prices or limits are stated: check current pricing and the service limits pages. Deepens the relational row in [Storage and data services](../02%20Core%20Azure/05-Storage-and-Data-Services-Choices.md).

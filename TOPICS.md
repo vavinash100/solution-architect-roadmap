@@ -333,6 +333,7 @@
 | 216 | [LLM, RAG, agents and AI system design: advanced interview questions](12%20Interview%20Preparation/18-LLM-RAG-and-Agent-Advanced-Questions.md) | 4 h |
 | 217 | [Generative AI interview questions](12%20Interview%20Preparation/19-Generative-AI-Interview-Questions.md) | 3 h |
 | 218 | [RAG interview questions](12%20Interview%20Preparation/20-RAG-Interview-Questions.md) | 2 h |
+| 219 | [Scenario questions: enterprise, industry and newer topics](12%20Interview%20Preparation/21-Scenarios-Enterprise-Industry-and-Newer-Topics.md) | 4 h |
 | 201 | [Scenario questions: cloud and Azure architecture](12%20Interview%20Preparation/03-Scenarios-Cloud-and-Azure-Architecture.md) | 3 h |
 | 202 | [Scenario questions: system design, APIs and microservices](12%20Interview%20Preparation/04-Scenarios-System-Design-APIs-and-Microservices.md) | 3 h |
 | 203 | [Scenario questions: identity, security and DevSecOps](12%20Interview%20Preparation/05-Scenarios-Identity-Security-and-DevSecOps.md) | 3 h |

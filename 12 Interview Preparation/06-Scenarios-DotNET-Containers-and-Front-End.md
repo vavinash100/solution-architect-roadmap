@@ -1,6 +1,6 @@
 # Scenario questions: .NET, containers and front end
 
-**Step 204 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 2 h
+**Step 204 of 219** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 2 h
 
 
 > Information reflects December 2026. All 8 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.

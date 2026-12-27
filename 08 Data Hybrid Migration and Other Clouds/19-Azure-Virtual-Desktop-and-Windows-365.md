@@ -1,6 +1,6 @@
 # 19 Azure Virtual Desktop and Windows 365: cloud desktops, when to use each, and how to design them
 
-**Step 131 of 218** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
+**Step 131 of 219** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft Learn's AVD and Windows 365 comparison and vendor comparisons. Editions, licence prerequisites, user limits and pricing change often and are marked "verify". No prices are stated. Fills a gap: desktop virtualisation appeared nowhere in this learning set.

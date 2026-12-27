@@ -1,6 +1,6 @@
 # 05 Data structures and algorithms for architects
 
-**Step 5 of 218** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 5 h
+**Step 5 of 219** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 5 h
 
 > Information reflects December 2026. Azure first.
 

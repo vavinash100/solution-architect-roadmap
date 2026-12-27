@@ -1,6 +1,6 @@
 # 05 OAuth 2.0, OpenID Connect and access control (RBAC/ABAC)
 
-**Step 51 of 218** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+**Step 51 of 219** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
 
 
 > Information reflects December 2026. Azure first.

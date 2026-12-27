@@ -1,6 +1,6 @@
 # 04 Microsoft licensing and commercial models for architects: EA, MCA, CSP, Azure Hybrid Benefit, reservations and MACC
 
-**Step 189 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
+**Step 189 of 219** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft is gradually moving Enterprise Agreement customers to the Microsoft Customer Agreement; Software Assurance benefits including Azure Hybrid Benefit are not available in CSP and are not a standard MCA-E feature; Azure reservation exchanges for savings-plan-eligible services end on 1 February 2027; reservations and savings plans are not refunded for unused term. **Commercial terms change frequently and vary by country, segment and negotiation. Nothing here is pricing or legal advice: confirm every term with your Microsoft account team or licensing partner, and take professional advice on contracts.** No prices or discount percentages are stated.

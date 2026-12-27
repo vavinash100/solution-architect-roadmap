@@ -1,6 +1,6 @@
 # 01 Quality attribute requirements
 
-**Step 186 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
+**Step 186 of 219** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
 
 
 > Information reflects December 2026. Azure first.

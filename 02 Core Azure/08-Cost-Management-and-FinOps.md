@@ -1,6 +1,6 @@
 # 08 Cost management and FinOps
 
-**Step 19 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 2 h
+**Step 19 of 219** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 2 h
 
 
 > Information reflects December 2026. Do not rely on any price in this document: none are stated; always check current pricing.

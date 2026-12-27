@@ -1,6 +1,6 @@
 # 10 Capstone A worked answer: retailer modernisation
 
-**Step 195 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
+**Step 195 of 219** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
 
 
 > Information reflects December 2026. Azure first. This is **one good answer, not the only one**. The customer is fictional and every number is a stated assumption. Try [the brief](09-Capstone-Case-Studies.md) yourself first.

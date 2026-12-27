@@ -1,6 +1,6 @@
 # 05 Microservices foundations and decomposition
 
-**Step 83 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
+**Step 83 of 219** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
 
 
 > Information reflects December 2026. Azure first.

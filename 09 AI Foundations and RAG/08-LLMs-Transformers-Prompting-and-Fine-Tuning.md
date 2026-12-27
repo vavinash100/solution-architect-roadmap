@@ -1,6 +1,6 @@
 # 08 LLMs: transformers, prompting and fine-tuning
 
-**Step 143 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 5 h
+**Step 143 of 219** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 5 h
 
 
 > Information reflects December 2026. Azure first.

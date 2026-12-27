@@ -1,6 +1,6 @@
 # 10 RAG fundamentals and pipeline
 
-**Step 145 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+**Step 145 of 219** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
 
 
 > Information reflects December 2026. Azure first.

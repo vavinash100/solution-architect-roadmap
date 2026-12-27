@@ -1,6 +1,6 @@
 # 04 Domain-driven design and event storming
 
-**Step 28 of 218** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 4 h
+**Step 28 of 219** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 4 h
 
 
 > Information reflects December 2026. Azure first. The method is vendor neutral. The C# sample was compiled and run on .NET 10.

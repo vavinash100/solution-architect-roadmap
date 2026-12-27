@@ -1,6 +1,6 @@
 # 13 Secrets management and secret scanning
 
-**Step 107 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 2 h
+**Step 107 of 219** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 2 h
 
 
 > Information reflects December 2026. **Verify:** examples often pin gitleaks `rev: v8.30.1`; the README retrieved showed `v8.24.2`. Check the releases page for the current tag before pinning.

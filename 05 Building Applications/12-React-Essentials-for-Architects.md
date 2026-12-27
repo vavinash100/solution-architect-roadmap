@@ -1,6 +1,6 @@
 # 12 React essentials for full-stack developers and architects
 
-**Step 75 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 4 h
+**Step 75 of 219** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 4 h
 
 
 > Information reflects December 2026 (React 19).

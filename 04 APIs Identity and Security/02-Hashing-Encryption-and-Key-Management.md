@@ -1,6 +1,6 @@
 # 02 Hashing, encryption and key management
 
-**Step 48 of 218** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+**Step 48 of 219** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
 
 
 > Information reflects December 2026. Azure first.

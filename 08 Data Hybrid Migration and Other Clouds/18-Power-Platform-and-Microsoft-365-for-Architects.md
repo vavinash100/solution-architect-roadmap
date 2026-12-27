@@ -1,6 +1,6 @@
 # 18 Power Platform and Microsoft 365 for architects: a short guide
 
-**Step 130 of 218** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 2 h
+**Step 130 of 219** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 2 h
 
 
 > Information reflects December 2026. A short overview, not a deep dive. Product names and licensing in this area change often: verify before you commit.

@@ -1,6 +1,6 @@
 # 10 MCP architecture: host, client, server
 
-**Step 166 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 2 h
+**Step 166 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 2 h
 
 
 > Information reflects December 2026 (spec 2026-07-28).

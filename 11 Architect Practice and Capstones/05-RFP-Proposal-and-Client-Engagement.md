@@ -1,6 +1,6 @@
 # 05 RFPs, proposals and client engagement
 
-**Step 190 of 218** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
+**Step 190 of 219** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
 
 
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.

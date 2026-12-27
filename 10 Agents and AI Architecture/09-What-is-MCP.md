@@ -1,6 +1,6 @@
 # 09 What is the Model Context Protocol (MCP)?
 
-**Step 165 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 1.5 h
+**Step 165 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 1.5 h
 
 
 > Information reflects December 2026. The latest stable MCP specification at that date is **2026-07-28** (checked on modelcontextprotocol.io and Microsoft's MCP security guide). Older material describes earlier versions; differences are flagged.

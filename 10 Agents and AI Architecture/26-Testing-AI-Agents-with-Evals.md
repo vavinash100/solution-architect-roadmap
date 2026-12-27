@@ -1,6 +1,6 @@
 # 26 Testing AI agents with evals: from reading traces to a release gate
 
-**Step 182 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+**Step 182 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
 
 
 > Information reflects December 2026. Azure first. Product names, evaluator names and preview labels change quickly: items marked "verify" were not run against a live service. The Python examples in section 9 use a pretend agent with no AI model and were run as written. Topic ideas came from public guides on testing agents, including those in section 17. The text, example and code were written for this roadmap.

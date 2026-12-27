@@ -1,6 +1,6 @@
 # 01 Azure landing zones and governance
 
-**Step 12 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
+**Step 12 of 219** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
 
 
 > Information reflects December 2026. Azure first.

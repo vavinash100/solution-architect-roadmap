@@ -1,6 +1,6 @@
 # 23 Azure services quick reference for architects, with in-memory data grids
 
-**Step 135 of 218** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
+**Step 135 of 219** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
 
 
 > Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. A lookup companion to the rest of this learning set. Interpretation note: you wrote 'DataGrid'; I have taken it to mean the **in-memory data grid** idea (Redis and similar) and also covered Event Grid in [Azure messaging and eventing: Event Grid, Event Hubs, Service Bus](../06%20Integration%20and%20Microservices/01-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md). If you meant a different product (for example a UI data-grid component or Azure Data Explorer), open an issue or pull request to add it.

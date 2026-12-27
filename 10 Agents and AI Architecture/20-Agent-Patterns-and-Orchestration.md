@@ -1,6 +1,6 @@
 # 20 Agent patterns and orchestration
 
-**Step 176 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+**Step 176 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
 
 
 > Information reflects December 2026. Agent frameworks change quickly; names below are examples (verify current status).

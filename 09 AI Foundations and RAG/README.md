@@ -2,7 +2,7 @@
 
 How models work, and how to ground them in your data.
 
-Steps 136 to 156 of 218, about 69 hours. Read them in order.
+Steps 136 to 156 of 219, about 69 hours. Read them in order.
 
 | # | Step | Document | Study time |
 |---|---|---|---|

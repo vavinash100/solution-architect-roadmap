@@ -1,6 +1,6 @@
 # 04 Azure Container Apps deep dive: environments, revisions, scaling, Dapr, jobs and networking
 
-**Step 98 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 4 h
+**Step 98 of 219** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 4 h
 
 
 > Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Deepens the Container Apps row in [Compute choices](../02%20Core%20Azure/04-Compute-Choices.md).

@@ -1,6 +1,6 @@
 # 23 LLM and agentic system components deep dive
 
-**Step 179 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
+**Step 179 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
 
 
 > Information reflects December 2026. Azure first.

@@ -1,6 +1,6 @@
 # 09 REST vs GraphQL vs gRPC
 
-**Step 55 of 218** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 2 h
+**Step 55 of 219** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 2 h
 
 
 > Information reflects December 2026. Azure first.

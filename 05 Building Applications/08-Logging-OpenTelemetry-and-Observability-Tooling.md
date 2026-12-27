@@ -1,6 +1,6 @@
 # 08 Logging, OpenTelemetry and observability tools: what each one is and which you need
 
-**Step 71 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 4 h
+**Step 71 of 219** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 4 h
 
 
 > Information reflects December 2026. .NET and Azure first. Keys and endpoints are placeholders.

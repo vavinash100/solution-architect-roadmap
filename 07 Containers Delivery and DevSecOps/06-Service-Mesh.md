@@ -1,6 +1,6 @@
 # 06 Service mesh
 
-**Step 100 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 2 h
+**Step 100 of 219** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 2 h
 
 
 > Information reflects December 2026. Azure first.

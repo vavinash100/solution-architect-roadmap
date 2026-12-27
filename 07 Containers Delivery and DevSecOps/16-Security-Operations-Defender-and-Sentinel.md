@@ -1,6 +1,6 @@
 # 16 Security operations with Defender and Sentinel
 
-**Step 110 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+**Step 110 of 219** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
 
 
 > Information reflects December 2026. Azure first.

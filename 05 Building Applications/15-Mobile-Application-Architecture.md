@@ -1,6 +1,6 @@
 # 15 Mobile application architecture
 
-**Step 78 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 4 h
+**Step 78 of 219** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 4 h
 
 > Information reflects December 2026. Azure first.
 

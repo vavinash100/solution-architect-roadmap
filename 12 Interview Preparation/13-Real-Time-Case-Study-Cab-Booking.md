@@ -1,6 +1,6 @@
 # Real-time case study: cab booking service
 
-**Step 211 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+**Step 211 of 219** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
 
 
 > Information reflects December 2026. A practice design for a cab booking service, with 5 real-time challenges. Written for practice; not collected from real interviews, and not a description of how any real company builds its system.

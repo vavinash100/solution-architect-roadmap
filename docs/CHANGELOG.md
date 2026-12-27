@@ -5,6 +5,7 @@ What changed for readers, newest first. Information reflects **December 2026**. 
 ## 27 December 2026
 **New**
 - Fourteen documents: sustainability and FOCUS, chaos engineering, post-quantum readiness, mobile architecture, data mesh and master data, Azure VMware Solution, SAP on Azure, high-performance computing, compliance in practice, financial services, healthcare, public sector, agent memory, and the A2A protocol.
+- Twenty scenario interview questions on these topics.
 - [One-page decision guides](DECISION-GUIDES.md) and a [12-week study plan](STUDY-PLAN-12-WEEKS.md).
 - Worked answers for the three capstones, and five reusable [templates](../templates/README.md).
 - Documents on AKS in production, domain-driven design, Logic Apps, scheduled jobs, site reliability, incident management, security operations, voice agents and computer-use agents.
@@ -14,7 +15,7 @@ What changed for readers, newest first. Information reflects **December 2026**. 
 - Every study document now has a worked failure, and every glossary term has a plain definition.
 
 **Moved**
-- Documents are in 12 stage folders, numbered in reading order: 218 steps in all. Older bookmarks to files no longer work. Use the [learning path](../LEARNING-PATH.md) or [documents by topic](../TOPICS.md).
+- Documents are in 12 stage folders, numbered in reading order: 219 steps in all. Older bookmarks to files no longer work. Use the [learning path](../LEARNING-PATH.md) or [documents by topic](../TOPICS.md).
 
 ## 26 December 2026
 - Scenario interview questions and four real-time case studies.

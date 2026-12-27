@@ -1,6 +1,6 @@
 # 17 Threat modelling AI systems
 
-**Step 152 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 2 h
+**Step 152 of 219** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 2 h
 
 
 > Information reflects December 2026.

@@ -1,6 +1,6 @@
 # 14 Types of RAG systems: the 25 variants and how to choose
 
-**Step 149 of 218** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+**Step 149 of 219** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
 
 
 > Information reflects December 2026. Names in this area are informal and overlap: several labels are used differently in papers and by vendors, so treat the list as a **vocabulary of techniques**, not 25 separate products. Papers and tools marked "verify" were not web-checked.

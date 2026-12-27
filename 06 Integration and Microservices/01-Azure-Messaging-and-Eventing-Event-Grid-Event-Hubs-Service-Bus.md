@@ -1,6 +1,6 @@
 # 01 Azure messaging and eventing: Event Grid, Event Hubs, Service Bus and Storage Queues
 
-**Step 79 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
+**Step 79 of 219** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
 
 
 > Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [Serverless and event-driven](../08%20Data%20Hybrid%20Migration%20and%20Other%20Clouds/05-Serverless-and-Event-Driven-Architecture-on-Azure.md) and [Event-driven communication](09-Event-Driven-Communication.md).

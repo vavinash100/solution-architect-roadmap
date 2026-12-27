@@ -1,6 +1,6 @@
 # 02 Azure networking in depth: address planning, segmentation, routing, private access, DNS and hybrid connectivity
 
-**Step 13 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
+**Step 13 of 219** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
 
 
 > Information reflects December 2026. Azure feature names, SKU capabilities and limits change: items marked "verify" were not checked against live documentation this round. No prices or limits are stated. For the load-balancer and gateway comparison see [Traffic management](../06%20Integration%20and%20Microservices/13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md), which this document assumes you will read next.

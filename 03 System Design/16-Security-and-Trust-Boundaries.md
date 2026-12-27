@@ -1,6 +1,6 @@
 # 16 Security and trust boundaries
 
-**Step 40 of 218** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+**Step 40 of 219** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
 
 
 > Information reflects December 2026. Azure first. Deep dives live in the Auth And Security, API Design and DevSecOps topics.

@@ -1,6 +1,6 @@
 # 10 Data ownership, saga and CQRS
 
-**Step 88 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 3 h
+**Step 88 of 219** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 3 h
 
 
 > Information reflects December 2026. Azure first.

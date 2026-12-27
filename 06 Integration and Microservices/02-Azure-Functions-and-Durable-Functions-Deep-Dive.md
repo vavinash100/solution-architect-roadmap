@@ -1,6 +1,6 @@
 # 02 Azure Functions and Durable Functions deep dive: hosting plans, triggers, cold starts and orchestration patterns
 
-**Step 80 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
+**Step 80 of 219** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Azure Functions hosting options on Microsoft Learn: five options (Consumption, Flex Consumption, Premium, Dedicated, Container Apps); Flex Consumption is generally available and Linux-based; Microsoft now labels the classic Consumption plan a legacy plan and directs new serverless apps to Flex Consumption. Timeout defaults and maximums, instance limits and regional availability change: verify before you design to them. No prices are stated. Deepens the Functions row in [Compute choices](../02%20Core%20Azure/04-Compute-Choices.md).

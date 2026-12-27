@@ -1,6 +1,6 @@
 # 06 Authentication, authorisation and API security
 
-**Step 52 of 218** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+**Step 52 of 219** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
 
 
 > Information reflects December 2026. Azure first. Deepens with [Auth And Security](../TOPICS.md#auth-and-security).

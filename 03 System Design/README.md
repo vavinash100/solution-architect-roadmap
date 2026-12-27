@@ -2,7 +2,7 @@
 
 How systems stay fast, correct and available as they grow.
 
-Steps 25 to 46 of 218, about 70 hours. Read them in order.
+Steps 25 to 46 of 219, about 70 hours. Read them in order.
 
 | # | Step | Document | Study time |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # 11 What servers expose: tools, resources and prompts
 
-**Step 167 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 2 h
+**Step 167 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 2 h
 
 
 > Information reflects December 2026.

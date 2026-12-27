@@ -1,6 +1,6 @@
 # 09 Networking and the request path
 
-**Step 9 of 218** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 3 h
+**Step 9 of 219** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 3 h
 
 
 > Information reflects December 2026 (names checked where marked, otherwise June 2026). Azure first.

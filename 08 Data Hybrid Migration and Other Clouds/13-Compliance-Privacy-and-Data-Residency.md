@@ -1,6 +1,6 @@
 # 13 Compliance, privacy and data residency
 
-**Step 125 of 218** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
+**Step 125 of 219** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
 
 
 > Information reflects December 2026. This is architecture guidance, not legal advice; confirm obligations with legal/compliance.

@@ -1,6 +1,6 @@
 # 09 Sustainable architecture and cost data with FOCUS
 
-**Step 20 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 2 h
+**Step 20 of 219** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 2 h
 
 > Information reflects December 2026. Azure first.
 

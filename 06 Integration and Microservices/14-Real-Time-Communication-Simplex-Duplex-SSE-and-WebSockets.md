@@ -1,6 +1,6 @@
 # 14 Real-time communication: simplex, half-duplex, full-duplex, polling, SSE and WebSockets
 
-**Step 92 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 3 h
+**Step 92 of 219** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 3 h
 
 
 > Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [API architecture styles](../04%20APIs%20Identity%20and%20Security/10-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md).

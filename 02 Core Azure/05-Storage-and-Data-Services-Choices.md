@@ -1,6 +1,6 @@
 # 05 Azure storage and data services in depth: blobs, files, disks, redundancy, lifecycle, databases and analytics
 
-**Step 16 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
+**Step 16 of 219** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
 
 
 > Information reflects December 2026. Azure SKU names, series letters, tier capabilities and limits change often: items marked "verify" were not checked against live documentation this round. No prices or limits are stated: use the pricing calculator and the service limits pages. Azure Cache for Redis Basic, Standard and Premium retire on 30 September 2028: use Azure Managed Redis for new work (checked earlier in this project). Database deep dives: [Azure SQL](../05%20Building%20Applications/04-Azure-SQL-Database-and-Managed-Instance-Deep-Dive.md) and [Cosmos DB](../05%20Building%20Applications/06-Azure-Cosmos-DB-Deep-Dive.md).

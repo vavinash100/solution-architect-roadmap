@@ -1,6 +1,6 @@
 # 29 Microsoft Foundry: the platform for AI apps and agents
 
-**Step 185 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+**Step 185 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
 
 
 > Information reflects December 2026. Foundry changes quickly and many features are in preview: check the status of each feature on Microsoft Learn before you design around it. No prices or limits are quoted here; check current pricing and quotas.

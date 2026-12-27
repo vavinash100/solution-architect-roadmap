@@ -1,6 +1,6 @@
 # 08 Scalability and load balancing
 
-**Step 8 of 218** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 3 h
+**Step 8 of 219** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 3 h
 
 
 > Information reflects December 2026 (names checked where marked, otherwise June 2026). Check current pricing and limits. Azure first.

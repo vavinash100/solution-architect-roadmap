@@ -1,6 +1,6 @@
 # 28 AIDLC: the AI development lifecycle, two meanings (building AI systems, and building software with AI)
 
-**Step 184 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+**Step 184 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
 
 
 > Information reflects December 2026. **Web-checked:** AWS's AI-Driven Development Life Cycle (AI-DLC) methodology: three phases (Inception, Construction, Operations), 'Mob Elaboration' and 'Mob Construction' rituals, 'bolts' instead of sprints and 'Units of Work' instead of epics, persistent context stored in the repository, humans making key decisions; NIST SP 800-218A (July 2024) for generative-AI secure development. Part A (lifecycle of ML and LLM systems) is general industry practice and is not a single vendor standard. Tool names marked "verify" were not checked.

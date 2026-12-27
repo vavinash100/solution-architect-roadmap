@@ -1,6 +1,6 @@
 # 03 Kubernetes services, ingress, configuration and scaling
 
-**Step 97 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 4 h
+**Step 97 of 219** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 4 h
 
 
 > Information reflects December 2026. Azure first.

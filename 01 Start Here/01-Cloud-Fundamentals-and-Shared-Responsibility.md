@@ -1,6 +1,6 @@
 # 01 Cloud fundamentals and the shared responsibility model
 
-**Step 1 of 218** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
+**Step 1 of 219** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
 
 > Information reflects December 2026. Azure first.
 

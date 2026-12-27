@@ -2,7 +2,7 @@
 
 Tools, agents, MCP, evaluation and running AI in production.
 
-Steps 157 to 185 of 218, about 90.5 hours. Read them in order.
+Steps 157 to 185 of 219, about 90.5 hours. Read them in order.
 
 | # | Step | Document | Study time |
 |---|---|---|---|

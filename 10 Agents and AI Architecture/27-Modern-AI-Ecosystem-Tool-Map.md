@@ -1,6 +1,6 @@
 # 27 The modern AI ecosystem: a tool map for Solution Architects
 
-**Step 183 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+**Step 183 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
 
 
 > Information reflects December 2026. two infographics you added (Top 6 API Architecture Styles; The Modern AI Ecosystem: Tools). Tool lists change monthly: I did not web-check each product, so names, features and licences marked "verify" must be confirmed before you rely on them. No prices or limits are stated. Companion to [LLM application architecture and RAG](01-LLM-Application-Architecture-and-RAG.md), [Agent patterns and orchestration](20-Agent-Patterns-and-Orchestration.md) and [LLMOps, evaluation and responsible AI](21-LLMOps-Evaluation-and-Responsible-AI.md).

@@ -2,7 +2,7 @@
 
 The Azure building blocks and the rules around them.
 
-Steps 12 to 24 of 218, about 46.5 hours. Read them in order.
+Steps 12 to 24 of 219, about 46.5 hours. Read them in order.
 
 | # | Step | Document | Study time |
 |---|---|---|---|

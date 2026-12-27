@@ -1,6 +1,6 @@
 # 14 MCP security
 
-**Step 170 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+**Step 170 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
 
 
 > Information reflects December 2026. Microsoft's MCP security guide (2026-07-28 edition) lists risk areas such as command injection, insufficient authentication and authorisation, and context injection/over-sharing; consult it for the full taxonomy.

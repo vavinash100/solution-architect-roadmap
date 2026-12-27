@@ -1,6 +1,6 @@
 # Solution Architect Learning Roadmap
 
-**A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 218 documents, about 713 study hours and 600+ diagrams. AWS and GCP equivalents are given wherever a cloud service is involved.**
+**A free, structured, Microsoft and Azure first learning path for becoming a Solution Architect. It has 219 documents, about 717 study hours and 600+ diagrams. AWS and GCP equivalents are given wherever a cloud service is involved.**
 
 **Author:** Avinash Vadagaynavar  |  **Information reflects:** December 2026  |  **License:** [MIT](LICENSE)
 
@@ -47,7 +47,7 @@ You do not need prior architecture experience. Every document starts at novice l
 | [9. AI foundations and RAG](09%20AI%20Foundations%20and%20RAG/README.md) | How models work, and how to ground them in your data. | 136 to 156 | 69 |
 | [10. Agents and AI architecture](10%20Agents%20and%20AI%20Architecture/README.md) | Tools, agents, MCP, evaluation and running AI in production. | 157 to 185 | 90.5 |
 | [11. Architect practice and capstones](11%20Architect%20Practice%20and%20Capstones/README.md) | The work around the design: money, people, decisions. | 186 to 198 | 44 |
-| [12. Interview preparation](12%20Interview%20Preparation/README.md) | Practise explaining and deciding aloud. | 199 to 218 | 60 |
+| [12. Interview preparation](12%20Interview%20Preparation/README.md) | Practise explaining and deciding aloud. | 199 to 219 | 64 |
 
 ## Folders and topics
 Each stage has its own folder, and the files inside are numbered in reading order, so you can also browse the repository from top to bottom. To look something up by subject, such as Kubernetes or MCP, use [documents by topic](TOPICS.md). For a quick choice, such as "Functions or Container Apps?", use the [one-page decision guides](docs/DECISION-GUIDES.md).
@@ -55,7 +55,7 @@ Each stage has its own folder, and the files inside are numbered in reading orde
 ## Repository layout
 ```text
 .
-├── LEARNING-PATH.md                reading order: 218 steps, routes and progress checklist
+├── LEARNING-PATH.md                reading order: 219 steps, routes and progress checklist
 ├── TOPICS.md                       the same documents grouped by subject
 ├── 01 ... 12 .../                  one folder per stage, files numbered in reading order
 ├── templates/                      decision record, design, review, RFP and cost templates

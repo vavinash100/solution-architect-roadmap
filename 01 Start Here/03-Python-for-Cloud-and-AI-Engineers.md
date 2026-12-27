@@ -1,6 +1,6 @@
 # 03 Python for cloud and AI engineers
 
-**Step 3 of 218** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 4 h
+**Step 3 of 219** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 4 h
 
 > Information reflects December 2026. Azure first.
 

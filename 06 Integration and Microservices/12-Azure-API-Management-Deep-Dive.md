@@ -1,6 +1,6 @@
 # 12 Azure API Management deep dive: the front door for your APIs
 
-**Step 90 of 218** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
+**Step 90 of 219** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
 
 
 > Information reflects December 2026. Tier and multi-region facts were checked on Microsoft Learn in December 2026. No prices or limits are stated: check current pricing and the limits page.

@@ -1,6 +1,6 @@
 # 20 RAG interview questions
 
-**Step 218 of 218** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 2 h
+**Step 218 of 219** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 2 h
 
 
 > Information reflects December 2026. Answers are study summaries, not model answers to memorise.
@@ -143,6 +143,4 @@ Do not use real company or customer data in practice answers; never share confid
 **Also covered:** answer frame, links to study documents, trade-off emphasis.
 
 ---
-**Stage 12 checkpoint.** Do two timed mock interviews: one design, one behavioural.
-
-**Previous:** [Generative AI interview questions](19-Generative-AI-Interview-Questions.md) · [Learning path](../LEARNING-PATH.md)
+**Previous:** [Generative AI interview questions](19-Generative-AI-Interview-Questions.md) · **Next:** [Scenario questions: enterprise, industry and newer topics](21-Scenarios-Enterprise-Industry-and-Newer-Topics.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,6 +1,6 @@
 # 07 CI/CD and deployment strategies
 
-**Step 18 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
+**Step 18 of 219** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
 
 
 > Information reflects December 2026. Pair with [Secure pipeline and tooling](../07%20Containers%20Delivery%20and%20DevSecOps/09-Secure-Pipeline-and-Tooling.md).

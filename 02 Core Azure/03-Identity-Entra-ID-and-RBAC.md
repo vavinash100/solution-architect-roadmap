@@ -1,6 +1,6 @@
 # 03 The Azure identity platform: Entra ID, applications, managed identities, Conditional Access and RBAC in practice
 
-**Step 14 of 218** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
+**Step 14 of 219** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
 
 
 > Information reflects December 2026. Azure feature names, SKU capabilities and limits change: items marked "verify" were not checked against live documentation this round. No prices or limits are stated. RBAC design, custom roles and Policy are covered in depth in [Governance](13-Azure-Governance-Policy-RBAC-and-ARM-Internals.md); hybrid and external identity in [Hybrid and external identity: Entra Connect, B2B, External ID, devices](../04%20APIs%20Identity%20and%20Security/17-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md).

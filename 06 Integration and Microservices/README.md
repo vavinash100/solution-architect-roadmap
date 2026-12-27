@@ -2,7 +2,7 @@
 
 Splitting systems and connecting the parts safely.
 
-Steps 79 to 94 of 218, about 54 hours. Read them in order.
+Steps 79 to 94 of 219, about 54 hours. Read them in order.
 
 | # | Step | Document | Study time |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # 22 Azure, AWS and GCP service map and choosing a cloud
 
-**Step 134 of 218** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
+**Step 134 of 219** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
 
 
 > Information reflects December 2026. This document consolidates the equivalents for the Azure-first roadmap. Information reflects December 2026; service names change, verify before use.

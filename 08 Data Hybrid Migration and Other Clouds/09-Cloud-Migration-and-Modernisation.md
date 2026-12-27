@@ -1,6 +1,6 @@
 # 09 Cloud migration and modernisation
 
-**Step 121 of 218** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
+**Step 121 of 219** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
 
 
 > Information reflects December 2026. Azure first.

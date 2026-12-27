@@ -1,6 +1,6 @@
 # 04 Sessions vs JWTs
 
-**Step 50 of 218** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 2 h
+**Step 50 of 219** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 2 h
 
 
 > Information reflects December 2026. Azure first.

@@ -1,6 +1,6 @@
 # 13 Building an MCP server
 
-**Step 169 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+**Step 169 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
 
 
 > Information reflects December 2026. SDK APIs change quickly; the code below is a sketch and must be checked against the current SDK documentation (verify).

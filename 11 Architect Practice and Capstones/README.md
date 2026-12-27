@@ -2,7 +2,7 @@
 
 The work around the design: money, people, decisions.
 
-Steps 186 to 198 of 218, about 44 hours. Read them in order.
+Steps 186 to 198 of 219, about 44 hours. Read them in order.
 
 | # | Step | Document | Study time |
 |---|---|---|---|

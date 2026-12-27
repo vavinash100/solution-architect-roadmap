@@ -1,6 +1,6 @@
 # 01 Caching, eviction and CDNs
 
-**Step 25 of 218** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+**Step 25 of 219** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
 
 
 > Information reflects December 2026. Azure Redis naming was checked: Azure Cache for Redis is being retired in favour of Azure Managed Redis.

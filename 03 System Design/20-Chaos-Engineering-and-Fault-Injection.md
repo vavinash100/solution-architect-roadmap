@@ -1,6 +1,6 @@
 # 20 Chaos engineering and fault injection
 
-**Step 44 of 218** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+**Step 44 of 219** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
 
 > Information reflects December 2026. Azure first.
 

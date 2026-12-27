@@ -1,6 +1,6 @@
 # 11 SSO, SAML, OAuth 2.0, OpenID Connect, JWT and API keys: what, why, when and how they differ
 
-**Step 57 of 218** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 4 h
+**Step 57 of 219** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 4 h
 
 
 > Information reflects December 2026. Builds on [Authentication and security documents](../TOPICS.md#auth-and-security) in this folder. document written from standards (RFC 6749, RFC 7519, RFC 7636, OpenID Connect Core) and Azure/AWS/GCP practice; I did not web-check vendor details this round, so lifetimes and product names marked "verify" must be confirmed.

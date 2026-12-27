@@ -1,6 +1,6 @@
 # 10 API architecture styles: SOAP, REST, GraphQL, gRPC, WebSocket and Webhook
 
-**Step 56 of 218** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+**Step 56 of 219** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
 
 
 > Information reflects December 2026. two infographics you added (Top 6 API Architecture Styles; The Modern AI Ecosystem: Tools). Tool lists change monthly: I did not web-check each product, so names, features and licences marked "verify" must be confirmed before you rely on them. No prices or limits are stated. Extends [REST vs GraphQL vs gRPC](09-REST-vs-GraphQL-vs-gRPC.md) and [Webhooks](08-Versioning-Webhooks-and-Documentation.md).

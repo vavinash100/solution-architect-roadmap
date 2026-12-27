@@ -1,6 +1,6 @@
 # 10 Aspire and Blazor: composing distributed .NET applications and choosing a web UI model
 
-**Step 73 of 218** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+**Step 73 of 219** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Aspire is now branded **Aspire**, not ".NET Aspire", and Microsoft describes it as a code-first orchestration and observability layer for distributed applications, centred on an app model that defines services, resources and connections. Its versioning has decoupled from .NET majors: 13.x shipped through 2026 and 17.0.0 was published on 18 November 2026. Aspire 13.2 (March 2026) added writing the app host in TypeScript, and 13.4 added Python, Java and Go app hosts. Some 13.5.x package versions carry a high-severity vulnerability advisory, so pin a current version. Blazor render modes were introduced in .NET 8 and are web-checked below. Template options and API names marked "verify" were not checked.

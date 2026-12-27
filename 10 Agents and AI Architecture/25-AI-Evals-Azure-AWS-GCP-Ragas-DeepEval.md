@@ -1,6 +1,6 @@
 # 25 AI evals: Azure AI Evaluation SDK, Foundry evaluations, AWS and GCP equivalents, Ragas and DeepEval
 
-**Step 181 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+**Step 181 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
 
 
 > Information reflects December 2026. Evaluation tooling changes quickly: SDK versions, preview labels and metric names below are a sketch. Check each vendor's current documentation ("verify") before relying on a name or a feature. No prices or limits are stated: check current pricing. Azure first.

@@ -1,6 +1,6 @@
 # 22 Ticketing capstone: putting it together
 
-**Step 46 of 218** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 4 h
+**Step 46 of 219** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 4 h
 
 
 > Information reflects December 2026. Azure first. This document integrates the earlier system design documents; prices and limits are intentionally omitted.

@@ -1,6 +1,6 @@
 # 17 Securing AI agents (OWASP Agentic Top 10, 2026)
 
-**Step 173 of 218** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+**Step 173 of 219** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
 
 
 > Information reflects December 2026. ASI01 "Agent Goal Hijack" was confirmed; verify the other ASI names on genai.owasp.org.

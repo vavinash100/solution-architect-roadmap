@@ -1,6 +1,6 @@
 # 05 AKS in production: networking, identity, upgrades, scaling, cost and troubleshooting
 
-**Step 99 of 218** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 5 h
+**Step 99 of 219** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 5 h
 
 
 > Information reflects December 2026. Azure first. **Web-checked (Dec 2026):** Azure CNI Overlay guidance, kubenet retirement, AKS Automatic, node auto-provisioning and the NGINX ingress retirement. Commands are examples and were not run against a live subscription: check flags with `az aks create --help`. No prices or limits are stated.

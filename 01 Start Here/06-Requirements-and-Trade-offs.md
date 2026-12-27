@@ -1,6 +1,6 @@
 # 06 Requirements and trade-offs
 
-**Step 6 of 218** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
+**Step 6 of 219** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
 
 
 > Information reflects December 2026 (service names checked where marked, otherwise June 2026). Check current pricing and limits before relying on them. Azure is the primary reference.

@@ -1,6 +1,6 @@
 # 17 Hybrid and external identity: Entra Connect, cloud sync, authentication methods, B2B, External ID and device identity
 
-**Step 63 of 218** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 5 h
+**Step 63 of 219** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 5 h
 
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft Learn's Entra Connect to cloud sync decision guide and hybrid authentication guidance; Microsoft recommends enabling password hash synchronisation whatever the chosen authentication method, and cloud sync supports password hash synchronisation and password writeback but not advanced sync rules or AD FS configuration. Third-party sources report a phased retirement of Entra Connect Sync beginning in 2026: treat any date as **verify** against Microsoft Learn before planning to it. Companion to [Identity, Entra ID and RBAC](../02%20Core%20Azure/03-Identity-Entra-ID-and-RBAC.md) and [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](11-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md).
