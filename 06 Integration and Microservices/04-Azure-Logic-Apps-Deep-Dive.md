@@ -205,7 +205,23 @@ Prefer managed identity to stored keys. Treat the request trigger URL as a secre
 Ask: who will maintain it, developers or an integration team? How many systems have ready connectors? Does it need private networking? What volume, and what does that cost in each model? What happens to a message when step three fails? How is it tested and promoted between environments?
 
 ## 15. Glossary
-Workflow; trigger; action; connector (built-in and managed); connection; run history; stateful; stateless; run after; scope; retry policy; Recurrence; Sliding Window; Consumption; Standard; hybrid deployment; iPaaS (integration platform as a service).
+- **Workflow:** a set of steps that leads to a result.
+- **Trigger:** what starts the code.
+- **Action:** one step in a workflow.
+- **Connector (built-in and managed):** a ready-made link to another system.
+- **Connection:** the saved sign-in to that system.
+- **Run history:** the record of every run and its steps.
+- **Stateful:** each step is saved and can be looked at later.
+- **Stateless:** nothing is remembered between calls.
+- **Run after:** decides whether a step runs after success, failure or a timeout.
+- **Scope:** the limits of a right: what a token or an assignment covers.
+- **Retry policy:** how often, and how long apart, to try again.
+- **Recurrence:** a trigger that repeats; missed runs are skipped.
+- **Sliding Window:** a trigger that also makes up for missed periods.
+- **Consumption:** you pay per run.
+- **Standard:** you pay for reserved capacity, with more control.
+- **Hybrid deployment:** the workflow runs in your own environment.
+- **iPaaS (integration platform as a service):** a cloud service that connects applications.
 
 ## 16. Self-check questions and an exercise
 1. Which hosting option do you need for private-endpoint access with many workflows?

@@ -98,7 +98,15 @@ Server onboarding review; owner per server; periodic re-review; incident playboo
 **Trade-offs:** speed of adoption vs control; consent friction vs safety. **Ask:** What can each tool do at worst? Who owns each server? **Checklist:** [ ] auth on every request [ ] delegated identity [ ] allow-list [ ] sandbox [ ] logging [ ] re-approval on change.
 
 ## 15. Glossary
-Confused deputy; tool poisoning; rug pull; token passthrough; OBO; consent; allow-list; sandbox; resource server.
+- **Confused deputy:** a trusted program is tricked into using its rights for an attacker.
+- **Tool poisoning:** harmful instructions hidden in a tool's description.
+- **Rug pull:** a tool that changes its behaviour after you trusted it.
+- **Token passthrough:** sending the user's token on to another service; do not do this.
+- **OBO:** an API exchanges the user's token for a new one, to call the next API for that user.
+- **Consent:** agreeing that an application may use certain rights.
+- **Allow-list:** only what is on the list is permitted.
+- **Sandbox:** a closed area where code can do no harm.
+- **Resource server:** the API that checks the token.
 
 ## 16. Self-check questions and an exercise
 1. What is a rug pull?

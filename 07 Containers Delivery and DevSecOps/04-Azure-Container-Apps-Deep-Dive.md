@@ -256,7 +256,26 @@ Use private ingress for non-public services; mTLS options and Dapr sidecar secur
 **Trade-offs:** operational simplicity vs control: ACA removes cluster management at the price of Kubernetes-level flexibility. **Stakeholder questions:** Do we need Kubernetes APIs? What are the latency and scale-to-zero needs? How are services exposed? Which events drive scale? Who operates it? **Checklist:** [ ] compute choice justified against App Service, Functions, AKS [ ] environment and network design [ ] revision and rollback strategy [ ] scale rules and limits [ ] identity and secrets [ ] observability [ ] cost model.
 
 ## 15. Glossary
-- Container; image; registry; environment; revision; replica; ingress; scale rule; KEDA; Dapr; sidecar; workload profile; consumption; cold start; managed identity; Key Vault reference; job; health probe; blue-green; canary.
+- **Container:** a package with an application and everything it needs to run.
+- **Image:** the packaged application from which containers start.
+- **Registry:** the place where images are stored.
+- **Environment:** a shared, separated space in which applications run.
+- **Revision:** one fixed version of a container app.
+- **Replica:** one running copy.
+- **Ingress:** the way traffic enters a cluster.
+- **Scale rule:** decides when copies are added or removed.
+- **KEDA:** a tool that scales containers by events, such as the length of a queue.
+- **Dapr:** a helper that gives services common functions such as messaging and state.
+- **Sidecar:** a helper container beside the main one.
+- **Workload profile:** the kind and size of machine used by a container app.
+- **Consumption:** you pay per run.
+- **Cold start:** the delay when code runs for the first time after being idle.
+- **Managed identity:** an identity that Azure creates and looks after for your application, with no password to store.
+- **Key Vault reference:** a setting that points to a secret instead of holding it.
+- **Job:** runs until its work is finished.
+- **Health probe:** a regular check of whether an instance works.
+- **Blue-green:** two full environments: switch traffic from the old one to the new one.
+- **Canary:** giving a new version to a small share of users first.
 
 ## 16. Self-check questions and an exercise
 1. What is a revision, and how does it give you rollback?

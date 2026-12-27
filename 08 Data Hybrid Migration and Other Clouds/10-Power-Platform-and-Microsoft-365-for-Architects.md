@@ -90,7 +90,15 @@ Keep an inventory of apps, and review those with no owner. Tag critical apps for
 Who owns the app in two years? What happens if it stops for a day? What data leaves the tenant? What is the licence cost at full use?
 
 ## 15. Glossary
-Dataverse; environment; solution; connector; data policy (DLP); maker; Microsoft Graph; declarative agent; fusion team.
+- **Dataverse:** the database behind Power Platform.
+- **Environment:** a shared, separated space in which applications run.
+- **Solution:** a package that moves Power Platform parts between environments.
+- **Connector:** a ready-made link to another system.
+- **Data policy (DLP):** rules about which connectors may be used together.
+- **Maker:** a business user who builds apps.
+- **Microsoft Graph:** one API for Microsoft 365 data.
+- **Declarative agent:** a Copilot agent that is described by settings instead of code.
+- **Fusion team:** business people and developers building together.
 
 ## 16. Self-check questions and an exercise
 1. Power Automate or Logic Apps for an IT-owned integration?

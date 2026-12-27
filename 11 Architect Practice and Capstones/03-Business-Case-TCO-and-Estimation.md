@@ -97,7 +97,16 @@ Treat commercial data as confidential; mark pricing sources and dates.
 **Trade-offs:** lowest cost vs risk vs speed. **Stakeholder questions:** What is the budget envelope? Who owns benefits? What is the decision date? **Checklist:** [ ] options incl. do-nothing [ ] ranges [ ] assumptions [ ] benefits owners [ ] sensitivity.
 
 ## 15. Glossary
-- TCO; NPV; ROI; payback; PERT; sensitivity analysis; assumption; CapEx; OpEx; risk reserve.
+- **TCO:** all costs over the whole life, not only the price.
+- **NPV:** net present value: future money counted at today's value.
+- **ROI:** return on investment: the gain compared with the cost.
+- **Payback:** how long until the money is earned back.
+- **PERT:** an estimate from the best, the likely and the worst case.
+- **Sensitivity analysis:** how the result changes when one assumption changes.
+- **Assumption:** something you treat as true but have not confirmed.
+- **CapEx:** money spent once on things you own.
+- **OpEx:** money spent regularly on running things.
+- **Risk reserve:** money kept for problems.
 
 ## 16. Self-check questions and an exercise
 1. Why include 'do nothing'?

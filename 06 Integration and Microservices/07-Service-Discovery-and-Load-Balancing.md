@@ -100,7 +100,12 @@ Restrict who can register services; network policies; avoid exposing internal na
 **Trade-offs:** simplicity (server-side) vs latency and control (client-side/mesh). **Ask:** Protocols (HTTP/gRPC)? Zones? Need mTLS? **Checklist:** [ ] discovery by name [ ] readiness [ ] zone-aware [ ] drain on shutdown.
 
 ## 15. Glossary
-Service registry; CoreDNS; EndpointSlice; client-side LB; headless service; health probe.
+- **Service registry:** the list of running services and their addresses.
+- **CoreDNS:** the name service inside Kubernetes.
+- **EndpointSlice:** Kubernetes' list of the addresses behind a service.
+- **Client-side LB:** the caller chooses which copy to call.
+- **Headless service:** a Kubernetes service that returns all addresses, not one.
+- **Health probe:** a regular check of whether an instance works.
 
 ## 16. Self-check questions and an exercise
 1. Client-side vs server-side balancing?

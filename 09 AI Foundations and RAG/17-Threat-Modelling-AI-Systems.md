@@ -103,7 +103,12 @@ Record accepted risks; retest after prompt or tool changes.
 **Trade-offs:** autonomy vs control. **Ask:** What is the worst action a tool allows? **Checklist:** [ ] DFD [ ] STRIDE [ ] tests [ ] approvals for risky actions.
 
 ## 15. Glossary
-STRIDE; indirect prompt injection; ACL trimming; denial of wallet; red teaming; trust boundary.
+- **STRIDE:** a memory aid for threats: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege.
+- **Indirect prompt injection:** harmful instructions hidden in a document or web page that the model reads.
+- **ACL trimming:** removing results that this user may not see.
+- **Denial of wallet:** an attack that makes you pay for huge usage.
+- **Red teaming:** attacking your own system to find its weak points.
+- **Trust boundary:** the line where data moves between areas of different trust.
 
 ## 16. Self-check questions and an exercise
 1. What is denial of wallet?

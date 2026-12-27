@@ -101,7 +101,14 @@ Feature data privacy; authenticated endpoints; model and prediction logs may con
 **Trade-offs:** latency vs cost vs freshness. **Stakeholder questions:** What happens if the model is down? How is quality measured after launch? **Checklist:** [ ] SLA [ ] serving pattern [ ] fallback [ ] monitoring [ ] retraining.
 
 ## 15. Glossary
-- Feature store; batch inference; online inference; edge inference; drift; canary; skew; autoscaling.
+- **Feature store:** a shared place for model inputs, the same for training and live use.
+- **Batch inference:** many predictions at once, not in a hurry.
+- **Online inference:** a prediction while the user waits.
+- **Edge inference:** the model runs on or near the device.
+- **Drift:** real data or behaviour slowly moves away from what the model was trained or tested on.
+- **Canary:** giving a new version to a small share of users first.
+- **Skew:** the data in production differs from the data in training.
+- **Autoscaling:** adding and removing capacity automatically.
 
 ## 16. Self-check questions and an exercise
 1. Batch or online for nightly churn scores?

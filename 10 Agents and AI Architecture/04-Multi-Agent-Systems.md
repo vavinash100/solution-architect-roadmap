@@ -107,7 +107,14 @@ Prompt injection can spread between agents; validate messages between agents; re
 **Trade-offs:** quality gain vs cost/complexity. **Stakeholder questions:** Can a single agent do it? What review is needed? **Checklist:** [ ] roles [ ] limits [ ] permissions [ ] metrics [ ] human gate.
 
 ## 15. Glossary
-- Orchestrator; planner; worker; handoff; blackboard; swarm; critic; fan-out.
+- **Orchestrator:** the part that gives work to others and collects the results.
+- **Planner:** the part that breaks a goal into steps.
+- **Worker:** an agent or process that does one part.
+- **Handoff:** passing the task to another agent.
+- **Blackboard:** a shared place where agents read and write results.
+- **Swarm:** agents that pass work to each other without a leader.
+- **Critic:** an agent that checks another's work.
+- **Fan-out:** one message leads to many pieces of work.
 
 ## 16. Self-check questions and an exercise
 1. When is multi-agent justified?

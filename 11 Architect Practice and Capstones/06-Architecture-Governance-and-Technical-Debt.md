@@ -101,7 +101,14 @@ Exceptions are logged with owner, risk and expiry; audits use the decision log.
 **Trade-offs:** autonomy vs consistency. **Stakeholder questions:** What are the high-risk decisions? Which rules can be automated? **Checklist:** [ ] principles [ ] ADRs [ ] risk-based ARB [ ] automated checks [ ] debt register.
 
 ## 15. Glossary
-- ARB; ADR; fitness function; policy as code; technical debt; paved road; exception; drift.
+- **ARB:** the group that reviews important designs.
+- **ADR:** architecture decision record: one decision, its reasons and its consequences.
+- **Fitness function:** an automatic test of an architectural property.
+- **Policy as code:** rules written in files and checked automatically.
+- **Technical debt:** the extra work that a quick solution causes later.
+- **Paved road:** the supported, easy way to do a common task.
+- **Exception:** a recorded permission to differ from the standard, with an end date.
+- **Drift:** a difference between the real environment and its definition in code.
 
 ## 16. Self-check questions and an exercise
 1. What is a fitness function?

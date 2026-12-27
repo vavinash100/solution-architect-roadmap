@@ -155,10 +155,10 @@ flowchart TB
 - [ ] Independent verification.
 
 ## 15. Glossary
-- **Computer use, browser automation, RPA.**
-- **Sandbox.**
-- **Allow list.**
-- **Human in the loop.**
+- **Computer use, browser automation, RPA:** a model that uses a screen, scripts that control a browser, and older recorded office robots.
+- **Sandbox:** a closed area where code can do no harm.
+- **Allow list:** only what is on the list is permitted.
+- **Human in the loop:** a person must approve before something happens.
 
 ## 16. Self-check questions and an exercise
 1. When is computer use the wrong choice?

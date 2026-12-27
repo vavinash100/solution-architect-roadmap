@@ -113,7 +113,16 @@ Privacy by design; data subject requests (find, export, delete); processors and 
 **Trade-offs:** compliance rigidity vs agility and cost. **Ask:** Which laws apply? Where are users and data? Who is controller/processor? **Checklist:** [ ] obligations listed [ ] classification [ ] residency policy [ ] keys [ ] logs [ ] deletion process.
 
 ## 15. Glossary
-GDPR; DPIA; residency; sovereignty; controller; processor; CMK; HSM; retention; classification.
+- **GDPR:** the EU law on personal data.
+- **DPIA:** a study of the risks to people before you use their data in a new way.
+- **Residency:** where data is stored.
+- **Sovereignty:** which country's laws and people control the data.
+- **Controller:** the organisation that decides why personal data is used.
+- **Processor:** the organisation that handles the data for the controller.
+- **CMK:** an encryption key that you control.
+- **HSM:** hardware security module: a device that keeps keys and never gives them out.
+- **Retention:** how long data is kept.
+- **Classification:** marking data by how sensitive it is, or sorting things into classes.
 
 ## 16. Self-check questions and an exercise
 1. Residency vs sovereignty?

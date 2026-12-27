@@ -262,7 +262,27 @@ Keep the runtime in support, because an unsupported runtime receives no security
 **Trade-offs:** currency and support against upgrade effort: the annual cadence is cheap if you take it every year and expensive if you skip three. **Stakeholder questions:** Which runtime versions are in production today, and when does each lose support? Which applications still depend on Windows-only technologies? What is the annual upgrade budget, and who owns the slot? Does any workload's cold start or memory justify Native AOT? **Checklist:** [ ] runtime version inventory with support dates [ ] LTS as the default target [ ] SDK pinned per repository [ ] monthly rebuild for patches [ ] dependency scanning in CI [ ] deployment shape chosen deliberately [ ] legacy .NET Framework behind a gateway with a retirement date [ ] annual upgrade slot in the plan.
 
 ## 15. Glossary
-- CoreCLR; intermediate language; just-in-time compilation; tiered compilation; ReadyToRun; Native AOT; trimming; framework-dependent; self-contained; LTS and STS; global.json; central package management; NuGet; base class library; SDK; Kestrel; Worker Service; isolated worker model; strangler fig; thread-pool starvation; server garbage collector.
+- **CoreCLR:** the engine that runs .NET code.
+- **Intermediate language:** the half-compiled code that .NET produces first.
+- **Just-in-time compilation:** turning code into machine instructions while it runs.
+- **Tiered compilation:** compile quickly first, then optimise the parts used most.
+- **ReadyToRun:** code that is compiled in advance for a faster start.
+- **Native AOT:** compiling the whole application in advance into one native program.
+- **Trimming:** removing unused code from the published application.
+- **Framework-dependent:** the application needs .NET installed on the machine.
+- **Self-contained:** the application brings its own copy of .NET.
+- **LTS and STS:** long-term and standard-term support: how long a version receives updates.
+- **global.json:** the file that fixes which SDK version is used.
+- **Central package management:** one file that sets package versions for all projects.
+- **NuGet:** the package manager for .NET.
+- **Base class library:** the standard code that comes with .NET.
+- **SDK:** software development kit: the tools and libraries for building something.
+- **Kestrel:** the web server inside ASP.NET Core.
+- **Worker Service:** a .NET program that runs in the background.
+- **Isolated worker model:** Azure Functions code that runs in its own process, apart from the host.
+- **Strangler fig:** replacing an old system piece by piece until nothing is left of it.
+- **Thread-pool starvation:** all threads are waiting, so new work cannot start.
+- **Server garbage collector:** memory cleaning tuned for high throughput on servers.
 
 ## 16. Self-check questions and an exercise
 1. How often does a new major .NET version ship, and how long is each supported?

@@ -146,7 +146,16 @@ Data transfer security; licence compliance; migration identities removed after u
 **Trade-offs:** speed vs modernisation value. **Ask:** What is the deadline driver? Which apps are critical? **Checklist:** [ ] inventory [ ] strategy per app [ ] waves [ ] rollback [ ] post-migration optimisation.
 
 ## 15. Glossary
-Rehost; replatform; refactor; repurchase; retire; retain; wave; cutover; strangler fig; Azure Migrate.
+- **Rehost:** move it as it is.
+- **Replatform:** move it with small changes, such as a managed database.
+- **Refactor:** change the code to use the cloud well.
+- **Repurchase:** replace it with a finished product.
+- **Retire:** switch it off.
+- **Retain:** leave it where it is for now.
+- **Wave:** a group of systems that move together.
+- **Cutover:** the moment when users switch to the new system.
+- **Strangler fig:** replacing an old system piece by piece until nothing is left of it.
+- **Azure Migrate:** the Azure tools for finding, assessing and moving systems.
 
 ## 16. Self-check questions and an exercise
 1. Which R for a datacentre-exit deadline?

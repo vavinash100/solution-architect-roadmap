@@ -133,7 +133,15 @@ Budget owners; monthly review; anomaly alerts; log-ingestion and egress are freq
 **Trade-offs:** cost vs resilience vs speed. **Ask:** What is cost per unit of value? Who owns the budget? **Checklist:** [ ] tags [ ] budgets [ ] unit cost [ ] review cadence [ ] commitment plan.
 
 ## 15. Glossary
-FinOps; tag; budget; reservation; savings plan; spot; rightsizing; egress; unit economics.
+- **FinOps:** the practice of managing cloud cost together: engineering, finance and business.
+- **Tag:** a label on a resource, such as its owner.
+- **Budget:** a planned amount with alerts when spending comes near it.
+- **Reservation:** a lower price in return for committing to a certain resource for one or three years.
+- **Savings plan:** a lower price in return for committing to an hourly spend.
+- **Spot:** spare capacity at a lower price that can be taken back at short notice.
+- **Rightsizing:** matching the size of a resource to what it really uses.
+- **Egress:** data leaving the cloud or a region, which is often charged.
+- **Unit economics:** cost per useful thing, such as cost per order.
 
 ## 16. Self-check questions and an exercise
 1. Why tag?

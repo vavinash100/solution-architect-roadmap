@@ -235,7 +235,26 @@ Prefer Entra ID and managed identity to SAS keys; scope permissions per queue/to
 **Trade-offs:** reliability and decoupling vs operational and cognitive cost: each broker adds failure modes; use the lightest one that meets delivery needs. **Stakeholder questions:** Is it an event or a command? Volume? Ordering? Replay? Who consumes, and can they handle duplicates? What is the failure and retry policy? What is the data classification? **Checklist:** [ ] event/command/stream classified [ ] service chosen with reason [ ] idempotent consumers [ ] DLQ and alerts [ ] schema versioning [ ] identity-based access [ ] capacity and cost estimated.
 
 ## 15. Glossary
-- Event; message; command; stream; topic; subscription; partition; consumer group; checkpoint; peek-lock; dead-letter queue; poison message; idempotency; at-least-once; CloudEvents; outbox; saga; claim check; backpressure; fan-out.
+- **Event:** a fact: something happened.
+- **Message:** data sent from one system to another.
+- **Command:** a request to do something.
+- **Stream:** an ordered, continuing flow of events.
+- **Topic:** a named channel to which many can subscribe.
+- **Subscription:** a reader's own copy of the messages sent to a topic.
+- **Partition:** one part of a stream or a data set.
+- **Consumer group:** readers that share the work of one stream.
+- **Checkpoint:** the saved position up to which work is done.
+- **Peek-lock:** a message is hidden while you work on it, and removed only when you confirm.
+- **Dead-letter queue:** the place for messages that could not be handled.
+- **Poison message:** a message that fails every time.
+- **Idempotency:** the property that repeating an action adds nothing new.
+- **At-least-once:** a message may arrive more than once, but is not lost.
+- **CloudEvents:** a standard format for describing events.
+- **Outbox:** a table that saves messages in the same transaction as the data, to be sent afterwards.
+- **Saga:** a chain of local transactions, each with a way to undo it.
+- **Claim check:** store the large content elsewhere, and send only a reference.
+- **Backpressure:** telling the sender to slow down.
+- **Fan-out:** one message leads to many pieces of work.
 
 ## 16. Self-check questions and an exercise
 1. What is the difference between an event and a command?

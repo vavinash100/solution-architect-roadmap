@@ -101,7 +101,16 @@ Policy-as-code (Azure Policy, OPA); exceptions with expiry and owner; audit trai
 **Trade-offs:** speed vs gate strictness; build vs buy tooling. **Ask:** Risk appetite? Compliance? Team maturity? **Checklist:** [ ] secrets and dependency scan [ ] gates with exceptions [ ] metrics [ ] runtime monitoring [ ] incident process.
 
 ## 15. Glossary
-DevSecOps; shift left/right; CIA triad; CVSS; EPSS; KEV; SAST; DAST; SCA; policy as code.
+- **DevSecOps:** security built into development and operations.
+- **Shift left/right:** checking early in development (left), and also in production (right).
+- **CIA triad:** confidentiality, integrity and availability.
+- **CVSS:** a score for how severe a weakness is.
+- **EPSS:** an estimate of how likely a weakness is to be used.
+- **KEV:** a list of weaknesses that attackers are really using.
+- **SAST:** testing the source code for weaknesses.
+- **DAST:** testing the running application from outside.
+- **SCA:** checking the libraries you use for known weaknesses.
+- **Policy as code:** rules written in files and checked automatically.
 
 ## 16. Self-check questions and an exercise
 1. What is shift right?

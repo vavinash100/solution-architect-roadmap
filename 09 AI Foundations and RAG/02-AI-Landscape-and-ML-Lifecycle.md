@@ -100,7 +100,17 @@ Data minimisation, consent and retention; fairness checks; model and data lineag
 **Trade-offs:** accuracy vs explainability vs cost. **Stakeholder questions:** What decision does the model support? What does a wrong prediction cost? Who owns the data? **Checklist:** [ ] metric [ ] data rights [ ] baseline [ ] monitoring [ ] retraining owner.
 
 ## 15. Glossary
-- AI; ML; DL; feature; label; training set; test set; overfitting; drift; model registry; MLOps.
+- **AI:** artificial intelligence: software that does tasks that seem to need human thinking.
+- **ML:** machine learning: finding rules from examples.
+- **DL:** deep learning: machine learning with many-layered networks.
+- **Feature:** one input value for a model.
+- **Label:** the right answer in the training data.
+- **Training set:** the examples a model learns from.
+- **Test set:** examples kept aside to check it.
+- **Overfitting:** the model remembers its examples and does badly on new ones.
+- **Drift:** real data or behaviour slowly moves away from what the model was trained or tested on.
+- **Model registry:** the list of model versions and their state.
+- **MLOps:** running machine learning reliably: versions, tests, releases and monitoring.
 
 ## 16. Self-check questions and an exercise
 1. How do AI, ML and DL relate?

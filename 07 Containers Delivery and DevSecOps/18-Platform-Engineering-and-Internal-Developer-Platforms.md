@@ -102,7 +102,14 @@ Platform is high-privilege infrastructure: protect pipeline identities, template
 **Trade-offs:** standardisation vs team autonomy. **Stakeholder questions:** How many teams? Which pains cost most? Who funds the platform team? **Checklist:** [ ] golden paths [ ] self-service [ ] guardrails [ ] metrics [ ] product owner.
 
 ## 15. Glossary
-- IDP; golden path; platform team; DORA; Backstage; GitOps; self-service; developer experience.
+- **IDP:** the system that signs people in, such as Entra ID.
+- **Golden path:** the supported, easy way to do a common task.
+- **Platform team:** the team that builds tools for the other teams.
+- **DORA:** measures of how well a team delivers software.
+- **Backstage:** an open-source developer portal.
+- **GitOps:** Git holds the wanted state, and a tool makes the cluster match it.
+- **Self-service:** teams help themselves without a ticket.
+- **Developer experience:** how easy it is to do good work.
 
 ## 16. Self-check questions and an exercise
 1. What is a golden path?

@@ -71,7 +71,15 @@ Approved server list, review before use, per-user authorisation, logging. Check 
 **Trade-offs:** standardisation vs new surface area. **Ask:** Which clients? Which data? Who approves servers? **Checklist:** [ ] use case [ ] catalogue [ ] auth [ ] audit.
 
 ## 15. Glossary
-MCP; host; client; server; tool; resource; prompt; JSON-RPC; N×M problem.
+- **MCP:** an open standard for connecting AI applications to tools and data.
+- **Host:** the AI application that the user sees.
+- **Client:** the part inside the host that talks to one server.
+- **Server:** the program that offers tools and data.
+- **Tool:** a function that a model may ask to use.
+- **Resource:** a thing that an API or MCP server makes available.
+- **Prompt:** the text given to a model, or a ready-made template that a server offers.
+- **JSON-RPC:** a simple format for calling functions with JSON.
+- **N×M problem:** every application needs its own link to every tool; a standard removes this.
 
 ## 16. Self-check questions and an exercise
 1. What problem does MCP solve?

@@ -180,7 +180,22 @@ Treat refresh tokens like passwords; encrypt token caches; never log tokens; bin
 **Trade-offs:** security vs user friction: shorter tokens and step-up improve safety but need smooth silent renewal. **Stakeholder questions:** How long should a session last? What must be revocable within minutes? Which clients can store secrets safely? Do we need offline access? **Checklist:** [ ] token roles clear (ID vs access vs refresh) [ ] storage per client [ ] rotation on [ ] silent flow + interactive fallback [ ] revocation plan and time-to-revoke known [ ] step-up for sensitive actions.
 
 ## 15. Glossary
-- Access token; ID token; refresh token; `offline_access`; audience; scope; rotation; reuse detection; silent authentication; `prompt=none`; session cookie; BFF; step-up authentication; Continuous Access Evaluation; on-behalf-of; revocation.
+- **Access token:** shows an API what the caller may do.
+- **ID token:** tells the application who signed in.
+- **Refresh token:** a long-lived token used to get new access tokens.
+- **`offline_access`:** the scope that asks for a refresh token.
+- **Audience:** who the token is meant for; an API must refuse tokens made for others.
+- **Scope:** the limits of a right: what a token or an assignment covers.
+- **Rotation:** replacing a key or token regularly.
+- **Reuse detection:** noticing that an old refresh token is used again, a sign of theft.
+- **Silent authentication:** getting a new token without showing a sign-in page.
+- **`prompt=none`:** asks the identity provider to answer without showing any page.
+- **Session cookie:** the cookie that connects the browser with its session.
+- **BFF:** a small server made for one user interface; it also keeps tokens out of the browser.
+- **Step-up authentication:** asking for stronger proof before a sensitive action.
+- **Continuous Access Evaluation:** cutting off access within minutes when something changes, such as a disabled account.
+- **On-behalf-of:** an API exchanges the user's token for a new one, to call the next API for that user.
+- **Revocation:** making a token or session useless before it ends.
 
 ## 16. Self-check questions and an exercise
 1. Which token proves who the user is, and who should read it?

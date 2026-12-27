@@ -207,7 +207,19 @@ Self-hosting moves patching, scaling and safety filtering to you. Before trainin
 Ask: how hard is the typical request? What latency will users accept? How much of each prompt repeats? What volume justifies training a small model? Who will operate a self-hosted model? How will we know quality has not dropped?
 
 ## 15. Glossary
-Reasoning token; reasoning effort; chain of thought; KV cache; prompt (prefix) caching; cache hit; quantisation; FP16, INT8, INT4; Mixture of Experts; router; distillation; teacher; student.
+- **Reasoning token:** text that a model produces to think before it answers; you usually pay for it.
+- **Reasoning effort:** a setting for how long the model thinks.
+- **Chain of thought:** working through a problem step by step.
+- **KV cache:** saved work on earlier tokens, so that the next one is faster.
+- **Prompt (prefix) caching:** reusing the work for a part of the prompt that stays the same.
+- **Cache hit:** the saved work or answer could be used.
+- **Quantisation:** storing model numbers with less precision, to save memory.
+- **FP16, INT8, INT4:** number formats from more to less precise.
+- **Mixture of Experts:** a model with several parts, of which only some work on each token.
+- **Router:** chooses the right model, tool or path.
+- **Distillation:** training a small model to copy a large one.
+- **Teacher:** the large model that is copied.
+- **Student:** the small model that learns.
 
 ## 16. Self-check questions and an exercise
 1. Why can a reasoning call cost much more than its visible answer suggests?

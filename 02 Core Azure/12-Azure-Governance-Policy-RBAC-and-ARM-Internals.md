@@ -297,7 +297,35 @@ Keep Owner assignments rare, time-bound and alerted on. Audit the Global Adminis
 **Trade-offs:** control against friction: every guardrail you add prevents a class of mistake and slows a class of legitimate work, so each one should name the risk it removes. **Stakeholder questions:** Which rules must be true for every future resource, not just the ones we deploy? Who may approve an exception, and for how long? What is the smallest scope at which this role is useful? How will we know we are compliant without asking anyone? **Checklist:** [ ] management-group tree reflects policy differences [ ] policies rolled out audit-first [ ] exemptions time-bound with owners [ ] RBAC through groups at the smallest useful scope [ ] PIM for privileged roles [ ] custom roles justified [ ] tags enforced by policy with remediation [ ] diagnostic settings enforced centrally [ ] everything as code [ ] inventory queryable in Resource Graph.
 
 ## 15. Glossary
-- Management group; subscription; resource group; scope; inheritance; Azure Resource Manager; resource provider; idempotency; incremental and complete mode; what-if; deployment stack; role definition; Actions and NotActions; DataActions; deny assignment; custom role; assignableScopes; Entra ID role versus Azure role; PIM; policy definition; effect; initiative; exemption; exclusion; remediation task; policy mode; Resource Graph; subscription vending; resource lock.
+- **Management group:** a container for subscriptions that share rules.
+- **Subscription:** a boundary for billing, limits and access in Azure.
+- **Resource group:** a container for resources that live and die together.
+- **Scope:** the limits of a right: what a token or an assignment covers.
+- **Inheritance:** settings on a higher level also apply below it.
+- **Azure Resource Manager:** the service that handles every request to create or change something in Azure.
+- **Resource provider:** the part of Azure behind one kind of resource, such as `Microsoft.Storage`.
+- **Idempotency:** the property that repeating an action adds nothing new.
+- **Incremental and complete mode:** incremental adds and changes; complete also deletes what is not in the template.
+- **What-if:** a preview of the changes a deployment would make.
+- **Deployment stack:** a group of resources managed as one, which can be protected from changes.
+- **Role definition:** the list of actions that a role allows.
+- **Actions and NotActions:** what a role may manage, and the exceptions taken out of that list.
+- **DataActions:** what a role may do with the data itself, such as reading blobs.
+- **Deny assignment:** a block that wins over any role; Azure creates these, not you.
+- **Custom role:** a role you define when no built-in role fits.
+- **AssignableScopes:** the places where a custom role may be used.
+- **Entra ID role versus Azure role:** the first manages the directory (users, applications); the second manages Azure resources.
+- **PIM:** Privileged Identity Management: administrator rights that you switch on only for a limited time.
+- **Policy definition:** one rule about how resources must look.
+- **Effect:** what a policy does: audit, deny, change or deploy.
+- **Initiative:** a set of policies assigned together.
+- **Exemption:** a recorded exception to a policy, best with an end date.
+- **Exclusion:** a scope that an assignment skips.
+- **Remediation task:** the job that corrects existing resources.
+- **Policy mode:** decides which kinds of resources a policy checks.
+- **Resource Graph:** a fast way to query all your resources.
+- **Subscription vending:** creating new subscriptions automatically, with the rules already applied.
+- **Resource lock:** protects a resource from being deleted or changed.
 
 ## 16. Self-check questions and an exercise
 1. What is the difference between an Entra ID role and an Azure RBAC role?

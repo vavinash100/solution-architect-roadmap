@@ -155,7 +155,12 @@ Scope keys per caller; expire stored responses (may contain personal data). Stor
 **Trade-offs:** durability vs speed of store; key window size. **Ask:** Max redelivery window? External side effects? **Checklist:** [ ] key defined per handler [ ] unique constraint [ ] expiry [ ] duplicate test.
 
 ## 15. Glossary
-Idempotent; inbox; outbox; idempotency key; exactly-once effect; at-least-once.
+- **Idempotent:** doing it again leaves the same result as doing it once.
+- **Inbox:** a table that remembers which messages were already handled.
+- **Outbox:** a table that saves messages in the same transaction as the data, to be sent afterwards.
+- **Idempotency key:** a unique value that lets the server recognise a repeated request.
+- **Exactly-once effect:** a message may arrive twice, but its result happens once.
+- **At-least-once:** a message may arrive more than once, but is not lost.
 
 ## 16. Self-check questions and an exercise
 1. Why must the key insert and business change be one transaction?

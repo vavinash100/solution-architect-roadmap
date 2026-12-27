@@ -153,10 +153,10 @@ flowchart LR
 - [ ] Handover with summary.
 
 ## 15. Glossary
-- **Speech to text, text to speech.**
-- **Turn detection / voice activity detection.**
-- **Barge-in.**
-- **WebRTC:** real time media from browsers and apps.
+- **Speech to text, text to speech:** turning voice into text, and text into voice.
+- **Turn detection / voice activity detection:** finding out when the person has stopped speaking.
+- **Barge-in:** the caller can interrupt the agent.
+- **WebRTC:** real time media from browsers and apps; the usual way to carry live audio on the web.
 
 ## 16. Self-check questions and an exercise
 1. When would you choose a pipeline?

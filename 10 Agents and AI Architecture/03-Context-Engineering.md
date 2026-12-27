@@ -157,10 +157,10 @@ flowchart TB
 - [ ] Context logged and evaluated on long sessions.
 
 ## 15. Glossary
-- **Context window, token.**
-- **State, memory, summary.**
-- **Prompt caching.**
-- **Prompt injection:** text that tries to act as instructions.
+- **Context window, token:** how much text a model can look at in one go, counted in pieces of text.
+- **State, memory, summary:** what is kept in the task, what is kept longer, and a shorter version of it.
+- **Prompt caching:** reusing the work for a part of the prompt that stays the same.
+- **Prompt injection:** text that tries to act as instructions; for example, a web page that says "ignore your rules".
 
 ## 16. Self-check questions and an exercise
 1. Name four parts of a context.

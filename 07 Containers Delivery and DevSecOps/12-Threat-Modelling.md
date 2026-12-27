@@ -109,7 +109,14 @@ Keep models versioned; link to risk register; privacy review (LINDDUN) for perso
 **Trade-offs:** depth vs time. **Ask:** What are the crown jewels? Who are the adversaries? **Checklist:** [ ] DFD [ ] STRIDE pass [ ] ranked risks [ ] tickets [ ] review trigger.
 
 ## 15. Glossary
-Threat; vulnerability; risk; DFD; trust boundary; STRIDE; mitigation; residual risk.
+- **Threat:** something that could cause harm.
+- **Vulnerability:** a weakness that a threat can use.
+- **Risk:** how likely harm is, and how bad it would be.
+- **DFD:** data flow diagram: where data comes from, goes to and is stored.
+- **Trust boundary:** the line where data moves between areas of different trust.
+- **STRIDE:** a memory aid for threats: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege.
+- **Mitigation:** an action that makes a risk smaller.
+- **Residual risk:** the risk that is left after your actions.
 
 ## 16. Self-check questions and an exercise
 1. Which STRIDE letter is "pretending to be someone else"?

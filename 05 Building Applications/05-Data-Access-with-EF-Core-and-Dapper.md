@@ -274,7 +274,30 @@ Use Entra ID authentication with a managed identity rather than a connection-str
 **Trade-offs:** developer productivity against control over the generated SQL: EF Core is the right default, and the architect's job is to make the few places that need control explicit rather than letting the ORM be blamed for an unexamined query. **Stakeholder questions:** Which endpoints are read-only, and are they projecting? What is the query count per request on the hot paths? Where can two actors edit the same row? Who applies schema changes, with which credentials? Does the application survive a database failover? **Checklist:** [ ] projections and no-tracking on reads [ ] query counts measured on hot paths [ ] concurrency tokens on editable entities [ ] execution strategy enabled and transactions handled correctly [ ] migrations run from the pipeline with separate credentials [ ] expand-and-contract for schema changes [ ] managed identity instead of a password [ ] execution plans reviewed for top queries [ ] connection pool sized against the database tier and instance count.
 
 ## 15. Glossary
-- DbContext; unit of work; identity map; change tracking; AsNoTracking; projection; navigation property; eager, lazy and explicit loading; N+1; cartesian explosion; split query; client-side evaluation; execution strategy; transient fault; concurrency token and row version; optimistic concurrency; DbUpdateConcurrencyException; migration; migration bundle; idempotent script; expand and contract; connection pooling; DbContext pooling; outbox.
+- **DbContext:** the class through which EF Core reads and saves data.
+- **Unit of work:** a set of changes that is saved together.
+- **Identity map:** one row is one object within a context.
+- **Change tracking:** remembering what was changed, so that it can be saved.
+- **AsNoTracking:** reading without change tracking, which is faster.
+- **Projection:** reading only the columns you need, or a view made for reading.
+- **Navigation property:** a property that leads to a related object.
+- **Eager, lazy and explicit loading:** related data is loaded at once, at first use, or when you ask for it.
+- **N+1:** one query for the list, plus one more for every item.
+- **Cartesian explosion:** joins that multiply rows and return far too many.
+- **Split query:** several smaller queries in place of one very wide join.
+- **Client-side evaluation:** filtering in your program instead of in the database.
+- **Execution strategy:** automatic retries for short database failures.
+- **Transient fault:** a short failure that goes away when you try again.
+- **Concurrency token and row version:** a value that shows whether a row has changed since you read it.
+- **Optimistic concurrency:** do not lock; check at the end whether someone else changed the data.
+- **DbUpdateConcurrencyException:** EF Core's error for "someone else changed this row".
+- **Migration:** a script that changes the database structure step by step.
+- **Migration bundle:** a small program that runs the migrations.
+- **Idempotent script:** a script that can run twice without harm.
+- **Expand and contract:** add the new structure first, move over, and remove the old one later.
+- **Connection pooling:** keeping connections open so that they can be reused.
+- **DbContext pooling:** reusing context objects to save time.
+- **Outbox:** a table that saves messages in the same transaction as the data, to be sent afterwards.
 
 ## 16. Self-check questions and an exercise
 1. What is an N+1 query and how do you see one without a profiler?

@@ -102,7 +102,16 @@ Least-privilege identities per connector; validate inbound payloads; encrypt B2B
 **Trade-offs:** loose coupling vs traceability; central platform vs team autonomy. **Stakeholder questions:** Which system is the source of truth? What happens when a target is down? **Checklist:** [ ] style per flow [ ] contracts [ ] retries/DLQ [ ] monitoring [ ] ownership.
 
 ## 15. Glossary
-- iPaaS; ESB; EIP; canonical model; claim check; dead-letter queue; anti-corruption layer; EDI; AS2; CloudEvents.
+- **iPaaS:** a cloud service that connects applications.
+- **ESB:** enterprise service bus: an older central integration system.
+- **EIP:** Enterprise Integration Patterns: a well-known set of messaging patterns.
+- **Canonical model:** one shared format between many systems.
+- **Claim check:** store the large content elsewhere, and send only a reference.
+- **Dead-letter queue:** the place for messages that could not be handled.
+- **Anti-corruption layer:** a translator that keeps another system's model out of yours.
+- **EDI:** electronic business documents in a fixed format.
+- **AS2:** a protocol for sending those documents safely.
+- **CloudEvents:** a standard format for describing events.
 
 ## 16. Self-check questions and an exercise
 1. Events vs APIs for integration?

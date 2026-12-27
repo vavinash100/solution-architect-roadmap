@@ -108,7 +108,15 @@ AI use policy, data classification before sending to models, vendor/data-residen
 **Trade-offs:** capability vs risk of autonomy; central guardrails vs product agility. **Ask:** What data and actions can the model reach? Who approves? **Checklist:** [ ] asset inventory [ ] DFD [ ] guardrails [ ] least privilege [ ] monitoring [ ] red team.
 
 ## 15. Glossary
-Model; inference; fine-tuning; RAG; embedding; agent; guardrail; red teaming; attack surface.
+- **Model:** the trained program that makes the prediction or text.
+- **Inference:** using a trained model.
+- **Fine-tuning:** training an existing model a little more on your own examples.
+- **RAG:** retrieval-augmented generation: find the right text first, then let the model answer from it.
+- **Embedding:** a list of numbers that stands for meaning; similar things have similar numbers.
+- **Agent:** a program in which a model chooses steps and uses tools to reach a goal.
+- **Guardrail:** a check that stops unsafe input, output or actions.
+- **Red teaming:** attacking your own system to find its weak points.
+- **Attack surface:** all the places where an attacker could try.
 
 ## 16. Self-check questions and an exercise
 1. Name three assets unique to AI systems.

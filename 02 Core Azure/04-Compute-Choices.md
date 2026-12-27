@@ -273,7 +273,28 @@ Decide and document who patches what for every compute service, because that lin
 **Trade-offs:** control and portability against operations effort and cost: every step towards the platform end of the spectrum removes work and some freedom, and the right answer depends on the team as much as the workload. **Stakeholder questions:** What does the team actually operate today, and at 3 a.m.? What is the scaling signal: requests, queue depth or a schedule? Does anything require OS access? What is the exit path if this choice is wrong in two years? Who owns patching? **Checklist:** [ ] simplest service that meets the requirement [ ] zone redundancy for critical tiers [ ] scaling signal and maximum chosen [ ] identity model consistent across compute types [ ] patching ownership documented [ ] cost levers applied [ ] exit path rehearsed [ ] tier features verified against the design.
 
 ## 15. Glossary
-- Virtual machine series; burstable; scale set; flexible and uniform orchestration; availability set; availability zone; update domain; ephemeral OS disk; Premium SSD v2; Ultra Disk; App Service plan; deployment slot; App Service Environment; Container Apps environment and revision; KEDA; AKS node pool; control plane; spot and eviction; autoscale cool-down; cold start; Azure Update Manager; Azure Hybrid Benefit.
+- **Virtual machine series:** a family of machine sizes built for one kind of work.
+- **Burstable:** a small machine that saves up credit when quiet and spends it when busy.
+- **Scale set:** a group of identical virtual machines that grows and shrinks.
+- **Flexible and uniform orchestration:** two ways a scale set manages machines; flexible is the usual choice for new work.
+- **Availability set:** spreads machines over racks inside one datacentre.
+- **Availability zone:** one or more datacentres in a region with their own power, cooling and network.
+- **Update domain:** machines that may be restarted together during maintenance.
+- **Ephemeral OS disk:** an operating system disk on the host itself: fast, and lost when the machine is moved.
+- **Premium SSD v2:** a fast disk whose size and speed are set separately.
+- **Ultra Disk:** the fastest managed disk type, for very demanding databases.
+- **App Service plan:** the machines that your web apps share and that you pay for.
+- **Deployment slot:** a second copy of a web app, used to test a release and then swap it in.
+- **App Service Environment:** App Service on hardware reserved for you, inside your network.
+- **Container Apps environment and revision:** the environment is the shared space for apps; a revision is one fixed version of an app.
+- **KEDA:** a tool that scales containers by events, such as the length of a queue.
+- **AKS node pool:** a group of machines of the same kind in a cluster.
+- **Control plane:** the part that decides and configures, not the part that carries traffic.
+- **Spot and eviction:** spare capacity at a lower price that can be taken back (evicted) at short notice.
+- **Autoscale cool-down:** the waiting time between two scaling steps.
+- **Cold start:** the delay when code runs for the first time after being idle.
+- **Azure Update Manager:** plans and checks updates for virtual machines.
+- **Azure Hybrid Benefit:** using licences you already own to pay less in Azure.
 
 ## 16. Self-check questions and an exercise
 1. Name three signals that genuinely justify AKS over Container Apps.

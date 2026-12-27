@@ -254,7 +254,19 @@ Ask: who upgrades it, and when? What happens if one zone fails at peak? Which te
 **Checklist:** [ ] zones [ ] address plan [ ] workload identity [ ] Gateway API [ ] budgets and spread rules [ ] upgrade calendar [ ] requests measured [ ] restore tested.
 
 ## 15. Glossary
-Control plane; node pool; CNI (Container Network Interface); overlay network; workload identity; federated credential; PodDisruptionBudget; surge node; topology spread; HPA; KEDA; SNAT (source network address translation); GitOps.
+- **Control plane:** the part that decides and configures, not the part that carries traffic.
+- **Node pool:** a group of machines of the same kind in a cluster.
+- **CNI (Container Network Interface):** the plug-in that gives pods their network.
+- **Overlay network:** pods use their own address range, apart from the real network.
+- **Workload identity:** an identity for a program, with no stored secret.
+- **Federated credential:** the setting that says which outside identity is trusted.
+- **PodDisruptionBudget:** a rule for how many pods must stay up during maintenance.
+- **Surge node:** an extra node used during an upgrade.
+- **Topology spread:** spreading pods over zones and nodes.
+- **HPA:** Horizontal Pod Autoscaler: changes the number of pods.
+- **KEDA:** a tool that scales containers by events, such as the length of a queue.
+- **SNAT (source network address translation):** many machines share one outgoing address and its limited ports.
+- **GitOps:** Git holds the wanted state, and a tool makes the cluster match it.
 
 ## 16. Self-check questions and an exercise
 1. Which identity should an application use to read Key Vault?

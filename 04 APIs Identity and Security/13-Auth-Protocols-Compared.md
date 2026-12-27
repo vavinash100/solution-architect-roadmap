@@ -118,7 +118,16 @@ Validate issuer, audience, signature and lifetime in every protocol. Use exact r
 **Ask:** Who is the caller (person, app, device)? Is it signing in or calling an API? What does the existing product support? How are leavers removed? **Checklist:** [ ] protocol per app [ ] flow per client [ ] no implicit or password flow [ ] provisioning [ ] certificate expiry alerts.
 
 ## 15. Glossary
-IdP (identity provider); SP (service provider); RP (relying party); assertion; PKCE; SSO; SCIM; FIDO2; mTLS; federation.
+- **IdP (identity provider):** the system that signs people in, such as Entra ID.
+- **SP (service provider):** the application that trusts the identity provider, in SAML words.
+- **RP (relying party):** the application that trusts the identity provider.
+- **Assertion:** a signed statement about who signed in.
+- **PKCE:** a one-time secret that protects the sign-in code from being stolen.
+- **SSO:** single sign-on: sign in once and use many applications.
+- **SCIM:** a standard for creating and removing accounts automatically.
+- **FIDO2:** the open standard behind security keys and passkeys.
+- **mTLS:** both sides of a connection show a certificate.
+- **Federation:** trusting another organisation's identity system.
 
 ## 16. Self-check questions and an exercise
 1. Is OAuth 2.0 a sign-in protocol?

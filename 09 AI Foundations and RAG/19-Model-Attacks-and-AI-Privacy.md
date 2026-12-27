@@ -102,7 +102,14 @@ Data protection impact assessments; honour deletion requests (hard once in weigh
 **Trade-offs:** model utility vs privacy; transparency vs leakage. **Ask:** What personal data enters training or prompts? Legal basis? **Checklist:** [ ] data minimisation [ ] redaction [ ] query limits [ ] output filters [ ] retention plan.
 
 ## 15. Glossary
-Model extraction; model inversion; membership inference; adversarial example; differential privacy; PII; memorisation; DPIA.
+- **Model extraction:** copying a model by asking it many questions.
+- **Model inversion:** getting private training data back out of a model.
+- **Membership inference:** finding out whether a person's data was used in training.
+- **Adversarial example:** input changed slightly so that the model gets it wrong.
+- **Differential privacy:** adding noise so that no single person can be recognised.
+- **PII:** personal data that points to one person.
+- **Memorisation:** the model repeats parts of its training data.
+- **DPIA:** a study of the risks to people before you use their data in a new way.
 
 ## 16. Self-check questions and an exercise
 1. What does membership inference reveal?

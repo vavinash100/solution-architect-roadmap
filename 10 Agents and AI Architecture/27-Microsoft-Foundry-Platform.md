@@ -153,7 +153,18 @@ print(reply.output_text)
 **Checklist:** [ ] agent type [ ] deployment type [ ] identity per tool [ ] network design [ ] guardrails [ ] evaluation gate [ ] tracing [ ] quota and budget [ ] exit or fallback plan.
 
 ## 15. Glossary
-Foundry resource and project; prompt agent; hosted agent; Responses API; Foundry IQ; agentic retrieval; PTU (provisioned throughput unit); model router; guardrail; A2A (agent-to-agent protocol); MCP (Model Context Protocol); Entra ID.
+- **Foundry resource and project:** the Azure resource, and the working area for one team or use case inside it.
+- **Prompt agent:** an agent defined by instructions and tools, with no code.
+- **Hosted agent:** your own agent code, run by Foundry.
+- **Responses API:** the API for getting model answers with tools and state.
+- **Foundry IQ:** Foundry's service for giving agents knowledge from many sources.
+- **Agentic retrieval:** a model plans several searches for one question.
+- **PTU (provisioned throughput unit):** reserved model capacity.
+- **Model router:** picks a suitable model for each request.
+- **Guardrail:** a check that stops unsafe input, output or actions.
+- **A2A (agent-to-agent protocol):** an open standard with which agents talk to each other.
+- **MCP (Model Context Protocol):** an open standard for connecting AI applications to tools and data.
+- **Entra ID:** Microsoft's cloud directory for users and applications.
 
 ## 16. Self-check questions and an exercise
 1. Name the five pillars.

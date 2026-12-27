@@ -91,7 +91,13 @@ Review tool descriptions as untrusted input in third-party servers (they can con
 **Trade-offs:** flexibility vs control. **Ask:** Which actions are irreversible? **Checklist:** [ ] narrow tools [ ] schemas [ ] read/write split [ ] approvals.
 
 ## 15. Glossary
-Tool; resource; prompt; JSON Schema; URI; annotation; tool poisoning.
+- **Tool:** a function that a model may ask to use.
+- **Resource:** a thing that an API or MCP server makes available.
+- **Prompt:** the text given to a model, or a ready-made template that a server offers.
+- **JSON Schema:** rules for what JSON data must look like.
+- **URI:** the address of a resource.
+- **Annotation:** a hint about a tool, such as "read-only"; do not rely on it for security.
+- **Tool poisoning:** harmful instructions hidden in a tool's description.
 
 ## 16. Self-check questions and an exercise
 1. Who controls tools vs prompts?

@@ -271,7 +271,25 @@ Treat the desktop as the new perimeter: Conditional Access decides who connects 
 **Trade-offs:** predictable cost and low operations against efficiency and control: Windows 365 buys simplicity per user, AVD buys density and flexibility for operational effort. **Stakeholder questions:** What do the user groups actually look like by hours, applications and device? Where does the data live, and what is the latency from each user location? Who will own images and scaling? What must never leave the session? What is the per-user cost at realistic utilisation for both options? **Checklist:** [ ] users segmented by profile [ ] AVD versus Windows 365 modelled per segment [ ] pooled or personal decided with application compatibility tested [ ] profile storage sized for IOPS [ ] image pipeline with drain-mode updates [ ] scaling plans [ ] Conditional Access and redirection controls [ ] latency measured from real user locations [ ] DR path for profiles and images.
 
 ## 15. Glossary
-- AVD; Windows 365; Cloud PC; host pool; pooled and personal; session host; multi-session; application group; RemoteApp; workspace; FSLogix profile container; breadth-first and depth-first load balancing; scaling plan; drain mode; Azure Compute Gallery; app attach; Azure Network Connection; Frontline; reverse connect.
+- **AVD:** Azure Virtual Desktop.
+- **Windows 365:** a Windows computer in the cloud for one person, at a fixed price.
+- **Cloud PC:** that personal cloud computer.
+- **Host pool:** a group of session hosts.
+- **Pooled and personal:** shared machines, or one machine per person.
+- **Session host:** a virtual machine on which users work.
+- **Multi-session:** several users on one Windows machine.
+- **Application group:** the desktops or programs that you give to users.
+- **RemoteApp:** one program shown as if it ran on your own computer.
+- **Workspace:** the place where logs are collected and queried.
+- **FSLogix profile container:** a user's settings in one file that follows them between machines.
+- **Breadth-first and depth-first load balancing:** spread users over all machines, or fill one machine first.
+- **Scaling plan:** the schedule and rules for starting and stopping machines.
+- **Drain mode:** no new users, and current users can finish.
+- **Azure Compute Gallery:** a store for machine images.
+- **App attach:** adding a program to a machine without installing it.
+- **Azure Network Connection:** links Windows 365 to your own network.
+- **Frontline:** a Windows 365 plan for people who work in shifts.
+- **Reverse connect:** the machine opens the connection outwards, so that no incoming port is needed.
 
 ## 16. Self-check questions and an exercise
 1. Name three differences between AVD and Windows 365.

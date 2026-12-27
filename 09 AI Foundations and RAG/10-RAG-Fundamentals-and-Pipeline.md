@@ -105,7 +105,14 @@ Never ingest content users should not see; keep access labels in the index; log 
 **Trade-offs:** quality vs latency vs cost. **Stakeholder questions:** Who may see which documents? How fresh must answers be? **Checklist:** [ ] sources [ ] ACL [ ] evaluation [ ] refresh plan [ ] fallback.
 
 ## 15. Glossary
-- RAG; chunk; embedding; vector database; top-K; grounding; citation; ACL trimming.
+- **RAG:** retrieval-augmented generation: find the right text first, then let the model answer from it.
+- **Chunk:** a piece of a document that is stored and found by itself.
+- **Embedding:** a list of numbers that stands for meaning; similar things have similar numbers.
+- **Vector database:** a database that finds items with similar meaning.
+- **Top-K:** the number of best results that are kept.
+- **Grounding:** basing the answer on given sources.
+- **Citation:** the source shown beside an answer.
+- **ACL trimming:** removing results that this user may not see.
 
 ## 16. Self-check questions and an exercise
 1. Name the two RAG phases.

@@ -169,10 +169,10 @@ Exceptions: security fixes. Disputes go to the head of engineering.
 - [ ] Toil listed with hours per month.
 
 ## 15. Glossary
-- **SRE.** **Error budget, burn rate.**
-- **Toil.**
-- **Canary, feature flag.**
-- **Synthetic check:** a scripted user that runs all the time.
+- **SRE. Error budget, burn rate:** site reliability engineering; the amount of failure you allow; how fast you are using it up.
+- **Toil:** repeated manual work that a machine could do.
+- **Canary, feature flag:** a release to a few users first; a switch that turns a feature on without a release.
+- **Synthetic check:** a scripted user that runs all the time; it finds problems before real users do.
 
 ## 16. Self-check questions and an exercise
 1. What is the budget for 99.95% over 30 days?

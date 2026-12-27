@@ -90,7 +90,15 @@ SQL injection and path traversal are the classic failures; return minimal column
 **Trade-offs:** flexibility vs safety. **Stakeholder questions:** Which data may the model see? Who is accountable for write actions? **Checklist:** [ ] read-only default [ ] named queries [ ] allow-lists [ ] identity [ ] logging.
 
 ## 15. Glossary
-- MCP client; host; tool discovery; stdio; Streamable HTTP; JSON-RPC; allow-list; path traversal; parameterised query.
+- **MCP client:** the part that connects an application to an MCP server.
+- **Host:** the AI application that the user sees.
+- **Tool discovery:** asking a server which tools it has.
+- **stdio:** talking to a local program through its standard input and output.
+- **Streamable HTTP:** the HTTP way of talking to an MCP server.
+- **JSON-RPC:** a simple format for calling functions with JSON.
+- **Allow-list:** only what is on the list is permitted.
+- **Path traversal:** using `../` to leave the allowed folder.
+- **Parameterised query:** a query in which values are sent apart from the command.
 
 ## 16. Self-check questions and an exercise
 1. Why not expose raw SQL?

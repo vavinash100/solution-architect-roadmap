@@ -102,7 +102,15 @@ Authenticate prediction APIs; log inputs without personal data; document model p
 **Trade-offs:** automation effort vs release speed. **Stakeholder questions:** Who owns the model in production? How often does data change? **Checklist:** [ ] pipeline [ ] registry [ ] gates [ ] monitoring [ ] rollback.
 
 ## 15. Glossary
-- MLOps; pipeline; registry; feature store; drift; shadow deployment; canary; model card; training-serving skew.
+- **MLOps:** running machine learning reliably: versions, tests, releases and monitoring.
+- **Pipeline:** a chain of steps that runs automatically.
+- **Registry:** the place where images are stored.
+- **Feature store:** a shared place for model inputs, the same for training and live use.
+- **Drift:** real data or behaviour slowly moves away from what the model was trained or tested on.
+- **Shadow deployment:** a new version works on real traffic, but its answers are not used.
+- **Canary:** giving a new version to a small share of users first.
+- **Model card:** a short description of what a model is for and where it fails.
+- **Training-serving skew:** the data in production differs from the data in training.
 
 ## 16. Self-check questions and an exercise
 1. What is data drift?

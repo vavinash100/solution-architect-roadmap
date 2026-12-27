@@ -52,6 +52,29 @@ sequenceDiagram
 
 </details>
 
+### Walk through it: "Sign in with Microsoft" in the shop
+Asha opens the shop and clicks *Sign in*.
+
+1. The shop creates a random secret, the **verifier**. It keeps it and sends only its fingerprint, the **challenge**, along with the browser to Microsoft.
+2. Asha types her password **on Microsoft's page**. The shop never sees it.
+3. Microsoft sends the browser back with a short **code**. The code alone is worth nothing.
+4. The shop's server sends the code **and the verifier** to Microsoft. Only the program that started the sign-in can know the verifier.
+5. Microsoft returns two tokens. The **ID token** is for the shop: "this is Asha". The **access token** is for the orders API: "may read orders for Asha".
+6. The shop calls the API with the access token.
+
+**Why so many steps?** Because the browser is a public place. A stolen code is useless without the verifier. That is what PKCE adds.
+
+**Which flow for which caller?**
+
+| Caller | Flow | User present? |
+|---|---|---|
+| Website or mobile application | Authorization code with PKCE | Yes |
+| Night job or another service | Client credentials, best with a managed identity | No |
+| API that calls another API for the user | On-behalf-of | Yes, earlier |
+| Television or command line | Device code (block it where you do not need it: it is used in phishing) | Yes, on another device |
+
+**RBAC or ABAC?** "Managers may approve refunds" is a role. "Managers may approve refunds **under 500 in their own region**" also needs facts about the amount and the region. Start with roles, and add rules on attributes where roles would multiply.
+
 ## 7. Need and when to use it
 Use OIDC for login, OAuth scopes for API access, RBAC for coarse roles, ABAC/policy for context rules (tenant, amount, time). **Do not** use ID tokens as API access tokens.
 
@@ -85,6 +108,15 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: the API that accepted the wrong token
+1. **What happened.** A developer sent the **ID token** to the orders API, because it was at hand. The API accepted it, because it checked only the signature.
+2. **Why this is dangerous.** Any application in the same tenant can receive ID tokens for Asha. Each of them could now call the orders API as Asha.
+3. **Signal.** A security test shows that a token with the audience `loyalty-app` opens the orders API.
+4. **Fix.** The API must check `aud`, and refuse every token that was not made for it. It must also check the scope or role.
+5. **Prevent.** Two automatic tests: a token for another audience gets 401, and a token without the scope gets 403.
+
+**A second failure: the role `Admin` for everything.** Support needed to see one report and received `Admin`. Half a year later, 40 people could delete orders. **Fix:** small roles named after a task, such as `Orders.Refund`, given to groups, and reviewed every quarter.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
@@ -108,7 +140,16 @@ Review app permissions; avoid wildcard scopes; consent policies; PIM for privile
 **Trade-offs:** simplicity of RBAC vs expressiveness of ABAC. **Ask:** Tenancy model? Partner access? Regulatory audit? **Checklist:** [ ] flows chosen [ ] scopes designed [ ] policy model [ ] MFA [ ] access reviews.
 
 ## 15. Glossary
-OAuth 2.0; OIDC; scope; ID token; access token; PKCE; client credentials; RBAC; ABAC; consent.
+- **OAuth 2.0:** the standard for letting an application act with limited rights.
+- **OIDC:** OpenID Connect: the standard for signing people in, built on OAuth 2.0.
+- **Scope:** the limits of a right: what a token or an assignment covers.
+- **ID token:** tells the application who signed in.
+- **Access token:** shows an API what the caller may do.
+- **PKCE:** a one-time secret that protects the sign-in code from being stolen.
+- **Client credentials:** the way a service signs in as itself, with no user.
+- **RBAC:** role-based access control: rights are given through roles, not person by person.
+- **ABAC:** attribute-based access control: decisions use facts such as department or time.
+- **Consent:** agreeing that an application may use certain rights.
 
 ## 16. Self-check questions and an exercise
 1. OAuth vs OIDC?
@@ -120,6 +161,8 @@ OAuth 2.0; OIDC; scope; ID token; access token; PKCE; client credentials; RBAC; 
 ## 17. Further reading
 - RFC 6749, RFC 7636 (PKCE); OAuth 2.1 draft (verify status).
 - openid.net/specs/openid-connect-core-1_0.html.
+
+- [Microsoft identity platform and OAuth 2.0 authorization code flow](https://learn.microsoft.com/entra/identity-platform/v2-oauth2-auth-code-flow) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Flow diagram, Entra setup, policy engines.

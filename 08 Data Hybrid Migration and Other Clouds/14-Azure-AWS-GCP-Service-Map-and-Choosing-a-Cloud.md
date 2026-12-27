@@ -110,7 +110,13 @@ Different IAM models; keep consistent least privilege, logging and key custody p
 **Trade-offs:** lock-in vs productivity. **Stakeholder questions:** Which workloads must move? What is exit cost? Which compliance regions? **Checklist:** [ ] criteria weighted [ ] PoC [ ] exit strategy [ ] skills plan.
 
 ## 15. Glossary
-- Lock-in; multi-cloud; egress; landing zone; managed service; proof of concept; exit strategy.
+- **Lock-in:** how hard it would be to leave a product.
+- **Multi-cloud:** using more than one cloud provider.
+- **Egress:** data leaving the cloud or a region, which is often charged.
+- **Landing zone:** a prepared, governed place in Azure where a workload can be deployed safely.
+- **Managed service:** the provider runs it for you.
+- **Proof of concept:** a small test of whether an idea can work.
+- **Exit strategy:** the plan for leaving a provider.
 
 ## 16. Self-check questions and an exercise
 1. Azure Service Bus equivalent on AWS?

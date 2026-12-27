@@ -99,7 +99,16 @@ OT networks need segmentation; certificate lifecycle; physical tamper risks; sec
 **Trade-offs:** local autonomy vs central control. **Stakeholder questions:** Connectivity quality? Latency? Regulations? Who maintains sites? **Checklist:** [ ] connectivity plan [ ] device identity [ ] OTA [ ] offline mode [ ] fleet monitoring.
 
 ## 15. Glossary
-- Hybrid; edge; Azure Arc; IoT Hub; MQTT; device twin; OTA; store-and-forward; OT; gateway.
+- **Hybrid:** partly in the cloud and partly in your own place.
+- **Edge:** computing close to where the data is made.
+- **Azure Arc:** manages servers and clusters outside Azure with Azure's tools.
+- **IoT Hub:** the Azure service that connects devices.
+- **MQTT:** a light protocol for devices.
+- **Device twin:** the cloud's copy of a device's state and settings.
+- **OTA:** over the air: updating devices from a distance.
+- **Store-and-forward:** keep data locally, and send it when the connection returns.
+- **OT:** operational technology: the systems that run machines.
+- **Gateway:** one front door for all API calls.
 
 ## 16. Self-check questions and an exercise
 1. What does Azure Arc do?

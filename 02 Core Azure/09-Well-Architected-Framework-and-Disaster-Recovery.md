@@ -148,7 +148,17 @@ DR copies need the same security; backups encrypted and immutable; DR cost appro
 **Trade-offs:** cost vs RTO/RPO. **Ask:** What does an hour of downtime cost? Which functions are critical? **Checklist:** [ ] RPO/RTO agreed [ ] strategy [ ] tested restore [ ] failover runbook [ ] review scheduled.
 
 ## 15. Glossary
-Pillar; RPO; RTO; BCP; failover; failback; warm standby; pilot light; game day; SLA; composite SLA.
+- **Pillar:** one of the five areas of the Well-Architected Framework.
+- **RPO:** how much recent data you can afford to lose, measured in time.
+- **RTO:** how long the service may be down.
+- **BCP:** business continuity plan: how the organisation keeps working during a disaster.
+- **Failover:** switching to the standby.
+- **Failback:** returning to the original site after recovery.
+- **Warm standby:** a smaller running copy, ready to be scaled up.
+- **Pilot light:** only the core, such as data copies, is kept running elsewhere.
+- **Game day:** a planned exercise in which you break something on purpose and practise the recovery.
+- **SLA:** service level agreement: the provider's promise, with a credit if it is missed.
+- **Composite SLA:** the combined availability of parts that depend on each other; always lower than each one.
 
 ## 16. Self-check questions and an exercise
 1. RPO vs RTO?

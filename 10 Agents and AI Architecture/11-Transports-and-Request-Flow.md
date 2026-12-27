@@ -163,7 +163,14 @@ Validate `Origin` for HTTP servers; bind local servers to localhost only; authen
 **Trade-offs:** local simplicity vs remote governance. **Ask:** Which spec versions do our clients speak? **Checklist:** [ ] transport chosen [ ] version support matrix [ ] auth per request [ ] LB tested.
 
 ## 15. Glossary
-stdio; Streamable HTTP; SSE; session; `server/discover`; `_meta`; `Mcp-Method`; handle.
+- **stdio:** talking to a local program through its standard input and output.
+- **Streamable HTTP:** the HTTP way of talking to an MCP server.
+- **SSE:** server-sent events: the server keeps sending updates over one HTTP connection.
+- **Session:** what the two sides remember between requests.
+- **`server/discover`:** the request that asks what a server can do.
+- **`_meta`:** the field for extra information in an MCP message.
+- **`Mcp-Method`:** the header that says which MCP method is called.
+- **Handle:** a reference to something that is kept elsewhere.
 
 ## 16. Self-check questions and an exercise
 1. When use stdio?

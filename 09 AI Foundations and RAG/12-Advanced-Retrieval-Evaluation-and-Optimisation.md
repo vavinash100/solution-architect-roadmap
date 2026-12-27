@@ -96,7 +96,16 @@ Do not log full personal content; secure the evaluation data; test access-contro
 **Trade-offs:** quality vs latency vs cost. **Stakeholder questions:** What accuracy is required, what are the consequences of wrong answers? **Checklist:** [ ] golden set [ ] metrics [ ] ablation [ ] regression gate [ ] feedback loop.
 
 ## 15. Glossary
-- HyDE; MMR; reranker; cross-encoder; recall@K; MRR; nDCG; faithfulness; groundedness; ablation.
+- **HyDE:** write a made-up answer first, and search with that.
+- **MMR:** choosing results that are relevant and also different from each other.
+- **Reranker:** a second, more careful sorting of the first results.
+- **Cross-encoder:** a model that reads the question and a text together to score them.
+- **Recall@K:** how often the right text is among the first K results.
+- **MRR:** a score for how high the first right result stands.
+- **nDCG:** a score for the order of all results.
+- **Faithfulness:** whether the answer is supported by the sources.
+- **Groundedness:** whether the answer is supported by the sources.
+- **Ablation:** removing one part to see how much it helped.
 
 ## 16. Self-check questions and an exercise
 1. What does a reranker add?

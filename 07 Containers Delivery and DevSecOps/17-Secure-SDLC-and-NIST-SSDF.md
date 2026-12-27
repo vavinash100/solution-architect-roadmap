@@ -196,7 +196,24 @@ Treat the pipeline as production: separate duties, short-lived credentials (work
 **Trade-offs:** risk reduction vs delivery speed: well-placed automation reduces both risk and friction; manual gates reduce speed and get bypassed. **Stakeholder questions:** What data and impact does this system have? Which regulations apply? What do customers ask us to attest? What can we automate? Who owns triage? **Checklist:** [ ] requirements and abuse cases [ ] threat model current [ ] protected repos and reviews [ ] SAST, SCA, secrets, IaC, container scans [ ] SBOM and signing [ ] DAST before release [ ] vulnerability SLAs and incident process [ ] evidence retained.
 
 ## 15. Glossary
-- SDLC; SSDLC; SSDF; shift left; abuse case; threat model; STRIDE; SAST; DAST; SCA; SBOM; SLSA; provenance; attestation; policy as code; vulnerability management; root-cause analysis; secure by default.
+- **SDLC:** software development life cycle: from the idea to the end of use.
+- **SSDLC:** the same cycle with security in every step.
+- **SSDF:** NIST's Secure Software Development Framework.
+- **Shift left:** checking early in development (left), and also in production (right).
+- **Abuse case:** a story about how someone could misuse a feature.
+- **Threat model:** a list of what can go wrong and what you do about it.
+- **STRIDE:** a memory aid for threats: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege.
+- **SAST:** testing the source code for weaknesses.
+- **DAST:** testing the running application from outside.
+- **SCA:** checking the libraries you use for known weaknesses.
+- **SBOM:** software bill of materials: the list of everything inside your software.
+- **SLSA:** levels that say how well a build is protected.
+- **Provenance:** proof of where and how software was built.
+- **Attestation:** a signed statement about an artefact.
+- **Policy as code:** rules written in files and checked automatically.
+- **Vulnerability management:** finding, ranking and fixing weaknesses all the time.
+- **Root-cause analysis:** finding the real reason behind a problem.
+- **Secure by default:** safe without any extra settings.
 
 ## 16. Self-check questions and an exercise
 1. What is the difference between SDLC and SSDLC?

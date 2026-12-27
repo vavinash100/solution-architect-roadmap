@@ -261,7 +261,23 @@ Do not cache secrets or sensitive personal data without need and expiry; isolate
 **Trade-offs:** speed vs consistency and cost: caches make systems fast but add staleness and another failure point. **Stakeholder questions:** What is the read/write ratio? How stale can data be? What happens if the cache is empty or down? Which service solves the problem with the least moving parts? **Checklist:** [ ] service choice justified against the quick reference [ ] cache pattern chosen [ ] TTL and invalidation [ ] failure behaviour [ ] security of cached data [ ] hit-ratio metric.
 
 ## 15. Glossary
-- In-memory data grid; cache; TTL; eviction; hit ratio; cache-aside; write-through; write-behind; shard; replica; stampede; hot key; Redis; Valkey; Hazelcast; Ignite; Infinispan.
+- **In-memory data grid:** data spread over the memory of many machines, with computing beside it.
+- **Cache:** a fast copy of data that is used often.
+- **TTL:** how long a value is kept before it expires.
+- **Eviction:** removing items to make room.
+- **Hit ratio:** the share of requests answered from the cache.
+- **Cache-aside:** look in the cache first, then in the database, and store the result.
+- **Write-through:** write to the cache and the database together.
+- **Write-behind:** write to the cache now and to the database later.
+- **Shard:** one part of data that is split over several servers.
+- **Replica:** one running copy.
+- **Stampede:** many requests rebuild the same expired item at once.
+- **Hot key:** one key that gets far more traffic than the others.
+- **Redis:** the best-known in-memory store.
+- **Valkey:** an open-source continuation of Redis.
+- **Hazelcast:** a data grid product.
+- **Ignite:** an open-source data grid from Apache.
+- **Infinispan:** an open-source data grid from Red Hat.
 
 ## 16. Self-check questions and an exercise
 1. What is an in-memory data grid and how does it differ from a database?

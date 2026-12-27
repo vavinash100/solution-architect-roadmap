@@ -111,7 +111,13 @@ Use AuthorizationPolicy to deny by default; rotate certificates automatically. P
 **Trade-offs:** uniform capabilities vs complexity and overhead. **Ask:** How many services/teams? Compliance need for mTLS? Platform skills? **Checklist:** [ ] reason documented [ ] strict mTLS [ ] retry ownership clear [ ] upgrade plan.
 
 ## 15. Glossary
-Service mesh; sidecar; Envoy; data plane; control plane; mTLS; ambient mesh.
+- **Service mesh:** a layer that handles security, retries and measurements between services.
+- **Sidecar:** a helper container beside the main one.
+- **Envoy:** the proxy used by many meshes and gateways.
+- **Data plane:** the part that carries the real traffic or data.
+- **Control plane:** the part that decides and configures, not the part that carries traffic.
+- **mTLS:** both sides of a connection show a certificate.
+- **Ambient mesh:** a mesh that needs no sidecar in each pod.
 
 ## 16. Self-check questions and an exercise
 1. Data plane vs control plane?

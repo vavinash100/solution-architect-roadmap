@@ -97,7 +97,14 @@ Licence compliance for datasets and models; access reviews; retain lineage for a
 **Trade-offs:** openness (public models) vs control. **Ask:** Where does every artefact come from? **Checklist:** [ ] provenance [ ] safe formats [ ] hash pinning [ ] eval gates [ ] rollback.
 
 ## 15. Glossary
-Poisoning; backdoor; provenance; pickle; safetensors; ML-BOM; lineage; registry.
+- **Poisoning:** harmful examples added to training data or a knowledge base.
+- **Backdoor:** hidden behaviour that a secret signal switches on.
+- **Provenance:** proof of where and how software was built.
+- **Pickle:** a Python file format that can run code when it is opened.
+- **safetensors:** a safer file format for model weights.
+- **ML-BOM:** the list of data, models and libraries in an AI system.
+- **Lineage:** where data came from and what was done to it.
+- **Registry:** the place where images are stored.
 
 ## 16. Self-check questions and an exercise
 1. Why is pickle risky?

@@ -108,7 +108,14 @@ Log prompts/outputs (redacted); incident process for AI misbehaviour; content po
 **Trade-offs:** autonomy vs safety; filtering strictness vs false positives. **Ask:** What is the worst a hijacked model can do? **Checklist:** [ ] least-privilege tools [ ] approvals [ ] output handling [ ] guardrails [ ] tests [ ] quotas.
 
 ## 15. Glossary
-Prompt injection; jailbreak; indirect injection; excessive agency; system prompt; guardrail; spotlighting; grounding.
+- **Prompt injection:** for example, a web page that says "ignore your rules".
+- **Jailbreak:** a trick that makes a model ignore its rules.
+- **Indirect injection:** harmful instructions hidden in a document or web page that the model reads.
+- **Excessive agency:** an agent has more rights or freedom than it needs.
+- **System prompt:** the instructions that the application gives to the model.
+- **Guardrail:** a check that stops unsafe input, output or actions.
+- **Spotlighting:** marking outside text clearly, so that the model does not follow it.
+- **Grounding:** basing the answer on given sources.
 
 ## 16. Self-check questions and an exercise
 1. Direct vs indirect injection?

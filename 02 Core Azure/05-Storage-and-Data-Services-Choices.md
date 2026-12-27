@@ -255,7 +255,30 @@ Classify data first, because every other decision follows from it. Disable accou
 **Trade-offs:** durability, access speed and compliance against cost: cheaper tiers and fewer copies save money until the day you need the data quickly or at all. **Stakeholder questions:** What is the data classification, and who decided? What must survive: a disk, a datacentre, a region, or a mistake? What is the recovery point and recovery time the business expects, and have we measured them? How often is this data really read? Where must it stay, including its logs and backups? **Checklist:** [ ] data classified [ ] service matched to access pattern [ ] redundancy chosen against a stated failure [ ] soft delete and versioning on [ ] immutability where records are regulated [ ] independent backup with a tested restore [ ] lifecycle rules from measured access [ ] no account keys, no public access, private endpoints with DNS [ ] residency checked including dependencies [ ] cost reviewed quarterly.
 
 ## 15. Glossary
-- Blob; container; access tier: Hot, Cool, Cold, Archive; rehydration; early deletion charge; LRS, ZRS, GRS, RA-GRS, GZRS; paired region; soft delete; versioning; point-in-time restore; immutability and WORM; legal hold; lifecycle management; hierarchical namespace; Data Lake Gen2; managed disk; Premium SSD v2; Ultra Disk; shared access signature; user delegation SAS; customer-managed key; Recovery Services vault; recovery point objective; recovery time objective.
+- **Blob:** a file in object storage.
+- **Container:** a folder-like group of blobs.
+- **Access tier: Hot, Cool, Cold, Archive:** how quickly and cheaply data can be read; colder tiers cost less to keep and more to read.
+- **Rehydration:** bringing data back from the archive tier, which takes hours.
+- **Early deletion charge:** the cost of removing cold data before its minimum time.
+- **LRS, ZRS, GRS, RA-GRS, GZRS:** ways to copy data: in one datacentre, across zones, to a second region, readable there, or both.
+- **Paired region:** a second region that Microsoft has matched with the first.
+- **Soft delete:** deleted data is kept for a while and can be recovered.
+- **Versioning:** keeping older versions, so that a change can be undone.
+- **Point-in-time restore:** bringing a database back to a chosen moment.
+- **Immutability and WORM:** write once, read many: data that nobody can change for a set time.
+- **Legal hold:** data that must not be deleted until a legal matter ends.
+- **Lifecycle management:** rules that move or delete data automatically as it ages.
+- **Hierarchical namespace:** real folders in object storage, needed for large data work.
+- **Data Lake Gen2:** Azure Storage with real folders, made for analytics.
+- **Managed disk:** a disk for a virtual machine that Azure looks after.
+- **Premium SSD v2:** a fast disk whose size and speed are set separately.
+- **Ultra Disk:** the fastest managed disk type, for very demanding databases.
+- **Shared access signature:** a link that gives limited access to storage for a limited time.
+- **User delegation SAS:** a shared access link signed with an Entra ID identity instead of the account key.
+- **Customer-managed key:** an encryption key that you control.
+- **Recovery Services vault:** the place where Azure keeps backups.
+- **Recovery point objective:** how much recent data you can afford to lose, measured in time.
+- **Recovery time objective:** how long the service may be down.
 
 ## 16. Self-check questions and an exercise
 1. What does ZRS survive that LRS does not, and what does neither survive?

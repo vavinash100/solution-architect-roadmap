@@ -188,7 +188,19 @@ Mark personal data during the workshop. Record each boundary as a decision recor
 Ask: where does the same word mean two things? Which part gives the business its advantage? Which changes always travel together? Who owns each context? Could this be a module today and a service later?
 
 ## 15. Glossary
-Domain; subdomain; ubiquitous language; bounded context; context map; aggregate; invariant (a rule that is always true); entity; value object; domain event; anti-corruption layer; event storming; vertical slice.
+- **Domain:** the area of business that the software serves.
+- **Subdomain:** one part of that area, such as pricing.
+- **Ubiquitous language:** the same words used by business people, in conversation and in code.
+- **Bounded context:** the area in which a word has exactly one meaning.
+- **Context map:** a picture of the contexts and how they depend on each other.
+- **Aggregate:** a group of objects that is changed and saved as one.
+- **Invariant (a rule that is always true):** for example, "stock is never below zero".
+- **Entity:** a thing with an identity that stays the same while its details change.
+- **Value object:** a thing defined only by its values, such as an amount of money.
+- **Domain event:** something important that happened in the business.
+- **Anti-corruption layer:** a translator that keeps another system's model out of yours.
+- **Event storming:** a workshop that maps what happens in the business, with sticky notes in order of time.
+- **Vertical slice:** a thin feature that goes through every layer.
 
 ## 16. Self-check questions and an exercise
 1. What tense are domain events written in, and why?

@@ -101,7 +101,14 @@ Function keys are not strong auth: use Entra ID/APIM; least-privilege identities
 **Trade-offs:** cost at low vs high volume; control vs operations. **Stakeholder questions:** Traffic shape? Latency tolerance? Downstream limits? **Checklist:** [ ] idempotent [ ] max scale [ ] DLQ [ ] identity [ ] cost model at peak.
 
 ## 15. Glossary
-- Trigger; binding; cold start; scale controller; durable orchestration; fan-out/fan-in; dead-letter; KEDA.
+- **Trigger:** what starts the code.
+- **Binding:** a declared connection to data that the platform handles for you.
+- **Cold start:** the delay when code runs for the first time after being idle.
+- **Scale controller:** decides how many instances are needed.
+- **Durable orchestration:** a long workflow that survives restarts.
+- **Fan-out/fan-in:** doing parts at the same time, then collecting the results.
+- **Dead-letter:** the place for messages that could not be handled.
+- **KEDA:** a tool that scales containers by events, such as the length of a queue.
 
 ## 16. Self-check questions and an exercise
 1. Event Grid vs Service Bus?

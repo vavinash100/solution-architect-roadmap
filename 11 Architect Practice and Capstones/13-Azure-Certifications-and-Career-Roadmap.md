@@ -103,7 +103,13 @@ Exam integrity rules; do not use cheating material.
 **Trade-offs:** breadth vs depth. **Stakeholder questions:** Which employers value which certifications? What is the timeline? **Checklist:** [ ] target role [ ] exam list verified [ ] study calendar [ ] portfolio.
 
 ## 15. Glossary
-- Fundamentals; Associate; Expert; Specialty; skills outline; renewal; portfolio.
+- **Fundamentals:** the entry level of Microsoft certification.
+- **Associate:** the level for people who do the job.
+- **Expert:** the highest role-based level.
+- **Specialty:** a certificate for one narrow area.
+- **Skills outline:** the official list of exam topics.
+- **Renewal:** the free yearly online check that keeps a certificate valid.
+- **Portfolio:** examples of your work that you can show.
 
 ## 16. Self-check questions and an exercise
 1. Which exam suits the Azure Solutions Architect Expert?

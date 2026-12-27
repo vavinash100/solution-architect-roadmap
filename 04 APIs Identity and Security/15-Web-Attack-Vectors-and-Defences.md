@@ -23,6 +23,8 @@ The same few bug classes cause most web breaches. Each has a well-known structur
 **Plain language.** Ways attackers abuse inputs, browsers and trust.
 **Technical definition.** *SQL injection*: input changes query structure. *XSS*: attacker script runs in a victim's browser. *CSRF*: a browser sends an unintended authenticated request. *CORS*: browser rule for cross-origin reads. *SSRF*: server fetches attacker URLs. *IDOR/BOLA*: access via guessed ids.
 
+**One idea behind most of these attacks:** the system mixes up **data** and **commands**. A name typed into a form is data. If the database runs it, it became a command (SQL injection). If the browser runs it, it became a script (XSS). The lasting fix is to keep the two apart, not to search for "bad words".
+
 ## 6. How it works
 | Attack | Root cause | Defence |
 |---|---|---|
@@ -47,6 +49,19 @@ flowchart LR
 ```
 
 </details>
+
+### Walk through it: three attacks with the shop
+**SQL injection.** The search box builds a query from text. A visitor types `' OR '1'='1`.
+```text
+SELECT * FROM products WHERE name = '' OR '1'='1'
+```
+The condition is now always true, and the whole table comes back. With a **parameter** the database receives the query and the value separately, so it searches for a product with that strange name and finds none.
+
+**Cross-site scripting (XSS).** A customer writes a review: `Nice pen <script>...</script>`. If the page shows it unchanged, the script runs for **every** visitor, with their session. *Defence:* encode output, so that `<` is shown as a character. React, Angular and Razor do this by default. The danger is in the exceptions: `dangerouslySetInnerHTML`, `bypassSecurityTrustHtml` and `Html.Raw`. Add a Content Security Policy as a second layer.
+
+**Cross-site request forgery (CSRF).** Asha is signed in to the shop. In another tab she opens a page with a hidden form that sends `POST /profile/email` to the shop. Her browser adds the shop's cookie by itself. *Defence:* `SameSite` cookies and an anti-forgery token that the other page cannot know.
+
+**CORS is not a protection for your API.** It is a rule that browsers follow. A script or `curl` ignores it. Use it to decide which **websites** may read your answers, and use tokens to decide **who** may call.
 
 ## 7. Need and when to use it
 All web apps and APIs. Layer defences: code fix first, WAF as a safety net.
@@ -83,6 +98,16 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: the review that stole sessions
+1. **What happened.** Reviews could contain simple HTML, so that people could write bold text. The filter removed `<script>`.
+2. **The attack** used an image instead: `<img src=x onerror="...">`. No `script` tag was needed.
+3. **Signal.** Several customers reported orders that they had not placed. All of them had looked at the same pen.
+4. **Contain.** Hide all reviews. End all sessions, so that stolen cookies become useless.
+5. **Fix.** Store the text as it is, and encode it when it is shown. If some HTML must be allowed, use a well-known cleaning library with a short list of **allowed** tags, and never a list of forbidden ones.
+6. **Prevent.** `HttpOnly` cookies, a Content Security Policy that forbids inline scripts, and a test that posts `<img src=x onerror=alert(1)>` and checks that it is shown as text.
+
+**A second failure: the firewall that was only watching.** The WAF had been in *Detection* mode since its trial, two years ago. It had recorded the attack perfectly, and stopped nothing. **Check the mode today.**
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
@@ -105,7 +130,16 @@ Regular scans; track findings to closure; patch frameworks; CSP reports to a col
 **Trade-offs:** strict CSP vs developer friction. **Ask:** Third-party scripts? Legacy code? **Checklist:** [ ] parameterised data access [ ] output encoding [ ] CSRF defence [ ] headers [ ] WAF [ ] scans.
 
 ## 15. Glossary
-SQLi; XSS; CSP; CSRF; CORS; SSRF; IDOR; HSTS; clickjacking; WAF.
+- **SQLi:** SQL injection: input that becomes a database command.
+- **XSS:** an attacker's script runs in your page.
+- **CSP:** a header that says which scripts a page may run.
+- **CSRF:** another site makes your browser send a request you did not want.
+- **CORS:** browser rules about which other sites may read your API's answers.
+- **SSRF:** tricking a server into calling an address that the attacker chooses.
+- **IDOR:** a caller changes an id in the address and sees someone else's data.
+- **HSTS:** tells browsers to use only HTTPS for your site.
+- **Clickjacking:** a hidden page on top makes you click something else.
+- **WAF:** a firewall that filters harmful web requests.
 
 ## 16. Self-check questions and an exercise
 1. Why parameterise rather than escape?
@@ -117,6 +151,8 @@ SQLi; XSS; CSP; CSRF; CORS; SSRF; IDOR; HSTS; clickjacking; WAF.
 ## 17. Further reading
 - OWASP Top 10 and Cheat Sheet Series (owasp.org).
 - MDN: Content Security Policy (developer.mozilla.org).
+
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/): SQL injection, XSS and CSRF prevention (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Defence table, WAF modes, CORS config.

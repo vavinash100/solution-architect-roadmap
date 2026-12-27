@@ -196,7 +196,21 @@ No secrets in prompts; data processing terms; logging policy; per-user quotas.
 **Trade-offs:** prompt vs RAG vs fine-tune; hosted vs self-hosted. **Stakeholder questions:** What accuracy is needed, how often does knowledge change, what are volumes? **Checklist:** [ ] approach justified [ ] evaluation set [ ] cost model [ ] guardrails.
 
 ## 15. Glossary
-- System prompt; reinforcement learning; DPO; Token; BPE; context window; attention; temperature; top-p; few-shot; LoRA; QLoRA; PEFT; RLHF; hallucination.
+- **System prompt:** the instructions that the application gives to the model.
+- **Reinforcement learning:** learning from rewards.
+- **DPO:** training a model directly on "this answer is better than that one".
+- **Token:** a piece of text, often part of a word, that a model reads and writes.
+- **BPE:** a method for cutting text into tokens.
+- **Context window:** how much text a model can look at in one go.
+- **Attention:** the way a model decides which words matter for each other.
+- **Temperature:** how varied the answers are; low means more predictable.
+- **top-p:** limits the choice to the most likely next words.
+- **Few-shot:** giving a few examples in the prompt.
+- **LoRA:** fine-tuning by training only small added parts.
+- **QLoRA:** the same with a compressed model, to save memory.
+- **PEFT:** the family of methods that train only a small part.
+- **RLHF:** training a model with human preferences.
+- **Hallucination:** a confident answer that is not true.
 
 ## 16. Self-check questions and an exercise
 1. Why is attention O(n²) in sequence length?

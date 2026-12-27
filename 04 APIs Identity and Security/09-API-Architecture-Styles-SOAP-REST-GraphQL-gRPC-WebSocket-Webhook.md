@@ -244,7 +244,26 @@ Validate and size-limit all inputs; GraphQL: depth/complexity limits and disable
 **Trade-offs:** developer experience and speed vs interoperability: REST is the lowest-friction default; gRPC and GraphQL trade simplicity for efficiency or flexibility. **Stakeholder questions:** Who are the clients? Latency target? Do we need push? Who owns the contract? What do partners already speak? **Checklist:** [ ] style per boundary justified [ ] contracts versioned [ ] auth per style [ ] retry and idempotency rules [ ] connection and payload cost estimated [ ] observability across styles.
 
 ## 15. Glossary
-- SOAP; WSDL; XSD; envelope; REST; resource; GraphQL; query, mutation, subscription; gRPC; Protocol Buffers; HTTP/2; WebSocket; full duplex; SSE; webhook; callback; HMAC; idempotency key; CRDT; backend-for-frontend.
+- **SOAP:** an older, strict message format based on XML.
+- **WSDL:** the file that describes a SOAP service.
+- **XSD:** the rules for how an XML document must look.
+- **Envelope:** extra fields wrapped around the real data.
+- **REST:** a style of API built on resources and the standard HTTP methods.
+- **Resource:** a thing that an API or MCP server makes available.
+- **GraphQL:** a query language in which the client chooses the fields.
+- **Query, mutation, subscription:** the three GraphQL operations: read, change and listen.
+- **gRPC:** fast calls between services with a strict contract.
+- **Protocol Buffers:** the compact format and contract language that gRPC uses.
+- **HTTP/2:** a version of HTTP that carries many requests on one connection.
+- **WebSocket:** a connection that stays open so that both sides can send at any time.
+- **Full duplex:** both sides can send at the same time.
+- **SSE:** server-sent events: the server keeps sending updates over one HTTP connection.
+- **Webhook:** another system calls your address when something happens.
+- **Callback:** the other side calls you back with the result.
+- **HMAC:** a signature made with a shared secret.
+- **Idempotency key:** a unique value that lets the server recognise a repeated request.
+- **CRDT:** a data type that several people can edit at once and that always merges.
+- **Backend-for-frontend:** a small server made for one user interface; it also keeps tokens out of the browser.
 
 ## 16. Self-check questions and an exercise
 1. Which style would you pick for an internal payment service called thousands of times a second, and why?

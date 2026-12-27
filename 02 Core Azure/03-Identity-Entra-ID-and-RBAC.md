@@ -270,7 +270,34 @@ Treat Global Administrator as the crown jewel: few holders, all eligible rather 
 **Trade-offs:** security against friction and licence cost: every control removes a class of attack and adds a step for legitimate users, so each should be justified by the risk it removes and the tier it requires. **Stakeholder questions:** Who are the administrators and what do they actually need? Which workloads still hold a secret, and what would it take to remove it? What is the break-glass path? Which licence tier are we assuming, and has anyone confirmed it? How will a leaver lose access, and in how long? **Checklist:** [ ] all human access through groups [ ] managed identity or federation for every workload [ ] no long-lived secrets [ ] Conditional Access baseline including blocked legacy authentication [ ] phishing-resistant methods for administrators [ ] PIM for privileged roles [ ] break-glass accounts tested [ ] consent restricted and reviewed [ ] sign-in and audit logs collected [ ] licence tier confirmed.
 
 ## 15. Glossary
-- Tenant; user; group; dynamic group; administrative unit; application registration; service principal; enterprise application; managed identity, system-assigned and user-assigned; workload identity federation; federated credential; delegated and application permissions; consent; app role; scope; Conditional Access; report-only mode; Identity Protection; sign-in risk; Privileged Identity Management; eligible and active; break-glass account; legacy authentication; phishing-resistant authentication; passkey; FIDO2; access review; entitlement management.
+- **Tenant:** one organisation's own space, separated from all others.
+- **User:** an account for a person.
+- **Group:** a set of accounts that receive the same rights.
+- **Dynamic group:** a group whose members are chosen by a rule, such as department.
+- **Administrative unit:** a part of the directory that a local administrator may manage.
+- **Application registration:** the definition of your application in Entra ID.
+- **Service principal:** the identity that an application uses in one tenant.
+- **Enterprise application:** the place in Entra ID where you manage an application's access in your tenant.
+- **Managed identity, system-assigned and user-assigned:** an identity that Azure manages, with no password to store. System-assigned belongs to one resource; user-assigned can be shared.
+- **Workload identity federation:** trusting tokens from another system, such as GitHub, instead of storing a secret.
+- **Federated credential:** the setting that says which outside identity is trusted.
+- **Delegated and application permissions:** rights used on behalf of a signed-in user, against rights the application has by itself.
+- **Consent:** agreeing that an application may use certain rights.
+- **App role:** a role defined by your application, such as "Approver".
+- **Scope:** the limits of a right: what a token or an assignment covers.
+- **Conditional Access:** rules that decide whether a sign-in is allowed, for example only with multifactor authentication.
+- **Report-only mode:** a rule that records what it would have done, without blocking anyone.
+- **Identity Protection:** detects risky accounts and sign-ins.
+- **Sign-in risk:** how likely it is that a sign-in is not by the real person.
+- **Privileged Identity Management:** administrator rights that you switch on only for a limited time.
+- **Eligible and active:** eligible means you may switch a role on; active means it is on now.
+- **Break-glass account:** an administrator account used only in an emergency.
+- **Legacy authentication:** old sign-in methods that cannot use multifactor authentication.
+- **Phishing-resistant authentication:** sign-in methods that a fake website cannot steal, such as passkeys.
+- **Passkey:** a sign-in key kept on your device, used in place of a password.
+- **FIDO2:** the open standard behind security keys and passkeys.
+- **Access review:** a regular check of who still needs access.
+- **Entitlement management:** packages of access that people can request, with approval and an end date.
 
 ## 16. Self-check questions and an exercise
 1. What is the difference between an application registration and a service principal?

@@ -151,10 +151,10 @@ flowchart TB
 - [ ] Accepted risks have a named person.
 
 ## 15. Glossary
-- **Risk, sensitivity point, trade-off point.**
-- **ATAM.**
-- **Architecture review board (ARB).**
-- **Fitness function:** automated test of an architectural property.
+- **Risk, sensitivity point, trade-off point:** what could go wrong; a choice that strongly changes one quality; a choice that helps one quality and harms another.
+- **ATAM:** a method for reviewing an architecture through its trade-offs.
+- **Architecture review board (ARB):** the group that reviews important designs.
+- **Fitness function:** automated test of an architectural property; for example, "no service reads another service's database".
 
 ## 16. Self-check questions and an exercise
 1. What is the difference between a sensitivity point and a trade-off point?

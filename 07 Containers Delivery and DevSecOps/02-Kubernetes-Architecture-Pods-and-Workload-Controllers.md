@@ -159,7 +159,17 @@ RBAC, Pod Security Standards, image scanning, secrets from Key Vault CSI, no `la
 **Trade-offs:** control vs operations. **Stakeholder questions:** Who owns upgrades? Stateful needs? **Checklist:** [ ] controller choice [ ] probes [ ] limits [ ] PDB [ ] backup for stateful.
 
 ## 15. Glossary
-- Pod; node; control plane; etcd; kubelet; ReplicaSet; Deployment; StatefulSet; DaemonSet; Job; probe.
+- **Pod:** the smallest unit in Kubernetes: one or more containers that run together.
+- **Node:** one machine in a cluster.
+- **Control plane:** the part that decides and configures, not the part that carries traffic.
+- **etcd:** the database in which Kubernetes keeps its state.
+- **kubelet:** the program on each node that starts and checks containers.
+- **ReplicaSet:** keeps the right number of copies of a pod.
+- **Deployment:** the setting that keeps a number of identical pods running.
+- **StatefulSet:** for pods that need a fixed name and their own storage.
+- **DaemonSet:** runs one pod on every node.
+- **Job:** runs until its work is finished.
+- **Probe:** a regular check of whether an instance works.
 
 ## 16. Self-check questions and an exercise
 1. Deployment vs StatefulSet?

@@ -121,7 +121,13 @@ Least-privilege `GITHUB_TOKEN`; protected environments with approvals; avoid thi
 **Trade-offs:** gate strictness vs developer velocity. **Ask:** Compliance evidence needed? Monorepo or many repos? **Checklist:** [ ] OIDC [ ] pinned actions [ ] scans mapped to stages [ ] SBOM [ ] signing [ ] admission policy.
 
 ## 15. Glossary
-CI/CD; SBOM; cosign; Sigstore; OIDC federation; admission controller; quality gate.
+- **CI/CD:** building, testing and releasing automatically.
+- **SBOM:** software bill of materials: the list of everything inside your software.
+- **cosign:** a tool that signs container images.
+- **Sigstore:** a free project for signing and checking software.
+- **OIDC federation:** signing in to the cloud with a short-lived token instead of a stored secret.
+- **Admission controller:** checks each request before Kubernetes accepts it.
+- **Quality gate:** a check that must pass before the next step.
 
 ## 16. Self-check questions and an exercise
 1. Why OIDC instead of stored secrets?

@@ -23,6 +23,8 @@ Internal networks are not safe; attackers move laterally using stolen credential
 **Plain language.** Every call proves identity and is checked, even inside your network; secrets are short-lived and managed.
 **Technical definition.** *Zero trust*: verify explicitly, least privilege, assume breach. *mTLS*: both sides present certificates. *HMAC signing*: shared-secret signature over a request. *Workload identity*: platform-issued identity without stored secrets.
 
+**Analogy.** An office building. The old way: a strong front door, and inside every room is open. One stolen badge is enough. **Zero trust:** every room checks your badge, the badge opens only the rooms you need, and it expires tonight.
+
 ## 6. How it works
 1. Identify workloads with managed identities/SPIFFE IDs.
 2. Authenticate callers (mTLS or tokens); authorise per call (policy).
@@ -42,6 +44,31 @@ flowchart LR
 ```
 
 </details>
+
+### Walk through it: remove a password from the shop
+The orders service connects to its database with a password in a settings file. Four people know it, it is in two old backups, and it has not changed for three years.
+
+1. **Give the service an identity.** Turn on the managed identity of the web app. Azure now knows this app, and there is no password.
+2. **Give the identity a small right** in the database: read and write in the `orders` schema, nothing else.
+```sql
+CREATE USER [app-orders-prod] FROM EXTERNAL PROVIDER;
+GRANT SELECT, INSERT, UPDATE ON SCHEMA::orders TO [app-orders-prod];
+```
+3. **Change the connection string** so that it contains no secret:
+```text
+Server=tcp:<server>.database.windows.net;Database=shop;Authentication=Active Directory Default;
+```
+4. **Test in development,** then in production, beside the old way.
+5. **Delete the old login.** This is the step that people forget. Until it is done, nothing is safer.
+
+**What if a password cannot be avoided,** for example for a partner's system? Keep it in Key Vault, read it with the identity, and replace it on a schedule.
+
+| Connection | Best choice |
+|---|---|
+| Azure service to Azure service | Managed identity |
+| GitHub to Azure | Federated identity, no stored secret |
+| Service to service in a cluster | mTLS from the mesh, plus a rule about who may call |
+| Another company calls you | Token with a scope, or a signed request |
 
 ## 7. Need and when to use it
 Always for production; mTLS via mesh or platform where many services exist. **Avoid** static shared passwords and "internal = trusted".
@@ -77,6 +104,15 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: the certificate that expired on Sunday
+1. **What happened.** The internal services used mTLS with certificates that lasted one year. Someone had created them by hand.
+2. **Signal.** On Sunday at 00:00 every internal call failed at the same second. The websites were up and could do nothing.
+3. **Find it fast.** Everything failing at an exact hour is typical of an expired certificate. `openssl s_client -connect host:443 | openssl x509 -noout -dates` shows the dates.
+4. **Contain.** Create a new certificate and restart the services. Do **not** switch off the check "for now": that tends to stay.
+5. **Prevent.** Short-lived certificates that are renewed automatically, and an alert 30 days before any certificate ends. Short is safer than long here: what is renewed every day cannot be forgotten.
+
+**A second failure: one identity for all.** Ten services shared one identity "to keep it simple". A weakness in the newsletter service opened the payment data. **Fix:** one identity per service, each with only its own rights.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
@@ -99,7 +135,14 @@ Policy: no shared keys on storage (disable key auth); audit identities and role 
 **Trade-offs:** mesh overhead vs uniform mTLS. **Ask:** Compliance? Number of services? Who rotates? **Checklist:** [ ] identity per service [ ] no static secrets [ ] rotation [ ] segmentation [ ] audit.
 
 ## 15. Glossary
-Zero trust; mTLS; HMAC; SPIFFE; managed identity; secret rotation; lateral movement; segmentation.
+- **Zero trust:** trust nothing because of its location; check every request.
+- **mTLS:** both sides of a connection show a certificate.
+- **HMAC:** a signature made with a shared secret.
+- **SPIFFE:** a standard for giving identities to services.
+- **Managed identity:** an identity that Azure creates and looks after for your application, with no password to store.
+- **Secret rotation:** replacing secrets regularly, best without manual work.
+- **Lateral movement:** an attacker moves from one system to the next.
+- **Segmentation:** dividing a network, so that a problem stays in one part.
 
 ## 16. Self-check questions and an exercise
 1. Authentication vs authorisation in mTLS?
@@ -111,6 +154,8 @@ Zero trust; mTLS; HMAC; SPIFFE; managed identity; secret rotation; lateral movem
 ## 17. Further reading
 - NIST SP 800-207; Microsoft Zero Trust guidance (verify).
 - OWASP Secrets Management cheat sheet.
+
+- [Managed identities for Azure resources](https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Rotation automation, identity-per-service, scanning.

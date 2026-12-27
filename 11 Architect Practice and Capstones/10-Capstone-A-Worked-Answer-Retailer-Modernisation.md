@@ -162,7 +162,14 @@ flowchart LR
 **Mark your own pack:** [ ] numbers for each target [ ] migration order with proof points [ ] store offline case [ ] ERP limit addressed [ ] stated what you did **not** do.
 
 ## 15. Glossary
-ERP; RTO (recovery time objective); RPO (recovery point objective); outbox; Strangler Fig; dead-letter queue; rehost; WAF (web application firewall).
+- **ERP:** the system that runs a company's finance, stock and orders.
+- **RTO (recovery time objective):** how long the service may be down.
+- **RPO (recovery point objective):** how much recent data may be lost, measured in time.
+- **Outbox:** a table that saves messages in the same transaction as the data, to be sent afterwards.
+- **Strangler Fig:** replacing an old system piece by piece until nothing is left of it.
+- **Dead-letter queue:** the place for messages that could not be handled.
+- **Rehost:** move it as it is.
+- **WAF (web application firewall):** a firewall that filters harmful web requests.
 
 ## 16. Self-check questions and an exercise
 1. Why confirm the order before the ERP has it?

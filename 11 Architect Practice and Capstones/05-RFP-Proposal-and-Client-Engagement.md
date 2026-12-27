@@ -96,7 +96,16 @@ Protect customer confidential information; contract terms on data processing, IP
 **Trade-offs:** win probability vs delivery risk; fixed price vs flexibility. **Stakeholder questions:** What outcome does the customer value? What is out of scope? **Checklist:** [ ] bid decision [ ] requirement matrix [ ] assumptions [ ] SLA maths [ ] review done.
 
 ## 15. Glossary
-- RFP; RFI; SOW; MoSCoW; traceability matrix; assumption; change request; SLA; fixed price; T&M.
+- **RFP:** request for proposal: a customer asks for offers.
+- **RFI:** request for information: an earlier, looser question.
+- **SOW:** statement of work: what will be delivered, when and for how much.
+- **MoSCoW:** must, should, could and won't have: a way to rank needs.
+- **Traceability matrix:** a table that connects each requirement with design and test.
+- **Assumption:** something you treat as true but have not confirmed.
+- **Change request:** a formal change to what was agreed.
+- **SLA:** service level agreement: the provider's promise, with a credit if it is missed.
+- **Fixed price:** one price for an agreed result.
+- **T&M:** time and materials: you pay for the hours used.
 
 ## 16. Self-check questions and an exercise
 1. What goes in a SOW?

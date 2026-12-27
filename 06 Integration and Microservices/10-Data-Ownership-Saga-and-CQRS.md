@@ -191,7 +191,13 @@ Minimise duplicated personal data in read models; apply retention to projections
 **Trade-offs:** autonomy vs complexity; fresh vs eventually consistent reads. **Ask:** Which queries cross services? Acceptable staleness? **Checklist:** [ ] owner per dataset [ ] saga defined [ ] projections rebuildable [ ] stale UX handled.
 
 ## 15. Glossary
-Database per service; saga; compensation; CQRS; projection; eventual consistency; polyglot persistence.
+- **Database per service:** each service owns its data, and nobody else touches it.
+- **Saga:** a chain of local transactions, each with a way to undo it.
+- **Compensation:** a new action that undoes an earlier one, such as a refund.
+- **CQRS:** separate models for writing and for reading.
+- **Projection:** reading only the columns you need, or a view made for reading.
+- **Eventual consistency:** copies agree after a short time, not at once.
+- **Polyglot persistence:** different kinds of databases for different needs.
 
 ## 16. Self-check questions and an exercise
 1. Why no shared tables?

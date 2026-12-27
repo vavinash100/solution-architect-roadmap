@@ -187,7 +187,24 @@ Treat every tool and MCP server as code that can act: allow-list, least privileg
 **Trade-offs:** speed and capability vs control and portability: managed services ship faster; open source gives flexibility at an operating cost. **Stakeholder questions:** Which data can leave our boundary? Quality target and test set? Who operates it at 3 a.m.? What is the exit plan per layer? **Checklist:** [ ] layers named [ ] one tool per layer justified [ ] guardrails both sides [ ] tracing and eval in place [ ] memory and retention policy [ ] cost per request estimated [ ] swap path documented.
 
 ## 15. Glossary
-- LLM; embedding; vector database; RAG; GraphRAG; agent; orchestration; MCP; guardrails; prompt injection; PII; observability; trace; evaluation; memory (short-term, long-term); durable execution; hybrid search; reranking.
+- **LLM:** large language model.
+- **Embedding:** a list of numbers that stands for meaning; similar things have similar numbers.
+- **Vector database:** a database that finds items with similar meaning.
+- **RAG:** retrieval-augmented generation: find the right text first, then let the model answer from it.
+- **GraphRAG:** RAG that also uses a graph of connected facts.
+- **Agent:** a program in which a model chooses steps and uses tools to reach a goal.
+- **Orchestration:** directing several steps or services.
+- **MCP:** an open standard for connecting AI applications to tools and data.
+- **Guardrails:** a check that stops unsafe input, output or actions.
+- **Prompt injection:** for example, a web page that says "ignore your rules".
+- **PII:** personal data that points to one person.
+- **Observability:** being able to see from outside what happens inside.
+- **Trace:** the record of every step in one run: prompts, tool calls and results.
+- **Evaluation:** measuring quality with a fixed set of tests.
+- **Memory (short-term, long-term):** what an agent keeps within one task, and between tasks.
+- **Durable execution:** work that continues where it stopped after a crash.
+- **Hybrid search:** searching by words and by meaning together.
+- **Reranking:** a second, more careful sorting of the first results.
 
 ## 16. Self-check questions and an exercise
 1. Which layers does a customer-support chatbot need at minimum?

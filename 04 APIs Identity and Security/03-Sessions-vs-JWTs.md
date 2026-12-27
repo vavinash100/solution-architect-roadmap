@@ -23,6 +23,12 @@ HTTP is stateless; after login you must remember the user. Both approaches have 
 **Plain language.** A session is a ticket number held by the server; a JWT is a signed ticket carrying the details.
 **Technical definition.** *Session*: random id in a cookie mapping to server state (Redis/DB). *JWT*: header.payload.signature, verified by key; claims include `sub`, `exp`, `aud`, `iss`.
 
+**Analogy.** Two ways to run a cloakroom.
+- **Session:** you get ticket number 47. The staff look up number 47 in their book. They can cross it out at any time.
+- **JWT:** you get a signed letter: "This is Asha, she may enter until 15:00." The staff only check the signature. That is fast, and no book is needed. But if you throw Asha out at 14:00, her letter is still valid until 15:00.
+
+That is the whole trade-off: **a session is easy to stop, and a JWT is easy to check.**
+
 ## 6. How it works
 Sessions: login → server creates session, sets cookie (`HttpOnly; Secure; SameSite=Lax/Strict`) → each request looks up state → logout deletes it (instant revocation).
 JWT: login → issuer signs access token (short, 5–15 min) + refresh token (rotating, server-tracked) → resource server verifies signature, `exp`, `aud`, `iss` → revoke via short life, denylist or token introspection.
@@ -43,6 +49,38 @@ flowchart LR
 ```
 
 </details>
+
+### Walk through it: what is inside a JWT?
+A JWT has three parts, separated by dots: header, payload and signature. The first two are only encoded, **not encrypted**. Anyone who holds the token can read this:
+```json
+{
+  "iss": "https://login.microsoftonline.com/<tenant-id>/v2.0",
+  "aud": "api://orders",
+  "sub": "asha-id",
+  "scp": "orders.read",
+  "exp": 1798372800
+}
+```
+The API asks five questions, in this order:
+
+| Question | Field | If the answer is no |
+|---|---|---|
+| Did the right issuer sign it? | Signature and `iss` | 401 |
+| Is it meant for **me**? | `aud` | 401 |
+| Is it still valid? | `exp` | 401 |
+| Does it allow this action? | `scp` or `roles` | 403 |
+| May this person see **this** order? | Your own data | 403 or 404 |
+
+Many APIs forget the last question. The token cannot answer it.
+
+**Which one should I choose?**
+
+| Situation | Choice |
+|---|---|
+| A normal website with its own server | Session cookie |
+| A browser application that calls several APIs | A BFF: a session for the browser, tokens kept on the server |
+| Service to service | A short-lived token |
+| A mobile application | Tokens in the phone's secure storage |
 
 ## 7. Need and when to use it
 Sessions: server-rendered web apps, need instant logout. JWT: APIs, service-to-service, distributed validation. Often combine: session cookie for the browser, tokens between services.
@@ -80,6 +118,16 @@ flowchart TB
 </details>
 The BFF keeps tokens out of the browser.
 
+### Worked failure walkthrough: the employee who could not be locked out
+1. **What happened.** The shop used JWTs that were valid for 24 hours. An employee left after an argument at 10:00, and the account was disabled at 10:05.
+2. **Signal.** At 16:00 the logs showed that the same person was still changing prices.
+3. **Why.** The API only checks the signature and the expiry time. It never asked whether the account still exists.
+4. **Contain.** Add the token's id to a block list that every API checks, or replace the signing key. The second signs out **everyone**, but it always works.
+5. **Fix.** Access tokens live for 5 to 15 minutes. The refresh token is kept on the server and can be deleted. Now "locked out" takes minutes.
+6. **Prevent.** Test it: disable a test account and measure how long it still works. Write the number down.
+
+**A second failure: tokens in `localStorage`.** A harmless-looking chat widget was hacked, and its script read every token on the page. **Fix:** keep tokens out of JavaScript's reach, with `HttpOnly` cookies or a BFF.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
@@ -103,7 +151,15 @@ Do not put secrets or sensitive PII in JWT payloads (readable). Rotate signing k
 **Trade-offs:** instant control vs stateless scale. **Ask:** Logout/revocation need? Clients (browser, mobile, services)? **Checklist:** [ ] lifetimes [ ] cookie flags [ ] refresh rotation [ ] key rotation.
 
 ## 15. Glossary
-Session; cookie flags; JWT; claim; JWKS; refresh token; revocation; BFF; session fixation.
+- **Session:** what the server remembers about a signed-in visitor.
+- **Cookie flags:** settings such as `HttpOnly`, `Secure` and `SameSite` that protect a cookie.
+- **JWT:** JSON Web Token: a signed text with facts about the caller.
+- **Claim:** one fact inside a token, such as the user's id.
+- **JWKS:** the public keys that are used to check token signatures.
+- **Refresh token:** a long-lived token used to get new access tokens.
+- **Revocation:** making a token or session useless before it ends.
+- **BFF:** a small server made for one user interface; it also keeps tokens out of the browser.
+- **Session fixation:** an attacker makes you sign in with a session id that they already know.
 
 ## 16. Self-check questions and an exercise
 1. Why short access tokens?
@@ -115,6 +171,8 @@ Session; cookie flags; JWT; claim; JWKS; refresh token; revocation; BFF; session
 ## 17. Further reading
 - RFC 7519 (JWT); RFC 8725 (JWT best current practices) (rfc-editor.org).
 - OWASP Session Management cheat sheet.
+
+- [RFC 8725: JSON Web Token best current practices](https://www.rfc-editor.org/rfc/rfc8725) and the [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** BFF pattern, refresh rotation, algorithm checks.

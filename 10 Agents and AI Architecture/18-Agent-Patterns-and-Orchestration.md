@@ -103,7 +103,15 @@ Excessive agency (OWASP LLM06) is the main risk; log all actions; kill switch; o
 **Trade-offs:** autonomy vs predictability; speed vs oversight. **Ask:** What is the worst action possible? Who approves? How do we replay a failure? **Checklist:** [ ] pattern justified [ ] limits [ ] approvals [ ] identity [ ] tracing [ ] evaluation.
 
 ## 15. Glossary
-Agent; workflow; tool; orchestrator; handoff; human-in-the-loop; excessive agency; trace; guardrail.
+- **Agent:** a program in which a model chooses steps and uses tools to reach a goal.
+- **Workflow:** a set of steps that leads to a result.
+- **Tool:** a function that a model may ask to use.
+- **Orchestrator:** the part that gives work to others and collects the results.
+- **Handoff:** passing the task to another agent.
+- **Human-in-the-loop:** a person must approve before something happens.
+- **Excessive agency:** an agent has more rights or freedom than it needs.
+- **Trace:** the record of every step in one run: prompts, tool calls and results.
+- **Guardrail:** a check that stops unsafe input, output or actions.
 
 ## 16. Self-check questions and an exercise
 1. Workflow vs agent?

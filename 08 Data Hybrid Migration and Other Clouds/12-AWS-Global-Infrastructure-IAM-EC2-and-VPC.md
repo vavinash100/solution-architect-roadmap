@@ -100,7 +100,19 @@ MFA on root and admins; SCPs via Organizations; CloudTrail on; avoid wildcards i
 **Trade-offs:** multi-cloud vs depth in one cloud. **Stakeholder questions:** Where is the data? Skills? Which services are decisive? **Checklist:** [ ] account structure [ ] IAM roles [ ] multi-AZ [ ] logging [ ] budget.
 
 ## 15. Glossary
-- Region; AZ; edge location; IAM; role; policy; EC2; AMI; VPC; subnet; security group; NACL; NAT gateway.
+- **Region:** a group of datacentres in one area.
+- **AZ:** one or more datacentres in a region with their own power, cooling and network.
+- **Edge location:** a small site near users for caching.
+- **IAM:** identity and access management.
+- **Role:** a set of rights that can be given.
+- **Policy:** a rule that is applied automatically.
+- **EC2:** AWS virtual machines.
+- **AMI:** the image from which an EC2 machine starts.
+- **VPC:** a private network in AWS or GCP.
+- **Subnet:** a smaller part of a virtual network.
+- **Security group:** a stateful firewall around one resource in AWS.
+- **NACL:** a stateless rule list for a whole subnet in AWS.
+- **NAT gateway:** gives machines in a subnet a shared, fixed address for outgoing traffic.
 
 ## 16. Self-check questions and an exercise
 1. Security group vs NACL?

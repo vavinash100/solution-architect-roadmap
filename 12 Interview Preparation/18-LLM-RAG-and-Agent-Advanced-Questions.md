@@ -93,7 +93,11 @@ Do not use real company or customer data in practice answers; never share confid
 **Trade-offs:** depth vs breadth: show T-shaped skill. **Stakeholder questions:** What does the interviewer want to learn: design judgement, hands-on skill or communication? **Checklist:** [ ] frame used [ ] diagram [ ] trade-off [ ] example [ ] follow-up invited.
 
 ## 15. Glossary
-- Trade-off; frame; follow-up; mock interview; whiteboard design.
+- **Trade-off:** you gain one thing and give up another.
+- **Frame:** saying what the problem is, and its limits, before you solve it.
+- **Follow-up:** the next question, which goes deeper.
+- **Mock interview:** a practice interview.
+- **Whiteboard design:** solving a design problem live, in front of others.
 
 ## 16. Self-check questions and an exercise
 1. Why add a reranker after vector search?

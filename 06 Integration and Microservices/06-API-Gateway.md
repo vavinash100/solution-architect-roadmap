@@ -108,7 +108,12 @@ Validate tokens and input schemas; hide internal errors; subscription keys alone
 **Trade-offs:** central control vs team autonomy; richness vs latency. **Ask:** Who consumes the API? Throttling per tenant? Developer portal needed? **Checklist:** [ ] auth at gateway [ ] backend locked down [ ] limits [ ] observability [ ] HA.
 
 ## 15. Glossary
-Gateway; reverse proxy; BFF (backend for frontend); policy; aggregation; ingress.
+- **Gateway:** one front door for all API calls.
+- **Reverse proxy:** receives requests and passes them to the right server.
+- **BFF (backend for frontend):** a small server made for one user interface; it also keeps tokens out of the browser.
+- **Policy:** a rule that is applied automatically.
+- **Aggregation:** combining several answers into one.
+- **Ingress:** the way traffic enters a cluster.
 
 ## 16. Self-check questions and an exercise
 1. Gateway vs load balancer?

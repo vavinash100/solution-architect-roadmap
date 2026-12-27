@@ -186,12 +186,12 @@ sequenceDiagram
 - [ ] Stuck-saga alert and repair path.
 
 ## 15. Glossary
-- **Saga, compensation.**
-- **Orchestration / choreography.**
-- **Outbox / inbox.**
-- **CDC (change data capture).**
-- **Eventual consistency.**
-- **Two-phase commit (2PC):** atomic commit across resources; rarely used across services.
+- **Saga, compensation:** a chain of local transactions; compensation is the step that undoes one of them.
+- **Orchestration / choreography:** one coordinator gives the orders, or each service reacts to events by itself.
+- **Outbox / inbox:** the outbox saves messages together with the data; the inbox remembers which messages were already handled.
+- **CDC (change data capture):** reading each change from a database as it happens.
+- **Eventual consistency:** copies agree after a short time, not at once.
+- **Two-phase commit (2PC):** all parts first promise and then commit together; rarely used across services.
 
 ## 16. Self-check questions and an exercise
 1. Why not use 2PC across services?

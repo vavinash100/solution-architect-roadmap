@@ -263,7 +263,28 @@ Treat the connection string as a secret even when it holds no password; store it
 **Trade-offs:** cost against resilience and compatibility: the tier decision is mostly a resilience purchase, and the deployment-option decision is mostly a compatibility purchase. **Stakeholder questions:** What is the real RPO and RTO, agreed with the business? Which instance features does the application use? How large will the data be in three years? Who owns schema changes? Which columns are sensitive enough to encrypt from the engine? **Checklist:** [ ] deployment option justified [ ] purchasing model and tier justified [ ] HA inside region and DR across regions designed and drilled [ ] private networking [ ] Entra ID authentication [ ] sensitive columns classified and protected [ ] Hybrid Benefit and reservations considered [ ] retry logic in clients.
 
 ## 15. Glossary
-- DTU; vCore; General Purpose; Business Critical; Hyperscale; elastic pool; serverless compute tier; auto-pause; geo-replication; auto-failover group; point-in-time restore; long-term retention; TDE; Always Encrypted; dynamic data masking; row-level security; Query Store; transient fault; Azure Hybrid Benefit; Managed Instance; logical server; connection policy.
+- **DTU:** one number that combines processor, memory and disk for a small Azure SQL database.
+- **vCore:** a virtual processor; you choose the size directly.
+- **General Purpose:** the balanced tier, with storage kept apart from compute.
+- **Business Critical:** the tier with fast local disks and copies, for low delay.
+- **Hyperscale:** the tier for very large databases that grow quickly.
+- **Elastic pool:** several databases share one set of resources.
+- **Serverless compute tier:** the database scales by itself and can pause when idle.
+- **Auto-pause:** stopping compute after a quiet period; the first call afterwards is slow.
+- **Geo-replication:** a copy of the database in another region.
+- **Auto-failover group:** databases that switch region together, behind one address.
+- **Point-in-time restore:** bringing a database back to a chosen moment.
+- **Long-term retention:** backups that are kept for years.
+- **TDE:** transparent data encryption: files and backups are encrypted on disk.
+- **Always Encrypted:** data is encrypted in the client, so that even database administrators cannot read it.
+- **Dynamic data masking:** hides part of a value in query results.
+- **Row-level security:** each user sees only the rows that a rule allows.
+- **Query Store:** keeps the history of queries and their plans.
+- **Transient fault:** a short failure that goes away when you try again.
+- **Azure Hybrid Benefit:** using licences you already own to pay less in Azure.
+- **Managed Instance:** a nearly complete SQL Server, managed by Azure.
+- **Logical server:** the name and settings shared by a group of databases.
+- **Connection policy:** decides whether clients connect directly or through a gateway.
 
 ## 16. Self-check questions and an exercise
 1. Name the three vCore service tiers and one reason to pick each.

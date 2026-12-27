@@ -109,7 +109,17 @@ Enforce document permissions at query time; treat retrieved text as untrusted (i
 **Trade-offs:** quality vs latency vs cost; managed vs self-hosted. **Ask:** What data, who may see it, what accuracy is acceptable, who owns wrong answers? **Checklist:** [ ] data sources [ ] ACL trimming [ ] evaluation [ ] guardrails [ ] cost cap [ ] human fallback.
 
 ## 15. Glossary
-LLM; token; context window; embedding; vector; hybrid search; reranker; chunk; grounding; hallucination; RAG.
+- **LLM:** large language model.
+- **Token:** a piece of text, often part of a word, that a model reads and writes.
+- **Context window:** how much text a model can look at in one go.
+- **Embedding:** a list of numbers that stands for meaning; similar things have similar numbers.
+- **Vector:** a list of numbers, here standing for meaning.
+- **Hybrid search:** searching by words and by meaning together.
+- **Reranker:** a second, more careful sorting of the first results.
+- **Chunk:** a piece of a document that is stored and found by itself.
+- **Grounding:** basing the answer on given sources.
+- **Hallucination:** a confident answer that is not true.
+- **RAG:** retrieval-augmented generation: find the right text first, then let the model answer from it.
 
 ## 16. Self-check questions and an exercise
 1. Why hybrid search?

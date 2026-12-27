@@ -23,6 +23,16 @@ A design nobody understands cannot be built, reviewed or maintained. The Solutio
 **Plain language.** Writing down the design and the reasons in a form the audience can use.
 **Technical definition.** *C4 model*: Context, Containers, Components, Code views. *ADR*: Architecture Decision Record (context, decision, consequences). *HLD/LLD*: high/low-level design. *Quality attribute scenarios*: testable non-functional requirements.
 
+**Analogy.** A map. A tourist, a bus driver and an electrician need different maps of the same city. One map with everything on it helps nobody.
+
+| Reader | Their question | Give them |
+|---|---|---|
+| Executive | What does it cost, and what can go wrong? | One page: decision, cost, top three risks |
+| Product owner | When do I get which feature? | Context diagram and roadmap |
+| Developer | What do I build, and what does it talk to? | Container diagram, API contract, ADRs |
+| Security | Where does data cross a boundary? | Data flow diagram with trust boundaries |
+| Operations | How do I know it is broken, and what do I do? | Runbook, dashboards, contacts |
+
 ## 6. How it works
 1. Gather requirements and constraints; list stakeholders (business, security, ops, finance).
 2. Context diagram (system and its users/neighbours) → container diagram (deployable parts) → component diagram only where needed.
@@ -51,6 +61,19 @@ Decision: Container Apps.
 Alternatives: AKS (more control, more operations), App Service.
 Consequences: Less operations effort; limited operator ecosystem; revisit if >30 services.
 ```
+
+### Walk through it: from a question to a decision record
+The shop must choose how to send order emails.
+
+1. **Write the question** in one sentence: "How do we send order emails without slowing down checkout?"
+2. **List what matters:** checkout under one second, no lost emails, no extra server to run.
+3. **Compare two or three real options.** *Send inside checkout:* simple, but checkout waits and fails with the email system. *Queue plus a function:* one more part, but checkout does not wait. *Buy a service:* quick, with a monthly cost.
+4. **Decide, and write down the price of the decision:** "Queue plus a function. An email may arrive a minute late. Someone must watch the dead-letter queue."
+5. **Say when to look at it again:** "If we send more than 100,000 emails a day."
+
+It takes twenty minutes and fits on half a page. In two years it will answer the question "why on earth did they do this?"
+
+**A test for any diagram.** Show it for one minute to someone who was not in the meeting, and ask them to explain it. If they cannot, add a title, a legend and a label on every arrow.
 
 ## 7. Need and when to use it
 Use for any shared or long-lived system; scale detail to risk. Skip heavy documents for throwaway prototypes.
@@ -96,6 +119,16 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: the decision nobody wrote down
+1. **What happened.** The first team kept order numbers in a special format, because the tax office asked for it. Nobody recorded why.
+2. **A year later** a new developer "cleaned up" the format. The code was better, and every test passed.
+3. **Signal.** In April the accountant could not submit the yearly report.
+4. **Cost.** Two weeks of repair, for a reason that would have fitted in two lines.
+5. **Fix.** Write the ADR now, even late, and mark it "recorded afterwards". Link it from the code.
+6. **Prevent.** Add one question to the pull request template: "Does this change a decision? If yes, link the ADR."
+
+**A second failure: the 80 page document.** The design was approved because nobody had read it. The missing backup plan was on page 61. **Fix:** one page on top with the decisions, the open questions and the risks. Everything else is an appendix.
+
 ## 11. Well-Architected view
 Documentation supports Operational Excellence; ADRs record trade-offs across all pillars.
 
@@ -112,7 +145,15 @@ No secrets or real tenant IDs in documents; classify diagrams; keep a risk regis
 **Trade-offs:** detail vs maintainability. **Ask:** Who reads this? What decision should it enable? **Checklist:** [ ] audience [ ] C4 context + container [ ] ADRs [ ] risks [ ] assumptions [ ] review.
 
 ## 15. Glossary
-C4; ADR; HLD; LLD; quality attribute; stakeholder; risk register; assumption; constraint.
+- **C4:** a way to draw architecture at four levels: context, containers, components and code.
+- **ADR:** architecture decision record: one decision, its reasons and its consequences.
+- **HLD:** high-level design: the main parts and how they connect.
+- **LLD:** low-level design: the details needed to build one part.
+- **Quality attribute:** a measurable property, such as speed or availability.
+- **Stakeholder:** anyone affected by the decision.
+- **Risk register:** the list of known risks, with owners and actions.
+- **Assumption:** something you treat as true but have not confirmed.
+- **Constraint:** a limit you cannot change, such as a law or a date.
 
 ## 16. Self-check questions and an exercise
 1. What does an ADR capture?
@@ -124,6 +165,8 @@ C4; ADR; HLD; LLD; quality attribute; stakeholder; risk register; assumption; co
 ## 17. Further reading
 - [Architecture templates in this repository](../templates/README.md)
 - c4model.com; adr.github.io; Azure Architecture Center (verify all).
+
+- [The C4 model](https://c4model.com/) and [Architecture decision records](https://adr.github.io/) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** fulfils the cross-link from step 6.

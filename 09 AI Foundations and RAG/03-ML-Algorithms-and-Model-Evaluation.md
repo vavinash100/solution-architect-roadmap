@@ -107,7 +107,18 @@ Do not use protected attributes unjustifiably; keep audit trail of training data
 **Trade-offs:** recall vs precision depends on cost of misses vs false alarms. **Stakeholder questions:** What is a false positive/negative cost? Who reviews flagged cases? **Checklist:** [ ] baseline [ ] metric agreed [ ] CV [ ] threshold rationale [ ] explainability.
 
 ## 15. Glossary
-- Regression; classification; clustering; precision; recall; F1; ROC-AUC; cross-validation; regularisation; overfitting; class imbalance; hyperparameter.
+- **Regression:** predicting a number.
+- **Classification:** marking data by how sensitive it is, or sorting things into classes.
+- **Clustering:** finding groups without being told what they are.
+- **Precision:** of those flagged, how many were right.
+- **Recall:** of those that should be found, how many were.
+- **F1:** one number that balances precision and recall.
+- **ROC-AUC:** how well a model ranks positives above negatives.
+- **Cross-validation:** testing several times on different parts of the data.
+- **Regularisation:** keeping a model simple, so that it does not overfit.
+- **Overfitting:** the model remembers its examples and does badly on new ones.
+- **Class imbalance:** one answer is much rarer than the other.
+- **Hyperparameter:** a setting you choose before training.
 
 ## 16. Self-check questions and an exercise
 1. Why is accuracy misleading for fraud?

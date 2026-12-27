@@ -23,6 +23,8 @@ APIs expose business logic directly; the common failures are missing object-leve
 **Plain language.** Prove who the caller is, check that they may touch this specific thing, and refuse unsafe input.
 **Technical definition.** *BOLA* (broken object-level authorisation): the caller accesses another user's object by changing an id. *Mass assignment*: binding client JSON directly to internal fields (`isAdmin`). *SSRF*: the server fetches an attacker-chosen URL, reaching internal resources.
 
+**Analogy.** A hotel. Reception checks who you are (authentication). Your card opens your floor (authorisation by role). But the important lock is on the **room door**: your card must open room 214 and not room 215. In APIs, the room door is the lock that is most often missing.
+
 ## 6. How it works
 1. Authenticate with OAuth 2.0/OIDC bearer tokens (short-lived); 401 on missing/invalid.
 2. Authorise every request at object level: `order.ownerId == token.sub` (or policy); 403/404 otherwise.
@@ -48,6 +50,24 @@ flowchart LR
 ```
 
 </details>
+
+### Walk through it: three attacks on one small API
+The shop has `GET /orders/{id}` and `PUT /profile`. Asha is signed in correctly.
+
+**Attack 1: change the number (BOLA).** Asha opens `/orders/42`, her own order. She types 43. If the code only asks "is she signed in?", she now reads Ravi's address.
+*Defence:* search for the order **and** the owner in one step, so that nobody can forget the check:
+```csharp
+var order = await db.Orders.SingleOrDefaultAsync(o => o.Id == id && o.OwnerId == userId);
+return order is null ? Results.NotFound() : Results.Ok(order);
+```
+
+**Attack 2: send one field too many (mass assignment).** The form sends `{"name":"Asha"}`. She sends `{"name":"Asha","isAdmin":true}`. If the code copies all fields into the database object, she is an administrator.
+*Defence:* a separate input type that has no `isAdmin`.
+
+**Attack 3: let the server do the walking (SSRF).** The profile picture can be loaded from an address. She enters `http://169.254.169.254/...`, an internal address where a cloud server can ask for its own access tokens.
+*Defence:* allow only known sites, block internal address ranges, and do not follow redirects.
+
+In all three cases she was signed in, and every request was well formed. **A firewall sees nothing wrong.** Only the code knows who owns order 43.
 
 ## 7. Need and when to use it
 Every endpoint. Higher rigor for money, personal data and admin actions.
@@ -88,6 +108,15 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: 40,000 invoices in one night
+1. **What happened.** Invoices had the numbers 1, 2, 3. A signed-in customer wrote a small script and downloaded all of them.
+2. **Signal.** None at first: every answer was 200. A week later someone offered the data for sale.
+3. **Contain.** Turn off the endpoint. A customer can wait a day for an invoice.
+4. **Find.** Search the logs for one user who read invoices of many different owners. This needs logs that hold the user **and** the item, so check today that yours do.
+5. **Fix.** The ownership check from above, on every endpoint that takes an id. Look for others with the same mistake: there is rarely only one.
+6. **Report.** This is a data breach. Tell the legal contact at once, because the deadlines are short.
+7. **Prevent.** For each endpoint, an automatic test in which user A asks for user B's item and must get 404. Add an alert when one user reads hundreds of different items.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
@@ -112,7 +141,13 @@ Short token lifetimes; rotate keys; audit access to sensitive objects; keep an A
 **Trade-offs:** security friction vs developer experience. **Ask:** Data sensitivity? Third-party consumers? Tenancy model? **Checklist:** [ ] scopes [ ] object-level tests [ ] DTOs [ ] SSRF controls [ ] limits [ ] inventory.
 
 ## 15. Glossary
-BOLA/IDOR; mass assignment; SSRF; OAuth scope; JWT; least privilege; allow-list.
+- **BOLA/IDOR:** a caller changes an id in the address and sees someone else's data.
+- **Mass assignment:** the API accepts fields that the caller must not set, such as `isAdmin`.
+- **SSRF:** tricking a server into calling an address that the attacker chooses.
+- **OAuth scope:** the named right that a token carries, such as `orders.read`.
+- **JWT:** JSON Web Token: a signed text with facts about the caller.
+- **Least privilege:** giving only the rights that are needed.
+- **Allow-list:** only what is on the list is permitted.
 
 ## 16. Self-check questions and an exercise
 1. What is BOLA?
@@ -124,6 +159,8 @@ BOLA/IDOR; mass assignment; SSRF; OAuth scope; JWT; least privilege; allow-list.
 ## 17. Further reading
 - OWASP API Security Top 10 (owasp.org/API-Security).
 - Microsoft Learn: Protect APIs with Entra ID in API Management (verify).
+
+- [OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x11-t10/) (OWASP, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Policy engines, egress control, test matrix.

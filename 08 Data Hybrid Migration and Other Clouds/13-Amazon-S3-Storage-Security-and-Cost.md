@@ -103,7 +103,16 @@ Public-bucket leaks are a classic incident: enforce account-level Block Public A
 **Trade-offs:** cost vs retrieval speed. **Stakeholder questions:** Access pattern, retention and compliance, residency? **Checklist:** [ ] public access blocked [ ] encryption [ ] lifecycle [ ] versioning [ ] logging.
 
 ## 15. Glossary
-- Bucket; object; key; versioning; lifecycle; storage class; SSE-KMS; bucket policy; Object Lock; VPC endpoint.
+- **Bucket:** a container for objects in S3 or Google Cloud Storage.
+- **Object:** a file with its details in object storage.
+- **Key:** the full name of an object in S3.
+- **Versioning:** keeping older versions, so that a change can be undone.
+- **Lifecycle:** rules that move or delete data automatically as it ages.
+- **Storage class:** how an object is stored, which decides price and speed.
+- **SSE-KMS:** S3 encryption with keys in AWS KMS.
+- **Bucket policy:** the access rules on a bucket.
+- **Object Lock:** objects that cannot be changed or deleted for a time.
+- **VPC endpoint:** a private way from a VPC to an AWS service.
 
 ## 16. Self-check questions and an exercise
 1. How reduce S3 cost?

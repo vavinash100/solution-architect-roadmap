@@ -104,7 +104,13 @@ Inventory secrets; owners and expiry; ban shared accounts; review allow-lists.
 **Trade-offs:** developer friction vs leak risk. **Ask:** Which secrets cannot be replaced by identity? **Checklist:** [ ] hook [ ] push protection [ ] CI scan [ ] rotation [ ] runbook.
 
 ## 15. Glossary
-Secret; entropy; push protection; rotation; managed identity; allow-list; history rewrite.
+- **Secret:** a value that must stay hidden, such as a password.
+- **Entropy:** how random a text is; secrets have high entropy.
+- **Push protection:** blocks a push that contains a secret.
+- **Rotation:** replacing a key or token regularly.
+- **Managed identity:** an identity that Azure creates and looks after for your application, with no password to store.
+- **Allow-list:** only what is on the list is permitted.
+- **History rewrite:** removing something from every old commit.
 
 ## 16. Self-check questions and an exercise
 1. First action after a leak?

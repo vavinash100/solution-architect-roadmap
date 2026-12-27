@@ -286,7 +286,25 @@ Use identity-based connections for triggers and bindings so no storage or Servic
 **Trade-offs:** operational simplicity and elastic cost against control over latency and runtime: serverless removes servers but introduces cold start, timeouts and scale-out effects on everything downstream. **Stakeholder questions:** Is the work event-shaped? What is the acceptable first-request latency? Does it need private networking? How long can one execution run? What does the downstream system tolerate? Does the workflow need durable state or human waits? **Checklist:** [ ] hosting plan chosen against networking, latency, timeout and cost [ ] triggers understood including their retry semantics [ ] activities idempotent [ ] maximum instance count set to protect downstream [ ] identity-based connections [ ] determinism rules documented for orchestrators [ ] tracing and alerts [ ] cold-start budget measured.
 
 ## 15. Glossary
-- Function app; trigger; input and output binding; scale controller; cold start; always-ready and pre-warmed instances; Flex Consumption; Premium plan; App Service Environment; Durable Functions; orchestrator, activity and entity functions; replay; determinism; durable timer; external event; fan-out and fan-in; async HTTP API pattern; poison message; identity-based connection.
+- **Function app:** the group in which your functions are deployed.
+- **Trigger:** what starts the code.
+- **Input and output binding:** a declared connection to data that the platform handles for you.
+- **Scale controller:** decides how many instances are needed.
+- **Cold start:** the delay when code runs for the first time after being idle.
+- **Always-ready and pre-warmed instances:** instances kept running to avoid cold starts.
+- **Flex Consumption:** the newer serverless plan with fast scaling and network integration.
+- **Premium plan:** a plan with warm instances and more power.
+- **App Service Environment:** App Service on hardware reserved for you, inside your network.
+- **Durable Functions:** long-running workflows written as code.
+- **Orchestrator, activity and entity functions:** the plan, the steps, and small pieces of state.
+- **Replay:** sending an old, valid message again.
+- **Determinism:** the same input must always give the same steps.
+- **Durable timer:** a wait that survives a restart.
+- **External event:** a signal from outside, such as an approval.
+- **Fan-out and fan-in:** doing parts at the same time, then collecting the results.
+- **Async HTTP API pattern:** start the work, answer 202, and let the client ask for the status.
+- **Poison message:** a message that fails every time.
+- **Identity-based connection:** connecting with an identity instead of a connection string.
 
 ## 16. Self-check questions and an exercise
 1. Which hosting plan does Microsoft now recommend for new serverless function apps, and why?

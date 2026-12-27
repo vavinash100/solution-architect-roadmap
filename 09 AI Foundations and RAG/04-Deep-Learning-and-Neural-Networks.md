@@ -97,7 +97,20 @@ Treat model files as code (supply chain); restrict who can download models; cont
 **Trade-offs:** build vs buy vs fine-tune. **Stakeholder questions:** How much labelled data exists? What latency and cost per prediction are acceptable? **Checklist:** [ ] data volume [ ] GPU plan [ ] baseline [ ] serving plan [ ] cost cap.
 
 ## 15. Glossary
-- Neuron; weight; bias; activation; loss; backpropagation; gradient descent; epoch; batch; dropout; CNN; RNN; LSTM; ONNX.
+- **Neuron:** a small unit that adds weighted inputs and passes on a result.
+- **Weight:** a number that the model learns.
+- **Bias:** a learned starting value, or an unfair tendency, depending on context.
+- **Activation:** the function that decides what a neuron passes on.
+- **Loss:** a number for how wrong the model is.
+- **Backpropagation:** working out how much each weight added to the error.
+- **Gradient descent:** changing the weights in small steps to reduce the error.
+- **Epoch:** one pass through all training data.
+- **Batch:** a small group of examples handled together.
+- **Dropout:** switching off random neurons in training, to avoid overfitting.
+- **CNN:** a network that is good with images.
+- **RNN:** an older network for sequences.
+- **LSTM:** a recurrent network with a better memory.
+- **ONNX:** an open format for moving models between tools.
 
 ## 16. Self-check questions and an exercise
 1. What does backpropagation compute?

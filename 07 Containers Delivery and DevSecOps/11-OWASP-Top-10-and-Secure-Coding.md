@@ -101,7 +101,13 @@ Track findings by category; set remediation SLAs; train developers annually; inc
 **Trade-offs:** training investment vs tooling; scanner noise vs coverage. **Ask:** Which categories dominate our findings? **Checklist:** [ ] review checklist [ ] scanner mapping [ ] logging/alerts [ ] training.
 
 ## 15. Glossary
-OWASP; CWE; ASVS; supply chain; fail closed; injection; misconfiguration.
+- **OWASP:** a non-profit project with free guidance on application security.
+- **CWE:** a list of kinds of software weakness.
+- **ASVS:** OWASP's checklist for verifying the security of an application.
+- **Supply chain:** everything that goes into your software from outside.
+- **Fail closed:** when a check fails, access is refused.
+- **Injection:** input that is run as a command.
+- **Misconfiguration:** a wrong or missing setting.
 
 ## 16. Self-check questions and an exercise
 1. Which two categories are new in 2025?

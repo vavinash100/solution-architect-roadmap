@@ -23,6 +23,8 @@ Unbounded lists and ad-hoc shapes hurt performance and make clients fragile. Off
 **Plain language.** Agree on how data is sent and how big lists are split into pages.
 **Technical definition.** *Offset*: `?limit=20&offset=40`. *Cursor (keyset)*: `?limit=20&after=<opaque cursor>` based on an ordered unique key.
 
+**Analogy.** A long book. *Offset* says "start at page 200": if someone adds pages at the front, you are in the wrong place. *Cursor* says "continue after this sentence": you always find it, whatever was added before.
+
 ## 6. How it works
 1. Use JSON with consistent casing (camelCase or snake_case; pick one); ISO 8601 UTC dates; strings for large ids and money amounts as integer minor units or decimal strings with currency.
 2. Return the resource itself (no needless envelope) for single items; for lists, return `items` plus paging links/cursor.
@@ -43,6 +45,30 @@ sequenceDiagram
 ```
 
 </details>
+
+### Walk through it: see offset pagination go wrong
+Orders are shown newest first, three per page.
+
+| Step | The list in the database | What the customer sees |
+|---|---|---|
+| 1. Page 1, `offset=0` | 9 8 7 6 5 4 | 9 8 7 |
+| 2. A new order arrives | **10** 9 8 7 6 5 4 | |
+| 3. Page 2, `offset=3` | 10 9 8 **7 6 5** 4 | **7** 6 5: order 7 appears twice |
+
+With a cursor, step 3 asks for "three orders **after 7**" and gets 6 5 4. Nothing repeats, and nothing is lost.
+
+It is also faster. For `offset=100000` the database reads and throws away 100,000 rows. With a cursor and an index it goes straight to the right place. You saw this difference in [SQL and relational databases (MySQL)](../01%20Start%20Here/04-SQL-and-Relational-Databases-MySQL.md).
+
+**When is offset fine?** For small lists that hardly change, and when people need to jump to "page 7", as in an admin screen.
+
+A good list answer:
+```json
+{
+  "items": [ { "id": "o-7", "total": { "amount": "450.00", "currency": "INR" }, "createdAt": "2026-12-27T10:15:00Z" } ],
+  "next": "eyJ0IjoiMjAyNi0xMi0yN1QxMDoxNTowMFoiLCJpIjoiby03In0"
+}
+```
+The amount is text, so that no rounding can change it. The date has a time zone. The caller treats `next` as a black box.
 
 ## 7. Need and when to use it
 **Offset** for small, stable, UI-page-number lists. **Cursor** for large, fast-changing feeds. Always paginate collections.
@@ -73,6 +99,16 @@ flowchart LR
 
 </details>
 
+### Worked failure walkthrough: the list with no limit
+1. **What happened.** `GET /orders` returned every order. In the first month that was 200.
+2. **Two years later** it was 400,000. One partner called it every five minutes.
+3. **Signal.** The API's memory went up and down like a saw, and at some point it restarted, for all customers.
+4. **Contain.** Limit the answer to 1,000 rows and block the partner's key for a moment. Call them.
+5. **Fix.** Pages with a cursor, and a filter `?updatedAfter=...`, so that the partner reads only what is new.
+6. **Prevent.** Every list has a maximum from the first day. Adding a limit later breaks callers, and adding one on day one costs nothing.
+
+**A second failure: sorting by a date that is not unique.** Two orders had the same time, and one of them vanished between two pages. **Fix:** sort by date **and** id, and put both in the cursor.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
@@ -96,7 +132,12 @@ Do not trust sort field names; parameterise queries; do not leak total counts if
 **Trade-offs:** random page access vs stability and speed. **Ask:** Data volume? Need page numbers? **Checklist:** [ ] limit cap [ ] stable sort [ ] index [ ] cursor signed.
 
 ## 15. Glossary
-Pagination; offset; cursor/keyset; envelope; sparse fieldset; ISO 8601.
+- **Pagination:** returning a long list in pages.
+- **Offset:** "skip 200 rows": simple, but slow for late pages.
+- **Cursor/keyset:** "continue after this item": fast, and steady while data changes.
+- **Envelope:** extra fields wrapped around the real data.
+- **Sparse fieldset:** the caller asks only for the fields it needs.
+- **ISO 8601:** the standard way to write dates, such as 2026-12-27T15:30:00Z.
 
 ## 16. Self-check questions and an exercise
 1. Why does offset break when rows are inserted?
@@ -108,6 +149,8 @@ Pagination; offset; cursor/keyset; envelope; sparse fieldset; ISO 8601.
 ## 17. Further reading
 - Microsoft REST API Guidelines (verify).
 - Use The Index, Luke: pagination (use-the-index-luke.com/no-offset).
+
+- [Paging through results without offset](https://use-the-index-luke.com/no-offset) (Use The Index, Luke, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Keyset SQL, signed cursor, money handling.

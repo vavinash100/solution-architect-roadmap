@@ -99,7 +99,14 @@ Authentication, tenant isolation, prompt-injection defences, PII redaction, audi
 **Trade-offs:** quality/latency/cost triangle. **Stakeholder questions:** What is the target SLO? What is the cost per user? **Checklist:** [ ] requirements [ ] estimates [ ] diagram [ ] failure modes [ ] trade-offs [ ] metrics.
 
 ## 15. Glossary
-- Token budget; QPS; p95 latency; sharding; batching; autoscaling; SLO; degraded mode.
+- **Token budget:** the most text a request or task may use.
+- **QPS:** queries per second.
+- **p95 latency:** 95 percent of requests are faster than this.
+- **Sharding:** splitting data over several servers.
+- **Batching:** handling several requests together.
+- **Autoscaling:** adding and removing capacity automatically.
+- **SLO:** service level objective: your own target for reliability.
+- **Degraded mode:** working with fewer features while something is broken.
 
 ## 16. Self-check questions and an exercise
 1. How estimate load for an LLM feature?

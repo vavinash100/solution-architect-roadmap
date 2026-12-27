@@ -116,7 +116,17 @@ Encrypt etcd/secrets at rest; restrict who can read Secrets; TLS everywhere; lim
 **Trade-offs:** simplicity vs control of routing. **Stakeholder questions:** Traffic pattern? Compliance for secrets? Need for WAF? **Checklist:** [ ] ingress/TLS [ ] secret store [ ] HPA/KEDA [ ] node scaling [ ] limits.
 
 ## 15. Glossary
-- Service; ClusterIP; NodePort; LoadBalancer; Ingress; ConfigMap; Secret; HPA; VPA; KEDA; cluster autoscaler.
+- **Service:** a fixed name and address in front of changing pods.
+- **ClusterIP:** an address that works only inside the cluster.
+- **NodePort:** opens a port on every node.
+- **LoadBalancer:** asks the cloud for an outside address.
+- **Ingress:** the way traffic enters a cluster.
+- **ConfigMap:** settings kept outside the image.
+- **Secret:** a small piece of sensitive data in Kubernetes; encoded, and not automatically encrypted.
+- **HPA:** Horizontal Pod Autoscaler: changes the number of pods.
+- **VPA:** Vertical Pod Autoscaler: changes the size of pods.
+- **KEDA:** a tool that scales containers by events, such as the length of a queue.
+- **Cluster autoscaler:** adds and removes nodes.
 
 ## 16. Self-check questions and an exercise
 1. Why Ingress instead of many LoadBalancers?

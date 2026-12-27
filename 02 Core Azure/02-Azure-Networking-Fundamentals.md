@@ -306,7 +306,35 @@ Treat the network as one layer of defence, not the only one: identity and applic
 **Trade-offs:** security and control against latency, cost and operational complexity: every inspection point improves visibility and adds a hop, a bill and something that can fail. **Stakeholder questions:** What address ranges exist today across the whole organisation, including acquisitions? What must never traverse the public internet? Where is the data, and where are the users? Who owns the hub, and who may change a route table? What is the egress volume, and which outbound addresses must be stable? **Checklist:** [ ] address plan registered and agreed with the on-premises team [ ] subnets sized for peak and for services that need dedicated subnets [ ] deny-by-default NSGs using application security groups [ ] routing designed, including spoke-to-spoke [ ] private endpoints with linked DNS zones, tested by name resolution [ ] outbound path chosen deliberately [ ] hybrid connectivity with a backup path [ ] flow logs and Network Watcher enabled [ ] no public IPs on workloads [ ] egress cost modelled.
 
 ## 15. Glossary
-- Virtual network; subnet; CIDR; reserved addresses; network security group; application security group; priority; user-defined route; next hop; peering; non-transitive; hub-and-spoke; Virtual WAN; Route Server; private endpoint; service endpoint; Private DNS zone; DNS Private Resolver; NAT gateway; default outbound access; Azure Firewall; Firewall Policy; Bastion; VPN Gateway; ExpressRoute; GatewaySubnet; delegation; accelerated networking; flow logs.
+- **Virtual network:** your private network inside Azure.
+- **Subnet:** a smaller part of a virtual network.
+- **CIDR:** a short way to write a range of IP addresses, such as 10.0.1.0/24.
+- **Reserved addresses:** the five addresses in every subnet that Azure keeps for itself.
+- **Network security group:** a list of rules that allow or block traffic to a subnet or a machine.
+- **Application security group:** a name for a group of machines, used in security rules instead of IP addresses.
+- **Priority:** the number that decides which rule is checked first; the lowest wins.
+- **User-defined route:** a route you add to send traffic along a path you choose.
+- **Next hop:** the place a packet is sent to next.
+- **Peering:** a direct private connection between two virtual networks.
+- **Non-transitive:** if A connects to B, and B to C, A still cannot reach C by itself.
+- **Hub-and-spoke:** a central network with shared services, connected to one network per workload.
+- **Virtual WAN:** a Microsoft-managed hub that connects many sites and networks.
+- **Route Server:** exchanges routes between your network appliances and Azure automatically.
+- **Private endpoint:** a private IP address in your network that leads to one Azure service.
+- **Service endpoint:** an older way to reach an Azure service from a subnet over Microsoft's network; the service keeps its public address.
+- **Private DNS zone:** name records that work only inside your networks.
+- **DNS Private Resolver:** answers name lookups between Azure and your own network.
+- **NAT gateway:** gives machines in a subnet a shared, fixed address for outgoing traffic.
+- **Default outbound access:** the old automatic internet access for virtual machines; do not rely on it.
+- **Azure Firewall:** Microsoft's managed firewall for whole networks.
+- **Firewall Policy:** a reusable set of rules for Azure Firewall.
+- **Bastion:** a service for administering machines from the browser, without a public address on them.
+- **VPN Gateway:** connects your office to Azure through an encrypted tunnel over the internet.
+- **ExpressRoute:** a private connection to Azure that does not use the public internet.
+- **GatewaySubnet:** the subnet with this exact name that holds the VPN or ExpressRoute gateway.
+- **Delegation:** giving one Azure service the right to use a subnet for itself.
+- **Accelerated networking:** sends traffic past the virtual switch, for lower delay.
+- **Flow logs:** records of which connections were allowed or blocked.
 
 ## 16. Self-check questions and an exercise
 1. Why must the address plan be agreed before the first deployment?

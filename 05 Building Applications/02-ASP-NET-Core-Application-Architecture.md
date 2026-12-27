@@ -274,7 +274,31 @@ Validate the token in the API itself, not only at the gateway, because an intern
 **Trade-offs:** structure against speed: layering pays for itself when the domain has real rules, and costs for a service that only forwards data, so match the structure to the complexity rather than to a template. **Stakeholder questions:** Where do the business rules live, and can they be tested without HTTP? Is the token validated at the service as well as the gateway? What fails at start-up and what fails at the first request? Which probe does what? Can a new engineer find the use cases in a minute? **Checklist:** [ ] middleware order reviewed [ ] service lifetimes correct and scope validation on [ ] endpoints thin [ ] options bound and validated at start-up [ ] authorisation in policies [ ] problem details for errors [ ] liveness and readiness separated [ ] OpenAPI generated in the pipeline [ ] rate limiting present [ ] secrets from Key Vault through configuration.
 
 ## 15. Glossary
-- Host builder; middleware; pipeline order; terminal middleware; dependency injection; transient, scoped, singleton; captive dependency; scope validation; options pattern; ValidateOnStart; configuration provider and precedence; minimal API; endpoint routing; filter; model binding; ProblemDetails and RFC 9457; JwtBearer; Microsoft.Identity.Web; scope versus app role; authorization policy; health check; liveness and readiness; BackgroundService; graceful shutdown; rate limiting middleware.
+- **Host builder:** the code that sets up an application before it starts.
+- **Middleware:** a step that every request passes through.
+- **Pipeline order:** the order of those steps, which changes the behaviour.
+- **Terminal middleware:** a step that answers and passes nothing on.
+- **Dependency injection:** parts receive what they need from outside instead of creating it.
+- **Transient, scoped, singleton:** a new object every time, one per request, or one for the whole application.
+- **Captive dependency:** a long-lived object holds a short-lived one for too long.
+- **Scope validation:** a check that finds captive dependencies at start.
+- **Options pattern:** settings read into typed classes.
+- **ValidateOnStart:** settings are checked at start, not at first use.
+- **Configuration provider and precedence:** a source of settings, and the order in which later sources win.
+- **Minimal API:** a short way to write HTTP APIs in ASP.NET Core.
+- **Endpoint routing:** matching an address to the code that answers it.
+- **Filter:** code that runs around one endpoint.
+- **Model binding:** turning a request into typed values.
+- **ProblemDetails and RFC 9457:** the standard JSON format for errors.
+- **JwtBearer:** the ASP.NET Core part that checks access tokens.
+- **Microsoft.Identity.Web:** Microsoft's library for using Entra ID in web applications.
+- **Scope versus app role:** a scope is used with a signed-in user; an app role also works for services.
+- **Authorization policy:** a named rule that decides who may pass.
+- **Health check:** an address that reports whether the application works.
+- **Liveness and readiness:** "restart me if this fails" against "send me no traffic yet".
+- **BackgroundService:** the .NET class for work that runs beside requests.
+- **Graceful shutdown:** finishing current work before stopping.
+- **Rate limiting middleware:** limits how many requests a caller may send.
 
 ## 16. Self-check questions and an exercise
 1. Why does middleware order matter, and give one example where the wrong order silently removes a control.

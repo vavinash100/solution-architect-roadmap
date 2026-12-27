@@ -144,7 +144,13 @@ Prompt injection through documents, data exfiltration via crafted answers, over-
 **Trade-offs:** isolation strength vs cost. **Stakeholder questions:** Which tenants/regulations? Who reviews feedback? **Checklist:** [ ] ACL tests [ ] guardrails [ ] budgets [ ] monitoring [ ] retention.
 
 ## 15. Glossary
-- Tenant isolation; ACL trimming; guardrail; PII; indirect prompt injection; rate limit; token budget.
+- **Tenant isolation:** making sure that one customer can never see another's data.
+- **ACL trimming:** removing results that this user may not see.
+- **Guardrail:** a check that stops unsafe input, output or actions.
+- **PII:** personal data that points to one person.
+- **Indirect prompt injection:** harmful instructions hidden in a document or web page that the model reads.
+- **Rate limit:** the most requests allowed in a period.
+- **Token budget:** the most text a request or task may use.
 
 ## 16. Self-check questions and an exercise
 1. How prevent cross-tenant leakage?

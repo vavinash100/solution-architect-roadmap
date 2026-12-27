@@ -84,7 +84,14 @@ Treat each server as a separate trust domain; allow-list servers; sandbox local 
 **Trade-offs:** richer hosts vs simpler servers. **Ask:** Which spec versions must we support? **Checklist:** [ ] roles documented [ ] version strategy [ ] consent flow [ ] tracing.
 
 ## 15. Glossary
-Host; client; server; JSON-RPC; notification; capability; `server/discover`; `_meta`.
+- **Host:** the AI application that the user sees.
+- **Client:** the part inside the host that talks to one server.
+- **Server:** the program that offers tools and data.
+- **JSON-RPC:** a simple format for calling functions with JSON.
+- **Notification:** a message that expects no answer.
+- **Capability:** a feature that a client or server says it supports.
+- **`server/discover`:** the request that asks what a server can do.
+- **`_meta`:** the field for extra information in an MCP message.
 
 ## 16. Self-check questions and an exercise
 1. How many servers does a client talk to?

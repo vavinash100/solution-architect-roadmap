@@ -293,7 +293,29 @@ Nothing secret may be in a Blazor WebAssembly application: the assemblies are do
 **Trade-offs:** composition clarity and development speed against another fast-moving dependency, and for the UI, simplicity against scale: the Blazor render-mode decision is really a decision about where state and latency live. **Stakeholder questions:** How many services and dependencies does a developer have to start today, and how long does that take? Who owns the production deployment, and will they accept generated infrastructure? How many concurrent users will the interactive pages have? Does anything need to work offline? Does the team have front-end specialists, and in which framework? **Checklist:** [ ] Aspire adoption justified by the composition problem, not by novelty [ ] version pinned and advisories checked [ ] service defaults in a shared library [ ] generated infrastructure reviewed against the platform standard [ ] render mode chosen per component [ ] Interactive Server connection and memory modelled at peak [ ] no secrets or server-only logic in WebAssembly [ ] reconnection experience designed [ ] first-load budget agreed for WebAssembly pages.
 
 ## 15. Glossary
-- Aspire; app model; app host; integration; service discovery; service defaults; dashboard; manifest; Azure Developer CLI; Blazor; Razor component; render mode; Static Server rendering; Interactive Server; SignalR circuit; Interactive WebAssembly; Interactive Auto; Blazor Web App template; Client project; Blazor WebAssembly Standalone; Blazor Hybrid; prerendering; reconnect modal.
+- **Aspire:** Microsoft's tools for building and running applications with several parts.
+- **App model:** the description of those parts and their connections.
+- **App host:** the project that starts them all.
+- **Integration:** a ready-made package for one service, such as Redis.
+- **Service discovery:** finding the address of a service by its name.
+- **Service defaults:** shared settings for health checks, telemetry and retries.
+- **Dashboard:** the page that shows logs, traces and state.
+- **Manifest:** a file that describes what must be deployed.
+- **Azure Developer CLI:** the `azd` tool, which creates resources and deploys an application together.
+- **Blazor:** building web pages with C#.
+- **Razor component:** a piece of user interface written in HTML and C#.
+- **Render mode:** where a component runs: on the server or in the browser.
+- **Static Server rendering:** the server sends finished HTML with no live connection.
+- **Interactive Server:** the page runs on the server and updates over a live connection.
+- **SignalR circuit:** the live connection and state of one visitor.
+- **Interactive WebAssembly:** the page runs in the browser.
+- **Interactive Auto:** starts on the server and later runs in the browser.
+- **Blazor Web App template:** the usual starting project.
+- **Client project:** the part that is sent to the browser.
+- **Blazor WebAssembly Standalone:** an application that runs only in the browser and is hosted as files.
+- **Blazor Hybrid:** Blazor inside a desktop or mobile application.
+- **Prerendering:** sending HTML first, before the page becomes interactive.
+- **Reconnect modal:** the message shown when the live connection is lost.
 
 ## 16. Self-check questions and an exercise
 1. What is Aspire's app model, and what problem does it solve?

@@ -102,7 +102,15 @@ JWT/OAuth/SSO authentication, per-user quotas, encrypted memory, redaction befor
 **Trade-offs:** simplicity vs capability; build vs buy for each component. **Stakeholder questions:** Peak users? Data sensitivity? Acceptable latency? Who is on call? **Checklist:** [ ] gateway [ ] memory TTL [ ] fallback [ ] guardrails [ ] tracing.
 
 ## 15. Glossary
-- Gateway; orchestrator; memory; semantic cache; fallback; streaming; TTL; circuit breaker; tracing.
+- **Gateway:** one front door for all API calls.
+- **Orchestrator:** the part that gives work to others and collects the results.
+- **Memory:** what an agent keeps between steps or conversations.
+- **Semantic cache:** reuses an answer for a question with the same meaning.
+- **Fallback:** a simpler answer when the real one is not available.
+- **Streaming:** sending an answer piece by piece.
+- **TTL:** how long a value is kept before it expires.
+- **Circuit breaker:** stops calling a service that keeps failing.
+- **Tracing:** recording each step of a request.
 
 ## 16. Self-check questions and an exercise
 1. Why a gateway for model calls?

@@ -286,7 +286,18 @@ Keep an inventory of scheduled jobs with an owner for each. Give each job only t
 Ask: how long does it run, and how often? What happens if it is missed, or runs twice? Does it need the application's own code and database? Who watches it? How many instances run? Is the answer "cron", or is it really a queue or a workflow?
 
 ## 15. Glossary
-Cron; NCRONTAB; trigger; misfire (a run that could not start on time); catch-up or back-fill; lease (a lock that expires); leader election; idempotent; delayed job; recurring job; dead-letter queue; watermark.
+- **Cron:** a short text that describes a schedule.
+- **NCRONTAB:** the cron format of Azure Functions, with a field for seconds.
+- **Trigger:** what starts the code.
+- **Misfire (a run that could not start on time):** usually because the system was down.
+- **Catch-up or back-fill:** running the work for periods that were missed.
+- **Lease (a lock that expires):** if its owner dies, another can take over.
+- **Leader election:** choosing one instance to do the work.
+- **Idempotent:** doing it again leaves the same result as doing it once.
+- **Delayed job:** work that starts after a waiting time.
+- **Recurring job:** work that repeats on a schedule.
+- **Dead-letter queue:** the place for messages that could not be handled.
+- **Watermark:** a mark that says up to where data has been processed.
 
 ## 16. Self-check questions and an exercise
 1. Your app scales to three instances and uses `PeriodicTimer`. How often does the job run?

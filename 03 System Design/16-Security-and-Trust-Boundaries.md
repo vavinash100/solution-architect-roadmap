@@ -132,9 +132,9 @@ flowchart TB
 - [ ] Logging and alerting on security events.
 
 ## 15. Glossary
-- **Trust boundary.** **AuthN / AuthZ.** **Least privilege.** **Defence in depth.** **Zero trust.**
-- **STRIDE:** Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.
-- **Managed identity.** **RBAC.** **WAF.**
+- **Trust boundary. AuthN / AuthZ. Least privilege. Defence in depth. Zero trust:** the line between areas of different trust; who you are and what you may do; only the rights you need; several layers of protection; check every request.
+- **STRIDE:** Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege; a memory aid for finding threats.
+- **Managed identity. RBAC. WAF:** an identity with no password to store; rights given through roles; a firewall that filters web requests.
 
 ## 16. Self-check questions and an exercise
 1. Authentication vs authorisation?

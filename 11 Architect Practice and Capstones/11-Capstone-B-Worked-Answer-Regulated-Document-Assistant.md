@@ -157,7 +157,13 @@ Complete a data protection impact assessment and record the intended use. Decide
 **Mark your own pack:** [ ] clear scope limits [ ] filter before model [ ] refusal target [ ] change process [ ] deployment region confirmed [ ] owner for quality.
 
 ## 15. Glossary
-RAG; groundedness; citation; DPIA (data protection impact assessment); prompt injection; access control list; regional deployment.
+- **RAG:** retrieval-augmented generation: find the right text first, then let the model answer from it.
+- **Groundedness:** whether the answer is supported by the sources.
+- **Citation:** the source shown beside an answer.
+- **DPIA (data protection impact assessment):** a study of the risks to people before you use their data in a new way.
+- **Prompt injection:** for example, a web page that says "ignore your rules".
+- **Access control list:** the list of who may read a document.
+- **Regional deployment:** processing stays in one region.
 
 ## 16. Self-check questions and an exercise
 1. Why filter before the model?

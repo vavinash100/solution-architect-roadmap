@@ -172,9 +172,9 @@ Actions: each with owner, date and type (prevent, detect, reduce impact)
 - [ ] A drill in the last quarter.
 
 ## 15. Glossary
-- **Incident commander.**
-- **MTTA / MTTR:** time to acknowledge / restore (state which you mean).
-- **Mitigation, runbook, blameless review.**
+- **Incident commander:** the person who leads the response and makes the decisions.
+- **MTTA / MTTR:** time to acknowledge / restore (state which you mean); two common measures of how quickly a team reacts and recovers.
+- **Mitigation, runbook, blameless review:** an action that reduces the harm; written steps for a known problem; a review that looks for causes and not for someone to blame.
 
 ## 16. Self-check questions and an exercise
 1. Why should the commander not debug?

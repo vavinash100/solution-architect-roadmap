@@ -123,7 +123,14 @@ Name an owner for the design system, the browser support list, dependency update
 **Ask:** How sensitive is the data? Which markets and devices? What is the legal accessibility duty? How many teams release? **Checklist:** [ ] rendering [ ] token handling [ ] gateway or BFF [ ] performance budget [ ] accessibility [ ] monitoring [ ] rollback.
 
 ## 15. Glossary
-BFF; CSRF; CSP (Content Security Policy); XSS (cross-site scripting); PKCE; micro-frontend; design system; WAF.
+- **BFF:** a small server made for one user interface; it also keeps tokens out of the browser.
+- **CSRF:** another site makes your browser send a request you did not want.
+- **CSP (Content Security Policy):** a header that says which scripts a page may run.
+- **XSS (cross-site scripting):** an attacker's script runs in your page.
+- **PKCE:** a one-time secret that protects the sign-in code from being stolen.
+- **Micro-frontend:** a part of a website owned and released by one team.
+- **Design system:** shared components, colours and rules for the user interface.
+- **WAF:** a firewall that filters harmful web requests.
 
 ## 16. Self-check questions and an exercise
 1. What does the browser hold when a BFF is used?

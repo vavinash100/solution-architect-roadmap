@@ -154,7 +154,13 @@ Validate content type and size; malware scanning (Defender for Storage; check pl
 **Trade-offs:** polling simplicity vs webhooks; strong ETag validation vs overhead. **Ask:** Max file size? Typical job duration? **Checklist:** [ ] idempotency keys [ ] ETags [ ] job lifecycle [ ] upload scanning [ ] batch caps.
 
 ## 15. Glossary
-ETag; conditional request; 202 Accepted; presigned/SAS URL; request-reply; bulk endpoint; 412.
+- **ETag:** a version stamp for a resource.
+- **Conditional request:** "do this only if nothing has changed since I looked".
+- **202 Accepted:** the work has started and will finish later.
+- **Presigned/SAS URL:** a link that lets the client upload or download directly for a short time.
+- **Request-reply:** the caller starts the work and comes back later for the result.
+- **Bulk endpoint:** one call that handles many items.
+- **412:** Precondition Failed: the item has changed since you read it.
 
 ## 16. Self-check questions and an exercise
 1. What does 412 mean?

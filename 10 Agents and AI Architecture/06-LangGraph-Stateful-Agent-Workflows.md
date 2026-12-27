@@ -104,7 +104,15 @@ Checkpoints contain conversation data: encrypt and set retention; authenticate t
 **Trade-offs:** control vs flexibility. **Stakeholder questions:** What must pause for humans? How long can a run live? **Checklist:** [ ] state schema [ ] limits [ ] checkpoints [ ] approvals [ ] tests.
 
 ## 15. Glossary
-- StateGraph; node; edge; conditional edge; checkpoint; interrupt; thread; subgraph; supervisor.
+- **StateGraph:** LangGraph's workflow of nodes that share state.
+- **Node:** one machine in a cluster.
+- **Edge:** computing close to where the data is made.
+- **Conditional edge:** a connection that is chosen by the current state.
+- **Checkpoint:** the saved position up to which work is done.
+- **Interrupt:** a pause that waits for a person.
+- **Thread:** the saved state of one conversation.
+- **Subgraph:** a workflow used inside another.
+- **Supervisor:** the part that gives work to others and collects the results.
 
 ## 16. Self-check questions and an exercise
 1. What does a checkpointer give?

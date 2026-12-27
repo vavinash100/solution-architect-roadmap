@@ -267,7 +267,26 @@ Never trust client messages; cap sizes and rates; validate JSON; authorise group
 **Trade-offs:** simplicity vs interactivity: SSE is simplest for pushing; WebSocket is needed for true two-way; managed services trade cost for operational relief. **Stakeholder questions:** Who sends data, how often, how large? How many concurrent users? What is acceptable delay and message loss? What happens on disconnect? Which gateways sit in the path? **Checklist:** [ ] direction and frequency known [ ] transport chosen with reason [ ] reconnect and resume [ ] auth and origin checks [ ] backplane or managed service [ ] load tested [ ] connection cost estimated.
 
 ## 15. Glossary
-- Simplex; half-duplex; full-duplex; polling; long polling; SSE; EventSource; WebSocket; frame; upgrade handshake; ping/pong; backplane; fan-out; presence; heartbeat; backoff with jitter; MQTT; WebTransport; WebRTC; sticky session.
+- **Simplex:** data flows in one direction only.
+- **Half-duplex:** both sides can send, but only one at a time.
+- **Full-duplex:** both sides can send at the same time.
+- **Polling:** asking again and again.
+- **Long polling:** asking once, while the server waits until it has news.
+- **SSE:** server-sent events: the server keeps sending updates over one HTTP connection.
+- **EventSource:** the browser feature that receives server-sent events.
+- **WebSocket:** a connection that stays open so that both sides can send at any time.
+- **Frame:** one piece of data on a WebSocket.
+- **Upgrade handshake:** the request that turns HTTP into a WebSocket.
+- **Ping/pong:** small messages that check whether a connection still lives.
+- **Backplane:** passes messages between servers, so that all clients receive them.
+- **Fan-out:** one message leads to many pieces of work.
+- **Presence:** knowing who is online.
+- **Heartbeat:** a regular "I am alive" message.
+- **Backoff with jitter:** waiting longer each time, with some randomness.
+- **MQTT:** a light protocol for devices.
+- **WebTransport:** a newer way to send streams over HTTP/3.
+- **WebRTC:** direct audio, video and data between browsers.
+- **Sticky session:** a visitor always returns to the same server.
 
 ## 16. Self-check questions and an exercise
 1. Give one example each of simplex, half-duplex and full-duplex communication.

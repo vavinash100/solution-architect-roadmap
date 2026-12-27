@@ -23,6 +23,11 @@ Each style optimises something different: simplicity and caching, flexible queri
 **Plain language.** Three ways for programs to talk: resource URLs (REST), one flexible query endpoint (GraphQL), or typed remote function calls (gRPC).
 **Technical definition.** REST: HTTP resources, JSON. GraphQL: schema + queries/mutations over one endpoint. gRPC: Protocol Buffers over HTTP/2 with streaming.
 
+**Analogy.** Three ways to eat.
+- **REST** is a menu: fixed dishes, easy to understand, and the kitchen can prepare the popular ones in advance (caching).
+- **GraphQL** is a buffet: you take exactly what you want on one plate. The kitchen cannot predict what you will take.
+- **gRPC** is the kitchen's own intercom: short, fast and in a fixed code. Guests do not use it.
+
 ## 6. How it works
 | Aspect | REST | GraphQL | gRPC |
 |---|---|---|---|
@@ -47,6 +52,34 @@ flowchart TD
 ```
 
 </details>
+
+### Walk through it: one screen, three styles
+The shop's mobile app shows Asha's name, her last three orders and the delivery status of each.
+
+**REST:** `GET /customers/7`, then `GET /customers/7/orders?limit=3`, then three calls for the deliveries. That is five calls, each simple and each one cacheable. On a slow phone network, five round trips are felt.
+
+**GraphQL:** one call that names exactly what is needed.
+```graphql
+query {
+  customer(id: 7) {
+    name
+    orders(last: 3) { id total delivery { status } }
+  }
+}
+```
+It is comfortable for the app. The server now has work to do: if it loads the delivery for each order separately, the five calls have only moved to the database (the N+1 problem).
+
+**gRPC:** the contract is a file, and the code on both sides is generated from it.
+```protobuf
+service Orders {
+  rpc GetSummary (SummaryRequest) returns (SummaryReply);
+}
+```
+It is small and fast. A browser cannot call it directly, and you cannot simply try it in the address bar.
+
+**What the shop does:** REST for partners, gRPC between two busy internal services, and for the app a small **BFF** that makes the five calls inside the data centre, where they are fast. No GraphQL yet: there is only one app.
+
+**A simple rule.** Start with REST. Change when you can name the problem that REST gives you.
 
 ## 7. Need and when to use it
 REST by default; GraphQL as a BFF over services; gRPC between internal services. **Avoid** GraphQL without depth/cost limits, and gRPC for public browser APIs.
@@ -80,6 +113,13 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: the query that stopped the database
+1. **What happened.** The shop's first GraphQL API had no limits. Someone sent a query for customers, their orders, the products of those orders, the customers who bought those products, and so on, seven levels deep.
+2. **Signal.** One single request, and the database is at 100 percent. The number of requests looks normal, so the usual rate limit does not help.
+3. **Contain.** Set a timeout for queries and block that client.
+4. **Fix.** Limit the **depth** and the **cost** of a query, where each field has a price. Load related items in one batch (a *data loader*).
+5. **Prevent.** For your own apps, allow only queries that were registered in advance (*persisted queries*). Alert on the cost per request, not only on the number of requests.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
@@ -102,7 +142,14 @@ GraphQL: depth/complexity limits, persisted queries, field-level auth, rate limi
 **Trade-offs:** flexibility vs control; performance vs ecosystem/tooling. **Ask:** Consumers, latency needs, team experience, caching importance? **Checklist:** [ ] consumer analysis [ ] limits [ ] schema governance.
 
 ## 15. Glossary
-REST; GraphQL; gRPC; Protobuf; BFF; resolver; subscription; HTTP/2.
+- **REST:** a style of API built on resources and the standard HTTP methods.
+- **GraphQL:** a query language in which the client chooses the fields.
+- **gRPC:** fast calls between services with a strict contract.
+- **Protobuf:** the compact format and contract language that gRPC uses.
+- **BFF:** a small server made for one user interface; it also keeps tokens out of the browser.
+- **Resolver:** the function that fetches one field in GraphQL.
+- **Subscription:** a GraphQL request that stays open and receives new data.
+- **HTTP/2:** a version of HTTP that carries many requests on one connection.
 
 ## 16. Self-check questions and an exercise
 1. Why is GraphQL hard to cache?
@@ -114,6 +161,8 @@ REST; GraphQL; gRPC; Protobuf; BFF; resolver; subscription; HTTP/2.
 ## 17. Further reading
 - graphql.org; grpc.io (verify).
 - Microsoft Learn: gRPC for .NET (verify).
+
+- [Compare gRPC services with HTTP APIs](https://learn.microsoft.com/aspnet/core/grpc/comparison) (Microsoft Learn, verify) and [GraphQL best practices](https://graphql.org/learn/best-practices/) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Security limits, BFF pattern, cloud mapping. **Verify:** APIM gRPC support level.

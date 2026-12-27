@@ -181,7 +181,16 @@ Templates escape values by default. Files in the build, including environment fi
 **Ask:** How many teams? Which version are we on, and who upgrades it? Modules to standalone migration needed? **Checklist:** [ ] supported version [ ] feature boundaries [ ] auth interceptor [ ] testing [ ] upgrade budget.
 
 ## 15. Glossary
-Signal; computed; DI; standalone component; NgModule; zoneless; OnPush; guard; interceptor; RxJS.
+- **Signal:** a value that tells Angular exactly what to update.
+- **Computed:** a value that is worked out from signals.
+- **DI:** parts receive what they need from outside instead of creating it.
+- **Standalone component:** an Angular component that needs no module.
+- **NgModule:** the older way to group Angular parts.
+- **Zoneless:** Angular without the Zone.js library, which saves work and size.
+- **OnPush:** checking a component only when its inputs change.
+- **Guard:** decides whether a page may be opened.
+- **Interceptor:** code that runs for every HTTP call.
+- **RxJS:** a library for working with streams of values.
 
 ## 16. Self-check questions and an exercise
 1. What does `computed` do?

@@ -101,7 +101,15 @@ Authenticate producers; encrypt; PII in events; retention policy aligned with pr
 **Trade-offs:** latency vs complexity and cost. **Stakeholder questions:** How fresh must results be? What if events duplicate or arrive late? **Checklist:** [ ] partition key [ ] idempotent sink [ ] watermark [ ] lag alert [ ] schema registry.
 
 ## 15. Glossary
-- Event; partition; offset; consumer group; window; watermark; CDC; idempotent; dead-letter.
+- **Event:** a fact: something happened.
+- **Partition:** one part of a stream or a data set.
+- **Offset:** a reader's position in a stream.
+- **Consumer group:** readers that share the work of one stream.
+- **Window:** a period of time over which events are grouped.
+- **Watermark:** a mark that says up to where data has been processed.
+- **CDC:** reading each change from a database as it happens.
+- **Idempotent:** doing it again leaves the same result as doing it once.
+- **Dead-letter:** the place for messages that could not be handled.
 
 ## 16. Self-check questions and an exercise
 1. Queue vs event stream?

@@ -158,7 +158,15 @@ Least privilege pipeline identities; protected branches; pinned action versions;
 **Trade-offs:** speed vs gates. **Ask:** Release frequency? Compliance approvals? **Checklist:** [ ] immutable artefacts [ ] OIDC [ ] strategy chosen [ ] rollback tested [ ] migrations safe.
 
 ## 15. Glossary
-CI; CD; artefact; canary; blue-green; feature flag; rollback; expand/contract; OIDC.
+- **CI:** continuous integration: every change is built and tested automatically.
+- **CD:** continuous delivery: every good change can be released automatically.
+- **Artefact:** the built package that is released.
+- **Canary:** giving a new version to a small share of users first.
+- **Blue-green:** two full environments: switch traffic from the old one to the new one.
+- **Feature flag:** a switch that turns a feature on or off without a release.
+- **Rollback:** going back to the last good version.
+- **Expand/contract:** add the new structure first, move over, and remove the old one later.
+- **OIDC:** OpenID Connect: the standard for signing people in, built on OAuth 2.0.
 
 ## 16. Self-check questions and an exercise
 1. Why not store cloud secrets in CI?

@@ -152,7 +152,15 @@ Set the value from the validated token at the start of each connection use: `EXE
 **Mark your own pack:** [ ] tenancy model per plan [ ] isolation proven by test [ ] noisy tenant handled [ ] customer key loss explained [ ] onboarding and offboarding [ ] cost per tenant.
 
 ## 15. Glossary
-Tenant; stamp; tenant catalogue; pooled; noisy neighbour; row-level security; customer-managed key; ring deployment; checkpoint.
+- **Tenant:** one organisation's own space, separated from all others.
+- **Stamp:** a complete copy of the system for a group of customers.
+- **Tenant catalogue:** the list of customers and where their data is.
+- **Pooled:** customers share resources.
+- **Noisy neighbour:** one customer uses so much that others suffer.
+- **Row-level security:** each user sees only the rows that a rule allows.
+- **Customer-managed key:** an encryption key that you control.
+- **Ring deployment:** releasing to larger and larger groups.
+- **Checkpoint:** the saved position up to which work is done.
 
 ## 16. Self-check questions and an exercise
 1. Where must the tenant id come from?

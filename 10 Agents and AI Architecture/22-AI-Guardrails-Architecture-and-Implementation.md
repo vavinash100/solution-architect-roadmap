@@ -104,7 +104,14 @@ Guardrails can be bypassed (encoding tricks, multi-turn attacks): test continuou
 **Trade-offs:** safety vs usefulness vs latency. **Stakeholder questions:** What harms matter to this business? Who owns policy? **Checklist:** [ ] policies [ ] input+output+action checks [ ] tests [ ] metrics [ ] review loop.
 
 ## 15. Glossary
-- Guardrail; jailbreak; prompt injection; PII; red teaming; fail closed; false positive; policy-as-code.
+- **Guardrail:** a check that stops unsafe input, output or actions.
+- **Jailbreak:** a trick that makes a model ignore its rules.
+- **Prompt injection:** for example, a web page that says "ignore your rules".
+- **PII:** personal data that points to one person.
+- **Red teaming:** attacking your own system to find its weak points.
+- **Fail closed:** when a check fails, access is refused.
+- **False positive:** an alarm where nothing was wrong.
+- **Policy-as-code:** rules written in files and checked automatically.
 
 ## 16. Self-check questions and an exercise
 1. Input vs output guardrails?

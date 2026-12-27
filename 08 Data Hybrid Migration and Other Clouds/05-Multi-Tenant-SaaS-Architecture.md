@@ -107,7 +107,15 @@ Cross-tenant leakage is the top risk: enforce at multiple layers, test continuou
 **Trade-offs:** isolation vs cost vs operational simplicity. **Stakeholder questions:** Tenant size distribution? Compliance? Customisation needs? **Checklist:** [ ] model per tier [ ] isolation tests [ ] quotas [ ] metering [ ] onboarding automation.
 
 ## 15. Glossary
-- Tenant; silo; pool; bridge; noisy neighbour; row-level security; metering; tenant onboarding; deployment stamp.
+- **Tenant:** one organisation's own space, separated from all others.
+- **Silo:** each customer has separate resources.
+- **Pool:** customers share resources.
+- **Bridge:** a mixture: some parts are shared and some separate.
+- **Noisy neighbour:** one customer uses so much that others suffer.
+- **Row-level security:** each user sees only the rows that a rule allows.
+- **Metering:** measuring how much each customer uses.
+- **Tenant onboarding:** setting up a new customer.
+- **Deployment stamp:** a complete copy of the system for a group of customers.
 
 ## 16. Self-check questions and an exercise
 1. Silo vs pool?

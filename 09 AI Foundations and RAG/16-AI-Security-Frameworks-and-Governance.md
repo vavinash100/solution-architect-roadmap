@@ -102,7 +102,13 @@ Assign accountable owners; keep records for audits; privacy impact assessments; 
 **Trade-offs:** certification cost vs customer assurance. **Ask:** Which jurisdictions? Customers requiring ISO? **Checklist:** [ ] register [ ] framework mapping [ ] owners [ ] review cadence.
 
 ## 15. Glossary
-OWASP; MITRE ATLAS; NIST AI RMF; ISO/IEC 42001; EU AI Act; risk tier; AI management system.
+- **OWASP:** a non-profit project with free guidance on application security.
+- **MITRE ATLAS:** a catalogue of attacks on AI systems.
+- **NIST AI RMF:** a US framework for managing AI risk.
+- **ISO/IEC 42001:** the international standard for managing AI in an organisation.
+- **EU AI Act:** the European law on AI, with duties that depend on the risk.
+- **Risk tier:** the level of risk that decides which duties apply.
+- **AI management system:** the roles, rules and checks for AI in an organisation.
 
 ## 16. Self-check questions and an exercise
 1. Which framework is for attacker tactics?

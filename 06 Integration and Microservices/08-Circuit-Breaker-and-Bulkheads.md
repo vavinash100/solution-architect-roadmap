@@ -178,7 +178,12 @@ Do not leak internal error details in fallbacks. Standardise settings in a share
 **Trade-offs:** availability vs consistency of behaviour (fallbacks); sensitivity vs flapping. **Ask:** What is the acceptable degraded experience? **Checklist:** [ ] timeouts [ ] breaker config documented [ ] fallbacks reviewed [ ] alerts.
 
 ## 15. Glossary
-Circuit breaker; half-open; bulkhead; fallback; timeout; outlier detection.
+- **Circuit breaker:** stops calling a service that keeps failing.
+- **Half-open:** the state in which a circuit breaker lets a test call through.
+- **Bulkhead:** separate resources for each part, so that one failure cannot sink everything.
+- **Fallback:** a simpler answer when the real one is not available.
+- **Timeout:** how long to wait before giving up.
+- **Outlier detection:** removing an instance that fails more often than the others.
 
 ## 16. Self-check questions and an exercise
 1. Which states does a breaker have?

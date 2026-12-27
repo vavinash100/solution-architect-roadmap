@@ -162,7 +162,16 @@ Written authorisation for scans; synthetic test data only; retention of security
 **Trade-offs:** depth vs duration; log volume vs cost. **Ask:** SOC capacity? Regulated logging requirements? **Checklist:** [ ] authenticated DAST [ ] gates [ ] WAF [ ] detection rules [ ] runbook.
 
 ## 15. Glossary
-DAST; ZAP; WAF; SIEM; SOAR; CWPP; RASP; incident response; playbook; SARIF.
+- **DAST:** testing the running application from outside.
+- **ZAP:** a free tool for testing a running web application.
+- **WAF:** a firewall that filters harmful web requests.
+- **SIEM:** collects security logs and finds attacks in them.
+- **SOAR:** automates the response to security alerts.
+- **CWPP:** protection for servers and containers while they run.
+- **RASP:** protection built into the running application.
+- **Incident response:** the steps from detection to recovery.
+- **Playbook:** prepared steps for one kind of incident.
+- **SARIF:** a common file format for scan results.
 
 ## 16. Self-check questions and an exercise
 1. DAST vs SAST?

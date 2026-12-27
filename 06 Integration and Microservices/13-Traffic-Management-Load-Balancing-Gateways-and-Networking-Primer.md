@@ -384,7 +384,32 @@ Lock origins so only the edge can reach them; never expose backend public IPs; v
 **Trade-offs:** simplicity vs capability: each extra layer adds cost, latency and failure modes, so add a layer only for a stated need (global reach, WAF, API governance). **Stakeholder questions:** Where are users? Is traffic web or other protocols? Do we publish APIs to outsiders? Which compliance zones apply? What failover time is acceptable? Who owns DNS and certificates? **Checklist:** [ ] entry design chosen from the flowchart [ ] origins locked down [ ] WAF mode and tuning plan [ ] address plan without overlaps [ ] private DNS tested [ ] failover tested [ ] retired SKUs absent [ ] cost per layer estimated.
 
 ## 15. Glossary
-- Reverse proxy; API gateway; load balancer; Layer 4 and Layer 7; anycast; CDN; WAF; TLS termination; health probe; origin; backend pool; DNS; A, CNAME, alias record; TTL; VNet; subnet; CIDR; NSG; UDR; NAT gateway; peering; hub-and-spoke; Private Link/Endpoint; ExpressRoute; Bastion; DDoS.
+- **Reverse proxy:** receives requests and passes them to the right server.
+- **API gateway:** one front door for all API calls.
+- **Load balancer:** shares requests between several servers.
+- **Layer 4 and Layer 7:** routing by address and port, or by the content of the web request.
+- **Anycast:** one address announced from many places; the nearest one answers.
+- **CDN:** content delivery network: servers near users that keep copies.
+- **WAF:** a firewall that filters harmful web requests.
+- **TLS termination:** the point at which encryption ends.
+- **Health probe:** a regular check of whether an instance works.
+- **Origin:** the server that owns the content behind a CDN.
+- **Backend pool:** the servers behind a load balancer.
+- **DNS:** the system that turns names into addresses.
+- **A, CNAME, alias record:** a name that leads to an address, to another name, or to an Azure resource.
+- **TTL:** how long a value is kept before it expires.
+- **VNet:** your private network inside Azure.
+- **Subnet:** a smaller part of a virtual network.
+- **CIDR:** a short way to write a range of IP addresses, such as 10.0.1.0/24.
+- **NSG:** a list of rules that allow or block traffic to a subnet or a machine.
+- **UDR:** a route you add to send traffic along a path you choose.
+- **NAT gateway:** gives machines in a subnet a shared, fixed address for outgoing traffic.
+- **Peering:** a direct private connection between two virtual networks.
+- **Hub-and-spoke:** a central network with shared services, connected to one network per workload.
+- **Private Link/Endpoint:** a private address for an Azure service in your network.
+- **ExpressRoute:** a private connection to Azure that does not use the public internet.
+- **Bastion:** a service for administering machines from the browser, without a public address on them.
+- **DDoS:** flooding a service with traffic until it fails.
 
 ## 16. Self-check questions and an exercise
 1. Which Azure service fails over faster, Front Door or Traffic Manager, and why?

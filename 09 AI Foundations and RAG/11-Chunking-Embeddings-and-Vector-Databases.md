@@ -101,7 +101,17 @@ Embeddings can leak information about source text: protect the index like the do
 **Trade-offs:** recall vs latency vs cost. **Stakeholder questions:** Data volume, update rate, filtering needs, language mix? **Checklist:** [ ] chunk test [ ] metadata [ ] hybrid [ ] re-index plan [ ] deletion process.
 
 ## 15. Glossary
-- Chunk; overlap; embedding; cosine similarity; ANN; HNSW; IVF; hybrid search; BM25; reranker; recall@K.
+- **Chunk:** a piece of a document that is stored and found by itself.
+- **Overlap:** text repeated between neighbouring chunks, so that nothing is cut in half.
+- **Embedding:** a list of numbers that stands for meaning; similar things have similar numbers.
+- **Cosine similarity:** how close two vectors point in the same direction.
+- **ANN:** approximate nearest neighbour: finding very similar items quickly, not perfectly.
+- **HNSW:** a popular index for vectors, built as layers of connected points.
+- **IVF:** an index that sorts vectors into groups first.
+- **Hybrid search:** searching by words and by meaning together.
+- **BM25:** the classic way to rank documents by words.
+- **Reranker:** a second, more careful sorting of the first results.
+- **Recall@K:** how often the right text is among the first K results.
 
 ## 16. Self-check questions and an exercise
 1. Why overlap chunks?

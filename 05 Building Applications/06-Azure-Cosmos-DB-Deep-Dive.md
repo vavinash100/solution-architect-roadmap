@@ -245,7 +245,28 @@ Prefer Entra ID authentication with the data-plane role assignments to primary a
 **Trade-offs:** latency and global reach against cost and modelling discipline: Cosmos DB gives predictable performance only if the data model matches the access patterns. **Stakeholder questions:** What are the top five queries? What is the natural partition key, and does any value get disproportionate traffic? How stale may a read be? Do we really write in more than one region? What happens at ten times the data volume? **Checklist:** [ ] access patterns listed before modelling [ ] partition key justified against cardinality, distribution, query filter and growth [ ] throughput mode chosen [ ] consistency level chosen with a reason [ ] 429 handling and retries [ ] change feed consumers designed [ ] analytics separated from OLTP [ ] identity-based access and private networking.
 
 ## 15. Glossary
-- Account; database; container; item; logical partition; physical partition; partition key; synthetic key; hot partition; request unit; 429 and retry-after; autoscale; serverless; consistency level; session token; change feed; time-to-live; indexing policy; ETag and optimistic concurrency; multi-region writes; conflict resolution; analytical store.
+- **Account:** the top level that holds your databases or storage.
+- **Database:** a named collection of data.
+- **Container:** the place in a Cosmos DB database that holds items, similar to a table.
+- **Item:** one JSON document in Cosmos DB.
+- **Logical partition:** all items with the same partition key.
+- **Physical partition:** the real server storage behind a group of logical partitions.
+- **Partition key:** the value that decides where an item or message is stored.
+- **Synthetic key:** a key you build from several values to spread the load.
+- **Hot partition:** one partition that gets most of the traffic.
+- **Request unit:** the price of a Cosmos DB operation in processor, memory and disk work.
+- **429 and retry-after:** "too many requests", and how long to wait.
+- **Autoscale:** adding and removing capacity automatically.
+- **Serverless:** you see no servers, and capacity follows demand.
+- **Consistency level:** how fresh a read must be.
+- **Session token:** lets a client read its own writes.
+- **Change feed:** an ordered list of changes that you can listen to.
+- **Time-to-live:** how long a value is kept before it expires.
+- **Indexing policy:** which fields are indexed.
+- **ETag and optimistic concurrency:** a version stamp that shows whether someone else changed the item.
+- **Multi-region writes:** several regions accept writes.
+- **Conflict resolution:** the rule for two regions changing the same item.
+- **Analytical store:** a column-based copy for reports.
 
 ## 16. Self-check questions and an exercise
 1. What makes a good partition key? Give four tests.

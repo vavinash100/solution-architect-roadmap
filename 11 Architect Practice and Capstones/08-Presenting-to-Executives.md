@@ -155,10 +155,10 @@ flowchart TB
 - [ ] Appendix answers the likely questions.
 
 ## 15. Glossary
-- **Answer first / pyramid principle.**
-- **Executive summary.**
-- **Risk acceptance.**
-- **TCO:** total cost of ownership.
+- **Answer first / pyramid principle:** say the conclusion first, then the reasons.
+- **Executive summary:** one page with the decision, the reasons and the cost.
+- **Risk acceptance:** a named person agrees to live with a risk.
+- **TCO:** total cost of ownership; all costs over the whole life, not only the price.
 
 ## 16. Self-check questions and an exercise
 1. What goes in the first two sentences?

@@ -140,7 +140,15 @@ Licence compliance; private package feeds with allow-lists; protect against depe
 **Trade-offs:** coverage vs noise; update velocity vs stability. **Ask:** Languages? Regulatory SBOM requirements? **Checklist:** [ ] SAST in PR [ ] SCA + SBOM [ ] triage SLA [ ] auto-updates.
 
 ## 15. Glossary
-SAST; SCA; SBOM; CVE; transitive dependency; reachability; EPSS; KEV; dependency confusion.
+- **SAST:** testing the source code for weaknesses.
+- **SCA:** checking the libraries you use for known weaknesses.
+- **SBOM:** software bill of materials: the list of everything inside your software.
+- **CVE:** the public number of one known weakness.
+- **Transitive dependency:** a library that your library uses.
+- **Reachability:** whether your code really uses the weak part.
+- **EPSS:** an estimate of how likely a weakness is to be used.
+- **KEV:** a list of weaknesses that attackers are really using.
+- **Dependency confusion:** a public package with the name of your private one is installed by mistake.
 
 ## 16. Self-check questions and an exercise
 1. SAST vs SCA?

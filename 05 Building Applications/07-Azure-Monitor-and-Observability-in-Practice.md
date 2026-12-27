@@ -157,7 +157,15 @@ Do not log secrets or personal data; retention by policy; RBAC on workspaces.
 **Trade-offs:** detail vs ingestion cost. **Ask:** What are the SLOs? Who is on call? **Checklist:** [ ] diagnostics on [ ] tracing [ ] SLO alerts [ ] retention [ ] runbooks.
 
 ## 15. Glossary
-Metric; log; trace; KQL; workspace; diagnostic setting; action group; burn rate; OpenTelemetry.
+- **Metric:** a number measured over time.
+- **Log:** a record of something that happened.
+- **Trace:** the path of one request through all services.
+- **KQL:** Kusto Query Language: the query language for Azure logs.
+- **Workspace:** the place where logs are collected and queried.
+- **Diagnostic setting:** sends a resource's logs to a place you choose.
+- **Action group:** who is told, and how, when an alert fires.
+- **Burn rate:** how fast the error budget is being used up.
+- **OpenTelemetry:** the open standard for metrics, logs and traces.
 
 ## 16. Self-check questions and an exercise
 1. What is KQL?

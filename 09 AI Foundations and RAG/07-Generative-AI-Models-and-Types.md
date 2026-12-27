@@ -97,7 +97,15 @@ Copyright and licence of training data/outputs; watermarking and provenance for 
 **Trade-offs:** quality vs cost vs control. **Stakeholder questions:** Which content is allowed? Who is accountable for output? **Checklist:** [ ] use-case risk rating [ ] filters [ ] review step [ ] licence check.
 
 ## 15. Glossary
-- GAN; VAE; diffusion; autoregressive; latent space; multimodal; hallucination; mode collapse; watermark.
+- **GAN:** two networks that compete to make realistic images.
+- **VAE:** a network that compresses data and creates new examples from it.
+- **Diffusion:** making an image by removing noise step by step.
+- **Autoregressive:** producing one piece at a time, each based on the ones before.
+- **Latent space:** the compressed inner world of a model, where similar things are close.
+- **Multimodal:** works with several kinds of data, such as text and images.
+- **Hallucination:** a confident answer that is not true.
+- **Mode collapse:** a GAN that keeps producing the same few results.
+- **Watermark:** a mark that says up to where data has been processed.
 
 ## 16. Self-check questions and an exercise
 1. How do GANs train?

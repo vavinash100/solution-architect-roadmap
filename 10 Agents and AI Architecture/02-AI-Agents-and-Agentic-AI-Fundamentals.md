@@ -152,7 +152,15 @@ Excessive agency is the main risk ([Securing AI agents](15-Securing-AI-Agents.md
 **Trade-offs:** autonomy vs predictability. **Stakeholder questions:** What is the worst action the agent could take? Who approves? **Checklist:** [ ] limits [ ] approvals [ ] identity [ ] trace [ ] evaluation.
 
 ## 15. Glossary
-- Agent; tool; memory; planner; ReAct; reflection; function calling; human-in-the-loop; agentic AI.
+- **Agent:** a program in which a model chooses steps and uses tools to reach a goal.
+- **Tool:** a function that a model may ask to use.
+- **Memory:** what an agent keeps between steps or conversations.
+- **Planner:** the part that breaks a goal into steps.
+- **ReAct:** a pattern in which the model thinks, acts, looks at the result, and repeats.
+- **Reflection:** the model checks and improves its own work.
+- **Function calling:** the model returns the name and values of a function to run.
+- **Human-in-the-loop:** a person must approve before something happens.
+- **Agentic AI:** systems in which models plan and act towards a goal.
 
 ## 16. Self-check questions and an exercise
 1. Agent vs workflow?

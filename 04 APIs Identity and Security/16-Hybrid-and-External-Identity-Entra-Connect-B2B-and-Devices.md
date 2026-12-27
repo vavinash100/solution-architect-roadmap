@@ -292,7 +292,33 @@ Keep at least two break-glass accounts: cloud-only, excluded from Conditional Ac
 **Trade-offs:** resilience and simplicity against control: every component you keep on-premises in the sign-in path is a component that can take your cloud down, so the question is always whether the control is worth the dependency. **Stakeholder questions:** Where is the source of truth for identity, and will it still be in three years? What must keep working if the datacentre is unreachable? Who are the non-employees, and who owns their lifecycle? Which licence tier are we assuming? What is the break-glass plan? **Checklist:** [ ] sync engine chosen on features, not habit [ ] password hash synchronisation enabled whatever the method [ ] outage drill performed [ ] privileged accounts excluded from sync [ ] break-glass accounts in place and tested [ ] guests through access packages with expiry [ ] customers in a separate tenant [ ] device identity and compliance feeding Conditional Access [ ] legacy authentication blocked [ ] licence assumptions confirmed.
 
 ## 15. Glossary
-- AD DS; Entra ID; Entra Domain Services; Entra Connect Sync; Entra Cloud Sync; provisioning agent; password hash synchronisation; pass-through authentication; federation; AD FS; seamless single sign-on; staged rollout; UPN suffix; source of authority; password writeback; B2B collaboration; External ID; cross-tenant access settings; entitlement management; access package; access review; lifecycle workflow; Entra registered, joined and hybrid joined; Conditional Access; Intune compliance; break-glass account; legacy authentication.
+- **AD DS:** Active Directory Domain Services: the classic Windows directory in your own network.
+- **Entra ID:** Microsoft's cloud directory for users and applications.
+- **Entra Domain Services:** a managed Windows domain in Azure, for older applications.
+- **Entra Connect Sync:** the server that copies accounts from your directory to Entra ID.
+- **Entra Cloud Sync:** a lighter way to copy accounts, configured in the cloud.
+- **Provisioning agent:** the small program that Cloud Sync uses in your network.
+- **Password hash synchronisation:** a hash of the password hash is copied, so that sign-in works in the cloud.
+- **Pass-through authentication:** the password is checked by your own servers.
+- **Federation:** trusting another organisation's identity system.
+- **AD FS:** Microsoft's older server for federated sign-in.
+- **Seamless single sign-on:** office computers are signed in without a prompt.
+- **Staged rollout:** moving groups of users to a new sign-in method step by step.
+- **UPN suffix:** the part after the @ in a sign-in name.
+- **Source of authority:** the directory in which an account may be changed.
+- **Password writeback:** a password changed in the cloud is copied back to your directory.
+- **B2B collaboration:** guests from other organisations use their own account in your tenant.
+- **External ID:** Entra's service for customer and partner sign-in.
+- **Cross-tenant access settings:** rules about which other organisations you trust, and how far.
+- **Entitlement management:** packages of access that people can request, with approval and an end date.
+- **Access package:** a bundle of rights that a person can request.
+- **Access review:** a regular check of who still needs access.
+- **Lifecycle workflow:** automatic steps when someone joins, moves or leaves.
+- **Entra registered, joined and hybrid joined:** a personal device, a company device in the cloud directory, or a company device in both directories.
+- **Conditional Access:** rules that decide whether a sign-in is allowed, for example only with multifactor authentication.
+- **Intune compliance:** a check that a device meets your security rules.
+- **Break-glass account:** an administrator account used only in an emergency.
+- **Legacy authentication:** old sign-in methods that cannot use multifactor authentication.
 
 ## 16. Self-check questions and an exercise
 1. Why does Microsoft recommend enabling password hash synchronisation even when federation is the primary method?

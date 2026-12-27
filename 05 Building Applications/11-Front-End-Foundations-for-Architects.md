@@ -123,7 +123,15 @@ Everything sent to the browser can be read by the user. Validate and authorise o
 **Ask:** Public or internal? Search visibility needed? Which devices and networks? Who maintains it? **Checklist:** [ ] rendering style [ ] hosting [ ] sign-in [ ] API shape [ ] performance budget [ ] accessibility target.
 
 ## 15. Glossary
-CDN; CORS; CSR; SSR; SSG; SPA (single-page application); DOM; hydration; bundle.
+- **CDN:** content delivery network: servers near users that keep copies.
+- **CORS:** browser rules about which other sites may read your API's answers.
+- **CSR:** client-side rendering: the browser builds the page.
+- **SSR:** server-side rendering: the server builds the page for each request.
+- **SSG:** static site generation: pages are built once, in advance.
+- **SPA (single-page application):** a website that loads once and then changes itself.
+- **DOM:** the browser's tree of page elements.
+- **Hydration:** making server-sent HTML interactive in the browser.
+- **Bundle:** the JavaScript file sent to the browser.
 
 ## 16. Self-check questions and an exercise
 1. Why does `fetch` need an `res.ok` check?

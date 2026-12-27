@@ -344,7 +344,21 @@ Never log whole tokens. Log `azp`, `oid`, `tid`, the decision and a correlation 
 **Trade-off:** fewer audiences are easier to use and riskier to lose. **Ask:** Which callers are machines and which act for users? Which actions move money or delete data? Who approves a new grant? How fast must access be removed? **Checklist:** [ ] audience per API or domain [ ] scopes and roles named [ ] assignment required [ ] per-operation policy [ ] data-level check [ ] OBO or managed identity downstream [ ] 401/403 tests [ ] access matrix reviewed.
 
 ## 15. Glossary
-Audience; issuer; scope; app role; delegated permission; application permission; consent; client credentials; on-behalf-of (OBO); token exchange; managed identity; JWKS; `.default`; BFF (backend for frontend); PKCE (Proof Key for Code Exchange).
+- **Audience:** who the token is meant for; an API must refuse tokens made for others.
+- **Issuer:** who made the token.
+- **Scope:** the limits of a right: what a token or an assignment covers.
+- **App role:** a role defined by your application, such as "Approver".
+- **Delegated permission:** a right that an application uses on behalf of a signed-in user.
+- **Application permission:** a right that an application has by itself, with no user.
+- **Consent:** agreeing that an application may use certain rights.
+- **Client credentials:** the way a service signs in as itself, with no user.
+- **On-behalf-of (OBO):** an API exchanges the user's token for a new one, to call the next API for that user.
+- **Token exchange:** giving one token and receiving another for a different target.
+- **Managed identity:** an identity that Azure creates and looks after for your application, with no password to store.
+- **JWKS:** the public keys that are used to check token signatures.
+- **`.default`:** asks for all the permissions already granted to the application.
+- **BFF (backend for frontend):** a small server made for one user interface; it also keeps tokens out of the browser.
+- **PKCE (Proof Key for Code Exchange):** a one-time secret that protects the sign-in code from being stolen.
 
 ## 16. Self-check questions and an exercise
 1. A token has the right signature but `aud` is another API. Response?

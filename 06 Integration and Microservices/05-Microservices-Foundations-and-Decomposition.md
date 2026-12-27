@@ -105,7 +105,12 @@ Managed identity per service; network policies; API standards and a service cata
 **Trade-offs:** team autonomy vs operational burden. **Ask:** How many teams? Release independence needed? Platform maturity? **Checklist:** [ ] reason documented; [ ] ownership map; [ ] platform ready; [ ] migration path.
 
 ## 15. Glossary
-Microservice; bounded context; strangler fig; distributed monolith; contract; service catalogue.
+- **Microservice:** a small service that one team can release by itself.
+- **Bounded context:** the area in which a word has exactly one meaning.
+- **Strangler fig:** replacing an old system piece by piece until nothing is left of it.
+- **Distributed monolith:** many services that must still be released together.
+- **Contract:** the agreed form of an interface.
+- **Service catalogue:** the list of all services and their owners.
 
 ## 16. Self-check questions and an exercise
 1. Name two reasons to split a service.

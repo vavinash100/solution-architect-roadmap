@@ -104,7 +104,16 @@ Governance: policy exceptions with expiry and owners; metrics (MFA coverage, pri
 **Trade-offs:** security vs usability vs cost; big-bang vs staged adoption. **Stakeholder questions:** Crown-jewel data? User/device mix? Regulatory drivers? **Checklist:** [ ] identity first [ ] device posture [ ] segmentation [ ] data protection [ ] detection and response [ ] roadmap.
 
 ## 15. Glossary
-- Zero Trust; PEP/PDP; Conditional Access; ZTNA; microsegmentation; PIM; DLP; SIEM; XDR; blast radius.
+- **Zero Trust:** trust nothing because of its location; check every request.
+- **PEP/PDP:** the point that enforces a decision, and the point that makes it.
+- **Conditional Access:** rules that decide whether a sign-in is allowed, for example only with multifactor authentication.
+- **ZTNA:** zero trust network access: access to one application, not to the whole network.
+- **Microsegmentation:** very small network zones, down to one workload.
+- **PIM:** Privileged Identity Management: administrator rights that you switch on only for a limited time.
+- **DLP:** data loss prevention: stopping sensitive data from leaving.
+- **SIEM:** collects security logs and finds attacks in them.
+- **XDR:** finds and connects attacks across devices, identities, email and cloud.
+- **Blast radius:** how much is affected when one thing fails.
 
 ## 16. Self-check questions and an exercise
 1. Three Zero Trust principles?

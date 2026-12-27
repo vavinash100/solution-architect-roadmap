@@ -108,7 +108,15 @@ Agent inventory and owners; periodic access reviews for agent identities; incide
 **Trade-offs:** autonomy and speed vs oversight. **Ask:** Which actions are irreversible? Who is accountable for the agent? **Checklist:** [ ] identity [ ] least privilege [ ] approvals [ ] sandbox [ ] budgets [ ] audit [ ] kill switch.
 
 ## 15. Glossary
-Agent; tool; delegated authority; on-behalf-of (OBO); goal hijack; memory poisoning; sandbox; kill switch; approval fatigue.
+- **Agent:** a program in which a model chooses steps and uses tools to reach a goal.
+- **Tool:** a function that a model may ask to use.
+- **Delegated authority:** an agent acts with rights that a person gave to it.
+- **On-behalf-of (OBO):** an API exchanges the user's token for a new one, to call the next API for that user.
+- **Goal hijack:** an attacker changes what the agent is trying to do.
+- **Memory poisoning:** false information placed in an agent's memory.
+- **Sandbox:** a closed area where code can do no harm.
+- **Kill switch:** a quick way to stop an agent.
+- **Approval fatigue:** people say yes without reading, because they are asked too often.
 
 ## 16. Self-check questions and an exercise
 1. Why does an agent need its own identity?

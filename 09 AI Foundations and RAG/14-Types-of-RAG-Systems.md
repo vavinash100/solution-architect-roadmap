@@ -290,7 +290,24 @@ Retrieved text is untrusted input (indirect prompt injection); apply access cont
 **Trade-offs:** quality vs latency and cost: each variant buys accuracy or capability at a price in calls, time and operational risk. **Stakeholder questions:** What failure are we fixing? How will we measure it? What is the latency and cost ceiling? Which data sources and permissions are involved? Who owns the evaluation set? **Checklist:** [ ] baseline measured [ ] one change at a time [ ] hybrid + reranker + citations considered first [ ] loops capped [ ] security trimming [ ] groundedness check [ ] cost per answer tracked.
 
 ## 15. Glossary
-- RAG; chunk; retrieval; reranker; hybrid search; BM25; reciprocal rank fusion; query rewriting; groundedness; hallucination; multi-hop; agentic; router; federated; knowledge graph; reflection tokens; long context; memory.
+- **RAG:** retrieval-augmented generation: find the right text first, then let the model answer from it.
+- **Chunk:** a piece of a document that is stored and found by itself.
+- **Retrieval:** finding the right pieces of information.
+- **Reranker:** a second, more careful sorting of the first results.
+- **Hybrid search:** searching by words and by meaning together.
+- **BM25:** the classic way to rank documents by words.
+- **Reciprocal rank fusion:** combining two result lists by their positions.
+- **Query rewriting:** improving the question before searching.
+- **Groundedness:** whether the answer is supported by the sources.
+- **Hallucination:** a confident answer that is not true.
+- **Multi-hop:** a question that needs several steps of searching.
+- **Agentic:** the model decides the next step itself.
+- **Router:** chooses the right model, tool or path.
+- **Federated:** searching several sources at once.
+- **Knowledge graph:** facts stored as things and the links between them.
+- **Reflection tokens:** marks with which a model judges its own work.
+- **Long context:** giving the model very much text instead of searching.
+- **Memory:** what an agent keeps between steps or conversations.
 
 ## 16. Self-check questions and an exercise
 1. Which three variants would you add first to a standard RAG that misses exact product codes and gives unsupported answers?

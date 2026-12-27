@@ -93,7 +93,13 @@ Use user-delegated tokens to downstream APIs (not a shared admin key); log every
 **Trade-offs:** hand-built control vs APIM speed. **Ask:** Who calls it? What identity reaches the backend? **Checklist:** [ ] scope [ ] schemas [ ] auth [ ] tests [ ] catalogue [ ] monitoring.
 
 ## 15. Glossary
-SDK; handler; schema (zod/JSON Schema); Inspector; registry; delegated token; scale to zero.
+- **SDK:** software development kit: the tools and libraries for building something.
+- **Handler:** the function that answers a request.
+- **Schema (zod/JSON Schema):** the description of the inputs that a tool accepts.
+- **Inspector:** a tool for trying out an MCP server.
+- **Registry:** the place where images are stored.
+- **Delegated token:** a token used on behalf of a signed-in user.
+- **Scale to zero:** no running copies, and no compute cost, when nobody uses it.
 
 ## 16. Self-check questions and an exercise
 1. Why keep tools narrow?

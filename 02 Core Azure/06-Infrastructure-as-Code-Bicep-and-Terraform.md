@@ -152,7 +152,14 @@ No secrets in templates; use Key Vault references; protect state; scan IaC (e.g.
 **Trade-offs:** native depth vs multi-cloud. **Ask:** Team skills? Multi-cloud plans? **Checklist:** [ ] modules [ ] remote state [ ] preview in PR [ ] policy scan [ ] OIDC identity.
 
 ## 15. Glossary
-IaC; declarative; idempotent; drift; state; module; what-if; provider.
+- **IaC:** infrastructure as code: describing cloud resources in files kept in Git.
+- **Declarative:** you describe the result you want, and the tool finds the steps.
+- **Idempotent:** doing it again leaves the same result as doing it once.
+- **Drift:** a difference between the real environment and its definition in code.
+- **State:** Terraform's record of what it has created.
+- **Module:** a reusable building block of code.
+- **What-if:** a preview of the changes a deployment would make.
+- **Provider:** the plug-in that lets a tool talk to one platform.
 
 ## 16. Self-check questions and an exercise
 1. What does `what-if` do?

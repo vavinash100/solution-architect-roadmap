@@ -256,7 +256,24 @@ Apply [NIST SP 800-218A](https://csrc.nist.gov/pubs/sp/800/218/a/final) (verify 
 **Trade-offs:** speed and capability vs control: AI shortens cycles but moves effort to specification, review and evaluation. **Stakeholder questions:** What is the risk tier? How do we measure quality? Who approves AI-made decisions and changes? What context do agents may see? How do we audit what AI did? **Checklist:** [ ] meaning clarified [ ] risk tier [ ] evaluation set in CI [ ] data rights [ ] guardrails and red team [ ] review gates for AI-written code [ ] decision log [ ] monitoring and retirement plan.
 
 ## 15. Glossary
-- AIDLC; AI-DLC; Inception; Construction; Operations; Mob Elaboration; Mob Construction; bolt; Unit of Work; persistent context; MLOps; LLMOps; evaluation set; drift; red teaming; model card; human-in-the-loop; AI-assisted vs AI-autonomous.
+- **AIDLC:** AI development life cycle: the steps for building an AI system.
+- **AI-DLC:** AWS's method for building software with AI in every step.
+- **Inception:** the first phase: agree on what to build.
+- **Construction:** the second phase: design, code and test.
+- **Operations:** the third phase: release and run.
+- **Mob Elaboration:** the whole team refines requirements together with AI.
+- **Mob Construction:** the whole team builds together with AI.
+- **Bolt:** a very short work cycle of hours or days.
+- **Unit of Work:** a set of changes that is saved together.
+- **Persistent context:** project knowledge kept in files that the AI reads every time.
+- **MLOps:** running machine learning reliably: versions, tests, releases and monitoring.
+- **LLMOps:** the same for systems built on language models.
+- **Evaluation set:** questions with good answers, used to test every change.
+- **Drift:** real data or behaviour slowly moves away from what the model was trained or tested on.
+- **Red teaming:** attacking your own system to find its weak points.
+- **Model card:** a short description of what a model is for and where it fails.
+- **Human-in-the-loop:** a person must approve before something happens.
+- **AI-assisted vs AI-autonomous:** a person leads and AI helps, or AI works alone within limits.
 
 ## 16. Self-check questions and an exercise
 1. Give both meanings of AIDLC.

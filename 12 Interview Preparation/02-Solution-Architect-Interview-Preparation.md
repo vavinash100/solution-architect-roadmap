@@ -97,7 +97,12 @@ Do not disclose confidential details from current or past employers.
 **Trade-offs:** depth vs breadth; confidence vs humility. **Stakeholder questions:** What does this role decide? How are architects measured here? **Checklist:** [ ] story bank [ ] design framework [ ] trade-off phrasing [ ] questions for them.
 
 ## 15. Glossary
-- STAR; whiteboard design; trade-off; assumption; build vs buy; availability target.
+- **STAR:** situation, task, action and result: a way to tell a story in an interview.
+- **Whiteboard design:** solving a design problem live, in front of others.
+- **Trade-off:** you gain one thing and give up another.
+- **Assumption:** something you treat as true but have not confirmed.
+- **Build vs buy:** making it yourself or using a product.
+- **Availability target:** the share of time that the service must work.
 
 ## 16. Self-check questions and an exercise
 1. How do you phrase a trade-off to an executive?

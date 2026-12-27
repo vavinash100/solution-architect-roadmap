@@ -146,7 +146,17 @@ Pod Security Standards, Azure Policy for Kubernetes, restrict egress, scan image
 **Trade-offs:** power vs operational load. **Ask:** Platform team capacity? Compliance? Need portability? **Checklist:** [ ] justified over simpler options [ ] identity [ ] network policy [ ] upgrade plan [ ] GitOps [ ] observability.
 
 ## 15. Glossary
-Pod; node; deployment; service; ingress; namespace; HPA; KEDA; GitOps; workload identity; PDB.
+- **Pod:** the smallest unit in Kubernetes: one or more containers that run together.
+- **Node:** one machine in a cluster.
+- **Deployment:** the setting that keeps a number of identical pods running.
+- **Service:** a fixed name and address in front of changing pods.
+- **Ingress:** the way traffic enters a cluster.
+- **Namespace:** a named area that separates resources in a cluster.
+- **HPA:** Horizontal Pod Autoscaler: changes the number of pods.
+- **KEDA:** a tool that scales containers by events, such as the length of a queue.
+- **GitOps:** Git holds the wanted state, and a tool makes the cluster match it.
+- **Workload identity:** an identity for a program, with no stored secret.
+- **PDB:** a rule for how many pods must stay up during maintenance.
 
 ## 16. Self-check questions and an exercise
 1. What does a Deployment do?

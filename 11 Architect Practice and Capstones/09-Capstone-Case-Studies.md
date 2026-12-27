@@ -109,7 +109,14 @@ Use fictional data only; do not use real customer information in practice packs.
 **Trade-offs:** breadth vs depth in time-boxed work. **Stakeholder questions:** What would you ask the customer next? Which decision is least reversible? **Checklist:** [ ] requirements [ ] diagrams [ ] ADRs [ ] WAF [ ] threats [ ] cost drivers [ ] risks.
 
 ## 15. Glossary
-- Architecture pack; quality attribute scenario; ADR; C4; STRIDE; RPO/RTO; assumption; trade-off.
+- **Architecture pack:** the set of documents that explains a design.
+- **Quality attribute scenario:** a testable sentence about how the system must behave.
+- **ADR:** architecture decision record: one decision, its reasons and its consequences.
+- **C4:** a way to draw architecture at four levels: context, containers, components and code.
+- **STRIDE:** a memory aid for threats: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege.
+- **RPO/RTO:** how much data may be lost, and how long the service may be down.
+- **Assumption:** something you treat as true but have not confirmed.
+- **Trade-off:** you gain one thing and give up another.
 
 ## 16. Self-check questions and an exercise
 1. Which decision in Case A is hardest to reverse?

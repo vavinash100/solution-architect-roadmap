@@ -326,7 +326,26 @@ Validate `iss`, `aud`, `exp`, signature and algorithm (reject `none`); never acc
 **Trade-offs:** security and user experience vs implementation effort: SSO and OIDC cost setup time but remove password sprawl; API keys are easy but weak. **Stakeholder questions:** Who are the callers (staff, customers, partners, machines)? What data do APIs expose? What must be revocable instantly? Which apps can only speak SAML? **Checklist:** [ ] one IdP for each population [ ] code + PKCE for user flows [ ] managed identity for services [ ] token validation at API and gateway [ ] API keys only for identification and metering [ ] lifetimes and rotation defined.
 
 ## 15. Glossary
-- Authentication; authorisation; IdP; SSO; SAML assertion; OAuth 2.0; OIDC; access token; ID token; scope; claim; audience (`aud`); issuer (`iss`); JWT; JWKS; PKCE; client credentials; API key; bearer token; consent.
+- **Authentication:** proving who you are.
+- **Authorisation:** deciding what you may do.
+- **IdP:** the system that signs people in, such as Entra ID.
+- **SSO:** single sign-on: sign in once and use many applications.
+- **SAML assertion:** the signed XML document that says who signed in.
+- **OAuth 2.0:** the standard for letting an application act with limited rights.
+- **OIDC:** OpenID Connect: the standard for signing people in, built on OAuth 2.0.
+- **Access token:** shows an API what the caller may do.
+- **ID token:** tells the application who signed in.
+- **Scope:** the limits of a right: what a token or an assignment covers.
+- **Claim:** one fact inside a token, such as the user's id.
+- **Audience (`aud`):** who the token is meant for; an API must refuse tokens made for others.
+- **Issuer (`iss`):** who made the token.
+- **JWT:** JSON Web Token: a signed text with facts about the caller.
+- **JWKS:** the public keys that are used to check token signatures.
+- **PKCE:** a one-time secret that protects the sign-in code from being stolen.
+- **Client credentials:** the way a service signs in as itself, with no user.
+- **API key:** a secret text that identifies the calling application, not the user.
+- **Bearer token:** whoever holds it can use it, like cash.
+- **Consent:** agreeing that an application may use certain rights.
 
 ## 16. Self-check questions and an exercise
 1. Is OAuth 2.0 an authentication protocol? Why or why not?

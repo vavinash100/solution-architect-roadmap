@@ -23,6 +23,15 @@ Knowing where your work sits between strategy and delivery explains who you must
 **Plain language.** Enterprise architects set direction across the whole organisation; solution architects design one solution that fits that direction and meets a business need.
 **Technical definition.** *Solution architect*: owns end-to-end design of a solution (functional, non-functional, integration, security, cost). *Enterprise architect*: capability maps, standards, roadmap. Frameworks: TOGAF (method), Zachman (taxonomy), ArchiMate (modelling language), Azure Cloud Adoption Framework (cloud-specific).
 
+**Analogy.** The enterprise architect is the city planner. The solution architect designs one building that must fit into the plan. The technical lead runs the building site. In a small company one person does all three, and it helps to know which hat you are wearing.
+
+| Role | Thinks about | Time | Typical question |
+|---|---|---|---|
+| Enterprise architect | The whole organisation | Years | Do we need five customer databases? |
+| **Solution architect** | One solution, end to end | Months | How do we build this, safely and within budget? |
+| Domain or cloud architect | One area, such as network or data | Months | What is the standard way to connect? |
+| Technical lead | One team's code | Weeks | How do we split this work? |
+
 ## 6. How it works
 TOGAF ADM phases: Preliminary → A Architecture Vision → B Business Architecture → C Information Systems (data, application) → D Technology Architecture → E Opportunities and Solutions → F Migration Planning → G Implementation Governance → H Architecture Change Management, with Requirements Management at the centre.
 ![Animated diagram: 6. How it works](../images/02-11-1.svg)
@@ -37,6 +46,19 @@ flowchart LR
 
 </details>
 Solution architect daily work: clarify requirements, assess options, model the solution, write ADRs, review designs, support delivery teams, manage risks, communicate to stakeholders.
+
+### Walk through it: a week in the job
+The shop wants customers to return goods online.
+
+- **Monday, ask.** Talk to the warehouse, finance and support. You learn that 30 percent of returns arrive without a receipt. Nobody had written that down.
+- **Tuesday, compare.** Build it, buy it, or extend the order system. Write one page for each, with cost and risk.
+- **Wednesday, check the rules.** The company standard says: sign-in with Entra ID, data stays in India. One of the products fails the second rule.
+- **Thursday, draw and test the idea.** Two diagrams and one small experiment with the riskiest part, the link to the bank.
+- **Friday, decide together.** Present the recommendation, note two objections, write the ADR.
+
+Notice how little of this is drawing. **Most of the job is finding out what is really needed, and making sure people agree.**
+
+**Do you need TOGAF?** Know its words, because large organisations use them. You rarely need every phase. For one project, a vision, a target picture, a plan and a way to handle changes are usually enough.
 
 ## 7. Need and when to use it
 Use frameworks as a toolbox, not a checklist: adapt to organisation size. **Avoid** heavy ADM documentation for small projects.
@@ -71,6 +93,15 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: the ivory tower
+1. **What happened.** An architect designed the returns system alone for six weeks and handed over a finished document.
+2. **Signal.** The developers built something else. In the review everyone was polite, and nothing changed.
+3. **Why.** The design needed a message system that the team had never run, for forty returns a day. They were right to ignore it.
+4. **Repair.** Sit with the team for two days. Keep the parts that solve a real problem, and drop the rest. Write down together what was decided.
+5. **Prevent.** Show a rough sketch in the first week. Work on the riskiest part yourself. Stay until the system runs in production, and learn from its first incident.
+
+**A second failure: the principle without a cost.** "We always use the best tool" sounds good and decides nothing. A useful principle hurts a little: "We prefer managed services, **even when they cost more per month**, because we have three engineers."
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
@@ -93,7 +124,16 @@ Risk register, security review checkpoints, compliance mapping are standard arte
 **Trade-offs:** governance vs delivery speed. **Stakeholder questions:** What business outcome? Which standards apply? Who approves? **Checklist:** [ ] vision [ ] principles [ ] target state [ ] roadmap [ ] decision log.
 
 ## 15. Glossary
-- Solution architect; enterprise architect; TOGAF; ADM; ArchiMate; Zachman; principle; capability; target state; roadmap.
+- **Solution architect:** designs one solution and makes sure it can be built and run.
+- **Enterprise architect:** sets direction and standards for the whole organisation.
+- **TOGAF:** a widely used framework for enterprise architecture.
+- **ADM:** Architecture Development Method: the cycle of steps inside TOGAF.
+- **ArchiMate:** a drawing language for enterprise architecture.
+- **Zachman:** a grid for sorting architecture descriptions by question and viewpoint.
+- **Principle:** a rule that guides many decisions.
+- **Capability:** something the business must be able to do, such as "take payments".
+- **Target state:** the situation you want to reach.
+- **Roadmap:** the planned steps from today to the target.
 
 ## 16. Self-check questions and an exercise
 1. Solution vs enterprise architect?
@@ -107,6 +147,8 @@ Risk register, security review checkpoints, compliance mapping are standard arte
 ## 17. Further reading
 - opengroup.org/togaf (verify)
 - Microsoft Cloud Adoption Framework
+
+- [Azure Architecture Center](https://learn.microsoft.com/azure/architecture/) (Microsoft Learn).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

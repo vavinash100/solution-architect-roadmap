@@ -210,7 +210,28 @@ Keep commercial documents and licence inventories in a controlled location: they
 **Trade-offs:** total cost against flexibility: every commitment buys a lower rate by selling some of your future freedom to change the design, so commit only what you are confident will not change. **Stakeholder questions:** What is the steady baseline, and how confident am I? Which licences do we already own, and with Software Assurance? What does this design assume about the agreement? What would it cost if that assumption fails? Who owns this cost line? **Checklist:** [ ] design right-sized before any commitment [ ] Azure Hybrid Benefit eligibility checked and the agreement confirmed [ ] commitment type and term modelled, one year and three [ ] spot used where interruption is acceptable [ ] dev/test and scheduling applied to non-production [ ] tags and budgets in place [ ] licensing assumptions recorded in the decision record [ ] no prices quoted without the calculator.
 
 ## 15. Glossary
-- Enterprise Agreement; Licensing Solution Provider; Microsoft Customer Agreement; MCA-E; CSP; Azure plan; Software Assurance; License Mobility; dual-use rights; Azure Hybrid Benefit; reservation; reservation scope; Azure compute savings plan; spot and eviction; dev/test subscription; MACC; marketplace burndown; Extended Security Updates; Unified Support; pay-as-you-go; burn-down; forfeited commitment.
+- **Enterprise Agreement:** a volume contract with Microsoft for large organisations.
+- **Licensing Solution Provider:** a partner that sells and manages those contracts.
+- **Microsoft Customer Agreement:** Microsoft's newer general contract.
+- **MCA-E:** the version of it for enterprises.
+- **CSP:** a header that says which scripts a page may run.
+- **Azure plan:** the way Azure is bought under that contract.
+- **Software Assurance:** a paid addition to licences, with upgrades and cloud rights.
+- **License Mobility:** the right to use some licences at a hosting provider.
+- **Dual-use rights:** using a licence both on-premises and in Azure during a move.
+- **Azure Hybrid Benefit:** using licences you already own to pay less in Azure.
+- **Reservation:** a lower price in return for committing to a certain resource for one or three years.
+- **Reservation scope:** which subscriptions get the reservation's lower price.
+- **Azure compute savings plan:** a lower price for a fixed hourly spend on compute.
+- **Spot and eviction:** spare capacity at a lower price that can be taken back (evicted) at short notice.
+- **Dev/test subscription:** a subscription with lower prices for testing only.
+- **MACC:** a promise to spend a certain amount on Azure in a period.
+- **Marketplace burndown:** marketplace purchases that count towards that promise.
+- **Extended Security Updates:** paid security updates after support has ended.
+- **Unified Support:** Microsoft's support contract for large customers.
+- **Pay-as-you-go:** you pay for use, without a commitment.
+- **Burn-down:** how the promised amount is used up over time.
+- **Forfeited commitment:** money you promised but did not use, and lose.
 
 ## 16. Self-check questions and an exercise
 1. Which benefit lets you apply existing Windows Server or SQL Server licences to Azure, and what does it require?

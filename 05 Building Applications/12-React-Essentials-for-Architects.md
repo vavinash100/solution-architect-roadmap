@@ -200,7 +200,16 @@ React escapes text by default. `dangerouslySetInnerHTML` removes that protection
 **Ask:** SPA or framework with SSR? Who keeps the chosen libraries current? How is design shared between teams? **Checklist:** [ ] starter and framework [ ] data library [ ] state rules [ ] auth [ ] testing [ ] upgrade owner.
 
 ## 15. Glossary
-JSX; component; props; state; hook; effect; context; reconciliation; memoisation; Server Component.
+- **JSX:** HTML-like code inside JavaScript, used by React.
+- **Component:** a reusable piece of user interface.
+- **Props:** the values that a component receives.
+- **State:** the information a program must remember between steps.
+- **Hook:** a function that gives a React component state or other features.
+- **Effect:** what a policy does: audit, deny, change or deploy.
+- **Context:** shared information: values passed to many components, or the text given to a model.
+- **Reconciliation:** React's way of finding what changed on the page.
+- **Memoisation:** remembering a result so that it is not worked out again.
+- **Server Component:** a React component that runs only on the server.
 
 ## 16. Self-check questions and an exercise
 1. What causes a re-render?

@@ -111,7 +111,16 @@ Separate duties (key admins vs users); audit key use; policy to require CMK for 
 **Trade-offs:** platform-managed vs customer-managed keys; HSM assurance vs cost. **Ask:** Regulation? Key ownership? Recovery? **Checklist:** [ ] password hashing [ ] envelope encryption [ ] rotation [ ] purge protection [ ] audit.
 
 ## 15. Glossary
-Hash; salt; pepper; Argon2id; AES-GCM; nonce; KEK; DEK; HSM; envelope encryption.
+- **Hash:** a fingerprint of data that cannot be turned back.
+- **Salt:** random data added to each password before hashing, so that equal passwords look different.
+- **Pepper:** a secret added to every password hash and stored somewhere else.
+- **Argon2id:** a slow, memory-hungry hash made for passwords.
+- **AES-GCM:** a common way to encrypt that also detects changes.
+- **Nonce:** a number used only once with the same key.
+- **KEK:** key-encryption key: the key that protects other keys.
+- **DEK:** data-encryption key: the key that protects the data.
+- **HSM:** hardware security module: a device that keeps keys and never gives them out.
+- **Envelope encryption:** data is locked with one key, and that key is locked with another.
 
 ## 16. Self-check questions and an exercise
 1. Why not SHA-256 for passwords?

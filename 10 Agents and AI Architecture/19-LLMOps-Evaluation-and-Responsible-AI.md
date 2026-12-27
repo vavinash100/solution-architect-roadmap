@@ -100,7 +100,14 @@ Privacy: minimise personal data in prompts and logs; retention limits; user tran
 **Trade-offs:** speed vs assurance. **Ask:** What harm could wrong output cause? Who reviews? **Checklist:** [ ] golden set [ ] CI evaluation [ ] canary [ ] monitoring [ ] impact assessment [ ] incident process.
 
 ## 15. Glossary
-LLMOps; golden dataset; groundedness; LLM-as-judge; drift; red teaming; impact assessment; human oversight.
+- **LLMOps:** the same for systems built on language models.
+- **Golden dataset:** questions with good answers, used to test every change.
+- **Groundedness:** whether the answer is supported by the sources.
+- **LLM-as-judge:** using a model to grade answers.
+- **Drift:** real data or behaviour slowly moves away from what the model was trained or tested on.
+- **Red teaming:** attacking your own system to find its weak points.
+- **Impact assessment:** a study of who could be affected, and how.
+- **Human oversight:** people can understand, stop and correct the system.
 
 ## 16. Self-check questions and an exercise
 1. Why evaluate every change?

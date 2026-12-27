@@ -301,7 +301,31 @@ Reach configuration and secrets with a managed identity so nothing is stored. Gi
 **Trade-offs:** robustness against latency, cost and complexity: every resilience strategy and every telemetry signal has a price, and the goal is a small set of well-chosen defaults applied consistently rather than bespoke settings per service. **Stakeholder questions:** Which layer owns retry? Is every retried operation safe to repeat? What is the user-facing latency budget, and do the timeouts fit inside it? Can we trace one request end to end today? What can be changed without a deployment, and who may change it? What does telemetry cost per month? **Checklist:** [ ] standard resilience handler on outbound calls [ ] execution strategy for the database [ ] retry owned by one layer [ ] idempotency where retries can duplicate [ ] OpenTelemetry traces, metrics and logs with correlation [ ] trace identifier surfaced in errors [ ] secrets in Key Vault via managed identity [ ] configuration refresh without restart [ ] feature flags with a removal date [ ] alerts on user-visible symptoms with runbooks.
 
 ## 15. Glossary
-- Resilience strategy; standard resilience handler; hedging; bulkhead and concurrency limiter; circuit breaker states; exponential backoff; jitter; thundering herd; idempotency key; execution strategy; OpenTelemetry; span and trace; traceparent and W3C trace context; exporter; OTLP; structured logging; log level and category; sampling; Application Insights application map; App Configuration label; sentinel key; Key Vault reference; managed identity; feature flag and filter; progressive rollout.
+- **Resilience strategy:** one way to handle failure, such as a retry or a timeout.
+- **Standard resilience handler:** the ready-made set of strategies for HTTP calls in .NET.
+- **Hedging:** sending a second request when the first is slow, and using the faster answer.
+- **Bulkhead and concurrency limiter:** a limit on parallel calls, so that one problem cannot use everything.
+- **Circuit breaker states:** closed (calls pass), open (calls are stopped) and half-open (a test call is allowed).
+- **Exponential backoff:** waiting longer after each failed attempt.
+- **Jitter:** randomness in the waiting time.
+- **Thundering herd:** many clients returning at the same moment.
+- **Idempotency key:** a unique value that lets the server recognise a repeated request.
+- **Execution strategy:** automatic retries for short database failures.
+- **OpenTelemetry:** the open standard for metrics, logs and traces.
+- **Span and trace:** one timed step, and the whole path of a request.
+- **Traceparent and W3C trace context:** the standard header that passes the trace id on.
+- **Exporter:** sends telemetry to a certain tool.
+- **OTLP:** the protocol that OpenTelemetry uses to send data.
+- **Structured logging:** log entries with named fields in place of plain text.
+- **Log level and category:** how serious an entry is, and where it came from.
+- **Sampling:** keeping only a part of the data to save cost.
+- **Application Insights application map:** a picture of your services and the calls between them.
+- **App Configuration label:** a version of a setting, for example per environment.
+- **Sentinel key:** one setting that you change last, to tell applications to reload.
+- **Key Vault reference:** a setting that points to a secret instead of holding it.
+- **Managed identity:** an identity that Azure creates and looks after for your application, with no password to store.
+- **Feature flag and filter:** a switch for a feature, and the rule that decides who gets it.
+- **Progressive rollout:** giving a feature to more and more users.
 
 ## 16. Self-check questions and an exercise
 1. Name the strategies in the standard resilience handler and the order a request passes through them.

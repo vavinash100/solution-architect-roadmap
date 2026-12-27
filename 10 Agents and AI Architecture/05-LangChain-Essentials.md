@@ -97,7 +97,15 @@ Community integrations are third-party code: review dependencies; do not pass se
 **Trade-offs:** speed vs control. **Stakeholder questions:** Team skills? Need portability? Support lifetime of framework? **Checklist:** [ ] pinned versions [ ] tracing [ ] tests [ ] exit path from framework.
 
 ## 15. Glossary
-- Chain; runnable; LCEL; retriever; loader; splitter; output parser; tool; checkpoint.
+- **Chain:** fixed steps, one after another.
+- **Runnable:** LangChain's common interface for a step.
+- **LCEL:** LangChain's way of joining steps.
+- **Retriever:** the part that finds documents.
+- **Loader:** reads documents from a source.
+- **Splitter:** cuts documents into chunks.
+- **Output parser:** turns the model's text into structured data.
+- **Tool:** a function that a model may ask to use.
+- **Checkpoint:** the saved position up to which work is done.
 
 ## 16. Self-check questions and an exercise
 1. What does `|` do in LCEL?

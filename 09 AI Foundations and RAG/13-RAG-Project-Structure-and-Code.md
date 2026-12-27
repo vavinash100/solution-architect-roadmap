@@ -109,7 +109,13 @@ flowchart TB
 **Trade-offs:** speed of prototype vs maintainability. **Stakeholder questions:** Who will operate it? Where do secrets live? **Checklist:** [ ] adapters [ ] tests [ ] pinned deps [ ] secrets [ ] container.
 
 ## 15. Glossary
-- Module; adapter; dependency injection; `.env`; requirements.txt; Ollama; virtual environment.
+- **Module:** a reusable building block of code.
+- **Adapter:** a small piece that connects two things that do not fit.
+- **Dependency injection:** parts receive what they need from outside instead of creating it.
+- **`.env`:** a local file with settings and secrets; never commit it.
+- **requirements.txt:** the list of Python libraries and versions.
+- **Ollama:** a tool for running models on your own computer.
+- **Virtual environment:** a private set of libraries for one project.
 
 ## 16. Self-check questions and an exercise
 1. Why wrap the vector store in a module?

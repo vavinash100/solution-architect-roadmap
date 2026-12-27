@@ -124,7 +124,16 @@ Classify and mask personal data; separate raw (restricted) from curated; retenti
 **Trade-offs:** central platform vs domain ownership; cost vs freshness. **Stakeholder questions:** Which decisions will the data support? Who owns each dataset? How fresh must data be? **Checklist:** [ ] business questions [ ] layers [ ] quality rules [ ] governance [ ] capacity plan.
 
 ## 15. Glossary
-- Warehouse; lake; lakehouse; ELT; CDC; medallion; Delta/Iceberg; star schema; data product; lineage.
+- **Warehouse:** a database made for reports on cleaned data.
+- **Lake:** cheap storage for raw data of every kind.
+- **Lakehouse:** lake storage with table features of a warehouse.
+- **ELT:** load the data first, then change it.
+- **CDC:** reading each change from a database as it happens.
+- **Medallion:** three layers of data: raw (bronze), cleaned (silver) and ready to use (gold).
+- **Delta/Iceberg:** open table formats that add transactions to files in a lake.
+- **Star schema:** one table of facts with tables of descriptions around it.
+- **Data product:** data with an owner, a description and a promise of quality.
+- **Lineage:** where data came from and what was done to it.
 
 ## 16. Self-check questions and an exercise
 1. Lake vs warehouse?

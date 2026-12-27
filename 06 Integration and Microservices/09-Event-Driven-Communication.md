@@ -148,7 +148,13 @@ Treat event schemas as public contracts; govern with a catalogue; encrypt; minim
 **Trade-offs:** decoupling vs observability difficulty; eventual consistency. **Ask:** Who owns the schema? Replay needed? Ordering? **Checklist:** [ ] contracts versioned [ ] idempotent consumers [ ] DLQ [ ] trace propagation.
 
 ## 15. Glossary
-Event; command; CloudEvents; event sourcing; event-carried state transfer; fan-out; schema evolution.
+- **Event:** a fact: something happened.
+- **Command:** a request to do something.
+- **CloudEvents:** a standard format for describing events.
+- **Event sourcing:** storing every change as an event, and working out the current state from them.
+- **Event-carried state transfer:** events that carry the data that others need.
+- **Fan-out:** one message leads to many pieces of work.
+- **Schema evolution:** changing a data format without breaking readers.
 
 ## 16. Self-check questions and an exercise
 1. Event vs command?

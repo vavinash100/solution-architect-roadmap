@@ -266,7 +266,19 @@ Ingestion volume is usually the main bill. Decide per environment: log level, sa
 **Decide in this order:** 1) code against `ILogger`; 2) instrument with OpenTelemetry; 3) pick the backend by where you run and who operates it; 4) add a Collector when you need filtering or more than one destination. **Ask:** How long must logs be kept? Who is on call? What does a month cost at peak? **Checklist:** [ ] structured logs [ ] trace propagation [ ] sampling [ ] retention [ ] redaction [ ] alerts.
 
 ## 15. Glossary
-APM; OTel; OTLP; Collector; sink; enricher; span; trace ID; sampling; cardinality; KQL; ELK; ADOT (AWS Distro for OpenTelemetry).
+- **APM:** application performance monitoring.
+- **OTel:** the open standard for metrics, logs and traces.
+- **OTLP:** the protocol that OpenTelemetry uses to send data.
+- **Collector:** a service that receives, changes and forwards telemetry.
+- **Sink:** the place that logs are written to.
+- **Enricher:** adds fields to every log entry.
+- **Span:** one timed step inside a trace.
+- **Trace ID:** the value that connects all steps of one request.
+- **Sampling:** keeping only a part of the data to save cost.
+- **Cardinality:** how many different values a label has; high numbers are expensive.
+- **KQL:** Kusto Query Language: the query language for Azure logs.
+- **ELK:** Elasticsearch, Logstash and Kibana: a popular set of log tools.
+- **ADOT (AWS Distro for OpenTelemetry):** AWS's supported version of OpenTelemetry.
 
 ## 16. Self-check questions and an exercise
 1. Which layer is Serilog?

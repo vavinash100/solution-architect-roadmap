@@ -97,7 +97,16 @@ Text often contains personal data: redact, set retention, choose region.
 **Trade-offs:** classic vs transformer: cost vs accuracy. **Stakeholder questions:** Languages, volume, accuracy needed, data sensitivity? **Checklist:** [ ] language coverage [ ] redaction [ ] metric [ ] fallback.
 
 ## 15. Glossary
-- Token; stemming; lemmatisation; n-gram; TF-IDF; Word2Vec; embedding; attention; BLEU; ROUGE.
+- **Token:** a piece of text, often part of a word, that a model reads and writes.
+- **Stemming:** cutting words to a rough root.
+- **Lemmatisation:** turning words into their dictionary form.
+- **n-gram:** a group of n neighbouring words.
+- **TF-IDF:** a score for words that are frequent here and rare elsewhere.
+- **Word2Vec:** an early method that turns words into vectors.
+- **Embedding:** a list of numbers that stands for meaning; similar things have similar numbers.
+- **Attention:** the way a model decides which words matter for each other.
+- **BLEU:** a score that compares a translation with a reference.
+- **ROUGE:** a score that compares a summary with a reference.
 
 ## 16. Self-check questions and an exercise
 1. TF-IDF vs embeddings?
