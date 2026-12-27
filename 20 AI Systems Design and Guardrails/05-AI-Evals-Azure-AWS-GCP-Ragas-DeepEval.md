@@ -61,7 +61,7 @@ The loop has an inner part (offline, before release) and an outer part (online, 
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Managed evaluation service | Microsoft Foundry evaluations (portal and SDK, cloud evaluation) | Amazon Bedrock Evaluations (model evaluation, RAG evaluation) | Gen AI evaluation service in Vertex AI | Braintrust, LangSmith (platforms) |
+| Managed evaluation service | Microsoft Foundry evaluations (portal and SDK, cloud evaluation) | Amazon Bedrock Evaluations (model evaluation, RAG evaluation) | Gen AI evaluation service in Gemini Enterprise Agent Platform (formerly Vertex AI) | Braintrust, LangSmith (platforms) |
 | Local SDK | `azure-ai-evaluation` (Python) | Boto3 Bedrock evaluation job APIs | Vertex AI SDK for Python (GenAI client `evals`) | Ragas, DeepEval, TruLens, Promptfoo |
 | LLM-as-judge | AI-assisted evaluators with your Azure OpenAI deployment | Curated judge models managed by Bedrock, or your own | Rubric-based and adaptive-rubric metrics, pointwise and pairwise | Any model you choose |
 | RAG metrics | Groundedness, retrieval, relevance evaluators | Knowledge Bases retrieve and retrieve-and-generate evaluation: correctness, completeness, faithfulness, citation metrics (verify list) | Rubric and custom metrics (verify RAG-specific set) | Ragas: faithfulness, context precision, context recall, answer relevancy |
