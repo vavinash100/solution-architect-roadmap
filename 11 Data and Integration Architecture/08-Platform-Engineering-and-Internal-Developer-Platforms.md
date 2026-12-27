@@ -1,6 +1,6 @@
 # 08 Platform engineering and internal developer platforms
 
-> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Azure first; verify product names and features, which change often.
+> Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
 - Explain platform engineering, golden paths and self-service.
@@ -114,4 +114,5 @@ Platform is high-privilege infrastructure: protect pipeline identities, template
 - backstage.io docs
 
 ## 18. Gaps identified and filled
-**[Added]** whole document.
+This document was written to fill a gap in the roadmap.
+

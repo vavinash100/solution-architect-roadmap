@@ -1,6 +1,6 @@
 # 02 Streaming and real-time data architecture
 
-> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Azure first; verify product names and features, which change often.
+> Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
 - Explain event streaming vs messaging.
@@ -114,4 +114,5 @@ Authenticate producers; encrypt; PII in events; retention policy aligned with pr
 - Kleppmann, 'Designing Data-Intensive Applications' (book)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document.
+This document was written to fill a gap in the roadmap.
+

@@ -1,6 +1,6 @@
 # 05 Multi-tenant SaaS architecture
 
-> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Azure first; verify product names and features, which change often.
+> Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
 - Compare silo, pool and bridge tenancy models.
@@ -120,4 +120,5 @@ Cross-tenant leakage is the top risk: enforce at multiple layers, test continuou
 - AWS SaaS Lens (verify)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document.
+This document was written to fill a gap in the roadmap.
+

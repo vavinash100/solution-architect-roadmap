@@ -1,6 +1,6 @@
 # 01 Data platform and analytics architecture
 
-> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Azure first; verify product names and features, which change often.
+> Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
 - Explain data warehouse, data lake and lakehouse.
@@ -116,4 +116,4 @@ Classify and mask personal data; separate raw (restricted) from curated; retenti
 - Kimball dimensional modelling (book)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document; source notes covered SQL and data science but not platform architecture.
+**Also covered:** platform architecture, beyond SQL and data science basics.

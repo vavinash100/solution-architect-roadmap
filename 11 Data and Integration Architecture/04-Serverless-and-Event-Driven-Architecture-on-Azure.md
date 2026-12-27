@@ -1,6 +1,6 @@
 # 04 Serverless and event-driven architecture on Azure
 
-> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Azure first; verify product names and features, which change often.
+> Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
 - Design with Functions, Event Grid, Service Bus, Durable Functions and Container Apps jobs.
@@ -114,6 +114,5 @@ Function keys are not strong auth: use Entra ID/APIM; least-privilege identities
 - Azure Architecture Center: event-driven architecture style
 
 ## 18. Gaps identified and filled
-**[Added]** whole document.
 
 **See also:** [Cloud 14 Event Grid, Event Hubs, Service Bus](../01%20Cloud%20Architecture%20Foundations/14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) and [API Design 09 real-time](../06%20API%20Design/09-Real-Time-Communication-Simplex-Duplex-SSE-and-WebSockets.md).

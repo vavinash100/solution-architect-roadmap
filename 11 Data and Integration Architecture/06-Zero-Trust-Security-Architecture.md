@@ -1,6 +1,6 @@
 # 06 Zero Trust security architecture
 
-> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Azure first; verify product names and features, which change often.
+> Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
 - State Zero Trust principles and pillars.
@@ -117,4 +117,4 @@ Governance: policy exceptions with expiry and owners; metrics (MFA coverage, pri
 - Microsoft Zero Trust guidance (verify)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document; ties the Auth, DevSecOps and Cloud documents into one architecture.
+**Also covered:** ties the Auth, DevSecOps and Cloud documents into one architecture.

@@ -1,6 +1,6 @@
 # 03 Integration architecture patterns (iPaaS, ESB, API-led, B2B)
 
-> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Azure first; verify product names and features, which change often.
+> Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
 - Choose integration styles: API, messaging, file, ETL, events.
@@ -115,4 +115,5 @@ Least-privilege identities per connector; validate inbound payloads; encrypt B2B
 - Azure Architecture Center: integration (verify)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document.
+This document was written to fill a gap in the roadmap.
+
