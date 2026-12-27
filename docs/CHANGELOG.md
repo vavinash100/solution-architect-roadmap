@@ -2,6 +2,16 @@
 
 History of additions and the facts verified against public documentation. Information reflects **December 2026**.
 
+## Learning path, 27 December 2026
+| Change | Where |
+|---|---|
+| One reading order across all folders: 194 steps in 12 stages, with checkpoints, shorter routes and a progress checklist | [LEARNING-PATH.md](../LEARNING-PATH.md) |
+| Step number at the top, and previous and next links at the end, of every document | All documents |
+| Prerequisites no longer point to later steps; such links are now marked "Later, to go deeper" | Section 3 of each document |
+| Step column in every folder index | Folder README files |
+
+Folder and file names did not change, so existing links still work.
+
 ## Capstones, templates, AKS, domain-driven design and corrections, 27 December 2026
 | Change | Where |
 |---|---|
