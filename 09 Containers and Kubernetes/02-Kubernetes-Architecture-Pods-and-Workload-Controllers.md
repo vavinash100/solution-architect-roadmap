@@ -1,5 +1,8 @@
 # 02 Kubernetes architecture, pods and workload controllers
 
+**Step 91 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[Cloud 05 Compute](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md). Overview in [Containers 01](01-Kubernetes-and-AKS-Essentials.md).
+**Read first:** [Compute choices](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md). **Later, to go deeper:** [Kubernetes and AKS essentials](01-Kubernetes-and-AKS-Essentials.md) (step 91).
 
 ## 4. Why
 This document covers fundamentals, architecture, pods, workload controllers, Deployment, StatefulSet with headless services. Operating guidance and Azure mapping.
@@ -173,3 +176,6 @@ RBAC, Pod Security Standards, image scanning, secrets from Key Vault CSI, no `la
 
 ## 18. Gaps identified and filled
 **Also covered:** probes, security, managed alternatives.
+
+---
+**Previous:** [Multi-region architecture: active-passive, active-active and failover](../01%20Cloud%20Architecture%20Foundations/19-Multi-Region-Architecture.md) · **Next:** [Kubernetes services, ingress, configuration and scaling](03-Kubernetes-Services-Ingress-Configuration-and-Scaling.md) · [Learning path](../LEARNING-PATH.md)

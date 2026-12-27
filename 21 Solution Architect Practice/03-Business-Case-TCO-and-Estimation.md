@@ -1,5 +1,8 @@
 # 03 Business case, TCO and estimation
 
+**Step 174 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
+
+
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
@@ -111,3 +114,6 @@ Treat commercial data as confidential; mark pricing sources and dates.
 
 ## 18. Gaps identified and filled
 **Also covered:** no prices are stated by design.
+
+---
+**Previous:** [Workshops and facilitation](05-Workshops-and-Facilitation.md) · **Next:** [Microsoft licensing, agreements and commercial models](09-Microsoft-Licensing-Agreements-and-Commercial-Models.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 06 Generative AI models and types
 
+**Step 130 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -111,3 +114,6 @@ Copyright and licence of training data/outputs; watermarking and provenance for 
 
 ## 18. Gaps identified and filled
 **Also covered:** gateway pattern, selection guidance, licences.
+
+---
+**Previous:** [Data science workflow and MLOps](05-Data-Science-Workflow-and-MLOps.md) · **Next:** [LLMs: transformers, prompting and fine-tuning](07-LLMs-Transformers-Prompting-and-Fine-Tuning.md) · [Learning path](../LEARNING-PATH.md)

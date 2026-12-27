@@ -1,5 +1,8 @@
 # 08 Agents that use a computer
 
+**Step 161 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -175,3 +178,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** safety gate, verification, alternatives.
 **Verify:** tool status, names and regions.
+
+---
+**Previous:** [Voice agents](07-Voice-Agents.md) · **Next:** [Agent patterns and orchestration](../18%20AI%20Solution%20Architecture/02-Agent-Patterns-and-Orchestration.md) · [Learning path](../LEARNING-PATH.md)

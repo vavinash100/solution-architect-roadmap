@@ -1,5 +1,8 @@
 # 24 Design patterns and principles: code-level building blocks with C# and Python examples
 
+**Step 63 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+
+
 > Information reflects December 2026. The 23 classic design patterns come from the 1994 book *Design Patterns* by Gamma, Helm, Johnson and Vlissides (the "Gang of Four", GoF). That catalogue is stable. Enterprise patterns (Repository, Unit of Work, Specification, Options, Result) and the SOLID principles are tagged from the wider literature. .NET class names reflect .NET 10 LTS (supported to November 2028 per the earlier web check in [DotNET 01](../03%20DotNET%20on%20Azure/01-NET-Platform-Fundamentals-for-Architects.md)) and are marked "verify" where an exact API matters. No prices or limits are quoted. This document was **not** web-researched for this round because the subject is stable, so treat library names and licences as "verify".
 
 ## 1. Title and learning goals
@@ -574,3 +577,6 @@ flowchart TB
 
 ## 18. Gaps identified and filled
 **Also covered:** SOLID and supporting rules, all 23 GoF patterns in three tables with .NET and system-scale cousins, enterprise patterns (DI, Repository, Unit of Work, Options, Result), nine C# implementations and three Python equivalents, a smell-to-pattern guide, six diagrams, and the three-scale mapping table. **Not covered here:** every GoF pattern with full code (only the nine most useful), functional-programming alternatives in depth, and DDD tactical design beyond a glossary. **Not web-checked:** library names, licences and exact .NET API signatures, which are marked verify.
+
+---
+**Previous:** [ASP.NET Core application architecture: hosting, DI, configuration, minimal APIs, Entra ID](../03%20DotNET%20on%20Azure/02-ASP-NET-Core-Application-Architecture.md) · **Next:** [Azure SQL: Database, Managed Instance, tiers, resilience and security](../02%20Azure%20Platform%20Deep%20Dives/01-Azure-SQL-Database-and-Managed-Instance-Deep-Dive.md) · [Learning path](../LEARNING-PATH.md)

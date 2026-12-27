@@ -1,5 +1,8 @@
 # 07 LLMs: transformers, prompting and fine-tuning
 
+**Step 131 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 5 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -212,3 +215,6 @@ Next: [08 How models reason and run efficiently](08-How-Models-Reason-and-Run-Ef
 
 ## 18. Gaps identified and filled
 **Also covered:** cost model, routing, serving options, security links.
+
+---
+**Previous:** [Generative AI models and types](06-Generative-AI-Models-and-Types.md) · **Next:** [How models reason and run efficiently: reasoning, caching, quantisation, experts, distillation](08-How-Models-Reason-and-Run-Efficiently.md) · [Learning path](../LEARNING-PATH.md)

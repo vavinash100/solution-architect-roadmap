@@ -1,5 +1,8 @@
 # 07 Architecture reviews
 
+**Step 178 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -171,3 +174,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** review levels, record template, automated checks.
 **Verify:** CLI flags and assessment names.
+
+---
+**Previous:** [Architecture governance and technical debt](06-Architecture-Governance-and-Technical-Debt.md) · **Next:** [Presenting to executives](08-Presenting-to-Executives.md) · [Learning path](../LEARNING-PATH.md)

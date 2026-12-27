@@ -1,5 +1,8 @@
 # 08 CI/CD and deployment strategies
 
+**Step 18 of 204** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
+
+
 > Information reflects December 2026. Pair with [DevSecOps 02](../10%20DevSecOps/02-Secure-Pipeline-and-Tooling.md).
 
 ## 1. Title and learning goals
@@ -170,3 +173,6 @@ CI; CD; artefact; canary; blue-green; feature flag; rollback; expand/contract; O
 ## 18. Gaps identified and filled
 
 **See also:** [Deployment strategies in depth](17-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md) for recreate, A/B, shadow, rings, feature flags and worked examples.
+
+---
+**Previous:** [IaC: Bicep and Terraform](07-Infrastructure-as-Code-Bicep-and-Terraform.md) · **Next:** [Cost management and FinOps](10-Cost-Management-and-FinOps.md) · [Learning path](../LEARNING-PATH.md)

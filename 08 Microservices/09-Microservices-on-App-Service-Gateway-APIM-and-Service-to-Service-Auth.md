@@ -1,5 +1,8 @@
 # 09 Microservices on Azure App Service: Application Gateway, Front Door, API Management and service-to-service authentication
 
+**Step 89 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** App Service built-in authentication ("Easy Auth") can restrict callers by client application, by identity and by tenant. The `roles` claim is emitted for service principals, the `groups` claim is not, so app roles are the supported way to authorise managed identities, and assigning an app role to a managed identity is done through Microsoft Graph, PowerShell or CLI rather than the portal. API Management has `validate-jwt`, `validate-azure-ad-token` and `authentication-managed-identity` policies. Standard v2 and Premium v2 tiers add outbound VNet integration, Premium v2 adds VNet injection, and several tiers support inbound private endpoints. **Front Door Premium can reach App Service and API Management origins privately through Private Link, and Front Door adds an `X-Azure-FDID` header that an origin should check. Private endpoint support for the API Management Standard v2 tier as a Front Door origin was in limited preview in one page checked, so verify the current status.** **Application Gateway JWT validation exists but was labelled Preview with no SLA in the page copy checked (Nov 2026), so this design does not depend on it.** Code, CLI and policy snippets use placeholders only and are marked "verify" where exact syntax matters. No prices or limits are quoted: check current pricing.
 
 ## 1. Title and learning goals
@@ -616,3 +619,6 @@ sequenceDiagram
 
 ## 18. Gaps identified and filled
 **Also covered:** the app registration versus managed identity model, the three-lock design, a call matrix, 12 hands-on steps with Graph role assignment, Easy Auth, code validation and APIM policy, the trusted-gateway versus forward versus OBO comparison and a negative-test list. **Verified by web search:** Front Door Premium Private Link to App Service and APIM and the X-Azure-FDID check, Easy Auth caller restrictions, app roles for managed identities, APIM policies and tier networking, and the Application Gateway JWT preview. **Not verified:** exact CLI flags, authsettingsV2 property names, APIM policy expressions, the APIM health probe path, token version behaviour in your tenant, and OBO with managed-identity federation. **Added in this edit:** where Front Door, Traffic Manager and Load Balancer fit (layer 4 vs DNS vs layer 7). **Not covered here:** App Service Environment, multi-region active-active design with Front Door in depth, and mutual TLS between services.
+
+---
+**Previous:** [Real-time communication: simplex, duplex, SSE, WebSockets](../06%20API%20Design/09-Real-Time-Communication-Simplex-Duplex-SSE-and-WebSockets.md) · **Next:** [Multi-region architecture: active-passive, active-active and failover](../01%20Cloud%20Architecture%20Foundations/19-Multi-Region-Architecture.md) · [Learning path](../LEARNING-PATH.md)

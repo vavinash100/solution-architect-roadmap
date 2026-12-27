@@ -1,5 +1,8 @@
 # 08 Platform engineering and internal developer platforms
 
+**Step 108 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+
+
 > Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
@@ -118,3 +121,7 @@ Platform is high-privilege infrastructure: protect pipeline identities, template
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.
 
+---
+**Stage 7 checkpoint.** Take one service from commit to a canary release, with scanning, tests and a rollback you have tried.
+
+**Previous:** [Secure SDLC (SSDLC) and NIST SSDF](../10%20DevSecOps/08-Secure-SDLC-and-NIST-SSDF.md) · **Next:** [Data platform and analytics architecture](01-Data-Platform-and-Analytics-Architecture.md) · [Learning path](../LEARNING-PATH.md)

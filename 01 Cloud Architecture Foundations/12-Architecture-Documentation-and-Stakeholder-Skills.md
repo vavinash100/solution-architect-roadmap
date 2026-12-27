@@ -1,5 +1,8 @@
 # 12 Architecture documentation and stakeholder skills
 
+**Step 21 of 204** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 2.5 h
+
+
 > Information reflects December 2026. Referenced by [System Design 01](../05%20System%20Design%20Concepts/01-Requirements-and-Trade-offs.md).
 
 ## 1. Title and learning goals
@@ -124,3 +127,6 @@ C4; ADR; HLD; LLD; quality attribute; stakeholder; risk register; assumption; co
 
 ## 18. Gaps identified and filled
 **Also covered:** fulfils the cross-link from System Design 01.
+
+---
+**Previous:** [Well-Architected and disaster recovery](11-Well-Architected-Framework-and-Disaster-Recovery.md) · **Next:** [The Solution Architect role and enterprise architecture (TOGAF)](../21%20Solution%20Architect%20Practice/01-Solution-Architect-Role-and-Enterprise-Architecture.md) · [Learning path](../LEARNING-PATH.md)

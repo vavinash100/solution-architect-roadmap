@@ -1,5 +1,8 @@
 # Scenario questions: cloud and Azure architecture
 
+**Step 187 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+
+
 > Information reflects December 2026. All 10 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
 
 ## 1. Title and learning goals
@@ -307,3 +310,6 @@ The study documents linked under each scenario.
 
 ## 18. Gaps identified and filled
 **Also covered:** The earlier interview documents were mainly short AI questions. This document adds situation-based questions on cloud foundations, networking, resilience, cost and multi-cloud.
+
+---
+**Previous:** [Solution Architect interview preparation](../21%20Solution%20Architect%20Practice/15-Solution-Architect-Interview-Preparation.md) · **Next:** [Scenario questions: system design, APIs and microservices](06-Scenarios-System-Design-APIs-and-Microservices.md) · [Learning path](../LEARNING-PATH.md)

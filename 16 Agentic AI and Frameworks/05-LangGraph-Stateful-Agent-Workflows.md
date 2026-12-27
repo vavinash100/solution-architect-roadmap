@@ -1,5 +1,8 @@
 # 05 LangGraph: stateful agent workflows
 
+**Step 150 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
+
+
 > Information reflects December 2026. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
 
 ## 1. Title and learning goals
@@ -117,3 +120,6 @@ Checkpoints contain conversation data: encrypt and set retention; authenticate t
 
 ## 18. Gaps identified and filled
 **Also covered:** durable alternatives, security, testing.
+
+---
+**Previous:** [LangChain essentials](04-LangChain-Essentials.md) · **Next:** [Semantic Kernel and Microsoft Agent Framework](06-Semantic-Kernel-and-Microsoft-Agent-Framework.md) · [Learning path](../LEARNING-PATH.md)

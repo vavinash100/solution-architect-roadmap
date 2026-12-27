@@ -1,5 +1,8 @@
 # 09 Real-time communication: simplex, half-duplex, full-duplex, polling, SSE and WebSockets
 
+**Step 88 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 3 h
+
+
 > Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [08 API architecture styles](08-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md).
 
 ## 1. Title and learning goals
@@ -285,3 +288,6 @@ Never trust client messages; cap sizes and rates; validate JSON; authorise group
 
 ## 18. Gaps identified and filled
 **Also covered:** simplex/half/full-duplex vocabulary, SSE, polling, WebTransport, WebRTC, MQTT, scaling backplane, managed Azure services, auth, reconnect design and load testing.
+
+---
+**Previous:** [Traffic management, gateways and networking primer](../01%20Cloud%20Architecture%20Foundations/13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md) · **Next:** [Microservices on App Service: Application Gateway, Front Door, APIM and service-to-service auth](../08%20Microservices/09-Microservices-on-App-Service-Gateway-APIM-and-Service-to-Service-Auth.md) · [Learning path](../LEARNING-PATH.md)

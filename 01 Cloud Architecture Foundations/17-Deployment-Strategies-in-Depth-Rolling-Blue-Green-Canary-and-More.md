@@ -1,5 +1,8 @@
 # 17 Deployment strategies in depth: recreate, rolling, blue-green, canary, A/B, shadow, ring-based and feature flags
 
+**Step 97 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 4 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** Azure Pipelines deployment jobs support three strategies (`runOnce`, `rolling`, `canary`), and the `rolling` strategy applies only to virtual machine resources in an environment. App Service deployment slots need the Standard, Premium or Isolated tier, can warm up before a swap, can send a chosen percentage of production traffic to a slot, and slots share the plan's compute. Kubernetes Deployments use `RollingUpdate` by default with `maxSurge` and `maxUnavailable` (default 25% each), and readiness probes decide when a new pod receives traffic. Blue-green, canary analysis and automatic rollback in Kubernetes usually need a tool such as Argo Rollouts or Flagger. No prices or limits are quoted: check current pricing and App Service limits. Snippets are placeholders and marked "verify" where exact syntax matters.
 
 ## 1. Title and learning goals
@@ -517,3 +520,6 @@ flowchart LR
 
 ## 18. Gaps identified and filled
 **Also covered:** Recreate as a strategy, A/B, shadow, ring-based and feature-flag releases, a comparison table, a selection flow chart, seven diagrams, worked examples for AKS, App Service, Container Apps, Argo Rollouts, Azure Pipelines, App Configuration and scale sets, the expand and contract database method, canary metrics and a rollback versus roll-forward guide. **Verified by web search:** Azure Pipelines strategies and the VM-only rolling limit, App Service slot behaviour and traffic routing, Kubernetes rolling update parameters. **Not verified:** exact CLI flags, Argo Rollouts and Flagger field names, App Configuration filter names, scale-set rolling upgrade parameters, and the ring-based practice at Microsoft. **Not covered here:** database-specific online schema tools, mobile app store staged rollouts, and GitOps workflows in depth.
+
+---
+**Previous:** [Service mesh](../08%20Microservices/07-Service-Mesh.md) · **Next:** [Foundations: shift left/right, CIA, CVSS](../10%20DevSecOps/01-DevSecOps-Foundations.md) · [Learning path](../LEARNING-PATH.md)

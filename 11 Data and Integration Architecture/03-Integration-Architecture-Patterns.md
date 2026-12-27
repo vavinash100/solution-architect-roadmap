@@ -1,5 +1,8 @@
 # 03 Integration architecture patterns (iPaaS, ESB, API-led, B2B)
 
+**Step 111 of 204** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
+
+
 > Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
@@ -117,3 +120,5 @@ Least-privilege identities per connector; validate inbound payloads; encrypt B2B
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.
 
+---
+**Previous:** [Streaming and real-time data architecture](02-Streaming-and-Real-Time-Data-Architecture.md) · **Next:** [Serverless and event-driven architecture on Azure](04-Serverless-and-Event-Driven-Architecture-on-Azure.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 09 Testing strategy: what to test, where, and what blocks a release
 
+**Step 100 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+
+
 > Information reflects December 2026. Azure and GitHub first. No prices or limits are stated: check current pricing.
 
 ## 1. Title and learning goals
@@ -255,3 +258,6 @@ flowchart LR
 
 ## 18. Gaps identified and filled
 **Also covered:** Testing was spread across the roadmap with no single strategy. Links marked "verify" were not opened.
+
+---
+**Previous:** [Secure pipeline and tooling](02-Secure-Pipeline-and-Tooling.md) · **Next:** [OWASP Top 10:2025 and secure coding](03-OWASP-Top-10-and-Secure-Coding.md) · [Learning path](../LEARNING-PATH.md)

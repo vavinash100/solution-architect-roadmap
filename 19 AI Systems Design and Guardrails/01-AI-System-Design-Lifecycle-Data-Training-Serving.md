@@ -1,5 +1,8 @@
 # 01 AI system design: lifecycle, data, training and serving
 
+**Step 164 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -115,3 +118,6 @@ Feature data privacy; authenticated endpoints; model and prediction logs may con
 
 ## 18. Gaps identified and filled
 **Also covered:** SLAs, fallback, patterns.
+
+---
+**Previous:** [LLMOps, evaluation and responsible AI](../18%20AI%20Solution%20Architecture/03-LLMOps-Evaluation-and-Responsible-AI.md) · **Next:** [LLM and agentic system components deep dive](02-LLM-and-Agentic-System-Components.md) · [Learning path](../LEARNING-PATH.md)

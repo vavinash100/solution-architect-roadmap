@@ -1,5 +1,8 @@
 # Real-time case study: cab booking service
 
+**Step 197 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+
+
 > Information reflects December 2026. A practice design for a cab booking service, with 5 real-time challenges. Written for practice; not collected from real interviews, and not a description of how any real company builds its system.
 
 ## 1. Title and learning goals
@@ -205,3 +208,6 @@ State the constraint, two options, your choice, what you give up and the signal 
 
 ## 18. Gaps identified and filled
 **Also covered:** Scenario practice for design choices and real-time challenges.
+
+---
+**Previous:** [Real-time case study: food delivery app](14-Real-Time-Case-Study-Food-Delivery.md) · **Next:** [Real-time case study: photo sharing app (Instagram style)](16-Real-Time-Case-Study-Photo-Sharing.md) · [Learning path](../LEARNING-PATH.md)

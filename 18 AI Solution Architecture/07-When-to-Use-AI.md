@@ -1,5 +1,8 @@
 # 07 When to use AI, and when something simpler is better
 
+**Step 124 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+
+
 > Information reflects December 2026. A decision guide rather than a product guide. No prices or limits are stated: check current pricing.
 
 ## 1. Title and learning goals
@@ -12,7 +15,7 @@
 - **Novice:** sections 4 to 7 and 15. **Practitioner:** 9, 13 and 16. **Architect:** 8 and 10 to 14.
 
 ## 3. Prerequisites
-[AI landscape](../14%20AI%20and%20ML%20Foundations/01-AI-Landscape-and-ML-Lifecycle.md) helps. No maths needed.
+None. **Later, to go deeper:** [AI landscape and the machine learning lifecycle](../14%20AI%20and%20ML%20Foundations/01-AI-Landscape-and-ML-Lifecycle.md) (step 122).
 
 ## 4. Why
 "Can we use AI?" is often asked before "what is the problem?". A model adds cost, delay, uncertain output and new risks. Sometimes that is well worth it. An architect's job is to say which case this is, with evidence.
@@ -236,3 +239,6 @@ flowchart LR
 
 ## 18. Gaps identified and filled
 **Also covered:** The roadmap explained how to build AI systems but not when to decline. Links marked "verify" were not opened.
+
+---
+**Previous:** [Azure services quick reference and in-memory data grids](../01%20Cloud%20Architecture%20Foundations/14-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md) · **Next:** [AI landscape and the machine learning lifecycle](../14%20AI%20and%20ML%20Foundations/01-AI-Landscape-and-ML-Lifecycle.md) · [Learning path](../LEARNING-PATH.md)

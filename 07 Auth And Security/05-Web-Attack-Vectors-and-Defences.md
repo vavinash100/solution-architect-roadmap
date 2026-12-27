@@ -1,5 +1,8 @@
 # 05 Web attack vectors and defences
 
+**Step 59 of 204** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -117,3 +120,6 @@ SQLi; XSS; CSP; CSRF; CORS; SSRF; IDOR; HSTS; clickjacking; WAF.
 
 ## 18. Gaps identified and filled
 **Also covered:** Defence table, WAF modes, CORS config.
+
+---
+**Previous:** [Service and API security](04-Service-and-API-Security.md) · **Next:** [Hybrid and external identity: Entra Connect, B2B, External ID, devices](../01%20Cloud%20Architecture%20Foundations/16-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md) · [Learning path](../LEARNING-PATH.md)

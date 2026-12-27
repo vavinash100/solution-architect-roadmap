@@ -1,5 +1,8 @@
 # 08 Presenting to executives
 
+**Step 179 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -175,3 +178,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** memo template, plain wording, hard questions.
 **Verify:** all figures in the examples are invented.
+
+---
+**Previous:** [Architecture reviews](07-Architecture-Reviews.md) · **Next:** [Capstone case studies: three architecture packs](11-Capstone-Case-Studies.md) · [Learning path](../LEARNING-PATH.md)

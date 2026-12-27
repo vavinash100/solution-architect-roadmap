@@ -1,5 +1,8 @@
 # 03 What servers expose: tools, resources and prompts
 
+**Step 154 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 2 h
+
+
 > Information reflects December 2026.
 
 ## 1. Title and learning goals
@@ -103,3 +106,6 @@ Tool; resource; prompt; JSON Schema; URI; annotation; tool poisoning.
 
 ## 18. Gaps identified and filled
 **Also covered:** Controllers, poisoning risk, APIM limits.
+
+---
+**Previous:** [Architecture: host, client, server](02-MCP-Architecture-Host-Client-Server.md) · **Next:** [Transports and request flow](04-Transports-and-Request-Flow.md) · [Learning path](../LEARNING-PATH.md)

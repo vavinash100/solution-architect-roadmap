@@ -1,5 +1,8 @@
 # 02 Quality attribute requirements
 
+**Step 172 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -176,3 +179,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** six part scenarios, ranking, links to tests and SLOs.
 **Verify:** tool options and the current ISO edition.
+
+---
+**Previous:** [Microsoft Foundry: the platform for AI apps and agents](../18%20AI%20Solution%20Architecture/06-Microsoft-Foundry-Platform.md) · **Next:** [Workshops and facilitation](05-Workshops-and-Facilitation.md) · [Learning path](../LEARNING-PATH.md)

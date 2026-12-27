@@ -1,5 +1,8 @@
 # 05 Building an MCP server
 
+**Step 156 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. SDK APIs change quickly; the code below is a sketch and must be checked against the current SDK documentation (verify).
 
 ## 1. Title and learning goals
@@ -105,3 +108,6 @@ SDK; handler; schema (zod/JSON Schema); Inspector; registry; delegated token; sc
 
 ## 18. Gaps identified and filled
 **Also covered:** APIM route, user-delegated identity, catalogue.
+
+---
+**Previous:** [Transports and request flow](04-Transports-and-Request-Flow.md) · **Next:** [MCP security](06-MCP-Security.md) · [Learning path](../LEARNING-PATH.md)

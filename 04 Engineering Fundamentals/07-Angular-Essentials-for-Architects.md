@@ -1,5 +1,8 @@
 # 07 Angular essentials for full-stack developers and architects
 
+**Step 73 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 3 h
+
+
 > Information reflects December 2026 (Angular 22).
 
 ## 1. Title and learning goals
@@ -195,3 +198,6 @@ Signal; computed; DI; standalone component; NgModule; zoneless; OnPush; guard; i
 
 ## 18. Gaps identified and filled
 **Also covered:** this whole document. The Angular code has not been compiled or run here.
+
+---
+**Previous:** [React essentials](06-React-Essentials-for-Architects.md) · **Next:** [Front-end architecture decisions](08-Front-End-Architecture-Decisions.md) · [Learning path](../LEARNING-PATH.md)

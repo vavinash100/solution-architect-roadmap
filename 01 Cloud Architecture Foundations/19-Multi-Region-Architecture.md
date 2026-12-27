@@ -1,5 +1,8 @@
 # 19 Multi-region architecture: active-passive, active-active and failover
 
+**Step 90 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
+
+
 > Information reflects December 2026. Azure first. Service behaviour around regions changes: check the reliability guide for each service. No prices or limits are stated.
 
 ## 1. Title and learning goals
@@ -241,3 +244,8 @@ flowchart LR
 
 ## 18. Gaps identified and filled
 **Also covered:** Disaster recovery was covered briefly in several places; this brings multi-region design together.
+
+---
+**Stage 6 checkpoint.** Design an order flow with a queue, an outbox and a compensation step, and show the message that arrives twice.
+
+**Previous:** [Microservices on App Service: Application Gateway, Front Door, APIM and service-to-service auth](../08%20Microservices/09-Microservices-on-App-Service-Gateway-APIM-and-Service-to-Service-Auth.md) · **Next:** [Kubernetes architecture, pods and workload controllers](../09%20Containers%20and%20Kubernetes/02-Kubernetes-Architecture-Pods-and-Workload-Controllers.md) · [Learning path](../LEARNING-PATH.md)

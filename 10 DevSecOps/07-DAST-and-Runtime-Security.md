@@ -1,5 +1,8 @@
 # 07 DAST and runtime security (shift right)
 
+**Step 105 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+
+
 > Information reflects December 2026.
 
 ## 1. Title and learning goals
@@ -174,3 +177,6 @@ DAST; ZAP; WAF; SIEM; SOAR; CWPP; RASP; incident response; playbook; SARIF.
 
 ## 18. Gaps identified and filled
 **Also covered:** Runtime/shift-right, SIEM playbook, authorisation.
+
+---
+**Previous:** [SAST and SCA](06-SAST-and-Software-Composition-Analysis.md) · **Next:** [Security operations: Defender for Cloud, Defender XDR and Sentinel](10-Security-Operations-Defender-and-Sentinel.md) · [Learning path](../LEARNING-PATH.md)

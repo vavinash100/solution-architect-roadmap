@@ -1,5 +1,8 @@
 # 08 Front-end architecture decisions: sign-in, BFF, performance, accessibility and hosting
 
+**Step 74 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -138,3 +141,8 @@ BFF; CSRF; CSP (Content Security Policy); XSS (cross-site scripting); PKCE; micr
 
 ## 18. Gaps identified and filled
 **Also covered:** this whole document.
+
+---
+**Stage 5 checkpoint.** Build a small API with health checks, tracing and one retry policy, and break the database on purpose.
+
+**Previous:** [Angular essentials](07-Angular-Essentials-for-Architects.md) · **Next:** [Azure messaging and eventing: Event Grid, Event Hubs, Service Bus](../02%20Azure%20Platform%20Deep%20Dives/08-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) · [Learning path](../LEARNING-PATH.md)

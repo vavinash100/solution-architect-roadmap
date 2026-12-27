@@ -1,5 +1,8 @@
 # 06 Azure storage and data services in depth: blobs, files, disks, redundancy, lifecycle, databases and analytics
 
+**Step 16 of 204** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
+
+
 > Information reflects December 2026. Azure SKU names, series letters, tier capabilities and limits change often: items marked "verify" were not checked against live documentation this round. No prices or limits are stated: use the pricing calculator and the service limits pages. Azure Cache for Redis Basic, Standard and Premium retire on 30 September 2028: use Azure Managed Redis for new work (checked earlier in this project). Database deep dives: [Azure SQL](../02%20Azure%20Platform%20Deep%20Dives/01-Azure-SQL-Database-and-Managed-Instance-Deep-Dive.md) and [Cosmos DB](../02%20Azure%20Platform%20Deep%20Dives/02-Azure-Cosmos-DB-Deep-Dive.md).
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[01 Cloud fundamentals](01-Cloud-Fundamentals-and-Shared-Responsibility.md) and [System Design 07 Data modelling and database choice](../05%20System%20Design%20Concepts/07-Data-Modelling-and-Database-Choice.md).
+**Read first:** [Cloud fundamentals and shared responsibility](01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [Data modelling and database choice](../05%20System%20Design%20Concepts/07-Data-Modelling-and-Database-Choice.md) (step 28).
 
 ## 4. Why
 Storage is where the data lives, where most of the compliance obligations sit and where silent cost growth happens. It is also the layer with the most look-alike options: four ways to store a file, five redundancy settings and three different things that all sound like backup.
@@ -277,3 +280,6 @@ Classify data first, because every other decision follows from it. Disable accou
 
 ## 18. Gaps identified and filled
 **Also covered:** every storage service with its shape and anti-use, access tiers with the rehydration and early-deletion traps, all five redundancy options against what they survive, the four things called backup separated, the security model without account keys, lifecycle design from measured access, the data-service map pointing to the new deep dives, and residency including its dependencies.
+
+---
+**Previous:** [Compute choices](05-Compute-Choices.md) · **Next:** [IaC: Bicep and Terraform](07-Infrastructure-as-Code-Bicep-and-Terraform.md) · [Learning path](../LEARNING-PATH.md)

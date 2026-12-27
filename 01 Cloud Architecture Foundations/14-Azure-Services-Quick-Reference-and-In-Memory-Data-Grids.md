@@ -1,5 +1,8 @@
 # 14 Azure services quick reference for architects, with in-memory data grids
 
+**Step 123 of 204** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
+
+
 > Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. A lookup companion to the rest of this learning set. Interpretation note: you wrote 'DataGrid'; I have taken it to mean the **in-memory data grid** idea (Redis and similar) and also covered Event Grid in [08](../02%20Azure%20Platform%20Deep%20Dives/08-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md). If you meant a different product (for example a UI data-grid component or Azure Data Explorer), open an issue or pull request to add it.
 
 ## 1. Title and learning goals
@@ -279,3 +282,8 @@ Do not cache secrets or sensitive personal data without need and expiry; isolate
 
 ## 18. Gaps identified and filled
 **Also covered:** a categorised Azure/AWS/GCP quick reference, in-memory data grid concept and caching patterns, Redis retirement note, service-picking flowchart, and a self-test.
+
+---
+**Stage 8 checkpoint.** Choose a migration approach for five old systems, and map the design to AWS or GCP on one page.
+
+**Previous:** [Azure, AWS and GCP service map and choosing a cloud](../13%20AWS%20for%20Solution%20Architects/03-Azure-AWS-GCP-Service-Map-and-Choosing-a-Cloud.md) · **Next:** [When to use AI, and when something simpler is better](../18%20AI%20Solution%20Architecture/07-When-to-Use-AI.md) · [Learning path](../LEARNING-PATH.md)

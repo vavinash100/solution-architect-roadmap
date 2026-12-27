@@ -1,5 +1,8 @@
 # 20 Incident management and post-incident review
 
+**Step 42 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -190,3 +193,6 @@ Actions: each with owner, date and type (prevent, detect, reduce impact)
 ## 18. Gaps identified and filled
 **Also covered:** severity, roles, templates, rollback design.
 **Verify:** product names, retirements and CLI flags.
+
+---
+**Previous:** [Error budgets and site reliability](19-Error-Budgets-and-Site-Reliability.md) · **Next:** [Deployment, evolution and cost](21-Deployment-Evolution-and-Cost.md) · [Learning path](../LEARNING-PATH.md)

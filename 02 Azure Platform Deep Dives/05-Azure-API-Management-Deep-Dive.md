@@ -1,5 +1,8 @@
 # 05 Azure API Management deep dive: the front door for your APIs
 
+**Step 86 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
+
+
 > Information reflects December 2026. Tier and multi-region facts were checked on Microsoft Learn in December 2026. No prices or limits are stated: check current pricing and the limits page.
 
 ## 1. Title and learning goals
@@ -262,3 +265,6 @@ flowchart LR
 
 ## 18. Gaps identified and filled
 **Also covered:** APIM was mentioned across the roadmap but had no document of its own. The CLI commands and policy are teaching sketches that have not been run: check them against current documentation.
+
+---
+**Previous:** [Idempotency and de-duplication](../08%20Microservices/08-Idempotency-and-Deduplication-in-Microservices.md) · **Next:** [Traffic management, gateways and networking primer](../01%20Cloud%20Architecture%20Foundations/13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 07 Tokens explained: access token, ID token, refresh token and silent authentication
 
+**Step 55 of 204** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+
+
 > Information reflects December 2026. Builds on [01–05](README.md) in this folder. document written from standards (RFC 6749, RFC 7519, RFC 7636, OpenID Connect Core) and Azure/AWS/GCP practice; I did not web-check vendor details this round, so lifetimes and product names marked "verify" must be confirmed.
 
 ## 1. Title and learning goals
@@ -198,3 +201,6 @@ Treat refresh tokens like passwords; encrypt token caches; never log tokens; bin
 
 ## 18. Gaps identified and filled
 **Also covered:** token roles, refresh rotation, silent authentication techniques and failure modes, storage guidance, BFF pattern.
+
+---
+**Previous:** [SSO, SAML, OAuth 2.0, OIDC, JWT and API keys explained](06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) · **Next:** [Token issuance, scopes, audience and API access control](08-Token-Issuance-Scopes-Audience-and-API-Access-Control.md) · [Learning path](../LEARNING-PATH.md)

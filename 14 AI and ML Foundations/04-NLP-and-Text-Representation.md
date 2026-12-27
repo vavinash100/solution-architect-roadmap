@@ -1,5 +1,8 @@
 # 04 Natural language processing and text representation
 
+**Step 128 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -111,3 +114,6 @@ Text often contains personal data: redact, set retention, choose region.
 
 ## 18. Gaps identified and filled
 **Also covered:** managed services, privacy, evaluation.
+
+---
+**Previous:** [Deep learning and neural networks](03-Deep-Learning-and-Neural-Networks.md) · **Next:** [Data science workflow and MLOps](05-Data-Science-Workflow-and-MLOps.md) · [Learning path](../LEARNING-PATH.md)

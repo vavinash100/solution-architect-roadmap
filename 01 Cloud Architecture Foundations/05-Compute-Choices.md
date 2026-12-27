@@ -1,5 +1,8 @@
 # 05 Azure compute in depth: virtual machines, App Service, Container Apps, AKS, Functions and Batch
 
+**Step 15 of 204** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 5 h
+
+
 > Information reflects December 2026. Azure SKU names, series letters, tier capabilities and limits change often: items marked "verify" were not checked against live documentation this round. No prices or limits are stated: use the pricing calculator and the service limits pages. Deep dives: [09 Container Apps](../02%20Azure%20Platform%20Deep%20Dives/09-Azure-Container-Apps-Deep-Dive.md) and [Azure Platform Deep Dives 03 Functions](../02%20Azure%20Platform%20Deep%20Dives/03-Azure-Functions-and-Durable-Functions-Deep-Dive.md).
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[01 Cloud fundamentals](01-Cloud-Fundamentals-and-Shared-Responsibility.md) and [System Design 21 Deployment, evolution and cost](../05%20System%20Design%20Concepts/21-Deployment-Evolution-and-Cost.md).
+**Read first:** [Cloud fundamentals and shared responsibility](01-Cloud-Fundamentals-and-Shared-Responsibility.md). **Later, to go deeper:** [Deployment, evolution and cost](../05%20System%20Design%20Concepts/21-Deployment-Evolution-and-Cost.md) (step 41).
 
 ## 4. Why
 Compute choice decides operations effort, scaling behaviour, cost shape and how easily you can move later. Teams routinely over-choose: Kubernetes for three services, virtual machines for a stateless web application. The cost shows up as an operations burden that nobody budgeted.
@@ -299,3 +302,6 @@ Decide and document who patches what for every compute service, because that lin
 **See also:** [09 Azure Container Apps deep dive](../02%20Azure%20Platform%20Deep%20Dives/09-Azure-Container-Apps-Deep-Dive.md) and [14 Azure services quick reference](14-Azure-Services-Quick-Reference-and-In-Memory-Data-Grids.md).
 
 **See also:** [DotNET on Azure 01](../03%20DotNET%20on%20Azure/01-NET-Platform-Fundamentals-for-Architects.md) for how .NET applications are packaged and hosted across these options.
+
+---
+**Previous:** [Identity: Entra ID and RBAC](04-Identity-Entra-ID-and-RBAC.md) · **Next:** [Storage and data services](06-Storage-and-Data-Services-Choices.md) · [Learning path](../LEARNING-PATH.md)

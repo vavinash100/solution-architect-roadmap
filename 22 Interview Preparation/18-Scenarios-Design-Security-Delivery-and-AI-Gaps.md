@@ -1,5 +1,8 @@
 # Scenario questions: design, security, delivery and AI topics
 
+**Step 200 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 4 h
+
+
 > Information reflects December 2026. All 19 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
 
 ## 1. Title and learning goals
@@ -477,3 +480,6 @@ The study documents linked under each scenario.
 
 ## 18. Gaps identified and filled
 **Also covered:** The earlier interview documents were mainly short AI questions. This document adds situation-based questions on capacity and data design, API styles, cryptography and sign-in, service networking, delivery practice and agent platforms.
+
+---
+**Previous:** [Scenario questions: platform, data and engineering fundamentals](17-Scenarios-Platform-Data-and-Engineering-Fundamentals.md) · **Next:** [AI engineering, ML and deep learning interview questions](01-AI-Engineering-ML-and-Deep-Learning-Questions.md) · [Learning path](../LEARNING-PATH.md)

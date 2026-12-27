@@ -1,5 +1,8 @@
 # 03 Deep learning and neural networks
 
+**Step 127 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -111,3 +114,6 @@ Treat model files as code (supply chain); restrict who can download models; cont
 
 ## 18. Gaps identified and filled
 **Also covered:** GPU, cost, serving and governance considerations.
+
+---
+**Previous:** [ML algorithms and model evaluation](02-ML-Algorithms-and-Model-Evaluation.md) · **Next:** [Natural language processing and text representation](04-NLP-and-Text-Representation.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 06 SSO, SAML, OAuth 2.0, OpenID Connect, JWT and API keys: what, why, when and how they differ
 
+**Step 54 of 204** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 4 h
+
+
 > Information reflects December 2026. Builds on [01–05](README.md) in this folder. document written from standards (RFC 6749, RFC 7519, RFC 7636, OpenID Connect Core) and Azure/AWS/GCP practice; I did not web-check vendor details this round, so lifetimes and product names marked "verify" must be confirmed.
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[02 Sessions vs JWTs](02-Sessions-vs-JWTs.md) and [03 OAuth2, OIDC and access control](03-OAuth2-OIDC-and-Access-Control.md) help; none is required. Next: [07 Tokens explained](07-Tokens-Access-ID-Refresh-and-Silent-Authentication.md).
+[02 Sessions vs JWTs](02-Sessions-vs-JWTs.md) and [03 OAuth2, OIDC and access control](03-OAuth2-OIDC-and-Access-Control.md) help; none is required.
 
 ## 4. Why
 These words are mixed up in almost every project: people say 'we use OAuth for login' (OAuth alone does not log anyone in) or 'we use JWT' (a token format, not a login method). Picking the wrong one causes real security holes. Most architecture reviews need you to say in one minute which mechanism a flow uses and why.
@@ -348,3 +351,6 @@ Validate `iss`, `aud`, `exp`, signature and algorithm (reject `none`); never acc
 **Audience note:** version 2.0 access tokens carry the API client ID in `aud`; see [08 Token issuance and access control](08-Token-Issuance-Scopes-Audience-and-API-Access-Control.md) and [09 Protocols compared](09-Auth-Protocols-Compared.md).
 
 **See also:** [Microservices 09 worked example](../08%20Microservices/09-Microservices-on-App-Service-Gateway-APIM-and-Service-to-Service-Auth.md) for managed identity, app roles, APIM and Front Door on App Service.
+
+---
+**Previous:** [API architecture styles: SOAP, REST, GraphQL, gRPC, WebSocket, Webhook](../06%20API%20Design/08-API-Architecture-Styles-SOAP-REST-GraphQL-gRPC-WebSocket-Webhook.md) · **Next:** [Tokens: access, ID, refresh and silent authentication](07-Tokens-Access-ID-Refresh-and-Silent-Authentication.md) · [Learning path](../LEARNING-PATH.md)

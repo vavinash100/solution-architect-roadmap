@@ -1,5 +1,8 @@
 # 03 Kubernetes services, ingress, configuration and scaling
 
+**Step 92 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -130,3 +133,6 @@ Encrypt etcd/secrets at rest; restrict who can read Secrets; TLS everywhere; lim
 
 ## 18. Gaps identified and filled
 **Also covered:** secret handling, KEDA, node scaling.
+
+---
+**Previous:** [Kubernetes architecture, pods and workload controllers](02-Kubernetes-Architecture-Pods-and-Workload-Controllers.md) · **Next:** [Kubernetes and AKS essentials](01-Kubernetes-and-AKS-Essentials.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 04 RFPs, proposals and client engagement
 
+**Step 176 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
+
+
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
@@ -111,3 +114,5 @@ Protect customer confidential information; contract terms on data processing, IP
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.
 
+---
+**Previous:** [Microsoft licensing, agreements and commercial models](09-Microsoft-Licensing-Agreements-and-Commercial-Models.md) · **Next:** [Architecture governance and technical debt](06-Architecture-Governance-and-Technical-Debt.md) · [Learning path](../LEARNING-PATH.md)

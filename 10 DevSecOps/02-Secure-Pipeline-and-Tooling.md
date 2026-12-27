@@ -1,5 +1,8 @@
 # 02 Secure pipeline and tooling map
 
+**Step 99 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+
+
 > Information reflects December 2026. GitHub Actions + Azure first.
 
 ## 1. Title and learning goals
@@ -133,3 +136,6 @@ CI/CD; SBOM; cosign; Sigstore; OIDC federation; admission controller; quality ga
 
 ## 18. Gaps identified and filled
 **Also covered:** Signing, admission policy, pinning, typo fix.
+
+---
+**Previous:** [Foundations: shift left/right, CIA, CVSS](01-DevSecOps-Foundations.md) · **Next:** [Testing strategy: levels, pipeline gates, contract and load tests](09-Testing-Strategy.md) · [Learning path](../LEARNING-PATH.md)

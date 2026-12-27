@@ -1,5 +1,8 @@
 # 06 Microsoft Foundry: the platform for AI apps and agents
 
+**Step 171 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. Foundry changes quickly and many features are in preview: check the status of each feature on Microsoft Learn before you design around it. No prices or limits are quoted here; check current pricing and quotas.
 
 ## 1. Title and learning goals
@@ -170,3 +173,8 @@ Foundry resource and project; prompt agent; hosted agent; Responses API; Foundry
 
 ## 18. Gaps identified and filled
 **Also covered:** the starter notes had no dedicated Foundry page. Verify before use: feature status (GA or preview), portal naming for governance, SDK method names and AWS/GCP product names.
+
+---
+**Stage 10 checkpoint.** Give an agent two tools, make one need approval, and pass a 20-question evaluation before release.
+
+**Previous:** [AIDLC: the AI development lifecycle](05-AI-Development-Lifecycle-AIDLC.md) · **Next:** [Quality attribute requirements: scenarios, ranking and tests](../21%20Solution%20Architect%20Practice/02-Quality-Attribute-Requirements.md) · [Learning path](../LEARNING-PATH.md)

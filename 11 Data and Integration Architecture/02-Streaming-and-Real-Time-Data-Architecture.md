@@ -1,5 +1,8 @@
 # 02 Streaming and real-time data architecture
 
+**Step 110 of 204** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
+
+
 > Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
@@ -116,3 +119,5 @@ Authenticate producers; encrypt; PII in events; retention policy aligned with pr
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.
 
+---
+**Previous:** [Data platform and analytics architecture](01-Data-Platform-and-Analytics-Architecture.md) · **Next:** [Integration architecture patterns (iPaaS, ESB, API-led, B2B)](03-Integration-Architecture-Patterns.md) · [Learning path](../LEARNING-PATH.md)

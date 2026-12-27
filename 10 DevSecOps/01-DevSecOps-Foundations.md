@@ -1,5 +1,8 @@
 # 01 DevSecOps foundations: shift left, shift right, CIA and risk
 
+**Step 98 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 2 h
+
+
 > Information reflects December 2026. Azure/GitHub first.
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md), [System Design 21 Deployment](../05%20System%20Design%20Concepts/21-Deployment-Evolution-and-Cost.md). Next: [02 Pipeline and tooling](02-Secure-Pipeline-and-Tooling.md).
+[System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md), [System Design 21 Deployment](../05%20System%20Design%20Concepts/21-Deployment-Evolution-and-Cost.md).
 
 ## 4. Why
 Security added at the end finds problems when they are most expensive to fix; teams ship faster than separate security reviews can follow. Automation turns security checks into the same fast feedback as unit tests.
@@ -116,3 +119,6 @@ DevSecOps; shift left/right; CIA triad; CVSS; EPSS; KEV; SAST; DAST; SCA; policy
 **Also covered:** Prioritisation beyond CVSS, metrics, policy as code.
 
 **See also:** [08 Secure SDLC and NIST SSDF](08-Secure-SDLC-and-NIST-SSDF.md).
+
+---
+**Previous:** [Deployment strategies in depth: rolling, blue-green, canary, A/B, shadow, rings, flags](../01%20Cloud%20Architecture%20Foundations/17-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md) · **Next:** [Secure pipeline and tooling](02-Secure-Pipeline-and-Tooling.md) · [Learning path](../LEARNING-PATH.md)

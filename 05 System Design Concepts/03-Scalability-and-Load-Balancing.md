@@ -1,5 +1,8 @@
 # 03 Scalability and load balancing
 
+**Step 8 of 204** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 3 h
+
+
 > Information reflects December 2026 (names checked where marked, otherwise June 2026). Check current pricing and limits. Azure first.
 
 ## 1. Title and learning goals
@@ -14,7 +17,7 @@ You will be able to:
 - **Architect:** sections 10–14.
 
 ## 3. Prerequisites
-[02 Latency, throughput and capacity budgets](02-Latency-Throughput-and-Capacity-Budgets.md). Related: [04 Networking and the request path](04-Networking-and-the-Request-Path.md).
+**Read first:** [Latency, throughput and capacity](02-Latency-Throughput-and-Capacity-Budgets.md). **Later, to go deeper:** [Networking and the request path](04-Networking-and-the-Request-Path.md) (step 9).
 
 ## 4. Why
 Buying one bigger server hits a hardware ceiling and leaves one point of failure. Pointing every user at one server means it overloads and everything fails. Without health-aware balancing, a single crashed instance keeps receiving traffic and users see errors.
@@ -184,3 +187,6 @@ AWS and Google Cloud publish equivalent frameworks.
 ## 18. Gaps identified and filled
 **Also covered:** Cloud service mapping; CLI walkthrough; reference scenario; pillar mapping; security and cost; pitfalls; exercise.
 **Verify:** CLI flags in step 3–4, and Application Gateway versus Front Door positioning for your region.
+
+---
+**Previous:** [Latency, throughput and capacity](02-Latency-Throughput-and-Capacity-Budgets.md) · **Next:** [Networking and the request path](04-Networking-and-the-Request-Path.md) · [Learning path](../LEARNING-PATH.md)

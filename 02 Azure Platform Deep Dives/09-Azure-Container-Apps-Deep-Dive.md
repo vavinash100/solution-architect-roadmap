@@ -1,5 +1,8 @@
 # 09 Azure Container Apps deep dive: environments, revisions, scaling, Dapr, jobs and networking
 
+**Step 94 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 4 h
+
+
 > Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Deepens the Container Apps row in [05 Compute choices](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md).
 
 ## 1. Title and learning goals
@@ -275,3 +278,6 @@ Use private ingress for non-public services; mTLS options and Dapr sidecar secur
 
 ## 18. Gaps identified and filled
 **Also covered:** full concept model, revisions and traffic splitting, KEDA scaling, networking options, Dapr, jobs, cost levers, comparison with App Service, Functions and AKS, hands-on CLI sketch, reference architecture.
+
+---
+**Previous:** [Kubernetes and AKS essentials](../09%20Containers%20and%20Kubernetes/01-Kubernetes-and-AKS-Essentials.md) · **Next:** [AKS in production: networking, identity, upgrades, scaling, cost](../09%20Containers%20and%20Kubernetes/04-AKS-in-Production.md) · [Learning path](../LEARNING-PATH.md)

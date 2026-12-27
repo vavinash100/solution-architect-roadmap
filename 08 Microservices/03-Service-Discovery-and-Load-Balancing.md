@@ -1,5 +1,8 @@
 # 03 Service discovery and load balancing
 
+**Step 81 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -112,3 +115,6 @@ Service registry; CoreDNS; EndpointSlice; client-side LB; headless service; heal
 
 ## 18. Gaps identified and filled
 **Also covered:** Discovery, gRPC pinning, probes.
+
+---
+**Previous:** [API Gateway](02-API-Gateway.md) · **Next:** [Circuit breaker and bulkheads](04-Circuit-Breaker-and-Bulkheads.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # Scenario questions: production AI, RAG, agents and MCP
 
+**Step 192 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+
+
 > Information reflects December 2026. All 9 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
 
 ## 1. Title and learning goals
@@ -286,3 +289,6 @@ The study documents linked under each scenario.
 
 ## 18. Gaps identified and filled
 **Also covered:** The earlier interview documents were mainly short AI questions. This document adds situation-based questions on RAG, agents, MCP, evaluation, AI security and AI cost.
+
+---
+**Previous:** [Scenario questions: data, integration and migration](09-Scenarios-Data-Integration-and-Migration.md) · **Next:** [Scenario questions: working as a Solution Architect](11-Scenarios-Solution-Architect-Practice.md) · [Learning path](../LEARNING-PATH.md)

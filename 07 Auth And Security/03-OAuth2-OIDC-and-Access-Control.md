@@ -1,5 +1,8 @@
 # 03 OAuth 2.0, OpenID Connect and access control (RBAC/ABAC)
 
+**Step 48 of 204** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -122,3 +125,6 @@ OAuth 2.0; OIDC; scope; ID token; access token; PKCE; client credentials; RBAC; 
 **Also covered:** Flow diagram, Entra setup, policy engines.
 
 **See also:** [06 SSO, SAML, OAuth, OIDC, JWT and API keys](06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) (all methods compared) and [07 Tokens and silent authentication](07-Tokens-Access-ID-Refresh-and-Silent-Authentication.md).
+
+---
+**Previous:** [Sessions vs JWTs](02-Sessions-vs-JWTs.md) · **Next:** [Authentication, authorisation, API security](../06%20API%20Design/04-Authentication-Authorization-and-API-Security.md) · [Learning path](../LEARNING-PATH.md)

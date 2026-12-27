@@ -1,5 +1,8 @@
 # 06 Versioning, webhooks and documentation
 
+**Step 51 of 204** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -118,3 +121,6 @@ Breaking change; deprecation; sunset; HMAC; webhook; replay; contract test; deve
 
 ## 18. Gaps identified and filled
 **Also covered:** Deprecation headers, HMAC code, SSRF on subscriber URLs.
+
+---
+**Previous:** [Reliability, caching, async, bulk](05-Reliability-Caching-Async-and-Bulk.md) · **Next:** [REST vs GraphQL vs gRPC](07-REST-vs-GraphQL-vs-gRPC.md) · [Learning path](../LEARNING-PATH.md)

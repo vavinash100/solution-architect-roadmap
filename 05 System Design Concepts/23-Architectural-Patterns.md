@@ -1,5 +1,8 @@
 # 23 Architectural patterns: reusable solutions to recurring system-level problems
 
+**Step 38 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 5 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** the Azure Architecture Center cloud design patterns catalog presents its patterns as technology-agnostic, usable on Azure, other clouds, on-premises and hybrid. It frames patterns against the fallacies of distributed computing (the network is reliable, latency is zero, bandwidth is infinite), and a *Rate Limiting* pattern article was added in June 2026. Pattern names follow that catalog where one exists. Items tagged (for example Transactional Outbox, Inbox, BFF variants) come from the wider literature. No prices or limits are quoted; numbers in code are illustrative placeholders.
 
 ## 1. Title and learning goals
@@ -559,3 +562,6 @@ sequenceDiagram
 
 ## 18. Gaps identified and filled
 **Also covered:** a problem-first catalogue of about forty patterns, selection flow, seven diagrams, seven C# examples, a combined reference design and a conflicts table. **Not covered here:** full Event Sourcing implementation, Geode and Stamps IaC, multi-agent orchestration patterns beyond a pointer. **Verify:** YARP route `Order` behaviour, HybridCache API and first supporting .NET version, Service Bus processor option names, all links.
+
+---
+**Previous:** [Circuit breakers, resilience, DR](16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md) · **Next:** [Security and trust boundaries](17-Security-and-Trust-Boundaries.md) · [Learning path](../LEARNING-PATH.md)

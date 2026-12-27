@@ -1,5 +1,8 @@
 # Scenario questions: .NET, containers and front end
 
+**Step 190 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 2 h
+
+
 > Information reflects December 2026. All 8 scenarios are realistic practice situations written for this roadmap. They are not collected from any company's interviews. Answers list what to cover; they are not the only correct answer.
 
 ## 1. Title and learning goals
@@ -265,3 +268,6 @@ The study documents linked under each scenario.
 
 ## 18. Gaps identified and filled
 **Also covered:** The earlier interview documents were mainly short AI questions. This document adds situation-based questions on .NET applications, data access, Kubernetes and web front ends.
+
+---
+**Previous:** [Scenario questions: identity, security and DevSecOps](07-Scenarios-Identity-Security-and-DevSecOps.md) · **Next:** [Scenario questions: data, integration and migration](09-Scenarios-Data-Integration-and-Migration.md) · [Learning path](../LEARNING-PATH.md)

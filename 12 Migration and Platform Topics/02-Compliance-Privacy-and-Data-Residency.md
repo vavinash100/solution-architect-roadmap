@@ -1,5 +1,8 @@
 # 02 Compliance, privacy and data residency
 
+**Step 117 of 204** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
+
+
 > Information reflects December 2026. This is architecture guidance, not legal advice; confirm obligations with legal/compliance.
 
 ## 1. Title and learning goals
@@ -125,3 +128,5 @@ GDPR; DPIA; residency; sovereignty; controller; processor; CMK; HSM; retention; 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.
 
+---
+**Previous:** [Cloud migration and modernisation](01-Cloud-Migration-and-Modernisation.md) · **Next:** [Power Platform and Microsoft 365 for architects](03-Power-Platform-and-Microsoft-365-for-Architects.md) · [Learning path](../LEARNING-PATH.md)

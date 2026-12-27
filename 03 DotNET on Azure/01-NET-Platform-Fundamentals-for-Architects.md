@@ -1,5 +1,8 @@
 # 01 The .NET platform for architects: runtimes, versions, project types, hosting and performance
 
+**Step 61 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 4 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** the .NET support policy. A major version ships every November and is designated LTS or STS at release; LTS gets three years of patches, STS two; even-numbered versions are LTS. .NET 10 shipped 11 November 2025 as LTS, supported to 14 November 2028. .NET 8 and .NET 9 both reached end of support on 10 November 2026. Patches arrive monthly on the second Tuesday. Library versions and feature details marked "verify" were not checked. No prices are stated.
 
 ## 1. Title and learning goals
@@ -284,3 +287,6 @@ Keep the runtime in support, because an unsupported runtime receives no security
 
 ## 18. Gaps identified and filled
 **Also covered:** the language, runtime, library and tooling distinction, the support cadence with its planning consequences, project types, deployment shapes including Native AOT, the just-in-time execution model and its performance implications, the .NET Framework migration decision tree, and an estate-level version policy.
+
+---
+**Previous:** [Hybrid and external identity: Entra Connect, B2B, External ID, devices](../01%20Cloud%20Architecture%20Foundations/16-Hybrid-and-External-Identity-Entra-Connect-B2B-and-Devices.md) · **Next:** [ASP.NET Core application architecture: hosting, DI, configuration, minimal APIs, Entra ID](02-ASP-NET-Core-Application-Architecture.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 05 Front-end foundations for architects: browser, TypeScript, SPA, SSR and APIs
 
+**Step 71 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 3 h
+
+
 > Information reflects December 2026.
 
 ## 1. Title and learning goals
@@ -138,3 +141,6 @@ CDN; CORS; CSR; SSR; SSG; SPA (single-page application); DOM; hydration; bundle.
 
 ## 18. Gaps identified and filled
 **Also covered:** this whole document.
+
+---
+**Previous:** [Aspire and Blazor: composing distributed applications and choosing a web UI model](../03%20DotNET%20on%20Azure/05-Aspire-and-Blazor.md) · **Next:** [React essentials](06-React-Essentials-for-Architects.md) · [Learning path](../LEARNING-PATH.md)

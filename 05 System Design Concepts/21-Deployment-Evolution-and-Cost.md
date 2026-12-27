@@ -1,5 +1,8 @@
 # 21 Deployment, evolution and cost
 
+**Step 43 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first. Check current pricing; none is quoted here.
 
 ## 1. Title and learning goals
@@ -148,3 +151,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** Expand/contract, OIDC federation, budgets, tooling map.
 **Verify:** CLI flags; Deployment Manager status.
+
+---
+**Previous:** [Incident management and post-incident review](20-Incident-Management-and-Post-Incident-Review.md) · **Next:** [Ticketing capstone](26-Ticketing-Capstone.md) · [Learning path](../LEARNING-PATH.md)

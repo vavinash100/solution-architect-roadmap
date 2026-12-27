@@ -1,5 +1,8 @@
 # 02 Sessions vs JWTs
 
+**Step 47 of 204** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -117,3 +120,6 @@ Session; cookie flags; JWT; claim; JWKS; refresh token; revocation; BFF; session
 **Also covered:** BFF pattern, refresh rotation, algorithm checks.
 
 **See also:** [06 SSO, SAML, OAuth, OIDC, JWT and API keys](06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) and [07 Tokens and silent authentication](07-Tokens-Access-ID-Refresh-and-Silent-Authentication.md).
+
+---
+**Previous:** [Hashing, encryption, key management](01-Hashing-Encryption-and-Key-Management.md) · **Next:** [OAuth 2.0, OIDC, access control](03-OAuth2-OIDC-and-Access-Control.md) · [Learning path](../LEARNING-PATH.md)

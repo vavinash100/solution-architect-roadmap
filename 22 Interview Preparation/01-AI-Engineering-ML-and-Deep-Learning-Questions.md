@@ -1,5 +1,8 @@
 # 01 AI engineering, ML and deep learning interview questions
 
+**Step 201 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+
+
 > Information reflects December 2026. Answers are study summaries, not model answers to memorise.
 
 ## 1. Title and learning goals
@@ -114,3 +117,6 @@ Do not use real company or customer data in practice answers; never share confid
 
 ## 18. Gaps identified and filled
 **Also covered:** answer frame, links to study documents, trade-off emphasis.
+
+---
+**Previous:** [Scenario questions: design, security, delivery and AI topics](18-Scenarios-Design-Security-Delivery-and-AI-Gaps.md) · **Next:** [LLM, RAG, agents and AI system design: advanced interview questions](02-LLM-RAG-and-Agent-Advanced-Questions.md) · [Learning path](../LEARNING-PATH.md)

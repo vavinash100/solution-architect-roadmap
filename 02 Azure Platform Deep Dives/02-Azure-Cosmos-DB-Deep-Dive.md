@@ -1,5 +1,8 @@
 # 02 Azure Cosmos DB deep dive: partitioning, request units, consistency, change feed and cost
 
+**Step 66 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+
+
 > Information reflects December 2026. Written from the Cosmos DB data model and consistency documentation, which is stable; request-unit charges, limits and regional features change and are marked "verify". No prices or limits are stated. Deepens the NoSQL row in [Cloud 06](../01%20Cloud%20Architecture%20Foundations/06-Storage-and-Data-Services-Choices.md) and pairs with [System Design 10](../05%20System%20Design%20Concepts/10-Replication-CAP-and-Eventual-Consistency.md).
 
 ## 1. Title and learning goals
@@ -265,3 +268,6 @@ Prefer Entra ID authentication with the data-plane role assignments to primary a
 
 ## 18. Gaps identified and filled
 **Also covered:** the full structure, partition-key design method, RU model and throughput modes, all five consistency levels with a decision flow, change feed patterns, multi-region writes and conflicts, indexing and TTL, security without keys, and a reference model.
+
+---
+**Previous:** [Data access: EF Core, Dapper, migrations, performance and resilience](../03%20DotNET%20on%20Azure/03-Data-Access-with-EF-Core-and-Dapper.md) · **Next:** [Azure Monitor and observability](../01%20Cloud%20Architecture%20Foundations/09-Azure-Monitor-and-Observability-in-Practice.md) · [Learning path](../LEARNING-PATH.md)

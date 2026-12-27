@@ -1,5 +1,8 @@
 # 05 Multi-tenant SaaS architecture
 
+**Step 113 of 204** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
+
+
 > Information reflects December 2026. Azure first; verify product names and features, which change often.
 
 ## 1. Title and learning goals
@@ -122,3 +125,5 @@ Cross-tenant leakage is the top risk: enforce at multiple layers, test continuou
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.
 
+---
+**Previous:** [Serverless and event-driven architecture on Azure](04-Serverless-and-Event-Driven-Architecture-on-Azure.md) · **Next:** [Zero Trust security architecture](06-Zero-Trust-Security-Architecture.md) · [Learning path](../LEARNING-PATH.md)

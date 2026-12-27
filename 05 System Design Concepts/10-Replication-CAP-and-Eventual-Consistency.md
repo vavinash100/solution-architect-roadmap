@@ -1,5 +1,8 @@
 # 10 Replication, CAP and eventual consistency
 
+**Step 31 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -12,7 +15,7 @@ You will be able to:
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[09 Transactions](09-Transactions-and-Concurrency.md). Next: [11 Sharding](11-Sharding-Partitioning-and-Consistent-Hashing.md), [16 Resilience and DR](16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md).
+[09 Transactions](09-Transactions-and-Concurrency.md).
 
 ## 4. Why
 One database copy is a single point of failure and a read bottleneck. Copies bring a new problem: they can disagree for a moment. Teams discover replication lag when a user saves a profile, refreshes, and sees the old value.
@@ -159,3 +162,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** Lag handling, read routing, cross-cloud mapping, failover test, residency concerns.
 **Verify:** CLI flags, SQL tier support for zone redundancy.
+
+---
+**Previous:** [Transactions and concurrency](09-Transactions-and-Concurrency.md) · **Next:** [Sharding, partitioning, consistent hashing](11-Sharding-Partitioning-and-Consistent-Hashing.md) · [Learning path](../LEARNING-PATH.md)

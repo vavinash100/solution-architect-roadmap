@@ -1,5 +1,8 @@
 # 02 Context engineering
 
+**Step 147 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -176,3 +179,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** budget code, caching, injection.
 **Verify:** memory product names and status.
+
+---
+**Previous:** [AI agents and agentic AI fundamentals](01-AI-Agents-and-Agentic-AI-Fundamentals.md) · **Next:** [Multi-agent systems](03-Multi-Agent-Systems.md) · [Learning path](../LEARNING-PATH.md)

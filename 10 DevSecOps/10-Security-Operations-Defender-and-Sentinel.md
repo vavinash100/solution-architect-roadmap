@@ -1,5 +1,8 @@
 # 10 Security operations with Defender and Sentinel
 
+**Step 106 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -174,3 +177,6 @@ flowchart LR
 ## 18. Gaps identified and filled
 **Also covered:** detections, playbooks, cost, portal transition.
 **Verify:** dates, plan names, CLI output and table availability.
+
+---
+**Previous:** [DAST and runtime security](07-DAST-and-Runtime-Security.md) · **Next:** [Secure SDLC (SSDLC) and NIST SSDF](08-Secure-SDLC-and-NIST-SSDF.md) · [Learning path](../LEARNING-PATH.md)

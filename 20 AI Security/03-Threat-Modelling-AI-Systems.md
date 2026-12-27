@@ -1,5 +1,8 @@
 # 03 Threat modelling AI systems
 
+**Step 140 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 2 h
+
+
 > Information reflects December 2026.
 
 ## 1. Title and learning goals
@@ -115,3 +118,6 @@ STRIDE; indirect prompt injection; ACL trimming; denial of wallet; red teaming; 
 
 ## 18. Gaps identified and filled
 **Also covered:** Worked refund-bot example, test ideas.
+
+---
+**Previous:** [Frameworks and governance](02-AI-Security-Frameworks-and-Governance.md) · **Next:** [Data poisoning and model supply chain](04-Data-Poisoning-and-Model-Supply-Chain.md) · [Learning path](../LEARNING-PATH.md)

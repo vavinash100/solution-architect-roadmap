@@ -1,5 +1,8 @@
 # 07 Data modelling and database choice
 
+**Step 28 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Check current pricing and limits. Azure first.
 
 ## 1. Title and learning goals
@@ -12,7 +15,7 @@ You will be able to:
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[06 Application architecture](06-Application-Architecture-and-Boundaries.md). Next: [08 Indexing and pooling](08-Indexing-and-Connection-Pooling.md), [09 Transactions](09-Transactions-and-Concurrency.md).
+[06 Application architecture](06-Application-Architecture-and-Boundaries.md).
 
 ## 4. Why
 The data model is the hardest thing to change later. A model fitted to the wrong access pattern leaves queries slow and rules unenforceable. Picking a trendy database before listing the queries is the most common cause of costly migrations.
@@ -163,3 +166,6 @@ flowchart LR
 ## 18. Gaps identified and filled
 **Also covered:** Store-type guide, cross-cloud table, SQL example, security, pitfalls, exercises.
 **Verify:** Azure DocumentDB naming; CLI flags.
+
+---
+**Previous:** [Domain-driven design and event storming](25-Domain-Driven-Design-and-Event-Storming.md) · **Next:** [Indexing and connection pooling](08-Indexing-and-Connection-Pooling.md) · [Learning path](../LEARNING-PATH.md)

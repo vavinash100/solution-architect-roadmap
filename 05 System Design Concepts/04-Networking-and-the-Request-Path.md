@@ -1,5 +1,8 @@
 # 04 Networking and the request path
 
+**Step 9 of 204** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 3 h
+
+
 > Information reflects December 2026 (names checked where marked, otherwise June 2026). Azure first.
 
 ## 1. Title and learning goals
@@ -12,7 +15,7 @@ You will be able to:
 - **Novice:** sections 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[03 Scalability and load balancing](03-Scalability-and-Load-Balancing.md). Next: [API Design 01](../06%20API%20Design/01-Resources-URLs-and-HTTP-Methods.md).
+[03 Scalability and load balancing](03-Scalability-and-Load-Balancing.md).
 
 ## 4. Why
 Understand what happens before your handler runs. Many "application" outages are really DNS caching, expired certificates, proxy timeouts or blocked ports. Without a layered view, teams debug code that was never reached.
@@ -158,3 +161,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** Cloud mapping; DNS/curl commands; private-origin scenario; certificate and DNS takeover risks; pillars; exercises.
 **Verify:** Azure CDN SKU status; Front Door tier features.
+
+---
+**Previous:** [Scalability and load balancing](03-Scalability-and-Load-Balancing.md) · **Next:** [Resources, URLs, HTTP methods](../06%20API%20Design/01-Resources-URLs-and-HTTP-Methods.md) · [Learning path](../LEARNING-PATH.md)

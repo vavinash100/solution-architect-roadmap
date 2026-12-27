@@ -1,5 +1,8 @@
 # 18 Observability and SLOs
 
+**Step 40 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -157,3 +160,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** Burn-rate alerting, OTel, KQL SLI, cost controls.
 **Verify:** CLI extension requirement; log tier names.
+
+---
+**Previous:** [Security and trust boundaries](17-Security-and-Trust-Boundaries.md) · **Next:** [Error budgets and site reliability](19-Error-Budgets-and-Site-Reliability.md) · [Learning path](../LEARNING-PATH.md)

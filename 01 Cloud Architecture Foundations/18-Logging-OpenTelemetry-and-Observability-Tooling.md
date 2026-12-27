@@ -1,5 +1,8 @@
 # 18 Logging, OpenTelemetry and observability tools: what each one is and which you need
 
+**Step 68 of 204** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 4 h
+
+
 > Information reflects December 2026. .NET and Azure first. Keys and endpoints are placeholders.
 
 ## 1. Title and learning goals
@@ -282,3 +285,6 @@ APM; OTel; OTLP; Collector; sink; enricher; span; trace ID; sampling; cardinalit
 
 ## 18. Gaps identified and filled
 **Also covered:** the four layers, logging libraries, OpenTelemetry parts, Elastic, cross-cloud backends, decision table and code. The code has not been compiled or run here; check current package versions.
+
+---
+**Previous:** [Azure Monitor and observability](09-Azure-Monitor-and-Observability-in-Practice.md) · **Next:** [Production readiness: resilience, observability, configuration, secrets, feature flags](../03%20DotNET%20on%20Azure/04-Resilience-Observability-and-Configuration-on-Azure.md) · [Learning path](../LEARNING-PATH.md)

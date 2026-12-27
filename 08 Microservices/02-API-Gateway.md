@@ -1,5 +1,8 @@
 # 02 API Gateway
 
+**Step 80 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -124,3 +127,6 @@ Gateway; reverse proxy; BFF (backend for frontend); policy; aggregation; ingress
 **See also:** [Cloud 13: Front Door vs Application Gateway vs API Management vs Load Balancer vs Traffic Manager](../01%20Cloud%20Architecture%20Foundations/13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md).
 
 **See also:** [Microservices on App Service with Application Gateway, Front Door, APIM and service-to-service auth](09-Microservices-on-App-Service-Gateway-APIM-and-Service-to-Service-Auth.md) for a worked example.
+
+---
+**Previous:** [Foundations and decomposition](01-Microservices-Foundations-and-Decomposition.md) · **Next:** [Service discovery and load balancing](03-Service-Discovery-and-Load-Balancing.md) · [Learning path](../LEARNING-PATH.md)

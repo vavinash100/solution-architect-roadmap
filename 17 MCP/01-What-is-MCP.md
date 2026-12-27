@@ -1,5 +1,8 @@
 # 01 What is the Model Context Protocol (MCP)?
 
+**Step 152 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 1.5 h
+
+
 > Information reflects December 2026. The latest stable MCP specification at that date is **2026-07-28** (checked on modelcontextprotocol.io and Microsoft's MCP security guide). Older material describes earlier versions; differences are flagged.
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[API Design 07](../06%20API%20Design/07-REST-vs-GraphQL-vs-gRPC.md); [AI Security 01](../20%20AI%20Security/01-AI-Security-Foundations-and-Attack-Surface.md). Next: [02 Architecture](02-MCP-Architecture-Host-Client-Server.md).
+[API Design 07](../06%20API%20Design/07-REST-vs-GraphQL-vs-gRPC.md); [AI Security 01](../20%20AI%20Security/01-AI-Security-Foundations-and-Attack-Surface.md).
 
 ## 4. Why
 Without a standard, every AI application needs a custom connector for every tool or data source (N apps × M systems). With MCP it becomes N + M. It also gives one place to apply identity, policy and audit.
@@ -83,3 +86,6 @@ MCP; host; client; server; tool; resource; prompt; JSON-RPC; N×M problem.
 
 ## 18. Gaps identified and filled
 **Also covered:** Spec date, governance view. **Verify:** product names for AWS/GCP.
+
+---
+**Previous:** [Semantic Kernel and Microsoft Agent Framework](../16%20Agentic%20AI%20and%20Frameworks/06-Semantic-Kernel-and-Microsoft-Agent-Framework.md) · **Next:** [Architecture: host, client, server](02-MCP-Architecture-Host-Client-Server.md) · [Learning path](../LEARNING-PATH.md)

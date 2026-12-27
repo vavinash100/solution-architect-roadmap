@@ -1,5 +1,8 @@
 # 01 AI landscape and the machine learning lifecycle
 
+**Step 125 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-None. Next: [02 ML algorithms and evaluation](02-ML-Algorithms-and-Model-Evaluation.md).
+None.
 
 ## 4. Why
 This document covers AI history (Turing 1950, Dartmouth 1956, deep learning boom in the 2010s) and the ML workflow. An architect must know what ML can and cannot do, and what a model needs in production (data, retraining, monitoring), to size and de-risk AI projects.
@@ -114,3 +117,6 @@ Data minimisation, consent and retention; fairness checks; model and data lineag
 
 ## 18. Gaps identified and filled
 **Also covered:** Lifecycle operations, platform comparison, cost and governance.
+
+---
+**Previous:** [When to use AI, and when something simpler is better](../18%20AI%20Solution%20Architecture/07-When-to-Use-AI.md) · **Next:** [ML algorithms and model evaluation](02-ML-Algorithms-and-Model-Evaluation.md) · [Learning path](../LEARNING-PATH.md)

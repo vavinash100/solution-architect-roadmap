@@ -1,5 +1,8 @@
 # 06 Types of RAG systems: the 25 variants and how to choose
 
+**Step 137 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+
+
 > Information reflects December 2026. Names in this area are informal and overlap: several labels are used differently in papers and by vendors, so treat the list as a **vocabulary of techniques**, not 25 separate products. Papers and tools marked "verify" were not web-checked.
 
 ## 1. Title and learning goals
@@ -308,3 +311,6 @@ Retrieved text is untrusted input (indirect prompt injection); apply access cont
 
 ## 18. Gaps identified and filled
 **Also covered:** grouping into families, symptom-to-fix table, source corrections for Self-RAG, Speculative RAG, Fusion and Sparse, diagrams for CRAG, adaptive/agentic, multi-hop, hybrid and hierarchical flows, cloud mapping, evaluation-first method.
+
+---
+**Previous:** [RAG project structure and code walkthrough](04-RAG-Project-Structure-and-Code.md) · **Next:** [Foundations and attack surface](../20%20AI%20Security/01-AI-Security-Foundations-and-Attack-Surface.md) · [Learning path](../LEARNING-PATH.md)

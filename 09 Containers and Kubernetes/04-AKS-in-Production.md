@@ -1,5 +1,8 @@
 # 04 AKS in production: networking, identity, upgrades, scaling, cost and troubleshooting
 
+**Step 95 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 5 h
+
+
 > Information reflects December 2026. Azure first. **Web-checked (Dec 2026):** Azure CNI Overlay guidance, kubenet retirement, AKS Automatic, node auto-provisioning and the NGINX ingress retirement. Commands are examples and were not run against a live subscription: check flags with `az aks create --help`. No prices or limits are stated.
 
 ## 1. Title and learning goals
@@ -272,3 +275,6 @@ Control plane; node pool; CNI (Container Network Interface); overlay network; wo
 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
+
+---
+**Previous:** [Azure Container Apps deep dive](../02%20Azure%20Platform%20Deep%20Dives/09-Azure-Container-Apps-Deep-Dive.md) · **Next:** [Service mesh](../08%20Microservices/07-Service-Mesh.md) · [Learning path](../LEARNING-PATH.md)

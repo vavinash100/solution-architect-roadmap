@@ -1,5 +1,8 @@
 # 05 Workshops and facilitation
 
+**Step 173 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -171,3 +174,6 @@ flowchart LR
 ## 18. Gaps identified and filled
 **Also covered:** agendas, decision records, failure recovery.
 **Verify:** tool availability in your organisation.
+
+---
+**Previous:** [Quality attribute requirements: scenarios, ranking and tests](02-Quality-Attribute-Requirements.md) · **Next:** [Business case, TCO and estimation](03-Business-Case-TCO-and-Estimation.md) · [Learning path](../LEARNING-PATH.md)

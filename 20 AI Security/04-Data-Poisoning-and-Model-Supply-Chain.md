@@ -1,5 +1,8 @@
 # 04 Data poisoning and model supply chain
 
+**Step 141 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+
+
 > Information reflects December 2026.
 
 ## 1. Title and learning goals
@@ -109,3 +112,6 @@ Poisoning; backdoor; provenance; pickle; safetensors; ML-BOM; lineage; registry.
 
 ## 18. Gaps identified and filled
 **Also covered:** Safe formats, registries, RAG ingestion control.
+
+---
+**Previous:** [Threat modelling AI systems](03-Threat-Modelling-AI-Systems.md) · **Next:** [Model attacks and AI privacy](05-Model-Attacks-and-AI-Privacy.md) · [Learning path](../LEARNING-PATH.md)

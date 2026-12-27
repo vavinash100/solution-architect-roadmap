@@ -1,5 +1,8 @@
 # 05 Model attacks and AI privacy
 
+**Step 142 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+
+
 > Information reflects December 2026.
 
 ## 1. Title and learning goals
@@ -114,3 +117,6 @@ Model extraction; model inversion; membership inference; adversarial example; di
 
 ## 18. Gaps identified and filled
 **Also covered:** Deletion challenge, tooling, DPIA.
+
+---
+**Previous:** [Data poisoning and model supply chain](04-Data-Poisoning-and-Model-Supply-Chain.md) · **Next:** [OWASP LLM Top 10 and prompt injection](06-OWASP-LLM-Top-10-and-Prompt-Injection.md) · [Learning path](../LEARNING-PATH.md)

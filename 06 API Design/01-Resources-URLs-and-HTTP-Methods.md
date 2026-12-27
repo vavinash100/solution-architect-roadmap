@@ -1,5 +1,8 @@
 # 01 Resources, URLs and HTTP methods
 
+**Step 10 of 204** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[System Design 04 Networking](../05%20System%20Design%20Concepts/04-Networking-and-the-Request-Path.md). Next: [02 Status codes and errors](02-Status-Codes-and-Errors.md).
+[System Design 04 Networking](../05%20System%20Design%20Concepts/04-Networking-and-the-Request-Path.md).
 
 ## 4. Why
 Inconsistent URLs and misused methods make APIs hard to learn, cache and secure. Clients, proxies and gateways rely on method semantics; breaking them breaks retries and caching.
@@ -122,3 +125,6 @@ Resource; URI; idempotent; safe method; OpenAPI; HATEOAS; collection.
 
 ## 18. Gaps identified and filled
 **Also covered:** OpenAPI workflow, governance, id exposure.
+
+---
+**Previous:** [Networking and the request path](../05%20System%20Design%20Concepts/04-Networking-and-the-Request-Path.md) · **Next:** [Status codes and errors](02-Status-Codes-and-Errors.md) · [Learning path](../LEARNING-PATH.md)

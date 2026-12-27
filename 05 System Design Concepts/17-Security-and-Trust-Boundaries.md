@@ -1,5 +1,8 @@
 # 17 Security and trust boundaries
 
+**Step 39 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first. Deep dives live in the Auth And Security, API Design and DevSecOps topics.
 
 ## 1. Title and learning goals
@@ -12,7 +15,7 @@ You will be able to:
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[04 Networking](04-Networking-and-the-Request-Path.md), [06 Application architecture](06-Application-Architecture-and-Boundaries.md). Next: [Auth And Security 01](../07%20Auth%20And%20Security/01-Hashing-Encryption-and-Key-Management.md).
+[04 Networking](04-Networking-and-the-Request-Path.md), [06 Application architecture](06-Application-Architecture-and-Boundaries.md).
 
 ## 4. Why
 Security is a design property, not a late patch. Each boundary (internet to edge, edge to app, app to data, app to third party) is where attackers probe. Breaches commonly come from over-privileged identities, leaked secrets and missing authorisation checks rather than from exotic cryptography flaws.
@@ -151,3 +154,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** Workload identity, policy governance, STRIDE, tooling map, pitfalls.
 **Verify:** Defender plan names; cross-topic links.
+
+---
+**Previous:** [Architectural patterns](23-Architectural-Patterns.md) · **Next:** [Observability and SLOs](18-Observability-and-SLOs.md) · [Learning path](../LEARNING-PATH.md)

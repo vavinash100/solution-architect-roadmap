@@ -1,5 +1,8 @@
 # 09 Authentication and authorisation compared: OAuth 2.0, OpenID Connect, SAML and the rest
 
+**Step 57 of 204** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 2 h
+
+
 > Information reflects December 2026. This is the summary page for the Auth And Security section.
 
 ## 1. Title and learning goals
@@ -132,3 +135,6 @@ IdP (identity provider); SP (service provider); RP (relying party); assertion; P
 
 ## 18. Gaps identified and filled
 **Also covered:** one comparison, flow choice, SCIM, passkeys, mTLS, workload identity and legacy protocols.
+
+---
+**Previous:** [Token issuance, scopes, audience and API access control](08-Token-Issuance-Scopes-Audience-and-API-Access-Control.md) · **Next:** [Service and API security](04-Service-and-API-Security.md) · [Learning path](../LEARNING-PATH.md)

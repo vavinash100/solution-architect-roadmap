@@ -1,5 +1,8 @@
 # 07 Voice agents
 
+**Step 160 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -172,3 +175,6 @@ flowchart LR
 ## 18. Gaps identified and filled
 **Also covered:** delay budget, turn taking, consent.
 **Verify:** product status, regions and names; targets are illustrative.
+
+---
+**Previous:** [Securing AI agents](../20%20AI%20Security/07-Securing-AI-Agents.md) · **Next:** [Agents that use a computer](08-Computer-Use-Agents.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 02 Azure landing zones and governance
 
+**Step 12 of 204** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -111,3 +114,5 @@ Landing zone; management group; Azure Policy; initiative; RBAC; PIM; CAF; subscr
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.
 
+---
+**Previous:** [Status codes and errors](../06%20API%20Design/02-Status-Codes-and-Errors.md) · **Next:** [Azure networking fundamentals](03-Azure-Networking-Fundamentals.md) · [Learning path](../LEARNING-PATH.md)

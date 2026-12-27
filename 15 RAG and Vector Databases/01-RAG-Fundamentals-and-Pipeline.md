@@ -1,5 +1,8 @@
 # 01 RAG fundamentals and pipeline
 
+**Step 133 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -119,3 +122,6 @@ Never ingest content users should not see; keep access labels in the index; log 
 
 ## 18. Gaps identified and filled
 **Also covered:** permissions, fallbacks, platform mapping.
+
+---
+**Previous:** [How models reason and run efficiently: reasoning, caching, quantisation, experts, distillation](../14%20AI%20and%20ML%20Foundations/08-How-Models-Reason-and-Run-Efficiently.md) · **Next:** [Chunking, embeddings and vector databases](02-Chunking-Embeddings-and-Vector-Databases.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 05 Reliability: retries, caching, async jobs, bulk and uploads
 
+**Step 50 of 204** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -166,3 +169,6 @@ ETag; conditional request; 202 Accepted; presigned/SAS URL; request-reply; bulk 
 
 ## 18. Gaps identified and filled
 **Also covered:** Presigned upload security, scanning, job design.
+
+---
+**Previous:** [Authentication, authorisation, API security](04-Authentication-Authorization-and-API-Security.md) · **Next:** [Versioning, webhooks, docs](06-Versioning-Webhooks-and-Documentation.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 03 OWASP Top 10:2025 and secure coding
 
+**Step 101 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+
+
 > Information reflects December 2026. The OWASP Top 10:2025 list was checked against owasp.org.
 
 ## 1. Title and learning goals
@@ -113,3 +116,6 @@ OWASP; CWE; ASVS; supply chain; fail closed; injection; misconfiguration.
 
 ## 18. Gaps identified and filled
 **Also covered:** Verified 2025 names; checklist mapping; verification: names confirmed in December 2026 against owasp.org.
+
+---
+**Previous:** [Testing strategy: levels, pipeline gates, contract and load tests](09-Testing-Strategy.md) · **Next:** [Threat modelling](04-Threat-Modelling.md) · [Learning path](../LEARNING-PATH.md)

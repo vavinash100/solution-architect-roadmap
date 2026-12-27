@@ -1,5 +1,8 @@
 # 12 Capstone A worked answer: retailer modernisation
 
+**Step 181 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
+
+
 > Information reflects December 2026. Azure first. This is **one good answer, not the only one**. The customer is fictional and every number is a stated assumption. Try [the brief](11-Capstone-Case-Studies.md) yourself first.
 
 ## 1. Title and learning goals
@@ -175,3 +178,6 @@ ERP; RTO (recovery time objective); RPO (recovery point objective); outbox; Stra
 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap: the capstones had no worked answers.
+
+---
+**Previous:** [Capstone case studies: three architecture packs](11-Capstone-Case-Studies.md) · **Next:** [Capstone B worked answer: regulated document assistant](13-Capstone-B-Worked-Answer-Regulated-Document-Assistant.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 02 MCP architecture: host, client, server
 
+**Step 153 of 204** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 2 h
+
+
 > Information reflects December 2026 (spec 2026-07-28).
 
 ## 1. Title and learning goals
@@ -96,3 +99,6 @@ Host; client; server; JSON-RPC; notification; capability; `server/discover`; `_m
 
 ## 18. Gaps identified and filled
 **Also covered:** 2026-07-28 differences, trust domains.
+
+---
+**Previous:** [What is MCP](01-What-is-MCP.md) · **Next:** [Tools, resources, prompts](03-Tools-Resources-and-Prompts.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 09 Transactions and concurrency
 
+**Step 30 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -12,7 +15,7 @@ You will be able to:
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[07 Data modelling](07-Data-Modelling-and-Database-Choice.md), [08 Indexing](08-Indexing-and-Connection-Pooling.md). Next: [10 Replication and consistency](10-Replication-CAP-and-Eventual-Consistency.md).
+[07 Data modelling](07-Data-Modelling-and-Database-Choice.md), [08 Indexing](08-Indexing-and-Connection-Pooling.md).
 
 ## 4. Why
 Two buyers can click the same seat in the same millisecond. Without transactional rules, both succeed, and the business promise breaks. Application-level "check then write" code is the usual cause.
@@ -146,3 +149,6 @@ flowchart LR
 ## 18. Gaps identified and filled
 **Also covered:** Isolation anomalies, three claim patterns, SQL sample, concurrency test, hold expiry.
 **Verify:** READ_COMMITTED_SNAPSHOT behaviour on Azure SQL defaults.
+
+---
+**Previous:** [Indexing and connection pooling](08-Indexing-and-Connection-Pooling.md) · **Next:** [Replication, CAP and eventual consistency](10-Replication-CAP-and-Eventual-Consistency.md) · [Learning path](../LEARNING-PATH.md)

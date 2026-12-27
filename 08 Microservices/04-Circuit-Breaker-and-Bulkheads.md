@@ -1,5 +1,8 @@
 # 04 Circuit breaker and bulkheads
 
+**Step 82 of 204** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -190,3 +193,6 @@ Circuit breaker; half-open; bulkhead; fallback; timeout; outlier detection.
 
 ## 18. Gaps identified and filled
 **Also covered:** Layer order, Dapr sample, fallback guidance.
+
+---
+**Previous:** [Service discovery and load balancing](03-Service-Discovery-and-Load-Balancing.md) · **Next:** [Event-driven communication](05-Event-Driven-Communication.md) · [Learning path](../LEARNING-PATH.md)

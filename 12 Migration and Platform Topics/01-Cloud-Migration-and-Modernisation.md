@@ -1,5 +1,8 @@
 # 01 Cloud migration and modernisation
 
+**Step 116 of 204** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -158,3 +161,5 @@ Rehost; replatform; refactor; repurchase; retire; retain; wave; cutover; strangl
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.
 
+---
+**Previous:** [Hybrid, edge and IoT architecture](../11%20Data%20and%20Integration%20Architecture/07-Hybrid-Edge-and-IoT-Architecture.md) · **Next:** [Compliance, privacy and data residency](02-Compliance-Privacy-and-Data-Residency.md) · [Learning path](../LEARNING-PATH.md)

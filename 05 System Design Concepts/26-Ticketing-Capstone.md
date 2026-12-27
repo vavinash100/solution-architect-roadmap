@@ -1,5 +1,8 @@
 # 26 Ticketing capstone: putting it together
 
+**Step 44 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 4 h
+
+
 > Information reflects December 2026. Azure first. This document integrates documents 01–19; prices and limits are intentionally omitted.
 
 ## 1. Title and learning goals
@@ -166,3 +169,8 @@ sequenceDiagram
 
 ## 18. Gaps identified and filled
 **Also covered:** Integration walk-through, defendable decisions, drill list, cross-cloud map.**Verify:** waiting-room product options on each cloud.
+
+---
+**Stage 3 checkpoint.** Finish the ticketing capstone (05/26) and explain what happens when each dependency fails.
+
+**Previous:** [Deployment, evolution and cost](21-Deployment-Evolution-and-Cost.md) · **Next:** [Requests, responses, pagination](../06%20API%20Design/03-Requests-Responses-and-Pagination.md) · [Learning path](../LEARNING-PATH.md)

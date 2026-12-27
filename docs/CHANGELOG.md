@@ -19,6 +19,16 @@ Some documents and folders have new numbers. Entries below this one use the numb
 
 Some documents have new numbers and addresses, so older bookmarks may no longer work. Earlier entries below use the numbers of their time.
 
+## Learning path, 27 December 2026
+| Change | Where |
+|---|---|
+| One reading order across all folders: 194 steps in 12 stages, with checkpoints, shorter routes and a progress checklist | [LEARNING-PATH.md](../LEARNING-PATH.md) |
+| Step number at the top, and previous and next links at the end, of every document | All documents |
+| Prerequisites no longer point to later steps; such links are now marked "Later, to go deeper" | Section 3 of each document |
+| Step column in every folder index | Folder README files |
+
+That change kept folder and file names. The later entry above renumbered some folders and files, so older bookmarks to them no longer work.
+
 ## Capstones, templates, AKS, domain-driven design and corrections, 27 December 2026
 | Change | Where |
 |---|---|
@@ -106,7 +116,7 @@ A review of the whole set against what a Microsoft-focused Solution Architect ne
 
 **Newly web-checked in this round (December 2026):** Azure SQL purchasing models and service tiers; Azure Functions hosting options, including that Flex Consumption is generally available and the classic Consumption plan is now labelled legacy; the Entra Connect to cloud sync decision guide and the hybrid authentication guidance; the AVD and Windows 365 comparison; Microsoft's gradual move of Enterprise Agreement customers to the Microsoft Customer Agreement, that Software Assurance benefits including Azure Hybrid Benefit are not available in CSP, and that Azure reservation exchanges for savings-plan-eligible services end on 1 February 2027.
 
-**Closed since (19 Dec 2026):** a worked microservices example on App Service with Application Gateway, Front Door, APIM and managed-identity service-to-service auth ([08 Microservices 09](../08%20Microservices/09-Microservices-on-App-Service-Gateway-APIM-and-Service-to-Service-Auth.md)) and deployment strategies in depth ([17 Cloud 19](../01%20Cloud%20Architecture%20Foundations/17-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md)). Earlier:  architectural styles, architectural patterns and design patterns, now documents 21 to 23 in [05 System Design Concepts](../05%20System%20Design%20Concepts/README.md). Also the .NET application platform, now the [03 DotNET on Azure](../03%20DotNET%20on%20Azure/README.md) folder (platform and version policy, ASP.NET Core, EF Core and Dapper, resilience and observability, Aspire and Blazor).
+**Closed since (19 Dec 2026):** a worked microservices example on App Service with Application Gateway, Front Door, APIM and managed-identity service-to-service auth ([08 Microservices 09](../08%20Microservices/09-Microservices-on-App-Service-Gateway-APIM-and-Service-to-Service-Auth.md)) and deployment strategies in depth ([01 Cloud 19](../01%20Cloud%20Architecture%20Foundations/17-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md)). Earlier:  architectural styles, architectural patterns and design patterns, now documents 21 to 23 in [05 System Design Concepts](../05%20System%20Design%20Concepts/README.md). Also the .NET application platform, now the [03 DotNET on Azure](../03%20DotNET%20on%20Azure/README.md) folder (platform and version policy, ASP.NET Core, EF Core and Dapper, resilience and observability, Aspire and Blazor).
 
 **Still open (Tier 2 and Tier 3 of the same review, not yet written):** Power Platform and Dataverse; Microsoft 365, Graph and Copilot extensibility; Azure Integration Services as a suite; specialised workloads (SAP, Azure VMware Solution, HPC); a Microsoft Fabric deep dive; security operations with Defender and Sentinel; testing, performance and chaos engineering; sustainability and accessibility.
 

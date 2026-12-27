@@ -1,5 +1,8 @@
 # 19 Error budgets and site reliability
 
+**Step 41 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -188,3 +191,6 @@ Exceptions: security fixes. Disputes go to the head of engineering.
 ## 18. Gaps identified and filled
 **Also covered:** policy template, burn arithmetic, toil.
 **Verify:** tool availability.
+
+---
+**Previous:** [Observability and SLOs](18-Observability-and-SLOs.md) · **Next:** [Incident management and post-incident review](20-Incident-Management-and-Post-Incident-Review.md) · [Learning path](../LEARNING-PATH.md)

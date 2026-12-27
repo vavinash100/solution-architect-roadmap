@@ -1,5 +1,8 @@
 # 01 AI security foundations and attack surface
 
+**Step 138 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 2 h
+
+
 > Information reflects December 2026. Azure first (Microsoft Foundry, formerly Azure AI Foundry).
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md); [DevSecOps 01](../10%20DevSecOps/01-DevSecOps-Foundations.md). Next: [02 Frameworks](02-AI-Security-Frameworks-and-Governance.md).
+[System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md); [DevSecOps 01](../10%20DevSecOps/01-DevSecOps-Foundations.md).
 
 ## 4. Why
 AI adds new assets (training data, models, prompts, embeddings, tools) and new failure modes on top of normal application risks. Most real incidents combine a classic flaw (over-privileged tool, leaked key) with an AI-specific one (prompt injection).
@@ -120,3 +123,6 @@ Model; inference; fine-tuning; RAG; embedding; agent; guardrail; red teaming; at
 
 ## 18. Gaps identified and filled
 **Also covered:** Lifecycle map, Prompt Shields check, tooling table.
+
+---
+**Previous:** [Types of RAG systems (25 variants)](../15%20RAG%20and%20Vector%20Databases/06-Types-of-RAG-Systems.md) · **Next:** [Frameworks and governance](02-AI-Security-Frameworks-and-Governance.md) · [Learning path](../LEARNING-PATH.md)

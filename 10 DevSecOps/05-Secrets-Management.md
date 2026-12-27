@@ -1,5 +1,8 @@
 # 05 Secrets management and secret scanning
 
+**Step 103 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 2 h
+
+
 > Information reflects December 2026. **Verify:** examples often pin gitleaks `rev: v8.30.1`; the README retrieved showed `v8.24.2`. Check the releases page for the current tag before pinning.
 
 ## 1. Title and learning goals
@@ -116,3 +119,6 @@ Secret; entropy; push protection; rotation; managed identity; allow-list; histor
 
 ## 18. Gaps identified and filled
 **Also covered:** Leak runbook, rotation, version pin caveat.
+
+---
+**Previous:** [Threat modelling](04-Threat-Modelling.md) · **Next:** [SAST and SCA](06-SAST-and-Software-Composition-Analysis.md) · [Learning path](../LEARNING-PATH.md)

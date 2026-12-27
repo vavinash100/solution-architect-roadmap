@@ -1,5 +1,8 @@
 # 11 Capstone case studies: three architecture packs
 
+**Step 180 of 204** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 8 h
+
+
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
@@ -124,3 +127,5 @@ Use fictional data only; do not use real customer information in practice packs.
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.
 
+---
+**Previous:** [Presenting to executives](08-Presenting-to-Executives.md) · **Next:** [Capstone A worked answer: retailer modernisation](12-Capstone-A-Worked-Answer-Retailer-Modernisation.md) · [Learning path](../LEARNING-PATH.md)

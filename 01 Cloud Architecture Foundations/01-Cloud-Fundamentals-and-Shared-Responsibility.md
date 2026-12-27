@@ -1,5 +1,8 @@
 # 01 Cloud fundamentals and the shared responsibility model
 
+**Step 1 of 204** · [Stage 1: Start here](../LEARNING-PATH.md#stage-1-start-here) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-None. Next: [02 Landing zones and governance](02-Azure-Landing-Zones-and-Governance.md).
+None.
 
 ## 4. Why
 Every later decision (networking, security, cost) depends on knowing what the provider does and what you must do. Most cloud incidents are customer-side misconfiguration.
@@ -117,3 +120,6 @@ IaaS; PaaS; SaaS; serverless; region; availability zone; tenant; subscription; r
 
 ## 18. Gaps identified and filled
 **Also covered:** prerequisite for the Solution Architect path.
+
+---
+**Next:** [Git and collaboration workflows](../04%20Engineering%20Fundamentals/04-Git-and-Collaboration-Workflows.md) · [Learning path](../LEARNING-PATH.md)

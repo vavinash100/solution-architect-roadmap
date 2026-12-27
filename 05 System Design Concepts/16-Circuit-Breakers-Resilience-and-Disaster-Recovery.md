@@ -1,5 +1,8 @@
 # 16 Circuit breakers, resilience and disaster recovery
 
+**Step 37 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -204,3 +207,6 @@ flowchart LR
 **Verify:** Chaos Studio fault names.
 
 **See also:** [DotNET on Azure 04](../03%20DotNET%20on%20Azure/04-Resilience-Observability-and-Configuration-on-Azure.md) for the standard resilience handler in .NET.
+
+---
+**Previous:** [Workflows, sagas and outbox](15-Workflows-Sagas-and-Outbox.md) · **Next:** [Architectural patterns](23-Architectural-Patterns.md) · [Learning path](../LEARNING-PATH.md)

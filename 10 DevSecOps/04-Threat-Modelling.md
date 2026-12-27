@@ -1,5 +1,8 @@
 # 04 Threat modelling (STRIDE)
 
+**Step 102 of 204** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+
+
 > Information reflects December 2026.
 
 ## 1. Title and learning goals
@@ -122,3 +125,6 @@ Threat; vulnerability; risk; DFD; trust boundary; STRIDE; mitigation; residual r
 
 ## 18. Gaps identified and filled
 **Also covered:** Worked ticketing example, LINDDUN, tracking.
+
+---
+**Previous:** [OWASP Top 10:2025 and secure coding](03-OWASP-Top-10-and-Secure-Coding.md) · **Next:** [Secrets management](05-Secrets-Management.md) · [Learning path](../LEARNING-PATH.md)

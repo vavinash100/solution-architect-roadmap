@@ -1,5 +1,8 @@
 # 04 RAG project structure and code walkthrough
 
+**Step 136 of 204** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -122,3 +125,6 @@ flowchart TB
 
 ## 18. Gaps identified and filled
 **Also covered:** adapters, deployment, security.
+
+---
+**Previous:** [Advanced retrieval, evaluation and optimisation](03-Advanced-Retrieval-Evaluation-and-Optimisation.md) · **Next:** [Types of RAG systems (25 variants)](06-Types-of-RAG-Systems.md) · [Learning path](../LEARNING-PATH.md)

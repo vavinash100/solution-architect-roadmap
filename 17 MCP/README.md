@@ -1,18 +1,18 @@
-# MCP (Model Context Protocol): learning path
+# MCP (Model Context Protocol)
 
 > Information reflects December 2026. Latest stable MCP specification at that date: **2026-07-28** (stateless protocol). Many guides still describe the earlier handshake-based model; documents 02 and 04 explain the differences.
 
-| # | Document | Study time |
-|---|---|---|
-| 01 | [What is MCP](01-What-is-MCP.md) | 1.5 h |
-| 02 | [Architecture: host, client, server](02-MCP-Architecture-Host-Client-Server.md) | 2 h |
-| 03 | [Tools, resources, prompts](03-Tools-Resources-and-Prompts.md) | 2 h |
-| 04 | [Transports and request flow](04-Transports-and-Request-Flow.md) | 3 h |
-| 05 | [Building an MCP server](05-Building-an-MCP-Server.md) | 3 h |
-| 06 | [MCP security](06-MCP-Security.md) | 3 h |
-| 07 | [MCP clients, databases and integrations](07-MCP-Clients-Databases-and-Integrations.md) | 3 h |
+| # | Step | Document | Study time |
+|---|---|---|---|
+| 01 | 152 | [What is MCP](01-What-is-MCP.md) | 1.5 h |
+| 02 | 153 | [Architecture: host, client, server](02-MCP-Architecture-Host-Client-Server.md) | 2 h |
+| 03 | 154 | [Tools, resources, prompts](03-Tools-Resources-and-Prompts.md) | 2 h |
+| 04 | 155 | [Transports and request flow](04-Transports-and-Request-Flow.md) | 3 h |
+| 05 | 156 | [Building an MCP server](05-Building-an-MCP-Server.md) | 3 h |
+| 06 | 157 | [MCP security](06-MCP-Security.md) | 3 h |
+| 07 | 158 | [MCP clients, databases and integrations](07-MCP-Clients-Databases-and-Integrations.md) | 3 h |
 
-Total about 17.5 hours. Related: [AI Security](../20%20AI%20Security/README.md), [API Design 07](../06%20API%20Design/07-REST-vs-GraphQL-vs-gRPC.md).
+Total about 17.5 hours. Follow the **Step** numbers: they come from the [learning path](../LEARNING-PATH.md), which moves between folders so that each topic builds on the last.
 
 **Note:** older material shows `initialize` then `tools/list`; spec 2026-07-28 removed the required handshake and sessions, added `server/discover`, per-request `_meta`, and `Mcp-Method`/`Mcp-Name` headers. Azure API Management can expose REST APIs as MCP servers (tools only).
 

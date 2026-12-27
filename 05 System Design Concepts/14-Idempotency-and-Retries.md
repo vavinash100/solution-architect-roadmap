@@ -1,5 +1,8 @@
 # 14 Idempotency and retries (backoff and jitter)
 
+**Step 35 of 204** · [Stage 3: System design](../LEARNING-PATH.md#stage-3-system-design) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -197,3 +200,6 @@ flowchart TB
 ## 18. Gaps identified and filled
 **Also covered:** Key store design, retry budgets, nested retry warning, polly sample, security.
 **Verify:** Pub/Sub exactly-once feature; IETF draft status.
+
+---
+**Previous:** [Backpressure and rate limiting](13-Backpressure-and-Rate-Limiting.md) · **Next:** [Workflows, sagas and outbox](15-Workflows-Sagas-and-Outbox.md) · [Learning path](../LEARNING-PATH.md)

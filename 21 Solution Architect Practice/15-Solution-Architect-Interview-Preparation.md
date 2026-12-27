@@ -1,5 +1,8 @@
 # 15 Solution Architect interview preparation
 
+**Step 186 of 204** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 3 h
+
+
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
@@ -112,3 +115,5 @@ Do not disclose confidential details from current or past employers.
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.
 
+---
+**Previous:** [System design for AI apps: scaling, caching, deployment and interview guide](../19%20AI%20Systems%20Design%20and%20Guardrails/03-System-Design-Interview-for-AI-Apps.md) · **Next:** [Scenario questions: cloud and Azure architecture](../22%20Interview%20Preparation/05-Scenarios-Cloud-and-Azure-Architecture.md) · [Learning path](../LEARNING-PATH.md)
