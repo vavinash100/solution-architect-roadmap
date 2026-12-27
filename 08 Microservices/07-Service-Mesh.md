@@ -1,5 +1,8 @@
 # 07 Service mesh
 
+**Step 94 of 194** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -123,3 +126,6 @@ Service mesh; sidecar; Envoy; data plane; control plane; mTLS; ambient mesh.
 
 ## 18. Gaps identified and filled
 **Also covered:** Sidecarless, when not to use, strict mTLS sample. **Verify:** add-on status.
+
+---
+**Previous:** [AKS in production: networking, identity, upgrades, scaling, cost](../09%20Containers%20and%20Kubernetes/03-AKS-in-Production.md) · **Next:** [Deployment strategies in depth: rolling, blue-green, canary, A/B, shadow, rings, flags](../01%20Cloud%20Architecture%20Foundations/19-Deployment-Strategies-in-Depth-Rolling-Blue-Green-Canary-and-More.md) · [Learning path](../LEARNING-PATH.md)

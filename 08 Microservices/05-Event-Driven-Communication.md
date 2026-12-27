@@ -1,5 +1,8 @@
 # 05 Event-driven communication
 
+**Step 81 of 194** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -160,3 +163,6 @@ Event; command; CloudEvents; event sourcing; event-carried state transfer; fan-o
 
 ## 18. Gaps identified and filled
 **Also covered:** Event types, CloudEvents, schema rules, service selection.
+
+---
+**Previous:** [Circuit breaker and bulkheads](04-Circuit-Breaker-and-Bulkheads.md) · **Next:** [Data ownership, saga and CQRS](06-Data-Ownership-Saga-and-CQRS.md) · [Learning path](../LEARNING-PATH.md)

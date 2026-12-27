@@ -1,5 +1,8 @@
 # 06 Data ownership, saga and CQRS
 
+**Step 82 of 194** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -203,3 +206,6 @@ Database per service; saga; compensation; CQRS; projection; eventual consistency
 
 ## 18. Gaps identified and filled
 **Also covered:** Database-per-service, CQRS, projection rebuild.
+
+---
+**Previous:** [Event-driven communication](05-Event-Driven-Communication.md) · **Next:** [Idempotency and de-duplication](08-Idempotency-and-Deduplication-in-Microservices.md) · [Learning path](../LEARNING-PATH.md)

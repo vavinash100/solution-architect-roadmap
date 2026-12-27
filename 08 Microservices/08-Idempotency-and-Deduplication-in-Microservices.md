@@ -1,5 +1,8 @@
 # 08 Idempotency and de-duplication in microservices
 
+**Step 83 of 194** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
+
+
 > Information reflects December 2026. Azure first. Companion to [System Design 14](../05%20System%20Design%20Concepts/14-Idempotency-and-Retries.md); this document focuses on service boundaries.
 
 ## 1. Title and learning goals
@@ -167,3 +170,6 @@ Idempotent; inbox; outbox; idempotency key; exactly-once effect; at-least-once.
 
 ## 18. Gaps identified and filled
 **Also covered:** Inbox pattern, Redis caution, tests.
+
+---
+**Previous:** [Data ownership, saga and CQRS](06-Data-Ownership-Saga-and-CQRS.md) · **Next:** [Azure API Management: policies, tiers, products and the AI gateway](../02%20Azure%20Platform%20Deep%20Dives/05-Azure-API-Management-Deep-Dive.md) · [Learning path](../LEARNING-PATH.md)

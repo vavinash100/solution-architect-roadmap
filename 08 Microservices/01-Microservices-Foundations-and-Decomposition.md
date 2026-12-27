@@ -1,5 +1,8 @@
 # 01 Microservices foundations and decomposition
 
+**Step 77 of 194** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 2 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[System Design 06 Application architecture](../05%20System%20Design%20Concepts/06-Application-Architecture-and-Boundaries.md). Next: [02 API Gateway](02-API-Gateway.md).
+[System Design 06 Application architecture](../05%20System%20Design%20Concepts/06-Application-Architecture-and-Boundaries.md).
 
 ## 4. Why
 Microservices let independent teams ship independently, but add network failure, data consistency and operations cost. Teams that adopt them without a reason end up with a "distributed monolith".
@@ -120,3 +123,6 @@ Microservice; bounded context; strangler fig; distributed monolith; contract; se
 **Also covered:** Overview, decomposition, strangler pattern, platform prerequisites.
 
 **See also:** [System Design 21 Architectural styles](../05%20System%20Design%20Concepts/21-Architectural-Styles.md) for where microservices sit among the other styles, and [22 Architectural patterns](../05%20System%20Design%20Concepts/22-Architectural-Patterns.md) for Strangler Fig and Anti-Corruption Layer.
+
+---
+**Previous:** [Azure Logic Apps: workflows, connectors, hosting and error handling](../02%20Azure%20Platform%20Deep%20Dives/06-Azure-Logic-Apps-Deep-Dive.md) · **Next:** [API Gateway](02-API-Gateway.md) · [Learning path](../LEARNING-PATH.md)
