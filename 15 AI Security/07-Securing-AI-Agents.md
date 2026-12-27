@@ -1,5 +1,8 @@
 # 07 Securing AI agents (OWASP Agentic Top 10, 2026)
 
+**Step 155 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. ASI01 "Agent Goal Hijack" was confirmed; verify the other ASI names on genai.owasp.org.
 
 ## 1. Title and learning goals
@@ -120,3 +123,6 @@ Agent; tool; delegated authority; on-behalf-of (OBO); goal hijack; memory poison
 
 ## 18. Gaps identified and filled
 **Also covered:** Full control set and example architecture.
+
+---
+**Previous:** [MCP clients, databases and integrations](../16%20MCP/07-MCP-Clients-Databases-and-Integrations.md) · **Next:** [Agent patterns and orchestration](../19%20AI%20Solution%20Architecture/02-Agent-Patterns-and-Orchestration.md) · [Learning path](../LEARNING-PATH.md)

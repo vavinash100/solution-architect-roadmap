@@ -1,5 +1,8 @@
 # 02 AI security frameworks and governance
 
+**Step 136 of 194** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 2 h
+
+
 > Information reflects December 2026. Names checked: OWASP LLM Top 10 (2025) and OWASP Top 10 for Agentic Applications (2026, published 9 December 2025).
 
 ## 1. Title and learning goals
@@ -114,3 +117,6 @@ OWASP; MITRE ATLAS; NIST AI RMF; ISO/IEC 42001; EU AI Act; risk tier; AI managem
 
 ## 18. Gaps identified and filled
 **Also covered:** Purpose mapping, register, verification note for ASI names.
+
+---
+**Previous:** [Foundations and attack surface](01-AI-Security-Foundations-and-Attack-Surface.md) · **Next:** [Threat modelling AI systems](03-Threat-Modelling-AI-Systems.md) · [Learning path](../LEARNING-PATH.md)

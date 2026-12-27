@@ -1,5 +1,8 @@
 # 06 OWASP LLM Top 10 (2025) and prompt injection
 
+**Step 140 of 194** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+
+
 > Information reflects December 2026. The 2025 list names were checked against public summaries of the OWASP GenAI project; confirm on genai.owasp.org.
 
 ## 1. Title and learning goals
@@ -120,3 +123,6 @@ Prompt injection; jailbreak; indirect injection; excessive agency; system prompt
 
 ## 18. Gaps identified and filled
 **Also covered:** Control mapping, privilege separation, test approach.
+
+---
+**Previous:** [Model attacks and AI privacy](05-Model-Attacks-and-AI-Privacy.md) · **Next:** [RAG in production: security and operations](../17%20RAG%20and%20Vector%20Databases/05-RAG-in-Production-Security-and-Operations.md) · [Learning path](../LEARNING-PATH.md)
