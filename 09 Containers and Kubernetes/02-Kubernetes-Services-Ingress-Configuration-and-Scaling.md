@@ -1,6 +1,6 @@
 # 02 Kubernetes services, ingress, configuration and scaling
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Expose workloads with Service types and Ingress.
@@ -14,7 +14,7 @@
 [01 Architecture and controllers](01-Kubernetes-Architecture-Pods-and-Workload-Controllers.md).
 
 ## 4. Why
-[From source] Notes cover Services (ClusterIP, NodePort, LoadBalancer), Ingress with TLS, ConfigMap vs Secret, scaling and configuration commands. **[Added]** Note: Kubernetes Secrets are only base64-encoded unless encryption at rest and external secret stores are used.
+This document covers Services (ClusterIP, NodePort, LoadBalancer), Ingress with TLS, ConfigMap vs Secret, scaling and configuration commands. Note: Kubernetes Secrets are only base64-encoded unless encryption at rest and external secret stores are used.
 
 ## 5. What it is
 **Plain language.** Stable addresses for changing pods, a front door for web traffic, settings kept outside images, and automatic capacity changes.
@@ -129,4 +129,4 @@ Encrypt etcd/secrets at rest; restrict who can read Secrets; TLS everywhere; lim
 - AKS baseline architecture (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** services, ingress, config, scaling. **[Added]** secret handling, KEDA, node scaling.
+**Also covered:** secret handling, KEDA, node scaling.

@@ -1,6 +1,6 @@
 # 01 Kubernetes architecture, pods and workload controllers
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Describe control plane and node components.
@@ -14,7 +14,7 @@
 [Cloud 05 Compute](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md). Overview in [Migration 03](../12%20Migration%20and%20Platform%20Topics/03-Kubernetes-and-AKS-Essentials.md).
 
 ## 4. Why
-[From source] Notes cover fundamentals, architecture, pods, workload controllers, Deployment, StatefulSet with headless services. **[Added]** Operating guidance and Azure mapping.
+This document covers fundamentals, architecture, pods, workload controllers, Deployment, StatefulSet with headless services. Operating guidance and Azure mapping.
 
 ## 5. What it is
 **Plain language.** Kubernetes keeps your containers running in the shape you declared.
@@ -172,4 +172,4 @@ RBAC, Pod Security Standards, image scanning, secrets from Key Vault CSI, no `la
 - Microsoft Learn: AKS documentation (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** architecture, pods, controllers. **[Added]** probes, security, managed alternatives.
+**Also covered:** probes, security, managed alternatives.
