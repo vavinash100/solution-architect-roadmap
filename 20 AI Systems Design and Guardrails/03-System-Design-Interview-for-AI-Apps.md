@@ -1,5 +1,8 @@
 # 03 System design for AI apps: scaling, caching, deployment and interview guide
 
+**Step 175 of 194** · [Stage 12: Interview preparation](../LEARNING-PATH.md#stage-12-interview-preparation) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -113,3 +116,6 @@ Authentication, tenant isolation, prompt-injection defences, PII redaction, audi
 
 ## 18. Gaps identified and filled
 **Also covered:** estimation method, case studies.
+
+---
+**Previous:** [Azure certifications and career roadmap](../21%20Solution%20Architect%20Practice/05-Azure-Certifications-and-Career-Roadmap.md) · **Next:** [Solution Architect interview preparation](../21%20Solution%20Architect%20Practice/07-Solution-Architect-Interview-Preparation.md) · [Learning path](../LEARNING-PATH.md)

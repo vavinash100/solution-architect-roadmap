@@ -1,5 +1,8 @@
 # 04 AI guardrails: architecture and implementation
 
+**Step 160 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -118,3 +121,6 @@ Guardrails can be bypassed (encoding tricks, multi-turn attacks): test continuou
 
 ## 18. Gaps identified and filled
 **Also covered:** fail-closed rule, action guardrails, red-team metrics.
+
+---
+**Previous:** [LLM and agentic system components deep dive](02-LLM-and-Agentic-System-Components.md) · **Next:** [AI evals: Azure, AWS, GCP, Ragas and DeepEval](05-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md) · [Learning path](../LEARNING-PATH.md)

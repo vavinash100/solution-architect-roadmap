@@ -1,5 +1,8 @@
 # 06 Testing AI agents with evals: from reading traces to a release gate
 
+**Step 162 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. Azure first. Product names, evaluator names and preview labels change quickly: items marked "verify" were not run against a live service. The Python examples in section 9 use a pretend agent with no AI model and were run as written. It takes topic ideas from Aparna Soneja's guide on testing agents (December 2026) and from the sources in section 17; the text, example and code here are original.
 
 [05 AI evals](05-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md) answers *which tools measure quality*. This document answers *what should I test, and can I trust the score*.
@@ -435,3 +438,6 @@ Each week, read some random traces and some unusual ones (errors, long loops, th
 **Still open:** the Azure, AWS and GCP agent evaluation services have not been run here (verify).
 
 **Self-review checklist:** [x] 18 sections · [x] beginner words defined · [x] Azure first with AWS and GCP · [x] no prices or limits invented · [x] no secrets · [x] Python examples run · [ ] cloud services tried in a real subscription
+
+---
+**Previous:** [AI evals: Azure, AWS, GCP, Ragas and DeepEval](05-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md) · **Next:** [The modern AI ecosystem: tool map](../19%20AI%20Solution%20Architecture/04-Modern-AI-Ecosystem-Tool-Map.md) · [Learning path](../LEARNING-PATH.md)

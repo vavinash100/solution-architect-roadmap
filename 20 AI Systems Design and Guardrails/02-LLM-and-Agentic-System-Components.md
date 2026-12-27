@@ -1,5 +1,8 @@
 # 02 LLM and agentic system components deep dive
 
+**Step 159 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -116,3 +119,6 @@ JWT/OAuth/SSO authentication, per-user quotas, encrypted memory, redaction befor
 
 ## 18. Gaps identified and filled
 **Also covered:** failure modes, gateway/caching patterns, mapping.
+
+---
+**Previous:** [AI system design: lifecycle, data, training and serving](01-AI-System-Design-Lifecycle-Data-Training-Serving.md) · **Next:** [AI guardrails: architecture and implementation](04-AI-Guardrails-Architecture-and-Implementation.md) · [Learning path](../LEARNING-PATH.md)
