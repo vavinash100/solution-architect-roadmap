@@ -1,6 +1,6 @@
 # 03 Azure, AWS and GCP service map and choosing a cloud
 
-> Information reflects December 2026. **[Added]** document: the source notes covered AWS only, so this consolidates the equivalents for the Azure-first roadmap. Information reflects December 2026; service names change, verify before use.
+> Information reflects December 2026. This document consolidates the equivalents for the Azure-first roadmap. Information reflects December 2026; service names change, verify before use.
 
 ## 1. Title and learning goals
 - Translate services across Azure, AWS and GCP.
@@ -14,7 +14,7 @@
 [Cloud Architecture Foundations README](../01%20Cloud%20Architecture%20Foundations/README.md); [AWS 01–02](01-AWS-Global-Infrastructure-IAM-EC2-and-VPC.md).
 
 ## 4. Why
-Solution Architects are asked 'why this cloud?' and must translate between teams on different platforms. **[Added]**
+Solution Architects are asked 'why this cloud?' and must translate between teams on different platforms.
 
 ## 5. What it is
 **Plain language.** A Rosetta stone for cloud services.
@@ -123,4 +123,5 @@ Different IAM models; keep consistent least privilege, logging and key custody p
 - Google Cloud: compare AWS and Azure services to Google Cloud (verify)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document.
+This document was written to fill a gap in the roadmap.
+

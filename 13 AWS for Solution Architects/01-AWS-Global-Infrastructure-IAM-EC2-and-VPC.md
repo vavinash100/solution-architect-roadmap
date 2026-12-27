@@ -1,6 +1,6 @@
 # 01 AWS global infrastructure, IAM, EC2 and VPC
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Explain regions, Availability Zones and edge locations.
@@ -14,7 +14,7 @@
 [Cloud 01](../01%20Cloud%20Architecture%20Foundations/01-Cloud-Fundamentals-and-Shared-Responsibility.md).
 
 ## 4. Why
-[From source] Your AWS notes cover cloud models, global infrastructure, IAM with JSON policies and best practices, EC2 types/CLI, VPC components with Terraform, S3 and cost. **[Added]** Azure-first mapping so you can translate your Microsoft knowledge.
+This document covers cloud models, global infrastructure, IAM with JSON policies and best practices, EC2 types/CLI, VPC components with Terraform, S3 and cost. It gives an Azure-first mapping so you can translate your Microsoft knowledge.
 
 ## 5. What it is
 **Plain language.** The AWS equivalents of Azure's regions, identities, virtual machines and networks.
@@ -113,4 +113,4 @@ MFA on root and admins; SCPs via Organizations; CloudTrail on; avoid wildcards i
 - AWS Well-Architected Framework
 
 ## 18. Gaps identified and filled
-**[From source]** AWS basics. **[Added]** Azure mapping, landing-zone translation.
+**Also covered:** Azure mapping, landing-zone translation.

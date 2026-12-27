@@ -1,6 +1,6 @@
 # 02 Amazon S3: storage classes, security, lifecycle and cost
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Use buckets, objects, versioning and lifecycle rules.
@@ -14,14 +14,14 @@
 [01 AWS basics](01-AWS-Global-Infrastructure-IAM-EC2-and-VPC.md); [Cloud 06 storage](../01%20Cloud%20Architecture%20Foundations/06-Storage-and-Data-Services-Choices.md).
 
 ## 4. Why
-[From source] Over half your AWS notes are S3: storage classes, lifecycle JSON, access control, encryption, performance, cost optimisation, data-lake architecture, CLI automation and interview Q&A. **[Added]** Azure Blob Storage mapping.
+S3 topics covered: storage classes, lifecycle JSON, access control, encryption, performance, cost optimisation, data-lake architecture, CLI automation and interview Q&A. It includes an Azure Blob Storage mapping.
 
 ## 5. What it is
 **Plain language.** Unlimited file-like storage in buckets, with tiers that trade price for access speed.
 **Technical definition.** Object storage (key → object + metadata), 11-nines durability design, strong read-after-write consistency, versioning, lifecycle transitions, replication, event notifications.
 
 ## 6. How it works
-Storage classes [From source, **verify current names, pricing and minimum storage durations**]: Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval, Glacier Deep Archive.
+Storage classes (**verify current names, pricing and minimum storage durations**): Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval, Glacier Deep Archive.
 ![Animated diagram: 6. How it works](../images/13-02-1.svg)
 
 <details><summary>Diagram source (Mermaid)</summary>
@@ -116,4 +116,4 @@ Public-bucket leaks are a classic incident: enforce account-level Block Public A
 - Azure Blob lifecycle management docs (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** S3 topics. **[Added]** Azure/GCP mapping, security emphasis.
+**Also covered:** Azure/GCP mapping, security emphasis.
