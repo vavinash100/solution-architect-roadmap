@@ -1,6 +1,6 @@
 # 03 Data access in .NET: EF Core, Dapper, migrations, performance and resilience against Azure SQL
 
-> Information reflects December 2026. Information reflects December 2026. EF Core ships and is supported alongside the .NET version it targets, so the version policy in [01](01-NET-Platform-Fundamentals-for-Architects.md) applies to it. Provider behaviour, package names and API details marked "verify" were not checked this round. No prices are stated.
+> Information reflects December 2026. EF Core ships and is supported alongside the .NET version it targets, so the version policy in [01](01-NET-Platform-Fundamentals-for-Architects.md) applies to it. Provider behaviour, package names and API details marked "verify" were not checked this round. No prices are stated.
 
 ## 1. Title and learning goals
 - Explain the EF Core model: DbContext, change tracking, the unit of work, and where each costs you.
@@ -14,7 +14,7 @@
 [02 ASP.NET Core application architecture](02-ASP-NET-Core-Application-Architecture.md), [Engineering Fundamentals 02 SQL](../04%20Engineering%20Fundamentals/02-SQL-and-Relational-Databases-MySQL.md) and [Azure SQL deep dive](../02%20Azure%20Platform%20Deep%20Dives/01-Azure-SQL-Database-and-Managed-Instance-Deep-Dive.md).
 
 ## 4. Why
-Most .NET performance problems are data access problems, and most of those are a handful of repeating patterns that an architect can spot in a review. **[Added]** Against a cloud database the second theme is transient faults: a connection that would never drop on a local network drops regularly against a platform service, and an application without retry logic reports it as an outage.
+Most .NET performance problems are data access problems, and most of those are a handful of repeating patterns that an architect can spot in a review. Against a cloud database the second theme is transient faults: a connection that would never drop on a local network drops regularly against a platform service, and an application without retry logic reports it as an outage.
 
 ## 5. What it is
 **Librarian analogy (novice).** *EF Core* is a librarian who fetches books, remembers every one you touched, notices what you changed, and writes the changes back when you say so. That memory (*change tracking*) is useful when you are editing and pure overhead when you are only reading. *Dapper* is a hatch: you write the request yourself and get exactly what you asked for, with no memory and no help.
@@ -295,4 +295,4 @@ Use Entra ID authentication with a managed identity rather than a connection-str
 - Azure SQL performance guidance and Query Store (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** EF Core appeared once in the whole set. **[Added]** the unit-of-work model, the performance fault catalogue with fixes, the read-path decision flow, transient-fault handling with its transaction caveat, optimistic concurrency, three migration strategies with expand and contract, connection pooling under autoscale, identity-based database access, and the EF Core with Dapper pattern.
+**Also covered:** the unit-of-work model, the performance fault catalogue with fixes, the read-path decision flow, transient-fault handling with its transaction caveat, optimistic concurrency, three migration strategies with expand and contract, connection pooling under autoscale, identity-based database access, and the EF Core with Dapper pattern.

@@ -1,6 +1,6 @@
 # 01 The .NET platform for architects: runtimes, versions, project types, hosting and performance
 
-> Information reflects December 2026. Information reflects December 2026. **Web-checked (Dec 2026):** the .NET support policy. A major version ships every November and is designated LTS or STS at release; LTS gets three years of patches, STS two; even-numbered versions are LTS. .NET 10 shipped 11 November 2025 as LTS, supported to 14 November 2028. .NET 8 and .NET 9 both reached end of support on 10 November 2026. Patches arrive monthly on the second Tuesday. Library versions and feature details marked "verify" were not checked. No prices are stated.
+> Information reflects December 2026. **Web-checked (Dec 2026):** the .NET support policy. A major version ships every November and is designated LTS or STS at release; LTS gets three years of patches, STS two; even-numbered versions are LTS. .NET 10 shipped 11 November 2025 as LTS, supported to 14 November 2028. .NET 8 and .NET 9 both reached end of support on 10 November 2026. Patches arrive monthly on the second Tuesday. Library versions and feature details marked "verify" were not checked. No prices are stated.
 
 ## 1. Title and learning goals
 - Explain what .NET is today, how versions and support work, and why that drives upgrade planning.
@@ -14,7 +14,7 @@
 [Engineering Fundamentals 01 Python](../04%20Engineering%20Fundamentals/01-Python-for-Cloud-and-AI-Engineers.md) is not required; general programming experience is enough. Pairs with [Cloud 05 Compute choices](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md).
 
 ## 4. Why
-In a Microsoft estate, .NET is the default application platform, and the architect is expected to answer version, hosting and migration questions without hedging. **[Added]** Version support in particular is a planning constraint, not a developer detail: a release goes out of support on a published date whether or not the project is ready.
+In a Microsoft estate, .NET is the default application platform, and the architect is expected to answer version, hosting and migration questions without hedging. Version support in particular is a planning constraint, not a developer detail: a release goes out of support on a published date whether or not the project is ready.
 
 ## 5. What it is
 **Language, runtime, library, tooling: four different things.** *C#, F# and VB* are languages. The *runtime* (CoreCLR, or the WebAssembly and NativeAOT runtimes) executes the compiled intermediate language. The *base class library* is the standard library. The *SDK* is the build tooling and the `dotnet` command. People say '.NET' for all four, which is why conversations go in circles.
@@ -283,4 +283,4 @@ Keep the runtime in support, because an unsupported runtime receives no security
 - .NET container images on the Microsoft Artifact Registry (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** .NET appeared only as a language mention across the set, with ASP.NET named in nine documents and no platform coverage. **[Added]** the language, runtime, library and tooling distinction, the support cadence with its planning consequences, project types, deployment shapes including Native AOT, the just-in-time execution model and its performance implications, the .NET Framework migration decision tree, and an estate-level version policy.
+**Also covered:** the language, runtime, library and tooling distinction, the support cadence with its planning consequences, project types, deployment shapes including Native AOT, the just-in-time execution model and its performance implications, the .NET Framework migration decision tree, and an estate-level version policy.

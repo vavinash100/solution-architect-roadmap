@@ -1,6 +1,6 @@
 # DotNET on Azure: learning path
 
-> Information reflects December 2026. **[Added]** folder, written December 2026 to close the largest Microsoft-stack gap in this set: the .NET application platform appeared only as passing mentions, and Aspire, Blazor and EF Core were almost entirely absent. Azure first, with AWS and GCP equivalents in every alternatives table. No prices are stated: check current pricing.
+> Information reflects December 2026. folder, written December 2026 to close the largest Microsoft-stack gap in this set: the .NET application platform appeared only as passing mentions, and Aspire, Blazor and EF Core were almost entirely absent. Azure first, with AWS and GCP equivalents in every alternatives table. No prices are stated: check current pricing.
 
 | # | Document | Study time |
 |---|---|---|

@@ -1,6 +1,6 @@
 # 05 Aspire and Blazor: composing distributed .NET applications and choosing a web UI model
 
-> Information reflects December 2026. Information reflects December 2026. **Web-checked (Dec 2026):** Aspire is now branded **Aspire**, not ".NET Aspire", and Microsoft describes it as a code-first orchestration and observability layer for distributed applications, centred on an app model that defines services, resources and connections. Its versioning has decoupled from .NET majors: 13.x shipped through 2026 and 17.0.0 was published on 18 November 2026. Aspire 13.2 (March 2026) added writing the app host in TypeScript, and 13.4 added Python, Java and Go app hosts. Some 13.5.x package versions carry a high-severity vulnerability advisory, so pin a current version. Blazor render modes were introduced in .NET 8 and are web-checked below. Template options and API names marked "verify" were not checked.
+> Information reflects December 2026. **Web-checked (Dec 2026):** Aspire is now branded **Aspire**, not ".NET Aspire", and Microsoft describes it as a code-first orchestration and observability layer for distributed applications, centred on an app model that defines services, resources and connections. Its versioning has decoupled from .NET majors: 13.x shipped through 2026 and 17.0.0 was published on 18 November 2026. Aspire 13.2 (March 2026) added writing the app host in TypeScript, and 13.4 added Python, Java and Go app hosts. Some 13.5.x package versions carry a high-severity vulnerability advisory, so pin a current version. Blazor render modes were introduced in .NET 8 and are web-checked below. Template options and API names marked "verify" were not checked.
 
 ## 1. Title and learning goals
 - Explain what Aspire is and is not, and decide whether it belongs in a project.
@@ -14,7 +14,7 @@
 [02 ASP.NET Core application architecture](02-ASP-NET-Core-Application-Architecture.md) and [04 Resilience and observability](04-Resilience-Observability-and-Configuration-on-Azure.md).
 
 ## 4. Why
-Two things in the modern .NET stack change how a solution is shaped: **Aspire**, which turns 'which services and dependencies does this system have?' into code, and **Blazor render modes**, which turn a single hosting decision into a per-component one. **[Added]** Both are recent enough that older guidance is actively misleading, and both are asked about in Microsoft-focused interviews and design reviews.
+Two things in the modern .NET stack change how a solution is shaped: **Aspire**, which turns 'which services and dependencies does this system have?' into code, and **Blazor render modes**, which turn a single hosting decision into a per-component one. Both are recent enough that older guidance is actively misleading, and both are asked about in Microsoft-focused interviews and design reviews.
 
 ## 5. What it is
 **Part A: Aspire.**
@@ -314,4 +314,4 @@ Nothing secret may be in a Blazor WebAssembly application: the assemblies are do
 - Azure Static Web Apps documentation for hosting a client application (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** Aspire and Blazor were absent from the entire set: neither term appeared in any document. **[Added]** what Aspire is and is not with its December 2026 branding, versioning and polyglot app-host changes, the app model and service discovery, service defaults as a portable pattern, the boundary between generated and governed infrastructure, all four Blazor render modes with their runtime costs, a per-component decision flow, the security consequences of client-side execution, and where Blazor sits against JavaScript frameworks.
+**Also covered:** what Aspire is and is not with its December 2026 branding, versioning and polyglot app-host changes, the app model and service discovery, service defaults as a portable pattern, the boundary between generated and governed infrastructure, all four Blazor render modes with their runtime costs, a per-component decision flow, the security consequences of client-side execution, and where Blazor sits against JavaScript frameworks.

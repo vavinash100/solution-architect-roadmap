@@ -1,6 +1,6 @@
 # 04 Making .NET production-ready on Azure: resilience, observability, configuration, secrets and feature flags
 
-> Information reflects December 2026. Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft.Extensions.Http.Resilience and Microsoft.Extensions.Resilience are built on Polly v8, developed with the Polly community; Microsoft.Extensions.Http.Resilience is the successor to Microsoft.Extensions.Http.Polly and is recommended for new projects; AddStandardResilienceHandler stacks several strategies in order (overall timeout, retry, rate limiter, circuit breaker, attempt timeout), and AddStandardHedgingHandler adds hedging. Package versions and option names change: verify before use. No prices are stated.
+> Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft.Extensions.Http.Resilience and Microsoft.Extensions.Resilience are built on Polly v8, developed with the Polly community; Microsoft.Extensions.Http.Resilience is the successor to Microsoft.Extensions.Http.Polly and is recommended for new projects; AddStandardResilienceHandler stacks several strategies in order (overall timeout, retry, rate limiter, circuit breaker, attempt timeout), and AddStandardHedgingHandler adds hedging. Package versions and option names change: verify before use. No prices are stated.
 
 ## 1. Title and learning goals
 - Add resilience to outbound calls with the standard resilience handler, and know what each strategy does and when it hurts.
@@ -14,7 +14,7 @@
 [02 ASP.NET Core application architecture](02-ASP-NET-Core-Application-Architecture.md); [Cloud 09 Azure Monitor](../01%20Cloud%20Architecture%20Foundations/09-Azure-Monitor-and-Observability-in-Practice.md) and [System Design 16 Circuit breakers and resilience](../05%20System%20Design%20Concepts/16-Circuit-Breakers-Resilience-and-Disaster-Recovery.md).
 
 ## 4. Why
-An application that works in testing becomes a production system when it survives a slow dependency, explains itself when something fails, and can be reconfigured without a redeployment. **[Added]** These three capabilities are usually added late, under pressure, and inconsistently across services; wiring them once in a shared library is one of the highest-value things an architect can standardise.
+An application that works in testing becomes a production system when it survives a slow dependency, explains itself when something fails, and can be reconfigured without a redeployment. These three capabilities are usually added late, under pressure, and inconsistently across services; wiring them once in a shared library is one of the highest-value things an architect can standardise.
 
 ## 5. What it is
 **Three separate concerns, often confused.**
@@ -322,4 +322,4 @@ Reach configuration and secrets with a managed identity so nothing is stored. Gi
 - Azure Key Vault configuration provider for .NET (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** Polly appeared in four documents and Langfuse-style observability in the AI folder, with no .NET wiring anywhere. **[Added]** the standard resilience handler and each strategy with its failure mode, jitter and layered-retry analysis, where resilience does not belong, OpenTelemetry wiring and trace correlation, logging rules, App Configuration and Key Vault with managed identity, refresh without restart, and feature-flag rollout with removal discipline.
+**Also covered:** the standard resilience handler and each strategy with its failure mode, jitter and layered-retry analysis, where resilience does not belong, OpenTelemetry wiring and trace correlation, logging rules, App Configuration and Key Vault with managed identity, refresh without restart, and feature-flag rollout with removal discipline.

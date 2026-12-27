@@ -1,6 +1,6 @@
 # 02 ASP.NET Core application architecture: hosting, dependency injection, configuration, minimal APIs and Entra ID
 
-> Information reflects December 2026. Information reflects December 2026. **Web-checked (Dec 2026):** the .NET support policy. A major version ships every November and is designated LTS or STS at release; LTS gets three years of patches, STS two; even-numbered versions are LTS. .NET 10 shipped 11 November 2025 as LTS, supported to 14 November 2028. .NET 8 and .NET 9 both reached end of support on 10 November 2026. Patches arrive monthly on the second Tuesday. Library versions and feature details marked "verify" were not checked. Template defaults and package names marked "verify" were not checked. No prices are stated.
+> Information reflects December 2026. **Web-checked (Dec 2026):** the .NET support policy. A major version ships every November and is designated LTS or STS at release; LTS gets three years of patches, STS two; even-numbered versions are LTS. .NET 10 shipped 11 November 2025 as LTS, supported to 14 November 2028. .NET 8 and .NET 9 both reached end of support on 10 November 2026. Patches arrive monthly on the second Tuesday. Library versions and feature details marked "verify" were not checked. Template defaults and package names marked "verify" were not checked. No prices are stated.
 
 ## 1. Title and learning goals
 - Describe the ASP.NET Core host, the middleware pipeline and dependency injection, and the mistakes each invites.
@@ -14,7 +14,7 @@
 [01 .NET platform fundamentals](01-NET-Platform-Fundamentals-for-Architects.md) and [API Design 01](../06%20API%20Design/01-Resources-URLs-and-HTTP-Methods.md).
 
 ## 4. Why
-ASP.NET Core is where most .NET business logic is exposed, and three of its mechanisms (the middleware pipeline, dependency injection lifetimes and configuration precedence) cause a disproportionate share of production incidents. **[Added]** They are also the things an architect is expected to spot in a code review without reading every line.
+ASP.NET Core is where most .NET business logic is exposed, and three of its mechanisms (the middleware pipeline, dependency injection lifetimes and configuration precedence) cause a disproportionate share of production incidents. They are also the things an architect is expected to spot in a code review without reading every line.
 
 ## 5. What it is
 **Assembly-line analogy (novice).** A request enters a line of stations (*middleware*): one checks identity, one logs, one compresses. Each station can handle the request itself or pass it on, and each sees the response on the way back out. *Dependency injection* is the stockroom that hands each station the tools it asked for, and the *lifetime* decides whether a tool is new each time, shared for one request, or shared forever.
@@ -295,6 +295,6 @@ Validate the token in the API itself, not only at the gateway, because an intern
 - RFC 9457 Problem Details for HTTP APIs
 
 ## 18. Gaps identified and filled
-**[From source]** nothing: ASP.NET was named in nine documents with no architectural coverage. **[Added]** the host and pipeline model with ordering consequences, dependency injection lifetimes and the captive dependency failure, minimal APIs against controllers, solution structure with dependency direction, Entra ID protection with the 401 and 403 distinction, configuration precedence and the options pattern, health probe separation, and a production reference architecture.
+**Also covered:** the host and pipeline model with ordering consequences, dependency injection lifetimes and the captive dependency failure, minimal APIs against controllers, solution structure with dependency direction, Entra ID protection with the 401 and 403 distinction, configuration precedence and the options pattern, health probe separation, and a production reference architecture.
 
 **See also:** [System Design 23 Design patterns and principles](../05%20System%20Design%20Concepts/23-Design-Patterns-and-Principles.md) for the patterns behind middleware, dependency injection and the options pattern.
