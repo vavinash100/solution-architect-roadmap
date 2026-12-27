@@ -1,6 +1,6 @@
 # 03 OAuth 2.0, OpenID Connect and access control (RBAC/ABAC)
 
-> Information reflects December 2026. Azure first. Source: page 3.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Distinguish OAuth 2.0 (authorisation) from OIDC (authentication).
@@ -14,7 +14,7 @@
 [02 Sessions vs JWTs](02-Sessions-vs-JWTs.md).
 
 ## 4. Why
-[From source] Apps need delegated access without sharing passwords, and consistent permission models. **[Added]** Misusing the implicit flow or skipping PKCE is a common vulnerability.
+Apps need delegated access without sharing passwords, and consistent permission models. Misusing the implicit flow or skipping PKCE is a common vulnerability.
 
 ## 5. What it is
 **Plain language.** OAuth lets an app act with limited permission on your behalf; OIDC adds "who logged in"; RBAC/ABAC decide what that user may do.
@@ -119,6 +119,6 @@ OAuth 2.0; OIDC; scope; ID token; access token; PKCE; client credentials; RBAC; 
 - openid.net/specs/openid-connect-core-1_0.html.
 
 ## 18. Gaps identified and filled
-**[From source]** Page 3. **[Added]** Flow diagram, Entra setup, policy engines.
+**Also covered:** Flow diagram, Entra setup, policy engines.
 
 **See also:** [06 SSO, SAML, OAuth, OIDC, JWT and API keys](06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) (all methods compared) and [07 Tokens and silent authentication](07-Tokens-Access-ID-Refresh-and-Silent-Authentication.md).

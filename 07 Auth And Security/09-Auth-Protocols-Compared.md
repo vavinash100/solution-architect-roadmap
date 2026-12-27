@@ -1,6 +1,6 @@
 # 09 Authentication and authorisation compared: OAuth 2.0, OpenID Connect, SAML and the rest
 
-> Information reflects December 2026. This is the summary page for the Auth And Security section. Tags: **[From source]** and **[Added]**.
+> Information reflects December 2026. This is the summary page for the Auth And Security section.
 
 ## 1. Title and learning goals
 Pick the right protocol in a design review and say why.
@@ -131,4 +131,4 @@ IdP (identity provider); SP (service provider); RP (relying party); assertion; P
 - OAuth 2.0 Security Best Current Practice (RFC 9700)
 
 ## 18. Gaps identified and filled
-**[From source]** OAuth, OIDC and SAML appeared across several pages. **[Added]** one comparison, flow choice, SCIM, passkeys, mTLS, workload identity and legacy protocols.
+**Also covered:** one comparison, flow choice, SCIM, passkeys, mTLS, workload identity and legacy protocols.

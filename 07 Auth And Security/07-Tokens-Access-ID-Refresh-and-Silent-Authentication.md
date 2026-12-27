@@ -1,6 +1,6 @@
 # 07 Tokens explained: access token, ID token, refresh token and silent authentication
 
-> Information reflects December 2026. Information reflects December 2026. Builds on [01–05](README.md) in this folder. **[Added]** document written from standards (RFC 6749, RFC 7519, RFC 7636, OpenID Connect Core) and Azure/AWS/GCP practice; I did not web-check vendor details this round, so lifetimes and product names marked "verify" must be confirmed.
+> Information reflects December 2026. Builds on [01–05](README.md) in this folder. document written from standards (RFC 6749, RFC 7519, RFC 7636, OpenID Connect Core) and Azure/AWS/GCP practice; I did not web-check vendor details this round, so lifetimes and product names marked "verify" must be confirmed.
 
 ## 1. Title and learning goals
 - Say what each token is for, who receives it and how long it lives.
@@ -14,7 +14,7 @@
 [06 SSO, SAML, OAuth, OIDC, JWT and API keys](06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md).
 
 ## 4. Why
-Most real incidents come from token handling: ID tokens sent to APIs, refresh tokens stolen from browser storage, users kicked out every hour, or silent sign-in broken by browser privacy features. **[Added]**
+Most real incidents come from token handling: ID tokens sent to APIs, refresh tokens stolen from browser storage, users kicked out every hour, or silent sign-in broken by browser privacy features.
 
 ## 5. What it is
 **Hotel analogy (novice).**
@@ -197,4 +197,4 @@ Treat refresh tokens like passwords; encrypt token caches; never log tokens; bin
 - MSAL documentation: acquiring tokens silently (learn.microsoft.com, verify)
 
 ## 18. Gaps identified and filled
-**[From source]** your Auth cards touch sessions, tokens and OAuth/OIDC. **[Added]** token roles, refresh rotation, silent authentication techniques and failure modes, storage guidance, BFF pattern.
+**Also covered:** token roles, refresh rotation, silent authentication techniques and failure modes, storage guidance, BFF pattern.

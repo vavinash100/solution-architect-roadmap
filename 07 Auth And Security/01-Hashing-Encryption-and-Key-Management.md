@@ -1,6 +1,6 @@
 # 01 Hashing, encryption and key management
 
-> Information reflects December 2026. Azure first. Source: "Auth & Security in five pages", page 1.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Tell hashing, encryption and signing apart and use each correctly.
@@ -14,7 +14,7 @@
 [System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md). Next: [02 Sessions vs JWTs](02-Sessions-vs-JWTs.md).
 
 ## 4. Why
-[From source] Wrong primitives cause breaches: fast hashes for passwords, home-made crypto, keys stored beside data. **[Added]** Most failures are key management, not algorithms.
+Wrong primitives cause breaches: fast hashes for passwords, home-made crypto, keys stored beside data. Most failures are key management, not algorithms.
 
 ## 5. What it is
 **Plain language.** Hashing makes a one-way fingerprint; encryption locks data reversibly with a key; signing proves who made data and that it is unchanged.
@@ -115,4 +115,4 @@ Hash; salt; pepper; Argon2id; AES-GCM; nonce; KEK; DEK; HSM; envelope encryption
 - Microsoft Learn: Key Vault documentation (verify).
 
 ## 18. Gaps identified and filled
-**[From source]** Page 1. **[Added]** Rotation/recovery, CMK governance, nonce rules.
+**Also covered:** Rotation/recovery, CMK governance, nonce rules.

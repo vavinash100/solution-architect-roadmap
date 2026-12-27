@@ -1,6 +1,6 @@
 # 08 Token issuance, scopes, audience validation and controlling who can call which API
 
-> Information reflects December 2026. Azure (Microsoft Entra ID) first. Tags: **[From source]** and **[Added]**. All IDs, secrets and tokens below are placeholders.
+> Information reflects December 2026. Azure (Microsoft Entra ID) first. All IDs, secrets and tokens below are placeholders.
 
 ## 1. Title and learning goals
 After this document you can:
@@ -110,7 +110,7 @@ The token your API received was made **for your API**. The next API must reject 
 ## 7. Need and when to use it
 Use this for every API, internal ones included. **Scopes** when a user is present. **App roles** when an application acts alone. **Data checks** always: no token claim says "order 1001 belongs to this user" unless you design for it.
 
-**Scope naming rules** **[Added]**
+**Scope naming rules**
 - `Resource.Action` or `Resource.Action.All`: `Orders.Read`, `Orders.Write`, `Payments.Refund`.
 - Separate read from write, and isolate dangerous actions in their own permission.
 - Name what the caller can do, not a screen or a team.
@@ -361,6 +361,6 @@ Audience; issuer; scope; app role; delegated permission; application permission;
 - IETF RFC 9068 (JWT access tokens), RFC 8693 (token exchange), RFC 8707 (resource indicators)
 
 ## 18. Gaps identified and filled
-**[From source]** Scopes and JWT checks appeared briefly. **[Added]** issuance step by step, audience format, scope and role design, .NET and gateway code, API-to-API flows, access models for one, some or all APIs, and a failure walkthrough. The code has not been compiled or run against a tenant; test it and check current package versions.
+**Also covered:** issuance step by step, audience format, scope and role design, .NET and gateway code, API-to-API flows, access models for one, some or all APIs, and a failure walkthrough. The code has not been compiled or run against a tenant; test it and check current package versions.
 
 **See also:** [09 Protocols compared](09-Auth-Protocols-Compared.md) and [Microservices 09](../08%20Microservices/09-Microservices-on-App-Service-Gateway-APIM-and-Service-to-Service-Auth.md).

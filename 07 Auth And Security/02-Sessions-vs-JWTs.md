@@ -1,6 +1,6 @@
 # 02 Sessions vs JWTs
 
-> Information reflects December 2026. Azure first. Source: page 2.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Compare server-side sessions and JSON Web Tokens.
@@ -14,7 +14,7 @@
 [01 Hashing and encryption](01-Hashing-Encryption-and-Key-Management.md).
 
 ## 4. Why
-[From source] HTTP is stateless; after login you must remember the user. Both approaches have trade-offs. **[Added]** "JWT everywhere" often brings revocation problems.
+HTTP is stateless; after login you must remember the user. Both approaches have trade-offs. "JWT everywhere" often brings revocation problems.
 
 ## 5. What it is
 **Plain language.** A session is a ticket number held by the server; a JWT is a signed ticket carrying the details.
@@ -114,6 +114,6 @@ Session; cookie flags; JWT; claim; JWKS; refresh token; revocation; BFF; session
 - OWASP Session Management cheat sheet.
 
 ## 18. Gaps identified and filled
-**[From source]** Page 2. **[Added]** BFF pattern, refresh rotation, algorithm checks.
+**Also covered:** BFF pattern, refresh rotation, algorithm checks.
 
 **See also:** [06 SSO, SAML, OAuth, OIDC, JWT and API keys](06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) and [07 Tokens and silent authentication](07-Tokens-Access-ID-Refresh-and-Silent-Authentication.md).

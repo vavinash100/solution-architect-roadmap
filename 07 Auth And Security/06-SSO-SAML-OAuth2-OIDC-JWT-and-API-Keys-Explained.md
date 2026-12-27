@@ -1,6 +1,6 @@
 # 06 SSO, SAML, OAuth 2.0, OpenID Connect, JWT and API keys: what, why, when and how they differ
 
-> Information reflects December 2026. Information reflects December 2026. Builds on [01–05](README.md) in this folder. **[Added]** document written from standards (RFC 6749, RFC 7519, RFC 7636, OpenID Connect Core) and Azure/AWS/GCP practice; I did not web-check vendor details this round, so lifetimes and product names marked "verify" must be confirmed.
+> Information reflects December 2026. Builds on [01–05](README.md) in this folder. document written from standards (RFC 6749, RFC 7519, RFC 7636, OpenID Connect Core) and Azure/AWS/GCP practice; I did not web-check vendor details this round, so lifetimes and product names marked "verify" must be confirmed.
 
 ## 1. Title and learning goals
 - Explain authentication vs authorisation in plain words.
@@ -14,7 +14,7 @@
 [02 Sessions vs JWTs](02-Sessions-vs-JWTs.md) and [03 OAuth2, OIDC and access control](03-OAuth2-OIDC-and-Access-Control.md) help; none is required. Next: [07 Tokens explained](07-Tokens-Access-ID-Refresh-and-Silent-Authentication.md).
 
 ## 4. Why
-These words are mixed up in almost every project: people say 'we use OAuth for login' (OAuth alone does not log anyone in) or 'we use JWT' (a token format, not a login method). Picking the wrong one causes real security holes. **[Added]** Most architecture reviews need you to say in one minute which mechanism a flow uses and why.
+These words are mixed up in almost every project: people say 'we use OAuth for login' (OAuth alone does not log anyone in) or 'we use JWT' (a token format, not a login method). Picking the wrong one causes real security holes. Most architecture reviews need you to say in one minute which mechanism a flow uses and why.
 
 ## 5. What it is
 **The airport analogy (novice).**
@@ -143,7 +143,7 @@ flowchart LR
 
 </details>
 
-**8. The eight authentication methods side by side [From source: 'Match the proof to the trust boundary'].** The source image groups API keys, Basic Auth, Bearer tokens, JWT, OAuth 2.0, OIDC, HMAC and mutual TLS. The rule it teaches: pick the *proof* that fits who is calling and how much you trust the network between you.
+**8. The eight authentication methods side by side (match the proof to the trust boundary).** They are API keys, Basic Auth, Bearer tokens, JWT, OAuth 2.0, OIDC, HMAC and mutual TLS. The rule: pick the *proof* that fits who is calling and how much you trust the network between you.
 | # | Method | What the client sends | What it proves | Strength | Weakness / watch-out | Typical use |
 |---|---|---|---|---|---|---|
 | 1 | API key | Static key every request | Which app is calling | Very simple; easy to meter and rate limit | A leaked key is full access until rotated; no user identity | Identify, rate-limit and meter apps |
@@ -343,8 +343,7 @@ Validate `iss`, `aud`, `exp`, signature and algorithm (reject `none`); never acc
 - OAuth 2.1 draft status (oauth.net/2.1, verify)
 
 ## 18. Gaps identified and filled
-**[From source]** your Auth cards cover sessions vs JWT, OAuth/OIDC and access control (documents 02–03), and the new '8 Authentication Methods' grid (API keys, Basic Auth, Bearer tokens, JWT, OAuth 2.0, OIDC, HMAC, mutual TLS) now forms section 8 of How it works. **[Added]** SSO/SAML, the decision flows, HMAC replay protection (timestamp and nonce), novice analogies and sequence diagrams, cloud mapping. Source nuance: the grid shows 'Bearer tokens' and 'JWT' as separate methods; here a JWT is the *format* and bearer is how it is *carried*, so a JWT access token is both.
-
+**Also covered:** SSO/SAML, the decision flows, HMAC replay protection (timestamp and nonce), novice analogies and sequence diagrams, cloud mapping. Source nuance: the grid shows 'Bearer tokens' and 'JWT' as separate methods; here a JWT is the *format* and bearer is how it is *carried*, so a JWT access token is both.
 
 **Audience note:** version 2.0 access tokens carry the API client ID in `aud`; see [08 Token issuance and access control](08-Token-Issuance-Scopes-Audience-and-API-Access-Control.md) and [09 Protocols compared](09-Auth-Protocols-Compared.md).
 

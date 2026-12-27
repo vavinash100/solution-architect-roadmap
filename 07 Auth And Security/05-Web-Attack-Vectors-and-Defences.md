@@ -1,6 +1,6 @@
 # 05 Web attack vectors and defences
 
-> Information reflects December 2026. Azure first. Source: page 5 (SQLi, XSS/CSP, CORS/CSRF, SSRF/IDOR, security headers).
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Recognise the common web attacks and their root causes.
@@ -14,7 +14,7 @@
 [02 Sessions](02-Sessions-vs-JWTs.md); [API Design 04](../06%20API%20Design/04-Authentication-Authorization-and-API-Security.md).
 
 ## 4. Why
-[From source] The same few bug classes cause most web breaches. **[Added]** Each has a well-known structural fix; patching individual endpoints is not enough.
+The same few bug classes cause most web breaches. Each has a well-known structural fix; patching individual endpoints is not enough.
 
 ## 5. What it is
 **Plain language.** Ways attackers abuse inputs, browsers and trust.
@@ -116,4 +116,4 @@ SQLi; XSS; CSP; CSRF; CORS; SSRF; IDOR; HSTS; clickjacking; WAF.
 - MDN: Content Security Policy (developer.mozilla.org).
 
 ## 18. Gaps identified and filled
-**[From source]** Page 5. **[Added]** Defence table, WAF modes, CORS config.
+**Also covered:** Defence table, WAF modes, CORS config.
