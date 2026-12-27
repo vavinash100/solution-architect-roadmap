@@ -1,6 +1,6 @@
 # 04 Azure Virtual Desktop and Windows 365: cloud desktops, when to use each, and how to design them
 
-> Information reflects December 2026. Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft Learn's AVD and Windows 365 comparison and vendor comparisons. Editions, licence prerequisites, user limits and pricing change often and are marked "verify". No prices are stated. Fills a gap: desktop virtualisation appeared nowhere in this learning set.
+> Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft Learn's AVD and Windows 365 comparison and vendor comparisons. Editions, licence prerequisites, user limits and pricing change often and are marked "verify". No prices are stated. Fills a gap: desktop virtualisation appeared nowhere in this learning set.
 
 ## 1. Title and learning goals
 - Explain what Azure Virtual Desktop (AVD) and Windows 365 are, and how they differ in provisioning, management and billing.
@@ -14,7 +14,7 @@
 [Cloud 03 Azure networking](../01%20Cloud%20Architecture%20Foundations/03-Azure-Networking-Fundamentals.md) and [Cloud 04 Identity](../01%20Cloud%20Architecture%20Foundations/04-Identity-Entra-ID-and-RBAC.md).
 
 ## 4. Why
-Desktop virtualisation is a standard Microsoft Solution Architect workload: remote and contract workers, mergers, regulated data that must not leave the datacentre, developer workstations, and end of life for on-premises VDI. **[Added]** Architects are routinely asked 'AVD or Windows 365?' and the right answer depends on user patterns and who you want operating it.
+Desktop virtualisation is a standard Microsoft Solution Architect workload: remote and contract workers, mergers, regulated data that must not leave the datacentre, developer workstations, and end of life for on-premises VDI. Architects are routinely asked 'AVD or Windows 365?' and the right answer depends on user patterns and who you want operating it.
 
 ## 5. What it is
 **Office analogy (novice).** *Azure Virtual Desktop* is leasing an office floor: you fit it out, decide how many desks, who shares them and when the lights go off. *Windows 365* is renting serviced private offices: one room per person, a fixed monthly fee, the landlord maintains everything.
@@ -290,4 +290,4 @@ Treat the desktop as the new perimeter: Conditional Access decides who connects 
 - Azure Architecture Center: Azure Virtual Desktop baseline architecture (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** nothing: desktop virtualisation was absent from the whole learning set. **[Added]** both products, the comparison, AVD building blocks and connection flow, pooled versus personal, FSLogix, image lifecycle, scaling and cost levers, security posture, a mixed-user reference architecture and the AWS and GCP equivalents.
+**Also covered:** both products, the comparison, AVD building blocks and connection flow, pooled versus personal, FSLogix, image lifecycle, scaling and cost levers, security posture, a mixed-user reference architecture and the AWS and GCP equivalents.

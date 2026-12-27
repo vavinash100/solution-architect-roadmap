@@ -1,6 +1,6 @@
 # 05 Azure API Management deep dive: the front door for your APIs
 
-> Information reflects December 2026. **[Added]** topic. Tier and multi-region facts were checked on Microsoft Learn in December 2026. No prices or limits are stated: check current pricing and the limits page.
+> Information reflects December 2026. Tier and multi-region facts were checked on Microsoft Learn in December 2026. No prices or limits are stated: check current pricing and the limits page.
 
 ## 1. Title and learning goals
 - Explain what Azure API Management (APIM) does that a load balancer does not.
@@ -261,4 +261,4 @@ flowchart LR
 - [Well-Architected guide for API Management](https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-api-management)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document. APIM was mentioned across the roadmap but had no document of its own. The CLI commands and policy are teaching sketches that have not been run: check them against current documentation.
+**Also covered:** APIM was mentioned across the roadmap but had no document of its own. The CLI commands and policy are teaching sketches that have not been run: check them against current documentation.

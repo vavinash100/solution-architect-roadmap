@@ -1,6 +1,6 @@
 # 01 Azure SQL deep dive: Database, Managed Instance, SQL on VM, tiers, resilience and security
 
-> Information reflects December 2026. Information reflects December 2026. **Web-checked (Dec 2026):** Azure SQL purchasing models and service tiers on Microsoft Learn. Hardware generations, limits and regional availability change often and are marked "verify". No prices or limits are stated: check current pricing and the service limits pages. Deepens the relational row in [Cloud 06 Storage and data services](../01%20Cloud%20Architecture%20Foundations/06-Storage-and-Data-Services-Choices.md).
+> Information reflects December 2026. **Web-checked (Dec 2026):** Azure SQL purchasing models and service tiers on Microsoft Learn. Hardware generations, limits and regional availability change often and are marked "verify". No prices or limits are stated: check current pricing and the service limits pages. Deepens the relational row in [Cloud 06 Storage and data services](../01%20Cloud%20Architecture%20Foundations/06-Storage-and-Data-Services-Choices.md).
 
 ## 1. Title and learning goals
 - Choose between SQL Server on a VM, Azure SQL Managed Instance and Azure SQL Database, and justify it.
@@ -14,7 +14,7 @@
 [Engineering Fundamentals 02 SQL](../04%20Engineering%20Fundamentals/02-SQL-and-Relational-Databases-MySQL.md) and [System Design 07 Data modelling](../05%20System%20Design%20Concepts/07-Data-Modelling-and-Database-Choice.md).
 
 ## 4. Why
-Relational data sits under most Microsoft-stack systems, and the SQL choice drives cost, availability and migration effort more than almost any other decision. **[Added]** 'Azure SQL' is three products with different compatibility and operational models, and architects are expected to pick the right one and defend it in a design review.
+Relational data sits under most Microsoft-stack systems, and the SQL choice drives cost, availability and migration effort more than almost any other decision. 'Azure SQL' is three products with different compatibility and operational models, and architects are expected to pick the right one and defend it in a design review.
 
 ## 5. What it is
 **Hotel analogy (novice).** *SQL Server on a VM* = renting an empty flat: you own everything, including the plumbing. *SQL Managed Instance* = a serviced apartment: almost the same layout as your old flat, but the building handles maintenance. *Azure SQL Database* = a hotel room: you get a room and the hotel runs everything; some of your old furniture will not fit.
@@ -283,6 +283,6 @@ Treat the connection string as a secret even when it holds no password; store it
 - Azure Architecture Center: multitenant SaaS database patterns (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** the relational row in Cloud 06 named the services only. **[Added]** the three deployment options, both purchasing models, all tiers, serverless and elastic pools, HA and DR mechanics with their trade-offs, connection policy, the security stack, sizing method, SaaS reference architecture, and AWS/GCP equivalents.
+**Also covered:** the three deployment options, both purchasing models, all tiers, serverless and elastic pools, HA and DR mechanics with their trade-offs, connection policy, the security stack, sizing method, SaaS reference architecture, and AWS/GCP equivalents.
 
 **See also:** [DotNET on Azure 03](../03%20DotNET%20on%20Azure/03-Data-Access-with-EF-Core-and-Dapper.md) for EF Core against these services, including retry strategies and migrations.

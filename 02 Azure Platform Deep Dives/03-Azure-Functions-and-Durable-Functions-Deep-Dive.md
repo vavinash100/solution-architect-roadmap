@@ -1,6 +1,6 @@
 # 03 Azure Functions and Durable Functions deep dive: hosting plans, triggers, cold starts and orchestration patterns
 
-> Information reflects December 2026. Information reflects December 2026. **Web-checked (Dec 2026):** Azure Functions hosting options on Microsoft Learn: five options (Consumption, Flex Consumption, Premium, Dedicated, Container Apps); Flex Consumption is generally available and Linux-based; Microsoft now labels the classic Consumption plan a legacy plan and directs new serverless apps to Flex Consumption. Timeout defaults and maximums, instance limits and regional availability change: verify before you design to them. No prices are stated. Deepens the Functions row in [Cloud 05 Compute choices](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md).
+> Information reflects December 2026. **Web-checked (Dec 2026):** Azure Functions hosting options on Microsoft Learn: five options (Consumption, Flex Consumption, Premium, Dedicated, Container Apps); Flex Consumption is generally available and Linux-based; Microsoft now labels the classic Consumption plan a legacy plan and directs new serverless apps to Flex Consumption. Timeout defaults and maximums, instance limits and regional availability change: verify before you design to them. No prices are stated. Deepens the Functions row in [Cloud 05 Compute choices](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md).
 
 ## 1. Title and learning goals
 - Choose a Functions hosting plan from requirements, not habit, and know why the classic Consumption plan is now the legacy option.
@@ -14,7 +14,7 @@
 [Cloud 05 Compute choices](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md); [Cloud 14 Messaging and eventing](../01%20Cloud%20Architecture%20Foundations/14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) helps.
 
 ## 4. Why
-Functions is the default glue of an Azure estate: it reacts to events, runs schedules and fills the gaps between services. The hosting plan decides cold start, networking, timeout and cost, and most teams pick it once and never revisit it. **[Added]** The plan landscape changed: Flex Consumption is now the recommended serverless plan, which makes older guidance misleading.
+Functions is the default glue of an Azure estate: it reacts to events, runs schedules and fills the gaps between services. The hosting plan decides cold start, networking, timeout and cost, and most teams pick it once and never revisit it. The plan landscape changed: Flex Consumption is now the recommended serverless plan, which makes older guidance misleading.
 
 ## 5. What it is
 **Vending-machine analogy (novice).** A function is a vending machine: something triggers it (a coin, a button), it does one thing, and it goes back to sleep. The *hosting plan* decides whether the machine is always plugged in (fast, costs money all the time) or switched on when someone walks up (cheap, takes a moment to warm up).
@@ -304,6 +304,6 @@ Use identity-based connections for triggers and bindings so no storage or Servic
 - Azure Functions performance and reliability guidance (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** Functions appeared in 12 documents as a row in compute and serverless tables. **[Added]** all five hosting options with the Flex Consumption change, scaling and cold-start mechanics with remedies, trigger and binding semantics, Durable Functions replay model, the five orchestration patterns plus aggregator, private networking, identity-based connections, and a reference pipeline.
+**Also covered:** all five hosting options with the Flex Consumption change, scaling and cold-start mechanics with remedies, trigger and binding semantics, Durable Functions replay model, the five orchestration patterns plus aggregator, private networking, identity-based connections, and a reference pipeline.
 
 **See also:** [DotNET on Azure 01](../03%20DotNET%20on%20Azure/01-NET-Platform-Fundamentals-for-Architects.md) for the isolated worker model and deployment shapes.

@@ -1,6 +1,6 @@
 # 02 Azure Cosmos DB deep dive: partitioning, request units, consistency, change feed and cost
 
-> Information reflects December 2026. Information reflects December 2026. Written from the Cosmos DB data model and consistency documentation, which is stable; request-unit charges, limits and regional features change and are marked "verify". No prices or limits are stated. Deepens the NoSQL row in [Cloud 06](../01%20Cloud%20Architecture%20Foundations/06-Storage-and-Data-Services-Choices.md) and pairs with [System Design 10](../05%20System%20Design%20Concepts/10-Replication-CAP-and-Eventual-Consistency.md).
+> Information reflects December 2026. Written from the Cosmos DB data model and consistency documentation, which is stable; request-unit charges, limits and regional features change and are marked "verify". No prices or limits are stated. Deepens the NoSQL row in [Cloud 06](../01%20Cloud%20Architecture%20Foundations/06-Storage-and-Data-Services-Choices.md) and pairs with [System Design 10](../05%20System%20Design%20Concepts/10-Replication-CAP-and-Eventual-Consistency.md).
 
 ## 1. Title and learning goals
 - Explain Cosmos DB's structure: account, database, container, item, logical and physical partitions.
@@ -14,7 +14,7 @@
 [System Design 10 Replication, CAP and eventual consistency](../05%20System%20Design%20Concepts/10-Replication-CAP-and-Eventual-Consistency.md) and [11 Sharding and partitioning](../05%20System%20Design%20Concepts/11-Sharding-Partitioning-and-Consistent-Hashing.md).
 
 ## 4. Why
-Cosmos DB is Azure's answer for global, low-latency, high-throughput applications, and it is the service where a single early decision, the partition key, decides whether the system scales or has to be rebuilt. **[Added]** It is also the service most often chosen for the wrong reason: 'we might go global one day'.
+Cosmos DB is Azure's answer for global, low-latency, high-throughput applications, and it is the service where a single early decision, the partition key, decides whether the system scales or has to be rebuilt. It is also the service most often chosen for the wrong reason: 'we might go global one day'.
 
 ## 5. What it is
 **Filing-cabinet analogy (novice).** A *container* is a bank of filing cabinets. The *partition key* is the label you file by, for example customer id. Each label gets a *logical partition* (one drawer). Azure spreads drawers across *physical partitions* (cabinets) and adds cabinets as you grow. If you file everything under one label, you get one very full drawer and the rest of the room stays empty: that is a hot partition.
@@ -264,4 +264,4 @@ Prefer Entra ID authentication with the data-plane role assignments to primary a
 - The original Cosmos DB consistency paper and the TLA+ specifications (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** Cosmos DB appeared as a row in choice tables across 24 documents. **[Added]** the full structure, partition-key design method, RU model and throughput modes, all five consistency levels with a decision flow, change feed patterns, multi-region writes and conflicts, indexing and TTL, security without keys, and a reference model.
+**Also covered:** the full structure, partition-key design method, RU model and throughput modes, all five consistency levels with a decision flow, change feed patterns, multi-region writes and conflicts, indexing and TTL, security without keys, and a reference model.

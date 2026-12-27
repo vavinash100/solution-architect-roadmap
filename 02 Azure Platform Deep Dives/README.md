@@ -1,6 +1,6 @@
 # Azure Platform Deep Dives: learning path
 
-> Information reflects December 2026. **[Added]** folder, written December 2026. These are the service-level deep dives behind the choices made in [Cloud Architecture Foundations](../01%20Cloud%20Architecture%20Foundations/README.md). Azure first, with AWS and GCP equivalents in every alternatives table. No prices or service limits are stated: check current pricing and the limits pages.
+> Information reflects December 2026. folder, written December 2026. These are the service-level deep dives behind the choices made in [Cloud Architecture Foundations](../01%20Cloud%20Architecture%20Foundations/README.md). Azure first, with AWS and GCP equivalents in every alternatives table. No prices or service limits are stated: check current pricing and the limits pages.
 
 | # | Document | Study time |
 |---|---|---|
