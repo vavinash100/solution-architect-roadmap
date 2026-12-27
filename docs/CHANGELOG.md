@@ -2,6 +2,19 @@
 
 History of additions and the facts verified against public documentation. Information reflects **December 2026**.
 
+## Capstones, templates, AKS, domain-driven design and corrections, 27 December 2026
+| Change | Where |
+|---|---|
+| Worked answers for the three capstones | Solution Architect Practice 09 to 11 |
+| Five reusable templates | templates |
+| AKS in production | Containers and Kubernetes 03 |
+| Domain-driven design and event storming | System Design Concepts 24 |
+| Power Platform and Microsoft 365 (short) | Migration and Platform Topics 04 |
+| Short sections for topics that were absent, such as PACELC, data contracts, post-quantum cryptography, DPDP, A2A, spec-driven development, offline-first and text to SQL | Existing documents, headings starting with "In short" |
+| Retired and renamed services corrected | [SERVICE-CHANGES.md](SERVICE-CHANGES.md) |
+| GitHub Actions versions updated in pipeline examples | Cloud Foundations 08, DevSecOps 02 and 09 |
+| README counts and gap list corrected | README, ROADMAP-AND-GAPS |
+
 ## AI terms and agent comparison, 27 December 2026
 | Change | Where |
 |---|---|
