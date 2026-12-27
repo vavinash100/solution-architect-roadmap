@@ -12,7 +12,12 @@
 | 06 | [Capstone case studies: three architecture packs](06-Capstone-Case-Studies.md) | 8 h |
 | 07 | [Solution Architect interview preparation](07-Solution-Architect-Interview-Preparation.md) | 3 h |
 | 08 | [Microsoft licensing, agreements and commercial models](08-Microsoft-Licensing-Agreements-and-Commercial-Models.md) | 4 h |
+| 09 | [Capstone A worked answer: retailer modernisation](09-Capstone-A-Worked-Answer-Retailer-Modernisation.md) | 4 h |
+| 10 | [Capstone B worked answer: regulated document assistant](10-Capstone-B-Worked-Answer-Regulated-Document-Assistant.md) | 4 h |
+| 11 | [Capstone C worked answer: B2B SaaS analytics](11-Capstone-C-Worked-Answer-B2B-SaaS-Analytics.md) | 4 h |
 
-Total about 29 hours. Suggested order: 01 → 04 → 02 → 03 → 06 (capstones, while studying the rest) → 05 → 07.
+Total about 41 hours. Suggested order: 01 → 04 → 02 → 03 → 06 (capstones, while studying the rest) → 09 to 11 (only after your own attempt) → 05 → 07.
 
-**Status:** Written 8 of 8. CLI flags, API versions and links marked "verify" were not checked against live documentation.
+Reusable documents are in [templates](../templates/README.md).
+
+**Status:** Written 11 of 11. CLI flags, API versions and links marked "verify" were not checked against live documentation.

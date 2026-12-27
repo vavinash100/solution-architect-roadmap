@@ -44,6 +44,8 @@ flowchart LR
 **Case B: Regulated document assistant.** A healthcare provider wants a RAG assistant over clinical guidelines and internal policies; data must stay in-region; staff only see documents they may access. Topics: RAG, guardrails, compliance ([Migration 02](../12%20Migration%20and%20Platform%20Topics/02-Compliance-Privacy-and-Data-Residency.md)), Zero Trust, AI security, LLMOps.
 **Case C: B2B SaaS analytics product.** 3,000 customers, tiered pricing, per-tenant dashboards, enterprise customers require dedicated data and customer-managed keys. Topics: multi-tenancy, data platform, API design, observability, FinOps, platform engineering.
 
+**Worked answers (try first, then compare):** [A](09-Capstone-A-Worked-Answer-Retailer-Modernisation.md), [B](10-Capstone-B-Worked-Answer-Regulated-Document-Assistant.md), [C](11-Capstone-C-Worked-Answer-B2B-SaaS-Analytics.md). Use the [templates](../templates/README.md) for your own pack.
+
 ## 7. Need and when to use it
 Use after studying the relevant folders; time-box each case to 6–10 hours. **Avoid** reading solutions first: design, then compare with the reference architectures.
 
