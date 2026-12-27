@@ -1,5 +1,8 @@
 # 06 Azure Logic Apps deep dive: workflows, connectors, hosting and error handling
 
+**Step 76 of 194** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 4 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** the Consumption and Standard comparison, stateful and stateless workflows, hybrid deployment, retry policies, run-after settings, and Recurrence and Sliding Window behaviour, all on Microsoft Learn. Connector lists, limits, preview status and regional availability change: verify before you design to them. No prices are stated.
 
 ## 1. Title and learning goals
@@ -223,3 +226,6 @@ Workflow; trigger; action; connector (built-in and managed); connection; run his
 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
+
+---
+**Previous:** [Scheduled and background jobs: timer triggers, Quartz.NET, Hangfire and alternatives](07-Scheduled-and-Background-Jobs.md) · **Next:** [Foundations and decomposition](../08%20Microservices/01-Microservices-Foundations-and-Decomposition.md) · [Learning path](../LEARNING-PATH.md)

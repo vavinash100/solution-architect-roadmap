@@ -1,5 +1,8 @@
 # 03 Azure Functions and Durable Functions deep dive: hosting plans, triggers, cold starts and orchestration patterns
 
+**Step 74 of 194** · [Stage 6: Integration and microservices](../LEARNING-PATH.md#stage-6-integration-and-microservices) · about 5 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** Azure Functions hosting options on Microsoft Learn: five options (Consumption, Flex Consumption, Premium, Dedicated, Container Apps); Flex Consumption is generally available and Linux-based; Microsoft now labels the classic Consumption plan a legacy plan and directs new serverless apps to Flex Consumption. Timeout defaults and maximums, instance limits and regional availability change: verify before you design to them. No prices are stated. Deepens the Functions row in [Cloud 05 Compute choices](../01%20Cloud%20Architecture%20Foundations/05-Compute-Choices.md).
 
 ## 1. Title and learning goals
@@ -309,3 +312,6 @@ Use identity-based connections for triggers and bindings so no storage or Servic
 **Also covered:** all five hosting options with the Flex Consumption change, scaling and cold-start mechanics with remedies, trigger and binding semantics, Durable Functions replay model, the five orchestration patterns plus aggregator, private networking, identity-based connections, and a reference pipeline.
 
 **See also:** [DotNET on Azure 01](../03%20DotNET%20on%20Azure/01-NET-Platform-Fundamentals-for-Architects.md) for the isolated worker model and deployment shapes.
+
+---
+**Previous:** [Azure messaging and eventing: Event Grid, Event Hubs, Service Bus](../01%20Cloud%20Architecture%20Foundations/14-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md) · **Next:** [Scheduled and background jobs: timer triggers, Quartz.NET, Hangfire and alternatives](07-Scheduled-and-Background-Jobs.md) · [Learning path](../LEARNING-PATH.md)

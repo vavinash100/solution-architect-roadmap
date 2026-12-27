@@ -1,5 +1,8 @@
 # 01 Azure SQL deep dive: Database, Managed Instance, SQL on VM, tiers, resilience and security
 
+**Step 62 of 194** · [Stage 5: Building applications](../LEARNING-PATH.md#stage-5-building-applications) · about 5 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** Azure SQL purchasing models and service tiers on Microsoft Learn. Hardware generations, limits and regional availability change often and are marked "verify". No prices or limits are stated: check current pricing and the service limits pages. Deepens the relational row in [Cloud 06 Storage and data services](../01%20Cloud%20Architecture%20Foundations/06-Storage-and-Data-Services-Choices.md).
 
 ## 1. Title and learning goals
@@ -286,3 +289,6 @@ Treat the connection string as a secret even when it holds no password; store it
 **Also covered:** the three deployment options, both purchasing models, all tiers, serverless and elastic pools, HA and DR mechanics with their trade-offs, connection policy, the security stack, sizing method, SaaS reference architecture, and AWS/GCP equivalents.
 
 **See also:** [DotNET on Azure 03](../03%20DotNET%20on%20Azure/03-Data-Access-with-EF-Core-and-Dapper.md) for EF Core against these services, including retry strategies and migrations.
+
+---
+**Previous:** [Design patterns and principles](../05%20System%20Design%20Concepts/23-Design-Patterns-and-Principles.md) · **Next:** [Data access: EF Core, Dapper, migrations, performance and resilience](../03%20DotNET%20on%20Azure/03-Data-Access-with-EF-Core-and-Dapper.md) · [Learning path](../LEARNING-PATH.md)

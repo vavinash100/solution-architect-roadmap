@@ -1,5 +1,8 @@
 # 04 Azure Virtual Desktop and Windows 365: cloud desktops, when to use each, and how to design them
 
+**Step 116 of 194** · [Stage 8: Data, hybrid, migration and other clouds](../LEARNING-PATH.md#stage-8-data-hybrid-migration-and-other-clouds) · about 4 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft Learn's AVD and Windows 365 comparison and vendor comparisons. Editions, licence prerequisites, user limits and pricing change often and are marked "verify". No prices are stated. Fills a gap: desktop virtualisation appeared nowhere in this learning set.
 
 ## 1. Title and learning goals
@@ -291,3 +294,6 @@ Treat the desktop as the new perimeter: Conditional Access decides who connects 
 
 ## 18. Gaps identified and filled
 **Also covered:** both products, the comparison, AVD building blocks and connection flow, pooled versus personal, FSLogix, image lifecycle, scaling and cost levers, security posture, a mixed-user reference architecture and the AWS and GCP equivalents.
+
+---
+**Previous:** [Power Platform and Microsoft 365 for architects](../12%20Migration%20and%20Platform%20Topics/04-Power-Platform-and-Microsoft-365-for-Architects.md) · **Next:** [AWS global infrastructure, IAM, EC2 and VPC](../13%20AWS%20for%20Solution%20Architects/01-AWS-Global-Infrastructure-IAM-EC2-and-VPC.md) · [Learning path](../LEARNING-PATH.md)
