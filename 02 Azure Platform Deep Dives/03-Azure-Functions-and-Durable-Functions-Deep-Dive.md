@@ -197,6 +197,8 @@ A sixth, **aggregator**, uses durable entities to collect events into a single s
 | Data movement and ETL at scale | Data Factory or Fabric pipelines |
 | Long-running scientific or rendering jobs | Azure Batch |
 
+Deeper reading: [06 Logic Apps](06-Azure-Logic-Apps-Deep-Dive.md) and [07 Scheduled and background jobs](07-Scheduled-and-Background-Jobs.md), which covers timer triggers and cron expressions.
+
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
