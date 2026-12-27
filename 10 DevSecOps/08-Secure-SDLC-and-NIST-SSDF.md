@@ -1,5 +1,8 @@
 # 08 Secure SDLC (SSDLC) and the NIST Secure Software Development Framework
 
+**Step 104 of 194** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+
+
 > Information reflects December 2026. **Web-checked (Dec 2026):** NIST SP 800-218 v1.1 (Feb 2022) is still the final SSDF; draft v1.2 (SP 800-218 Rev. 1) was published 17 Dec 2025 and its comment period closed 30 Jan 2026; SP 800-218A (July 2024) is the generative-AI community profile. Practice IDs below are from v1.1; v1.2 may renumber or add (sources differ on whether the new update practice is PS.4 or PW.10: verify). Tool names marked "verify" were not checked.
 
 ## 1. Title and learning goals
@@ -216,3 +219,6 @@ Treat the pipeline as production: separate duties, short-lived credentials (work
 
 ## 18. Gaps identified and filled
 **Also covered:** the Secure SDLC as a whole: phases, SSDF groups and practice IDs, maturity ladder, evidence trail, cloud tool mapping, gap-assessment exercise, and the status of SSDF v1.2 and SP 800-218A.
+
+---
+**Previous:** [DAST and runtime security](07-DAST-and-Runtime-Security.md) · **Next:** [Platform engineering and internal developer platforms](../11%20Data%20and%20Integration%20Architecture/08-Platform-Engineering-and-Internal-Developer-Platforms.md) · [Learning path](../LEARNING-PATH.md)

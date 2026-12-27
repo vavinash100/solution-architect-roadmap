@@ -1,5 +1,8 @@
 # 06 SAST and software composition analysis (SCA)
 
+**Step 102 of 194** · [Stage 7: Containers, delivery and DevSecOps](../LEARNING-PATH.md#stage-7-containers-delivery-and-devsecops) · about 3 h
+
+
 > Information reflects December 2026.
 
 ## 1. Title and learning goals
@@ -152,3 +155,6 @@ SAST; SCA; SBOM; CVE; transitive dependency; reachability; EPSS; KEV; dependency
 
 ## 18. Gaps identified and filled
 **Also covered:** Reachability triage, SBOM, dependency confusion.
+
+---
+**Previous:** [Secrets management](05-Secrets-Management.md) · **Next:** [DAST and runtime security](07-DAST-and-Runtime-Security.md) · [Learning path](../LEARNING-PATH.md)
