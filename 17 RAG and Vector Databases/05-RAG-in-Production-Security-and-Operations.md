@@ -1,5 +1,8 @@
 # 05 RAG in production: security and operations
 
+**Step 141 of 194** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -158,3 +161,8 @@ Prompt injection through documents, data exfiltration via crafted answers, over-
 
 ## 18. Gaps identified and filled
 **Also covered:** tenant isolation patterns and tests.
+
+---
+**Stage 9 checkpoint.** Build a small question-and-answer tool over ten documents that cites sources and says when it does not know.
+
+**Previous:** [OWASP LLM Top 10 and prompt injection](../15%20AI%20Security/06-OWASP-LLM-Top-10-and-Prompt-Injection.md) · **Next:** [LLM application architecture and RAG](../19%20AI%20Solution%20Architecture/01-LLM-Application-Architecture-and-RAG.md) · [Learning path](../LEARNING-PATH.md)

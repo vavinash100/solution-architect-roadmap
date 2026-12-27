@@ -1,5 +1,8 @@
 # 03 Advanced retrieval, evaluation and optimisation
 
+**Step 132 of 194** · [Stage 9: AI foundations and RAG](../LEARNING-PATH.md#stage-9-ai-foundations-and-rag) · about 4 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -112,3 +115,6 @@ Do not log full personal content; secure the evaluation data; test access-contro
 **Also covered:** failure table, ablation process.
 
 **See also:** [06 Types of RAG systems](06-Types-of-RAG-Systems.md).
+
+---
+**Previous:** [Chunking, embeddings and vector databases](02-Chunking-Embeddings-and-Vector-Databases.md) · **Next:** [RAG project structure and code walkthrough](04-RAG-Project-Structure-and-Code.md) · [Learning path](../LEARNING-PATH.md)
