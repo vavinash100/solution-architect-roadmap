@@ -45,7 +45,7 @@ Add techniques only when evaluation shows a specific failure. **Avoid** stacking
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Reranking | AI Search semantic ranker, Foundry rerank models (verify) | Bedrock rerank, Cohere | Vertex ranking API | bge-reranker, Cohere Rerank |
+| Reranking | AI Search semantic ranker, Foundry rerank models (verify) | Bedrock rerank, Cohere | Vertex AI ranking API | bge-reranker, Cohere Rerank |
 | Evaluation | Foundry evaluations | Bedrock evaluations | Vertex evaluation | RAGAS, TruLens, DeepEval (verify) |
 | Tracing | App Insights + OpenTelemetry | CloudWatch/X-Ray | Cloud Trace | Langfuse, LangSmith |
 

@@ -46,7 +46,7 @@ Vector search for semantic queries; keep keyword search for exact IDs/codes. **A
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Vector DB | Azure AI Search, Cosmos DB vector search, PostgreSQL pgvector | OpenSearch, Aurora pgvector, MemoryDB | Vertex Vector Search, AlloyDB, BigQuery vector | Chroma, FAISS, Qdrant, Weaviate, Milvus, Pinecone |
+| Vector DB | Azure AI Search, Cosmos DB vector search, PostgreSQL pgvector | OpenSearch, Aurora pgvector, MemoryDB | Vertex AI Vector Search, AlloyDB, BigQuery vector | Chroma, FAISS, Qdrant, Weaviate, Milvus, Pinecone |
 | Hybrid search | AI Search (BM25 + vector + semantic ranker) | OpenSearch hybrid | Vertex AI Search | Elasticsearch |
 | Document parsing | Document Intelligence | Textract | Document AI | Unstructured, PyMuPDF |
 
