@@ -1,5 +1,8 @@
 # 06 MCP security
 
+**Step 153 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. Microsoft's MCP security guide (2026-07-28 edition) lists risk areas such as command injection, insufficient authentication and authorisation, and context injection/over-sharing; consult it for the full taxonomy.
 
 ## 1. Title and learning goals
@@ -111,3 +114,6 @@ Confused deputy; tool poisoning; rug pull; token passthrough; OBO; consent; allo
 
 ## 18. Gaps identified and filled
 **Also covered:** Threat table, token handling, governance.
+
+---
+**Previous:** [Building an MCP server](05-Building-an-MCP-Server.md) · **Next:** [MCP clients, databases and integrations](07-MCP-Clients-Databases-and-Integrations.md) · [Learning path](../LEARNING-PATH.md)

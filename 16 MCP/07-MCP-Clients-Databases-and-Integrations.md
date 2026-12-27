@@ -1,5 +1,8 @@
 # 07 MCP clients, databases, file systems and integrations
 
+**Step 154 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. The notes follow the older handshake-based protocol; see [04](04-Transports-and-Request-Flow.md) for spec 2026-07-28. Azure first.
 
 ## 1. Title and learning goals
@@ -104,3 +107,6 @@ SQL injection and path traversal are the classic failures; return minimal column
 
 ## 18. Gaps identified and filled
 **Also covered:** spec update, read-only design, gateway pattern.
+
+---
+**Previous:** [MCP security](06-MCP-Security.md) · **Next:** [Securing AI agents](../15%20AI%20Security/07-Securing-AI-Agents.md) · [Learning path](../LEARNING-PATH.md)

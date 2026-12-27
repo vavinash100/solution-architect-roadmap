@@ -1,5 +1,8 @@
 # 04 Transports and request flow
 
+**Step 151 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. Spec 2026-07-28 changes are explained below (checked on modelcontextprotocol.io).
 
 ## 1. Title and learning goals
@@ -175,3 +178,6 @@ stdio; Streamable HTTP; SSE; session; `server/discover`; `_meta`; `Mcp-Method`; 
 
 ## 18. Gaps identified and filled
 **Also covered:** Stateless revision, headers, migration plan.
+
+---
+**Previous:** [Tools, resources, prompts](03-Tools-Resources-and-Prompts.md) · **Next:** [Building an MCP server](05-Building-an-MCP-Server.md) · [Learning path](../LEARNING-PATH.md)
