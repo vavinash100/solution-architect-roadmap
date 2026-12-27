@@ -139,7 +139,7 @@ Start with prompting, add RAG for knowledge, fine-tune last. **Avoid** fine-tuni
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Hosted models | Foundry (Azure OpenAI, others) | Bedrock | Vertex AI | Self-hosted Llama, Mistral |
+| Hosted models | Foundry (Azure OpenAI, others) | Bedrock | Gemini Enterprise Agent Platform (formerly Vertex AI) | Self-hosted Llama, Mistral |
 | Fine-tuning | Foundry fine-tuning (verify per model) | Bedrock customisation, SageMaker | Vertex tuning | Hugging Face PEFT |
 | Inference serving | Foundry, AKS with vLLM | SageMaker, EKS | Vertex, GKE | vLLM, Ollama |
 

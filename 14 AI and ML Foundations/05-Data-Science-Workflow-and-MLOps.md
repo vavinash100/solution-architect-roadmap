@@ -45,7 +45,7 @@ Any model used by a business process. **Do not** over-engineer a one-off analysi
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Pipelines + registry | Azure ML pipelines and registry | SageMaker Pipelines | Vertex Pipelines | MLflow, Kubeflow, DVC |
+| Pipelines + registry | Azure ML pipelines and registry | SageMaker Pipelines | Vertex AI Pipelines | MLflow, Kubeflow, DVC |
 | Online serving | Managed online endpoints, Container Apps, AKS | SageMaker endpoints | Vertex endpoints | BentoML, KServe |
 | Monitoring | Azure ML model monitoring, App Insights | SageMaker Model Monitor | Vertex Model Monitoring | Evidently |
 

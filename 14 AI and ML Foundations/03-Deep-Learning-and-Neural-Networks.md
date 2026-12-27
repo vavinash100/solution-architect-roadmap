@@ -46,7 +46,7 @@ Use DL for unstructured data (images, audio, text) and very large datasets. **Av
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Training compute | Azure ML GPU clusters, AKS GPU nodes | SageMaker training, EC2 P/G instances | Vertex training, TPUs | On-premises GPUs |
+| Training compute | Azure ML GPU clusters, AKS GPU nodes | SageMaker training, EC2 P/G instances | Vertex AI training, TPUs | On-premises GPUs |
 | Frameworks | PyTorch, TensorFlow, ONNX Runtime | same | same, JAX | PyTorch, Keras |
 | Managed vision/speech | Azure AI Vision, Speech | Rekognition, Transcribe | Vision AI, Speech-to-Text | open models |
 

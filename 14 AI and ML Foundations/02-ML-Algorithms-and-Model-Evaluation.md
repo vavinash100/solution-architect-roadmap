@@ -48,7 +48,7 @@ Start with linear/logistic models and gradient-boosted trees for tabular data; d
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Training service | Azure ML (AutoML, designer) | SageMaker Autopilot | Vertex AutoML | scikit-learn, XGBoost, LightGBM |
+| Training service | Azure ML (AutoML, designer) | SageMaker Autopilot | Vertex AI AutoML | scikit-learn, XGBoost, LightGBM |
 | Hyperparameter tuning | Azure ML sweep jobs | SageMaker tuning | Vertex Vizier | Optuna |
 | Explainability | Responsible AI dashboard | SageMaker Clarify | Vertex Explainable AI | SHAP, LIME |
 

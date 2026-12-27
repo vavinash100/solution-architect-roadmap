@@ -45,7 +45,7 @@ Classic NLP (TF-IDF + logistic regression) for simple classification with little
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
 | Language APIs | Azure AI Language | Amazon Comprehend | Natural Language API | spaCy, NLTK |
-| Embeddings | Azure OpenAI/Foundry embeddings | Titan embeddings, Bedrock | Vertex text embeddings | sentence-transformers |
+| Embeddings | Azure OpenAI/Foundry embeddings | Titan embeddings, Bedrock | Vertex AI text embeddings | sentence-transformers |
 | Search | Azure AI Search | OpenSearch | Vertex AI Search | Elasticsearch |
 
 Use managed language services for sentiment, entities and translation; use embeddings for semantic search.

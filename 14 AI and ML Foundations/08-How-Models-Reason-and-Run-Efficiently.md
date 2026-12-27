@@ -106,6 +106,8 @@ flowchart LR
 ```
 </details>
 
+**In short: small language models (SLMs).** These models are small enough for a laptop, phone or modest server, such as the Phi, Gemma and small Llama or Mistral families. They suit classification, extraction, offline use and private data. They know less and follow long instructions less reliably, so give them narrow tasks and test them. A common design sends easy requests to the small model and the rest to a large one.
+
 ## 7. Need and when to use it
 | You want | Try | Think twice when |
 |---|---|---|
@@ -120,7 +122,7 @@ flowchart LR
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Reasoning models | Azure OpenAI and other models in Microsoft Foundry | Amazon Bedrock | Vertex AI | Open-weight reasoning models |
+| Reasoning models | Azure OpenAI and other models in Microsoft Foundry | Amazon Bedrock | Gemini Enterprise Agent Platform (formerly Vertex AI) | Open-weight reasoning models |
 | Prompt caching | Azure OpenAI automatic caching | Bedrock prompt caching (verify) | Vertex context caching (verify) | vLLM prefix caching |
 | Distillation | Stored completions and fine-tuning in Foundry (verify) | Bedrock Model Distillation (verify) | Vertex tuning (verify) | Hugging Face libraries |
 | Quantised self-hosting | AKS with vLLM; Foundry Local on devices (verify) | SageMaker, EKS | GKE | Ollama, llama.cpp, vLLM |
