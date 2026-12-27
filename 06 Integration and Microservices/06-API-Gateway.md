@@ -45,6 +45,23 @@ flowchart LR
 </details>
 *One entry point; services stay private.*
 
+### Walk through it: one request passes the gateway
+The mobile app asks for `GET https://api.example.com/orders/42`.
+
+| Step | The gateway | If it fails |
+|---|---|---|
+| 1 | Checks the token: signature, audience, expiry | 401, and the service never hears about it |
+| 2 | Counts the calls of this client | 429 with `Retry-After` |
+| 3 | Adds a correlation id | |
+| 4 | Finds the service for `/orders` | 404 |
+| 5 | Calls it, and waits 5 seconds at most | 504 |
+| 6 | Removes internal headers from the answer | |
+| 7 | Writes one log line: who, what, how long | |
+
+Without a gateway, every service must do steps 1, 2, 3, 6 and 7 itself, and ten teams will do them in ten different ways.
+
+**What does not belong in the gateway?** Anything that knows the business. "Is the token valid?" belongs here. "May Asha see order 42?" belongs in the orders service, because only it knows whose order it is.
+
 ## 7. Need and when to use it
 **Use** for public APIs and many clients. **Do not** put business logic in the gateway or let it become a bottleneck/single point of failure; do not use it for service-to-service calls (use a mesh, see [Service mesh](../07%20Containers%20Delivery%20and%20DevSecOps/06-Service-Mesh.md)).
 
@@ -86,6 +103,16 @@ flowchart TB
 </details>
 Backend-for-frontend variant: one gateway per client type (web, mobile).
 
+### Worked failure walkthrough: the back door
+1. **What happened.** The gateway checked every token. The services trusted everything that arrived and had public addresses, "because the gateway protects them".
+2. **Signal.** The service's log shows calls that do not exist in the gateway's log.
+3. **Why.** Someone found the direct address of the orders service, in an old test script, and skipped the gateway.
+4. **Contain.** Block public access to the services now. In Azure: a private network or access restrictions.
+5. **Fix.** Two layers. The network lets only the gateway in, **and** the service checks the token itself.
+6. **Prevent.** A test from outside, every day, that calls each service directly and must fail.
+
+**A second failure: the gateway becomes the bottleneck.** One slow service held thousands of connections open, and all other APIs waited behind it. **Fix:** a short timeout and a limit on parallel calls for **each** backend.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
@@ -125,6 +152,8 @@ Validate tokens and input schemas; hide internal errors; subscription keys alone
 ## 17. Further reading
 - Microsoft Learn: API Management documentation (verify URL).
 - Microsoft Learn: API gateway pattern; Gateway Offloading/Routing (verify).
+
+- [About API gateways](https://learn.microsoft.com/azure/architecture/microservices/design/gateway) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Policy sample, bypass protection, BFF, product comparison. **Verify:** APIM tiers.

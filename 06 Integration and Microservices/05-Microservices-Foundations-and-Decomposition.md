@@ -47,6 +47,21 @@ flowchart LR
 </details>
 *Traffic moves capability by capability; the monolith shrinks.*
 
+### Walk through it: does the shop need microservices?
+The shop is one application, a *monolith*, with twelve developers. Someone suggests microservices. Ask what hurts **today**:
+
+| Pain | Do microservices help? | Try this first |
+|---|---|---|
+| "The code is a mess" | No. It becomes a mess with a network in between | Clear modules inside the monolith |
+| "The website is slow" | Rarely | Measure. Often it is a missing index |
+| "Three teams wait for each other to release" | **Yes** | Split along the teams |
+| "Image processing needs ten times more power at night" | **Yes**, for that one part | Move only image processing out |
+| "Everyone else does it" | No | Nothing |
+
+**Then split one piece, not everything.** Notifications is a good first one. It has its own data, few others depend on it, and if it is down for ten minutes, the shop still sells.
+
+**Where to cut?** Follow the business, not the technology. A "database service" and a "user interface service" must change together for every feature. "Orders" and "Payments" can live their own lives. A simple test: **can one team change, test and release this service on a Tuesday without calling anyone?** If not, the cut is in the wrong place.
+
 ## 7. Need and when to use it
 **Use** with several teams, different scaling/release needs and mature DevOps. **Avoid** for small teams, unclear domains or without CI/CD and monitoring.
 
@@ -82,6 +97,13 @@ flowchart TB
 
 </details>
 *Each service has its own database; events connect them.*
+
+### Worked failure walkthrough: the distributed monolith
+1. **What happened.** A company split its application into 14 services in one year. All of them still used the same database.
+2. **Signal.** Someone renamed a column for the orders service, and invoices, reports and the warehouse stopped. Every release needed all teams in one room.
+3. **It was slower, too.** One page called service A, which called B, C and D, one after the other. If each works 99.9 percent of the time, a chain of ten works only about 99 percent of the time.
+4. **Repair.** Stop splitting. Merge the services that always change together. Give each remaining one its own tables, and let others ask through its API or listen to its events.
+5. **Prevent.** One rule in the design review: **nobody reads another service's tables.** Check it automatically with separate database accounts.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -123,6 +145,9 @@ Managed identity per service; network policies; API standards and a service cata
 - Microsoft Learn: Microservices architecture style, Azure Architecture Center (verify).
 - Sam Newman, *Building Microservices* (book).
 - Martin Fowler: Strangler Fig Application (verify).
+
+- [Microservices architecture style](https://learn.microsoft.com/azure/architecture/guide/architecture-styles/microservices) (Azure Architecture Center, verify).
+- [MonolithFirst](https://martinfowler.com/bliki/MonolithFirst.html) by Martin Fowler (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Overview, decomposition, strangler pattern, platform prerequisites.

@@ -44,6 +44,27 @@ Newer versions are **zoneless** by default and use `OnPush` change detection for
 3. The template reads signals.
 4. When a signal changes, the parts that read it are refreshed.
 
+### Walk through it: what happens when Asha changes the filter
+The orders page shows open orders. Asha chooses *Paid*.
+
+1. The list calls `setStatus('paid')`, and the signal `status` gets a new value.
+2. `orders` reads `status()`, so Angular knows that it must load again. If the old request is still running, its answer is ignored.
+3. While it loads, `isLoading()` is true, and the page shows "Loading orders…".
+4. The answer arrives. `total` reads the orders, so it is worked out again.
+5. Only the parts of the page that read these signals are updated. The menu and the footer are not touched.
+
+**Compare it with a spreadsheet.** You change one cell, and every formula that uses it updates. You never say *which* ones. Signals bring the same idea to a web page.
+
+**What should an architect look for in an Angular project?**
+
+| Question | Good sign | Warning sign |
+|---|---|---|
+| Which version? | One of the supported major versions | Three or more behind |
+| How large is the first download? | Features load when visited | One bundle with everything |
+| Where is data loaded? | In services or resources | In every component, copied |
+| How is state shared? | Signals in a service | Long chains of inputs |
+| Is there a test for the main journeys? | Yes, and it runs in the pipeline | "We test by hand" |
+
 ## 7. Need and when to use it
 Choose Angular when several teams should build the same way, forms are heavy, and you want one vendor's release plan. For a small widget it is more than you need.
 

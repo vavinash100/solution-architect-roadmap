@@ -50,6 +50,22 @@ flowchart LR
 
 </details>
 
+### Walk through it: the three that hurt most, in the shop
+**A01, broken access control.** `GET /orders/43` shows Ravi's order to Asha. The page hides the link, and that is no protection. *Habit:* every query contains the owner. *Test:* sign in as A and ask for B's item.
+
+**A03, supply chain.** The shop has 30 libraries, and these bring 400 more. One of them, five levels down, is taken over. *Habit:* a lock file, automatic update suggestions, few libraries, and an SBOM, so that you can answer "do we use it?" in a minute.
+
+**A10, mishandling of exceptional conditions.** Look at this code:
+```csharp
+bool allowed = true;
+try { allowed = await permissions.CheckAsync(user, order); }
+catch (Exception e) { log.LogError(e, "Check failed"); }
+if (allowed) await Refund(order);
+```
+If the permission service is down, everyone may give refunds. One word makes the difference: start with `allowed = false`. **When in doubt, refuse.** This is called *failing closed*.
+
+**How to use the list.** It is for learning and for talking, not a test that you can pass. For a real check, use OWASP's *ASVS*, which has clear requirements at several levels.
+
 ## 7. Need and when to use it
 Use as design-review and test checklist, training syllabus, and scanner mapping. It is not a complete standard; use ASVS for depth.
 
@@ -78,6 +94,15 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: fixed once, broken twelve times
+1. **What happened.** A tester found that customers could read other people's invoices. The team corrected that one address on the same day and closed the ticket.
+2. **Three months later** the next test found the same mistake in returns, reviews and downloads.
+3. **Why.** The **instance** was fixed, and not the **class**. Every developer still had to remember the check.
+4. **Fix.** Put the ownership filter in one place, for example a rule in the data layer that is added to every query. Now forgetting is not possible any more.
+5. **Prevent.** For each finding, ask three questions: Where else do we do this? How can the framework make it impossible? Which test would have found it?
+
+**A second failure: the login attack that nobody saw (A09).** 50,000 failed logins in one night were in the log. Nobody had set an alert. **Fix:** log failed logins and refused actions, and alert on unusual numbers.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -119,6 +144,8 @@ Track findings by category; set remediation SLAs; train developers annually; inc
 ## 17. Further reading
 - owasp.org/Top10/2025/ (checked).
 - OWASP ASVS (owasp.org/www-project-application-security-verification-standard).
+
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/) and [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Verified 2025 names; checklist mapping; verification: names confirmed in December 2026 against owasp.org.

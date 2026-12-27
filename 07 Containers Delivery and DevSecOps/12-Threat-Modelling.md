@@ -23,6 +23,8 @@ Many flaws are design flaws no scanner can find. An hour of modelling early avoi
 **Plain language.** Asking "what can go wrong?" before building.
 **Technical definition.** A structured analysis of a system's assets, entry points and trust boundaries to find threats and choose mitigations. *STRIDE*: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.
 
+**Analogy.** Before a holiday you walk around the house: door, windows, garage, the neighbour with the key. For each one you ask, "how could someone get in, and what do I do about it?" That is threat modelling. You do not need to be a burglar to do it well.
+
 ## 6. How it works
 Four questions: What are we building? What can go wrong? What will we do about it? Did we do a good job?
 1. Draw a data-flow diagram (processes, stores, external entities, flows, trust boundaries).
@@ -56,6 +58,26 @@ flowchart LR
 
 </details>
 
+### Walk through it: 30 minutes for the password reset
+The shop adds "I forgot my password". The customer enters an email address and receives a link.
+
+**1. Draw it.** Browser → website → database. Website → email service → the customer's inbox. The **trust boundaries** are between the browser and the website, and between the website and the email service.
+
+**2. Ask the six STRIDE questions.**
+
+| Threat | In this feature | What we do |
+|---|---|---|
+| **S**poofing | Someone resets another person's password | The link goes only to the stored address |
+| **T**ampering | Changing the user id in the link | The link holds only a random code, no id |
+| **R**epudiation | "I never changed it" | Log the event, and send a message after the change |
+| **I**nformation disclosure | "This email is unknown" tells who is a customer | The same answer in both cases |
+| **D**enial of service | 10,000 reset emails to one person | A limit per address and per hour |
+| **E**levation of privilege | An old link still works after a year | Valid for 30 minutes, and only once |
+
+**3. Decide.** Six risks and six small tasks, each with a name next to it. It took half an hour, and all of it could still be changed easily, because nothing was built.
+
+**When to do it:** for new features that touch money, personal data, sign-in or an outside connection, and when a boundary changes. Not for a new button colour.
+
 ## 7. Need and when to use it
 New systems, major changes, handling sensitive data. Keep it light for small changes.
 
@@ -86,6 +108,16 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: the forgotten boundary
+1. **What happened.** The team modelled the whole shop with care, except for the "small" monthly export to an accountant, because it was "only a file".
+2. **The file** was sent by email and contained names, addresses and orders.
+3. **Signal.** The accountant's mailbox was broken into. The shop heard about it from the newspaper.
+4. **Why.** The export was not on the diagram, so nobody asked a question about it.
+5. **Fix.** Send no file: give the accountant a login with a read-only report. Leave out names, which the accountant never needed.
+6. **Prevent.** Begin every session with the question: "**Where does data leave our system?** Include files, emails, backups, logs and support tools."
+
+**A second failure: a list without owners.** 40 threats were found and none was handled. **Fix:** at the end of the meeting, every accepted risk has a name and every task has a ticket. Otherwise the meeting is not over.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -129,6 +161,8 @@ Keep models versioned; link to risk register; privacy review (LINDDUN) for perso
 - Adam Shostack, *Threat Modeling: Designing for Security* (book).
 - OWASP Threat Modeling Cheat Sheet.
 - Threat Modeling Manifesto (threatmodelingmanifesto.org).
+
+- [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) and the [Threat Modeling Manifesto](https://www.threatmodelingmanifesto.org/) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Worked ticketing example, LINDDUN, tracking.

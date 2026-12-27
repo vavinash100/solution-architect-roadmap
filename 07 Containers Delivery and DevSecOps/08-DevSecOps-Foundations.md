@@ -45,6 +45,31 @@ flowchart LR
 
 </details>
 
+### Walk through it: one change, seven small checks
+Ravi adds a new library to the shop and changes the login page.
+
+| Moment | Check | Time | What it found |
+|---|---|---|---|
+| Design | Ten minutes: "what could go wrong?" | 10 min | A login page needs a limit on attempts |
+| In the editor | Secret and code hints | seconds | Nothing |
+| Pull request | Code scan | 5 min | User input in a redirect address |
+| Pull request | Library check | 1 min | The new library has a known weakness, and a fixed version exists |
+| Build | List of contents (SBOM), signature | 1 min | |
+| Release | Is the image signed? | seconds | Yes, continue |
+| In production | Alert on many failed logins | always | |
+
+Each check is small. The expensive alternative is one security review two days before the launch, when nothing can be changed any more.
+
+### Which finding first?
+A scanner reports 300 findings. Do not start with the highest number. Ask:
+
+1. Is it **used by attackers** right now? (Look at CISA's *Known Exploited Vulnerabilities* list.)
+2. Can an attacker **reach** it from the internet?
+3. Does our code really **use** the weak part?
+4. What would be **lost**?
+
+A medium finding on the public login page comes before a critical one in a tool that runs once a year on a closed machine.
+
 ## 7. Need and when to use it
 All software delivery. Start small: secret scanning and dependency scanning, then expand. **Avoid** gates that block everything on low-severity noise.
 
@@ -77,6 +102,14 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: the scanner that everybody ignored
+1. **What happened.** The company bought a scanner and turned on every rule. On the first day it reported 4,000 findings and blocked every build.
+2. **Two weeks later** a developer switched off the blocking, "only for this release".
+3. **Signal, half a year later.** An attacker used a weakness that had been on the list since day one, as number 2,713.
+4. **Repair.** Block only **new** findings of high severity. Put the old ones on a list, and correct a fixed number every week, those with the most risk first.
+5. **Make it bearable.** Fewer than one false alarm in ten, an answer within ten minutes, and a sentence that explains how to fix it.
+6. **Prevent.** Give every finding an owner and a date. Look at two numbers each month: how long a serious finding stays open, and how many are too old.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -123,6 +156,8 @@ Policy-as-code (Azure Policy, OPA); exceptions with expiry and owner; audit trai
 - OWASP DevSecOps Guideline (owasp.org, verify).
 - Microsoft Learn: DevSecOps on Azure (verify).
 - FIRST CVSS (first.org/cvss).
+
+- [OWASP DevSecOps Guideline](https://owasp.org/www-project-devsecops-guideline/) and [CISA Known Exploited Vulnerabilities](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Prioritisation beyond CVSS, metrics, policy as code.

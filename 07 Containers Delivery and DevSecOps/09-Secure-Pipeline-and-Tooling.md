@@ -23,6 +23,8 @@ Tools only help when wired into a repeatable flow with clear pass/fail. Pin and 
 **Plain language.** One automated path from commit to production with security checks at each stop.
 **Technical definition.** A pipeline running secret scan, SAST, SCA, IaC/container scan, build, sign, DAST and deploy, with quality gates.
 
+**Analogy.** An airport. Everyone passes the same checks in the same order: ticket, luggage, body scan. Nobody is allowed to walk around them, not even the captain. And the staff who check the luggage do not have the keys to the aeroplane.
+
 ## 6. How it works
 | Stage | Check | Example tools |
 |---|---|---|
@@ -44,6 +46,26 @@ flowchart LR
 
 </details>
 
+### Walk through it: why this order?
+1. **Secrets first.** It takes seconds, and a leaked key is the most urgent problem.
+2. **Libraries and code next.** Minutes. They need no running system.
+3. **Build once.** The result, an image with a fingerprint, is the thing that will reach production. Never build again for the next environment.
+4. **List and sign it.** The SBOM says what is inside. The signature says who built it.
+5. **Attack a test copy (DAST).** Slower, so do it at night for the whole application, and only for the changed part in each pull request.
+6. **Release the same image.** The cluster refuses everything without a valid signature.
+
+**When should a check stop the build?** When it is certain, serious and new. Everything else becomes a comment or a ticket. A pipeline that cries wolf will be switched off.
+
+**The pipeline is a target too.** It can write to production, so it is as valuable as an administrator's account:
+
+| Protection | Why |
+|---|---|
+| Sign in with OIDC, no stored key | Nothing to steal |
+| Pin actions to a commit | Someone else's update cannot change your build |
+| No secrets for pull requests from outside | A stranger's code must not read them |
+| Rights for one resource group only | A mistake stays small |
+| A second person approves production | One stolen account is not enough |
+
 ## 7. Need and when to use it
 Every repository deployed to production. Tune: fast checks on PRs, slow scans nightly.
 
@@ -58,7 +80,7 @@ Every repository deployed to production. Tune: fast checks on PRs, slow scans ni
 ## 9. How to use it (hands-on, Azure first)
 ```yaml
 name: ci
-on: [push, pull_request]          # source had a typo: "pusb"
+on: [push, pull_request]
 permissions: { contents: read, security-events: write, id-token: write }
 jobs:
   secure-build:
@@ -97,6 +119,14 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: the action that changed overnight
+1. **What happened.** The pipeline used a popular third-party action by its tag, `@v3`. The author's account was stolen, and the attacker moved the tag to new code.
+2. **The new code** printed all secrets of the build into the log. The build itself stayed green.
+3. **Signal.** The project published a warning two days later.
+4. **Contain.** Replace **every** secret that the pipeline could see, not only those you find in the log. Stop the pipelines that use the action.
+5. **Fix.** Pin to the full commit fingerprint: `uses: owner/action@<40-character-sha>`. A tag can move, and a commit cannot. Let a bot suggest updates, so that a person looks at them.
+6. **Prevent.** Use federated sign-in, so that there is hardly anything to steal. Allow only approved actions in the organisation's settings.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -139,6 +169,8 @@ Least-privilege `GITHUB_TOKEN`; protected environments with approvals; avoid thi
 ## 17. Further reading
 - GitHub Docs: Security hardening for GitHub Actions (verify).
 - SLSA framework (slsa.dev, verify).
+
+- [Security hardening for GitHub Actions](https://docs.github.com/actions/security-for-github-actions) (GitHub Docs, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Signing, admission policy, pinning, typo fix.

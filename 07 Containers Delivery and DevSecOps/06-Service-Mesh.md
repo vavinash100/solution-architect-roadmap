@@ -49,6 +49,21 @@ flowchart LR
 
 </details>
 
+### Walk through it: one call with and without a mesh
+The orders service calls payments.
+
+| Concern | Without a mesh | With a mesh |
+|---|---|---|
+| Encryption | Each team configures certificates | On for all, renewed automatically |
+| "Who is calling?" | A shared key, or nothing | A certificate with the service's identity |
+| Retries and timeouts | A library in each language | One setting |
+| "Which call is slow?" | Each team builds charts | The same charts for every service |
+| Send 5 percent to version 2 | Extra code or tools | One rule |
+
+**The price.** There is an extra step in every call, more memory, one more complex system to upgrade, and people who must understand it at 3 a.m.
+
+**Do you need one?** With five services in one language, no: a good HTTP library and managed certificates are enough. With fifty services in four languages and a rule that all internal traffic must be encrypted, probably yes. In between, try **one** feature, usually mTLS, in one namespace.
+
 ## 7. Need and when to use it
 **Use** with many services needing uniform mTLS, observability and traffic control, plus a platform team. **Avoid** for a handful of services; simpler options: Dapr, library resilience, Container Apps built-ins.
 
@@ -88,6 +103,16 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: retries on top of retries
+1. **What happened.** The application tries each call three times. The team turned on three attempts in the mesh as well. Nobody compared the two.
+2. **The sum.** One click can now cause 3 × 3 = 9 calls. With a third service in the chain and the same settings, it is 81.
+3. **Signal.** Payments was slow for one minute and then did not recover. Its traffic was nine times higher than normal.
+4. **Contain.** Set the mesh retries to zero for payments, and let the queue drain.
+5. **Fix.** Retry in **one** place only. Add a retry budget, for example at most 10 percent extra calls, and a circuit breaker.
+6. **Prevent.** Write down for every service which layer retries, and test it by switching a dependency off.
+
+**A second failure: encryption that was optional.** The mesh ran in *permissive* mode, which also accepts unencrypted calls. That is useful during the move, and it was forgotten. **Fix:** switch to *strict*, one namespace at a time, and check with a plain call that must fail.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -129,6 +154,8 @@ Use AuthorizationPolicy to deny by default; rotate certificates automatically. P
 ## 17. Further reading
 - istio.io documentation; linkerd.io documentation (verify).
 - Microsoft Learn: Istio-based service mesh add-on for AKS (verify).
+
+- [Istio-based service mesh add-on for AKS](https://learn.microsoft.com/azure/aks/istio-about) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Sidecarless, when not to use, strict mTLS sample. **Verify:** add-on status.

@@ -23,6 +23,18 @@ Once a secret is committed, it lives in history and forks; bots scrape public re
 **Plain language.** Keeping passwords, keys and tokens out of code and catching them if they slip in.
 **Technical definition.** Secret scanners match patterns and entropy in diffs and history; push protection blocks pushes containing known secret formats.
 
+**Analogy.** A key under the doormat. Everybody knows that it is a bad idea, and it is convenient. A password in the code is the same: one key, in a well-known place, copied every time someone clones the repository.
+
+**From worst to best:**
+
+| Where is the secret? | Problem |
+|---|---|
+| In the code | Everyone with the code has it, for ever |
+| In a settings file on the server | It ends up in backups and images |
+| In an environment variable | It appears in crash reports and logs |
+| In Key Vault, read at start | Good: controlled, recorded, replaceable |
+| **There is no secret** (managed identity) | Best: nothing can leak |
+
 ## 6. How it works
 1. Developer machine: pre-commit hook scans staged changes.
 2. Server: push protection and CI scan the full history periodically.
@@ -41,6 +53,17 @@ flowchart LR
 ```
 
 </details>
+
+### Walk through it: replace a key without downtime
+A payment provider gives the shop a key. It must be replaced every 90 days, while customers are buying. The trick is that **two keys are valid at the same time**:
+
+1. Create key B at the provider. Key A still works.
+2. Store key B in Key Vault as a new version.
+3. The application reads the new version, by itself within minutes or after a restart.
+4. Watch the provider's page until nobody uses key A any more.
+5. Delete key A.
+
+If you delete the old key first, you cause an outage. If you never do step 5, you have changed nothing. If a system allows only one key at a time, plan a short maintenance window.
 
 ## 7. Need and when to use it
 All repositories. Pair detection with elimination (identity-based access).
@@ -82,6 +105,19 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: the key that was public for 11 minutes
+1. **10:02.** Ravi pushes a commit to a public repository. It contains a storage key.
+2. **10:04.** A robot finds it. Attackers scan public code all the time, and two minutes is realistic.
+3. **10:13.** Ravi sees it, deletes the line and pushes again. He is relieved. **The key is still valid, and it is still in the history.**
+4. **Signal, next morning.** Large downloads from an unknown country.
+
+**The right order:**
+1. **Make the key useless.** Replace it now, even if something breaks for a moment.
+2. **Look at what happened.** Check the access logs from the time of the commit.
+3. **Tell** the owner of the data and the security contact.
+4. **Clean the history,** only if there is a reason. It protects nothing, because copies exist.
+5. **Prevent.** Push protection, so that the push is refused at 10:02. And better still: a managed identity, so that there is no key.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
@@ -122,6 +158,8 @@ Inventory secrets; owners and expiry; ban shared accounts; review allow-lists.
 ## 17. Further reading
 - GitHub Docs: Secret scanning (verify).
 - gitleaks repository README (github.com/gitleaks/gitleaks).
+
+- [About push protection](https://docs.github.com/code-security/secret-scanning/introduction/about-push-protection) (GitHub Docs, verify) and [Azure Key Vault best practices](https://learn.microsoft.com/azure/key-vault/general/best-practices) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Leak runbook, rotation, version pin caveat.

@@ -23,6 +23,8 @@ This document covers Services (ClusterIP, NodePort, LoadBalancer), Ingress with 
 **Plain language.** Stable addresses for changing pods, a front door for web traffic, settings kept outside images, and automatic capacity changes.
 **Technical definition.** *Service* selects pods by label and load-balances; *Ingress*/Gateway routes HTTP(S) by host/path via a controller; *ConfigMap*/*Secret* inject configuration; *HPA* scales pods on metrics, *VPA* adjusts requests, *Cluster Autoscaler* adds nodes.
 
+**Analogy.** A restaurant with changing cooks. Guests do not call a cook by name. They speak to the counter (*Service*), which passes the order to whoever is working. The entrance with its sign is the *Ingress*. The day's menu on the wall is the *ConfigMap*. More guests, more cooks: that is the *HPA*.
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/07-03-1.svg)
 
@@ -42,6 +44,20 @@ flowchart LR
 | NodePort | Node IP + port |
 | LoadBalancer | Cloud load balancer, external IP |
 | Headless (`clusterIP: None`) | DNS records per pod (StatefulSets) |
+
+### Walk through it: from the internet to a pod
+Asha opens `https://app.example.com/`.
+
+1. **DNS** gives her the address of the cluster's load balancer.
+2. The **Ingress** or gateway controller ends the encryption, reads the host name and the path, and finds the rule: this goes to the service `web`.
+3. The **Service** `web` knows which pods are ready, and one of them receives the request.
+4. The **pod** reads its settings from a **ConfigMap** and its secrets from Key Vault.
+5. It is the first day of a sale. The processor use goes over 70 percent, and the **HPA** asks for more pods.
+6. There is no room on the nodes, so the new pods wait as *Pending*. The **cluster autoscaler** adds a node, which takes a few minutes.
+
+Step 6 explains why pods alone are not enough for a sudden peak. For a planned sale, raise the minimum number **before** it starts.
+
+**Ingress or Gateway API?** Both do the same job. The Gateway API is the newer one, with separate roles for the platform team and the application teams. The popular community controller *ingress-nginx* was retired in March 2026, so choose a supported controller for new work.
 
 ## 7. Need and when to use it
 ClusterIP + Ingress for web apps; LoadBalancer for non-HTTP services. HPA for variable load; KEDA for event-driven scaling.
@@ -94,6 +110,21 @@ flowchart TB
 
 </details>
 
+### Worked failure walkthrough: autoscaling that never started
+1. **What happened.** The team created an HPA and felt safe. On the day of the sale the number of pods stayed at three.
+2. **Signal.** `kubectl get hpa` shows `<unknown>/70%`.
+3. **Why.** The HPA compares the real use with the **requested** use. The deployment had no `resources.requests`, so there was nothing to compare with.
+4. **Contain.** Scale by hand: `kubectl scale deployment web --replicas=10`.
+5. **Fix.** Set requests that come from measurements:
+```yaml
+resources:
+  requests: { cpu: "250m", memory: "256Mi" }
+  limits: { memory: "512Mi" }
+```
+6. **Prevent.** A policy that refuses deployments without requests, and a load test that proves that the number of pods goes up.
+
+**A second failure: the setting that did not arrive.** Someone changed a ConfigMap, and the application kept the old value. Values passed as environment variables are read only at start. **Fix:** restart the pods with `kubectl rollout restart deployment/web`, best done by the pipeline.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
@@ -140,6 +171,8 @@ Encrypt etcd/secrets at rest; restrict who can read Secrets; TLS everywhere; lim
 ## 17. Further reading
 - kubernetes.io: Services, Ingress, HPA
 - AKS baseline architecture (verify)
+
+- [Kubernetes: Horizontal Pod Autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) and [Gateway API](https://gateway-api.sigs.k8s.io/) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** secret handling, KEDA, node scaling.

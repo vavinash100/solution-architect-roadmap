@@ -46,6 +46,24 @@ flowchart LR
 </details>
 *Names stay stable while instances change.*
 
+### Walk through it: a pod dies, and nobody notices
+The orders service runs as three copies: A, B and C.
+
+1. The website calls `http://orders`. It knows only the name, and never an IP address.
+2. The platform keeps a list behind this name: A, B, C. Each request goes to one of them.
+3. Copy B crashes. Its **readiness check** fails, and B is taken off the list within seconds.
+4. New requests go to A and C. A request that was running on B fails, so the website tries it once more.
+5. The platform starts a new copy D with a **new** address. When D answers its readiness check, it joins the list.
+
+The website needed no change and no restart. That is what discovery is for.
+
+**Two checks that people mix up:**
+
+| Check | Question | If it fails |
+|---|---|---|
+| **Liveness** | Is this copy stuck? | Restart it |
+| **Readiness** | Can it take requests now? | Send it no traffic, but let it live |
+
 ## 7. Need and when to use it
 Always, in dynamic environments. **Avoid** hand-maintained IP lists and DIY registries when the platform provides discovery.
 
@@ -77,6 +95,15 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: three copies, one does all the work
+1. **What happened.** The team added copies four, five and six, because the service was slow. It stayed slow.
+2. **Signal.** One pod is at 100 percent, and the others are nearly idle.
+3. **Why.** The callers use gRPC. It opens **one** connection and keeps it for hours. The simple balancer inside Kubernetes chooses a pod per *connection*, not per *request*, so all calls stay on the first pod.
+4. **Fix.** Balance per request: let the client know all addresses (a headless service with client-side balancing), or use a service mesh. As a quick help, close connections after a few minutes.
+5. **Prevent.** Look at the load **per copy** in every load test, never only at the average.
+
+**A second failure: the check that took everything down.** The liveness check of every service also tested the database. The database was slow for a minute, all checks failed, and Kubernetes restarted **everything** at once. **Rule:** liveness checks only the process itself.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -117,6 +144,8 @@ Restrict who can register services; network policies; avoid exposing internal na
 ## 17. Further reading
 - Kubernetes docs: Services and EndpointSlices (kubernetes.io, verify).
 - Microsoft Learn: Container Apps networking (verify).
+
+- [Kubernetes: Service](https://kubernetes.io/docs/concepts/services-networking/service/) (kubernetes.io, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Discovery, gRPC pinning, probes.
