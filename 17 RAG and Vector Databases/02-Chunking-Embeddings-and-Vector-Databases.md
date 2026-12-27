@@ -1,6 +1,6 @@
 # 02 Chunking, embeddings and vector databases
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Choose a chunking strategy.
@@ -14,7 +14,7 @@
 [01 RAG fundamentals](01-RAG-Fundamentals-and-Pipeline.md); [System Design 08 indexing](../05%20System%20Design%20Concepts/08-Indexing-and-Connection-Pooling.md).
 
 ## 4. Why
-[From source] Notes cover chunking strategies, embedding models, vector DBs (Chroma, FAISS, others) and metadata. **[Added]** Retrieval quality is mostly decided by chunking and embeddings, not the LLM.
+This document covers chunking strategies, embedding models, vector DBs (Chroma, FAISS, others) and metadata. Retrieval quality is mostly decided by chunking and embeddings, not the LLM.
 
 ## 5. What it is
 **Plain language.** Cut documents into sensible pieces, turn each into a list of numbers capturing meaning, and store them for similarity search.
@@ -114,4 +114,4 @@ Embeddings can leak information about source text: protect the index like the do
 - Azure AI Search vector search docs (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** chunking, embeddings, Chroma. **[Added]** ANN, hybrid, store selection, deletion.
+**Also covered:** ANN, hybrid, store selection, deletion.

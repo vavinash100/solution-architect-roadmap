@@ -1,6 +1,6 @@
 # 01 RAG fundamentals and pipeline
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Explain why RAG exists and its two phases.
@@ -14,14 +14,14 @@
 [AI and ML Foundations 07](../14%20AI%20and%20ML%20Foundations/07-LLMs-Transformers-Prompting-and-Fine-Tuning.md).
 
 ## 4. Why
-[From source] LLMs have a knowledge cut-off, hallucinate and cannot see private data; RAG adds retrieved context. **[Added]** RAG also enables citations and permission-aware answers, which fine-tuning cannot.
+LLMs have a knowledge cut-off, hallucinate and cannot see private data; RAG adds retrieved context. RAG also enables citations and permission-aware answers, which fine-tuning cannot.
 
 ## 5. What it is
 **Plain language.** Look up the relevant pages first, then let the model answer using them.
 **Technical definition.** Retrieval-Augmented Generation: *indexing* (load, chunk, embed, store) and *query* (embed question, retrieve top-K, build prompt, generate, cite). See also the architecture summary in [AI Solution Architecture 01](../19%20AI%20Solution%20Architecture/01-LLM-Application-Architecture-and-RAG.md).
 
 ## 6. How it works
-[From source] eight steps:
+eight steps:
 1. Load documents. 2. Split into chunks. 3. Embed each chunk. 4. Store vectors with metadata. 5. Embed the user query. 6. Search top-K similar chunks. 7. Combine chunks and query in a prompt. 8. LLM generates the answer.
 
 ![Animated diagram: 6. How it works](../images/17-01-1.svg)
@@ -118,4 +118,4 @@ Never ingest content users should not see; keep access labels in the index; log 
 - Lewis et al., 'Retrieval-Augmented Generation' (arXiv 2005.11401)
 
 ## 18. Gaps identified and filled
-**[From source]** RAG intro, architecture, workflow. **[Added]** permissions, fallbacks, platform mapping.
+**Also covered:** permissions, fallbacks, platform mapping.

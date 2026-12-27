@@ -1,6 +1,6 @@
 # 03 Advanced retrieval, evaluation and optimisation
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Apply query rewriting, reranking, multi-query and HyDE.
@@ -14,7 +14,7 @@
 [02 Chunking and vector databases](02-Chunking-Embeddings-and-Vector-Databases.md).
 
 ## 4. Why
-[From source] Notes cover advanced retrieval, optimisation, evaluation metrics and failure analysis. **[Added]** Without measurement, RAG tuning is guesswork.
+This document covers advanced retrieval, optimisation, evaluation metrics and failure analysis. Without measurement, RAG tuning is guesswork.
 
 ## 5. What it is
 **Plain language.** Techniques to find better passages and ways to prove the answers are good.
@@ -109,6 +109,6 @@ Do not log full personal content; secure the evaluation data; test access-contro
 - Azure AI Search relevance docs (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** advanced retrieval, optimisation, evaluation. **[Added]** failure table, ablation process.
+**Also covered:** failure table, ablation process.
 
 **See also:** [06 Types of RAG systems](06-Types-of-RAG-Systems.md).

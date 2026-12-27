@@ -1,6 +1,6 @@
 # 04 RAG project structure and code walkthrough
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Organise a RAG project into modules.
@@ -14,7 +14,7 @@
 [01–02 RAG](01-RAG-Fundamentals-and-Pipeline.md); [Engineering Fundamentals 01 Python](../04%20Engineering%20Fundamentals/01-Python-for-Cloud-and-AI-Engineers.md).
 
 ## 4. Why
-[From source] The notes provide a project layout (config/settings.py, data/documents, loaders, chunking, embeddings, vector store, LLM, main.py), requirements.txt and a .env file, with Ollama as a local LLM option. **[Added]** Production structure, tests and deployment.
+The notes provide a project layout (config/settings.py, data/documents, loaders, chunking, embeddings, vector store, LLM, main.py), requirements.txt and a .env file, with Ollama as a local LLM option. Production structure, tests and deployment.
 
 ## 5. What it is
 **Plain language.** A tidy folder layout where each file does one job, so the project can be tested and changed.
@@ -121,4 +121,4 @@ flowchart TB
 - Chroma documentation; Ollama documentation (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** layout and module roles. **[Added]** adapters, deployment, security.
+**Also covered:** adapters, deployment, security.

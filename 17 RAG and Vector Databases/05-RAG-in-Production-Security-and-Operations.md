@@ -1,6 +1,6 @@
 # 05 RAG in production: security and operations
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Harden a RAG service.
@@ -14,7 +14,7 @@
 [01–03 RAG](01-RAG-Fundamentals-and-Pipeline.md); [AI Security 06](../15%20AI%20Security/06-OWASP-LLM-Top-10-and-Prompt-Injection.md).
 
 ## 4. Why
-[From source] Notes address deployment, security, privacy, guardrails, evaluation and monitoring. **[Added]** A pilot that works for one user often fails multi-tenant, cost and security reviews.
+Notes address deployment, security, privacy, guardrails, evaluation and monitoring. A pilot that works for one user often fails multi-tenant, cost and security reviews.
 
 ## 5. What it is
 **Plain language.** Everything needed to run RAG safely for many users every day.
@@ -157,4 +157,4 @@ Prompt injection through documents, data exfiltration via crafted answers, over-
 - Azure AI Search security filters (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** security/deployment topics. **[Added]** tenant isolation patterns and tests.
+**Also covered:** tenant isolation patterns and tests.

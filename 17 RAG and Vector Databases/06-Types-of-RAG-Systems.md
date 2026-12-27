@@ -1,6 +1,6 @@
 # 06 Types of RAG systems: the 25 variants and how to choose
 
-> Information reflects December 2026. Information reflects December 2026. **[From source]** your infographic 'Top 25 Types of RAG'. Names in this area are informal and overlap: several labels are used differently in papers and by vendors, so treat the list as a **vocabulary of techniques**, not 25 separate products. Papers and tools marked "verify" were not web-checked.
+> Information reflects December 2026. Names in this area are informal and overlap: several labels are used differently in papers and by vendors, so treat the list as a **vocabulary of techniques**, not 25 separate products. Papers and tools marked "verify" were not web-checked.
 
 ## 1. Title and learning goals
 - Describe each of the 25 RAG types in one sentence and place it in a family.
@@ -14,13 +14,13 @@
 [01 RAG fundamentals](01-RAG-Fundamentals-and-Pipeline.md) and [03 Advanced retrieval](03-Advanced-Retrieval-Evaluation-and-Optimisation.md).
 
 ## 4. Why
-Teams hear 'we need Agentic RAG' or 'let us try CRAG' without a problem statement. Each type fixes a specific weakness of standard RAG. Knowing the weakness first avoids building complexity you do not need. **[Added]** Most production systems are *standard RAG plus three or four additions*: hybrid search, reranking, citations and evaluation.
+Teams hear 'we need Agentic RAG' or 'let us try CRAG' without a problem statement. Each type fixes a specific weakness of standard RAG. Knowing the weakness first avoids building complexity you do not need. Most production systems are *standard RAG plus three or four additions*: hybrid search, reranking, citations and evaluation.
 
 ## 5. What it is
 **Library analogy (novice).** Standard RAG = a librarian who fetches the best-matching pages and reads them to you. Variants make the librarian: remember the conversation (conversational), double-check the pages (corrective), look in several shelves (hybrid, federated), decide whether to look at all (adaptive, self), chase links between books (multi-hop), or send helpers to several libraries (agentic).
 
-**The 25 types in six families [From source, grouped by the author].**
-| # | Type | One-line meaning (from the source image) | Family |
+**The 25 types in six families (grouped by the author).**
+| # | Type | One-line meaning | Family |
 |---|---|---|---|
 | 1 | Standard RAG | Fetch relevant chunks and merge them into context-based replies | Core |
 | 2 | Conversational RAG | Dialogue-aware retrieval using chat history | Conversation and memory |
@@ -32,7 +32,7 @@ Teams hear 'we need Agentic RAG' or 'let us try CRAG' without a problem statemen
 | 8 | Context-Aware RAG | Use metadata, environment or user intent | Retrieval quality |
 | 9 | Agentic RAG | Autonomous agents choose when and where to retrieve | Agents and reasoning |
 | 10 | RL-RAG | Learn retrieval strategy from feedback via reinforcement learning | Learning |
-| 11 | Self-RAG | Reference its own previous answers for continuity | Quality control (see source note) |
+| 11 | Self-RAG | Reference its own previous answers for continuity | Quality control (see note below) |
 | 12 | Sparse RAG | Select minimal yet highly relevant chunks | Speed and cost |
 | 13 | Adaptive RAG | Adjust retrieval scope by query complexity | Agents and reasoning |
 | 14 | Citation-Aware RAG | Include verified source citations in responses | Quality control |
@@ -48,9 +48,9 @@ Teams hear 'we need Agentic RAG' or 'let us try CRAG' without a problem statemen
 | 24 | Few-Shot RAG | Add few-shot examples during retrieval | Core |
 | 25 | Chain-of-Retrieval (CoR) | Sequential retrieval loops where each step refines the next query | Agents and reasoning |
 
-**Source notes and corrections [Added, verify against the original papers].**
-- **Self-RAG** in the literature (Asai et al., 2023) trains a model to decide *when to retrieve* and to critique its own passages and answers using special reflection tokens. The source image describes it as referencing previous answers: that is closer to conversational or memory RAG.
-- **Speculative RAG** in the literature uses a small model to draft answers in parallel from document subsets and a larger model to verify them; the source image describes predictive preloading. Both are about speed, by different means.
+**Notes and corrections (verify against the original papers).**
+- **Self-RAG** in the literature (Asai et al., 2023) trains a model to decide *when to retrieve* and to critique its own passages and answers using special reflection tokens. It is often described as referencing previous answers: that is closer to conversational or memory RAG.
+- **Speculative RAG** in the literature uses a small model to draft answers in parallel from document subsets and a larger model to verify them; it is sometimes described as predictive preloading. Both are about speed, by different means.
 - **Fusion RAG** most often means RAG-Fusion: generate several query variants, retrieve for each, merge ranked lists (for example reciprocal rank fusion).
 - **Sparse RAG** is used both for sparse (keyword/BM25-style) retrieval and for selecting few chunks; check which meaning a source intends.
 - **REFEED** and **RL-RAG** are research-oriented names; production systems usually implement them as feedback logging plus reranker or embedding fine-tuning.
@@ -283,7 +283,7 @@ Retrieved text is untrusted input (indirect prompt injection); apply access cont
 1. Which three variants would you add first to a standard RAG that misses exact product codes and gives unsupported answers?
 2. How does Corrective RAG decide to search elsewhere?
 3. Why is Agentic RAG riskier than Hybrid RAG?
-4. How does Self-RAG in the paper differ from the source image's description?
+4. How does Self-RAG in the paper differ from its common one-line description?
 5. When is Federated RAG justified?
 6. Why measure before adding Adaptive RAG?
 
@@ -297,4 +297,4 @@ Retrieved text is untrusted input (indirect prompt injection); apply access cont
 - Ragas documentation (docs.ragas.io, verify)
 
 ## 18. Gaps identified and filled
-**[From source]** the 25 type names and one-line meanings in your infographic. **[Added]** grouping into families, symptom-to-fix table, source corrections for Self-RAG, Speculative RAG, Fusion and Sparse, diagrams for CRAG, adaptive/agentic, multi-hop, hybrid and hierarchical flows, cloud mapping, evaluation-first method.
+**Also covered:** grouping into families, symptom-to-fix table, source corrections for Self-RAG, Speculative RAG, Fusion and Sparse, diagrams for CRAG, adaptive/agentic, multi-hop, hybrid and hierarchical flows, cloud mapping, evaluation-first method.
