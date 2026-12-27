@@ -1,4 +1,4 @@
-# 16 Azure services quick reference for architects, with in-memory data grids
+# 14 Azure services quick reference for architects, with in-memory data grids
 
 > Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. A lookup companion to the rest of this learning set. Interpretation note: you wrote 'DataGrid'; I have taken it to mean the **in-memory data grid** idea (Redis and similar) and also covered Event Grid in [08](../02%20Azure%20Platform%20Deep%20Dives/08-Azure-Messaging-and-Eventing-Event-Grid-Event-Hubs-Service-Bus.md). If you meant a different product (for example a UI data-grid component or Azure Data Explorer), open an issue or pull request to add it.
 
@@ -23,9 +23,9 @@ Architects are expected to recognise 150+ service names and place each in one se
 | Azure service | In plain words | Use when | AWS | GCP |
 |---|---|---|---|---|
 | Virtual Machines | Rentable servers with full OS control | Lift-and-shift, special software | EC2 | Compute Engine |
-| App Service | Managed hosting for web apps and APIs | Standard web apps, little ops | Elastic Beanstalk, App Runner | App Engine, Cloud Run |
+| App Service | Managed hosting for web apps and APIs | Standard web apps, little ops | Elastic Beanstalk, Amazon ECS Express Mode | App Engine, Cloud Run |
 | Functions | Run small code on events, pay per use | Glue, triggers, light APIs | Lambda | Cloud Functions |
-| Container Apps | Serverless containers with KEDA scaling | Microservices, workers, jobs ([09](../02%20Azure%20Platform%20Deep%20Dives/09-Azure-Container-Apps-Deep-Dive.md)) | App Runner, Fargate | Cloud Run |
+| Container Apps | Serverless containers with KEDA scaling | Microservices, workers, jobs ([09](../02%20Azure%20Platform%20Deep%20Dives/09-Azure-Container-Apps-Deep-Dive.md)) | Amazon ECS Express Mode, Fargate | Cloud Run |
 | AKS | Managed Kubernetes | Platform teams needing Kubernetes | EKS | GKE |
 | Batch | Large parallel compute jobs | HPC, rendering, simulations | AWS Batch | Batch |
 | Logic Apps | Low-code workflows and connectors | Integration, approvals | Step Functions, AppFlow | Workflows, Application Integration |
@@ -66,7 +66,7 @@ Architects are expected to recognise 150+ service names and place each in one se
 | Managed Redis | In-memory data store and cache | Caching, sessions, queues | ElastiCache, MemoryDB | Memorystore |
 | Azure AI Search | Search with vector and hybrid | Search, RAG | OpenSearch, Kendra | Vertex AI Search |
 | Microsoft Fabric | Unified analytics (lakehouse, warehouse, BI) | Enterprise analytics | Redshift + Glue + QuickSight | BigQuery + Looker |
-| Synapse | Earlier analytics service (verify roadmap) | Existing estates | Redshift | BigQuery |
+| Synapse | Earlier analytics service: supported, but Microsoft points new work to Fabric | Existing estates | Redshift | BigQuery |
 | Databricks | Spark lakehouse platform | Large-scale data and ML | EMR, Databricks | Dataproc, Databricks |
 | Azure Data Explorer | Fast analytics on logs and time series (Kusto) | Telemetry analytics | Timestream, OpenSearch | BigQuery |
 | Stream Analytics | SQL over streams | Simple streaming | Kinesis Analytics | Dataflow |
@@ -183,6 +183,14 @@ flowchart TD
 ```
 
 </details>
+
+### In short: notifications and communication services
+| Service | Purpose | AWS | GCP or other |
+|---|---|---|---|
+| **Azure Notification Hubs** | Push messages to many mobile devices | SNS mobile push | Firebase Cloud Messaging |
+| **Azure Communication Services** | Email, SMS, voice and video inside your app | SES, End User Messaging, Chime SDK | Twilio |
+
+Send through a queue, store user choices (channel, quiet hours, consent) and make each message safe to retry, so that nobody is told twice.
 
 ## 7. Need and when to use it
 **Use this document** when a service name is unfamiliar, when mapping an Azure design to AWS or GCP, and when revising before an interview. **Use an in-memory grid** for hot read-mostly data, session state, rate limiting, leaderboards and as a fast shared layer; **avoid** it as the only copy of important data, for large cold datasets (cost), or when the database is already fast enough and simpler.

@@ -48,7 +48,7 @@ Always on first-party and dependency code. **Avoid** failing builds on unreviewe
 ## 8. Alternatives comparison
 | Capability | Azure / GitHub | AWS | GCP | Other |
 |---|---|---|---|---|
-| SAST | CodeQL (GitHub code scanning) | CodeGuru Security (verify) | n/a | Semgrep, SonarQube |
+| SAST | CodeQL (GitHub code scanning) | Amazon Inspector code security (verify) | n/a | Semgrep, SonarQube |
 | SCA | Dependabot, dependency review, Defender for DevOps | Inspector | Artifact Analysis | Trivy, Grype, Snyk, OSV-Scanner |
 | SBOM | GitHub dependency graph export, Syft | Inspector SBOM | Artifact Analysis | Syft, CycloneDX tools |
 

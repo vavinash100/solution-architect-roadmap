@@ -47,7 +47,7 @@ Always. Trunk-based development with short-lived branches suits CI/CD; GitFlow s
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Hosting | GitHub, Azure Repos | CodeCommit (verify availability), GitHub | Cloud Source Repositories (check status), GitHub | GitLab, Bitbucket |
+| Hosting | GitHub, Azure Repos | CodeCommit (verify availability), GitHub | Cloud Source Repositories (closed to new customers), GitHub | GitLab, Bitbucket |
 | CI | GitHub Actions, Azure Pipelines | CodePipeline, GitHub Actions | Cloud Build | Jenkins, GitLab CI |
 | Policy | Branch policies, CODEOWNERS | same via GitHub | same via GitHub | branch protection |
 

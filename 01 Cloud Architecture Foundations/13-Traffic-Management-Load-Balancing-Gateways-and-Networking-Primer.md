@@ -171,7 +171,7 @@ flowchart LR
 
 **Rule of thumb:** *DNS decides where to go (Traffic Manager), the edge decides the best path and blocks bad requests (Front Door), the regional gateway understands your app (Application Gateway), the API layer governs consumers (API Management), the balancer spreads packets (Load Balancer).* Avoid stacking two WAFs with conflicting rules, and avoid Traffic Manager in front of Front Door unless you have a specific need (it adds DNS delay).
 
-**Retirements to know [web-checked Dec 2026]:** Application Gateway V1 retired 28 April 2026 (migrate to V2). Basic SKU public IPs were retired on 30 September 2025; Basic Load Balancer is also being retired (verify exact date): use Standard SKUs.
+**Retirements to know [web-checked Dec 2026]:** Application Gateway V1 retired 28 April 2026 (migrate to V2). Basic SKU public IPs and Basic Load Balancer were both retired on 30 September 2025: use Standard SKUs.
 
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |

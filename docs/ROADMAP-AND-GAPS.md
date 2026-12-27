@@ -1,15 +1,21 @@
 # Open gaps and suggested next topics
 
-## Suggested next topics (not yet written)
-- Mobile architecture and web performance in depth.
+Updated 27 December 2026.
+
+## Short introduction exists, deep dive still open
+| Topic | Short version |
+|---|---|
+| Microsoft Fabric, data mesh, data contracts, master data | Data and Integration Architecture 01 |
+| Power Platform, Microsoft Graph and Copilot extensibility | Migration and Platform Topics 03 |
+| Compliance in practice: DPDP, GDPR, PCI DSS, HIPAA | Migration and Platform Topics 02 |
+| Sustainability and FOCUS | Cloud Architecture Foundations 10 |
+| Post-quantum cryptography | Auth and Security 01 |
+| Agent memory and agent-to-agent protocols | Agentic AI and Frameworks 01 and 03 |
+
+## Not yet written
+- Industry architectures: financial services, healthcare, public sector.
+- Specialised workloads: SAP on Azure, Azure VMware Solution, high-performance computing.
 - Chaos engineering in depth.
-- Industry architectures (financial services, healthcare, public sector).
-- Low-code / Power Platform governance.
-- Sustainability and green software.
-- Identity federation for B2B/B2C in depth (Entra External ID).
-- Advanced data topics (data mesh, master data, privacy engineering).
-- More capstone packs with worked reference answers.
-
-
-## Still open from the Microsoft and Azure gap review
-Power Platform and Dataverse; Microsoft 365, Graph and Copilot extensibility; Azure Integration Services as a suite; specialised workloads (SAP, Azure VMware Solution, HPC); a Microsoft Fabric deep dive; chaos engineering in depth; sustainability and accessibility.
+- Mobile application architecture in depth.
+- One end-to-end Azure project that grows with the roadmap.
+- One-page decision guides and a 12-week study plan.

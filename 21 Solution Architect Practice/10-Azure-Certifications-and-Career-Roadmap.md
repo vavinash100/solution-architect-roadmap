@@ -1,4 +1,4 @@
-# 05 Azure certifications and career roadmap
+# 10 Azure certifications and career roadmap
 
 > Information reflects December 2026. Certification names, codes and prerequisites change often (exams are retired and replaced): verify every item on Microsoft Learn before booking. Not career advice. Information reflects December 2026.
 

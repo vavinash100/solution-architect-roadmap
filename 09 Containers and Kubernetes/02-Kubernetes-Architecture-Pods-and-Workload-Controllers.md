@@ -1,4 +1,4 @@
-# 01 Kubernetes architecture, pods and workload controllers
+# 02 Kubernetes architecture, pods and workload controllers
 
 > Information reflects December 2026. Azure first.
 
@@ -52,7 +52,7 @@ Deployment for most services; StatefulSet only if you must run stateful software
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
 | Managed Kubernetes | AKS | EKS | GKE | OpenShift, k3s |
-| Serverless containers | Container Apps, ACI | Fargate, App Runner | Cloud Run | Knative |
+| Serverless containers | Container Apps, ACI | Fargate, Amazon ECS Express Mode | Cloud Run | Knative |
 | Persistent volumes | Azure Disk/Files CSI | EBS/EFS CSI | Persistent Disk/Filestore CSI | Rook/Ceph |
 
 Prefer AKS when the workload needs Kubernetes APIs; otherwise Container Apps.

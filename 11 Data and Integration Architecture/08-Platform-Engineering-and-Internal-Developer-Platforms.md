@@ -46,8 +46,8 @@ Use when many teams duplicate effort or compliance needs consistency. **Avoid** 
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Developer portal | Backstage on AKS/Container Apps (developer workstations: Windows 365) | Backstage, Proton (verify status) | Backstage | Port, Cortex, Humanitec |
-| Self-service environments | Bicep with Azure Verified Modules, run by GitHub or Azure DevOps workflows | Service Catalog | Infrastructure Manager (verify) | Terraform Cloud, Crossplane |
+| Developer portal | Backstage on AKS or Container Apps; Windows 365 for developer desktops | Backstage | Backstage | Port, Cortex, Humanitec |
+| Self-service environments | Bicep or Terraform templates run from a pipeline | Service Catalog | Infrastructure Manager (verify) | HCP Terraform, Crossplane |
 | GitOps | Flux, Azure DevOps/GitHub | Argo CD, Flux | Config Sync, Argo CD | Argo CD |
 | Policy | Azure Policy, Defender for Cloud | Config, SCPs | Org Policy | OPA/Gatekeeper, Kyverno |
 
@@ -58,7 +58,7 @@ Reuse your Git/CI platform and landing zone; add a portal only when the catalogu
 
 1. Choose one golden path (for example containerised API).
 2. Create a template repository: app skeleton, Dockerfile, Bicep, pipeline with OIDC, observability defaults, `CODEOWNERS`.
-3. Use a pipeline that runs Bicep (ideally Azure Verified Modules) to create dev/test environments on demand with expiry (cost control).
+3. Use a pipeline with approved Bicep or Terraform templates to create dev/test environments on demand with expiry (cost control).
 4. Register services in a catalogue with owner, tier and runbook.
 5. Track DORA metrics and survey developers quarterly.
 

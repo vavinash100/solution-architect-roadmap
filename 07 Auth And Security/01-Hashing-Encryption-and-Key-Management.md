@@ -41,6 +41,13 @@ flowchart LR
 
 </details>
 
+### In short: post-quantum cryptography
+A large quantum computer could break RSA and elliptic-curve cryptography, which protect key exchange and signatures today. AES-256 and SHA-256 are affected far less. The risk already exists for data that must stay secret for many years, because someone can record it now and decrypt it later.
+
+NIST published the first standards in August 2024: **ML-KEM** (FIPS 203) for key exchange, and **ML-DSA** (FIPS 204) and **SLH-DSA** (FIPS 205) for signatures.
+
+**What an architect does now:** list where public-key cryptography is used, mark long-lived secrets, avoid fixed algorithms in code (*crypto agility*), prefer TLS 1.3, ask suppliers for their plan, and test hybrid key exchange where the platform offers it (verify support).
+
 ## 7. Need and when to use it
 Hash passwords; encrypt sensitive fields and storage; sign tokens and artefacts. **Avoid** custom algorithms, ECB mode, nonce reuse, and secrets in code.
 

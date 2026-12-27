@@ -1,4 +1,4 @@
-# 23 Design patterns and principles: code-level building blocks with C# and Python examples
+# 24 Design patterns and principles: code-level building blocks with C# and Python examples
 
 > Information reflects December 2026. The 23 classic design patterns come from the 1994 book *Design Patterns* by Gamma, Helm, Johnson and Vlissides (the "Gang of Four", GoF). That catalogue is stable. Enterprise patterns (Repository, Unit of Work, Specification, Options, Result) and the SOLID principles are tagged from the wider literature. .NET class names reflect .NET 10 LTS (supported to November 2028 per the earlier web check in [DotNET 01](../03%20DotNET%20on%20Azure/01-NET-Platform-Fundamentals-for-Architects.md)) and are marked "verify" where an exact API matters. No prices or limits are quoted. This document was **not** web-researched for this round because the subject is stable, so treat library names and licences as "verify".
 

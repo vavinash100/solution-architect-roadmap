@@ -47,7 +47,7 @@ Use RAG for questions over private or changing knowledge. **Not** when a databas
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other |
 |---|---|---|---|---|
-| Model hosting | Microsoft Foundry (Azure OpenAI and other models) | Bedrock | Vertex AI | self-hosted open models |
+| Model hosting | Microsoft Foundry (Azure OpenAI and other models) | Bedrock | Gemini Enterprise Agent Platform (formerly Vertex AI) | self-hosted open models |
 | Vector/hybrid search | Azure AI Search, Cosmos DB, PostgreSQL pgvector | OpenSearch, Kendra, Bedrock Knowledge Bases | Vertex AI Search, AlloyDB | pgvector, Qdrant, Pinecone |
 | Document parsing | Azure AI Document Intelligence | Textract | Document AI | Unstructured |
 | Safety filters | Foundry guardrails / Content Safety | Bedrock Guardrails | Vertex safety filters | Llama Guard |

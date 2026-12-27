@@ -253,7 +253,7 @@ flowchart TD
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Identity provider (OIDC/SAML/SSO) | Microsoft Entra ID (workforce), Entra External ID (customers; Azure AD B2C is closed to new customers: verify) | IAM Identity Center (workforce), Amazon Cognito (customers) | Cloud Identity / Workforce Identity Federation, Identity Platform (customers) | Okta, Auth0, Keycloak, Ping |
+| Identity provider (OIDC/SAML/SSO) | Microsoft Entra ID (workforce), Entra External ID (customers; Azure AD B2C is closed to new customers) | IAM Identity Center (workforce), Amazon Cognito (customers) | Cloud Identity / Workforce Identity Federation, Identity Platform (customers) | Okta, Auth0, Keycloak, Ping |
 | Client libraries | MSAL (JS, .NET, Python, Java, mobile) | Amplify, Cognito SDKs, any OIDC library | Firebase/Identity Platform SDKs, any OIDC library | oidc-client-ts, AppAuth, Spring Security |
 | JWT validation at the gateway | API Management `validate-jwt` policy, App Service authentication | API Gateway JWT/Lambda authorizers, ALB OIDC auth | API Gateway, Apigee, Cloud Endpoints, IAP | Envoy jwt_authn, Kong, NGINX |
 | Machine identity (no secret) | Managed identities, workload identity federation | IAM roles (instance/task/IRSA) | Service accounts + workload identity | SPIFFE/SPIRE |

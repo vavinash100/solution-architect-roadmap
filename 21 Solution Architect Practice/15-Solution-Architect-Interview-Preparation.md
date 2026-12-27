@@ -1,4 +1,4 @@
-# 07 Solution Architect interview preparation
+# 15 Solution Architect interview preparation
 
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
@@ -22,7 +22,7 @@ Architect interviews test judgement, communication and breadth. Preparation usin
 
 ## 6. How it works
 45-minute design structure:
-![Animated diagram: 6. How it works](../images/21-12-1.svg)
+![Animated diagram: 6. How it works](../images/21-15-1.svg)
 
 <details><summary>Diagram source (Mermaid)</summary>
 
@@ -61,7 +61,7 @@ Use Azure services in answers but state the AWS/GCP equivalent when relevant.
 4. Prepare questions to ask the interviewer: team structure, decision process, success measures.
 
 ## 10. Architecture patterns and a reference scenario
-![Animated diagram: 10. Architecture patterns and a reference scenario](../images/21-12-2.svg)
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/21-15-2.svg)
 
 <details><summary>Diagram source (Mermaid)</summary>
 

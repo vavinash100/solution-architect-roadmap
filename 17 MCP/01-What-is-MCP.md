@@ -36,7 +36,7 @@ Use MCP when several AI clients need the same tools, or when you want a governed
 | Capability | Azure | AWS | GCP | Other / open-source |
 |---|---|---|---|---|
 | MCP hosting / governance | API Management (REST API → MCP server; existing MCP server proxy), API Center registry, Functions/Container Apps hosting | Bedrock AgentCore gateway (verify), Lambda hosting | Cloud Run hosting (verify managed offerings) | MCP SDKs (TypeScript, Python, C#, Go…) |
-| Other tool-calling approaches | OpenAPI tools in Foundry agents, function calling | Bedrock action groups | Vertex function calling | LangChain tools, OpenAI function calling |
+| Other tool-calling approaches | OpenAPI tools in Foundry agents, function calling | Bedrock action groups | Vertex AI function calling | LangChain tools, OpenAI function calling |
 
 ## 9. How to use it (hands-on, Azure first)
 1. Try an existing MCP server in an MCP-capable client (for example VS Code with GitHub Copilot, Claude) to see tools listed.

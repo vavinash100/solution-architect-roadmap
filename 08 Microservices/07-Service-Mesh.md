@@ -52,7 +52,7 @@ flowchart LR
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other |
 |---|---|---|---|---|
-| Managed mesh | Istio-based service mesh add-on for AKS (verify current status); Container Apps with Dapr | App Mesh (verify status); VPC Lattice | Cloud Service Mesh | Istio, Linkerd, Cilium |
+| Managed mesh | Istio-based service mesh add-on for AKS (verify current status); Container Apps with Dapr | VPC Lattice, ECS Service Connect (App Mesh support ended 30 September 2026) | Cloud Service Mesh | Istio, Linkerd, Cilium |
 | App-level runtime | Dapr | Dapr | Dapr | Dapr |
 
 **Choose** Istio add-on for AKS when you need rich policy; Linkerd for lightweight; Dapr for app-level building blocks.
@@ -122,4 +122,4 @@ Service mesh; sidecar; Envoy; data plane; control plane; mTLS; ambient mesh.
 - Microsoft Learn: Istio-based service mesh add-on for AKS (verify).
 
 ## 18. Gaps identified and filled
-**Also covered:** Sidecarless, when not to use, strict mTLS sample. **Verify:** add-on and App Mesh status.
+**Also covered:** Sidecarless, when not to use, strict mTLS sample. **Verify:** add-on status.

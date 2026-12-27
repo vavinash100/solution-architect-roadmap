@@ -47,7 +47,7 @@ Always for production; mTLS via mesh or platform where many services exist. **Av
 | Capability | Azure | AWS | GCP | Other |
 |---|---|---|---|---|
 | Workload identity | Managed identities, workload identity federation | IAM roles, IRSA | Workload Identity Federation | SPIFFE/SPIRE |
-| mTLS | Istio add-on, Container Apps mTLS (verify), APIM client certs | App Mesh/Lattice (verify) | Cloud Service Mesh | Linkerd |
+| mTLS | Istio add-on, Container Apps mTLS (verify), APIM client certs | VPC Lattice | Cloud Service Mesh | Linkerd |
 | Secrets | Key Vault | Secrets Manager | Secret Manager | Vault |
 | Private connectivity | Private Link | PrivateLink | Private Service Connect | n/a |
 

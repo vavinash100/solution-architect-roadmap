@@ -45,7 +45,7 @@ Use always beyond experiments. Bicep for Azure-only teams; Terraform for multi-c
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other |
 |---|---|---|---|---|
-| Native IaC | Bicep / ARM | CloudFormation, CDK | Deployment Manager (check status), Config Connector | n/a |
+| Native IaC | Bicep / ARM | CloudFormation, CDK | Infrastructure Manager (Terraform based), Config Connector | n/a |
 | Multi-cloud | Terraform, OpenTofu | Terraform | Terraform | Pulumi (general languages) |
 | Reusable modules | Azure Verified Modules (verify) | CDK constructs | Cloud Foundation Toolkit | Terraform registry |
 

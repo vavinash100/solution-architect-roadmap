@@ -1,4 +1,4 @@
-# 04 LangGraph: stateful agent workflows
+# 05 LangGraph: stateful agent workflows
 
 > Information reflects December 2026. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
 

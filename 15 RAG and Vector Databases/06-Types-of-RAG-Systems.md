@@ -167,6 +167,16 @@ flowchart LR
 
 </details>
 
+### In short: asking a database in plain language (text to SQL)
+Vector search is poor at "total sales by region last month". Text to SQL lets the model write a query instead:
+1. Give the model only the relevant tables, with column descriptions and a few example questions.
+2. The model writes one `SELECT`.
+3. Code checks it: a single statement, allowed tables only, a row limit and a time limit.
+4. Run it with a **read-only account that has the user's own row permissions**.
+5. Show the answer together with the query or the filters used.
+
+A *semantic layer*, where terms such as "revenue" are defined once, improves accuracy more than a bigger model. Never let the model use an administrator connection, and test with questions whose answers you know.
+
 ## 7. Need and when to use it
 **Start with the problem, then add the cheapest fix.**
 | Symptom | Likely fix (type) | Cost and risk |
@@ -210,7 +220,7 @@ flowchart TD
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
 | Hybrid search + reranking | Azure AI Search (keyword + vector + semantic ranker) | OpenSearch hybrid, Bedrock Knowledge Bases reranking (verify) | Vertex AI Search, Vector Search + ranking API (verify) | Elasticsearch, Qdrant, Weaviate, Cohere Rerank |
-| Agentic / multi-step retrieval | Azure AI Search agentic retrieval, Foundry Agent Service, Semantic Kernel (verify) | Bedrock Agents + Knowledge Bases, Strands | Vertex AI Agent Builder, ADK | LangGraph, LlamaIndex Workflows, CrewAI |
+| Agentic / multi-step retrieval | Azure AI Search agentic retrieval, Foundry Agent Service, Semantic Kernel (verify) | Bedrock AgentCore + Knowledge Bases, Strands | Gemini Enterprise Agent Platform (formerly Vertex AI), ADK | LangGraph, LlamaIndex Workflows, CrewAI |
 | Corrective / self-reflective flows | Build in Semantic Kernel or Prompt Flow style graphs | Step Functions or Strands graphs | ADK workflows | LangGraph CRAG and Self-RAG templates (verify) |
 | Multimodal | Azure AI Search multimodal, Document Intelligence, Content Understanding (verify) | Bedrock multimodal embeddings, Textract | Gemini multimodal, Document AI | ColPali-style models, Unstructured |
 | Federated retrieval | Azure AI Search federation, Foundry connectors, API Management as tool layer, MCP | Bedrock Knowledge Bases with several sources, Kendra connectors (verify) | Vertex AI Search data stores, MCP | MCP servers, LlamaIndex routers |

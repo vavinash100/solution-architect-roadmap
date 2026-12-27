@@ -1,4 +1,4 @@
-# 18 Hybrid and external identity: Entra Connect, cloud sync, authentication methods, B2B, External ID and device identity
+# 16 Hybrid and external identity: Entra Connect, cloud sync, authentication methods, B2B, External ID and device identity
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft Learn's Entra Connect to cloud sync decision guide and hybrid authentication guidance; Microsoft recommends enabling password hash synchronisation whatever the chosen authentication method, and cloud sync supports password hash synchronisation and password writeback but not advanced sync rules or AD FS configuration. Third-party sources report a phased retirement of Entra Connect Sync beginning in 2026: treat any date as **verify** against Microsoft Learn before planning to it. Companion to [04 Identity, Entra ID and RBAC](04-Identity-Entra-ID-and-RBAC.md) and [Auth 06](../07%20Auth%20And%20Security/06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md).
 
@@ -57,7 +57,7 @@ Microsoft recommends **enabling password hash synchronisation whatever method yo
 | Need | Service | Model |
 |---|---|---|
 | Partner staff using your apps with their own work account | **B2B collaboration** | A guest object in your tenant; they authenticate in their home tenant; you control access with Conditional Access, entitlement management and access reviews |
-| Customers or consumers signing up to your product | **Microsoft Entra External ID** | A separate customer tenant with sign-up flows, social and local accounts, branding and custom attributes (Azure AD B2C is the earlier generation; verify its current status for new projects) |
+| Customers or consumers signing up to your product | **Microsoft Entra External ID** | A separate customer tenant with sign-up flows, social and local accounts, branding and custom attributes (Azure AD B2C is the earlier generation: closed to new customers since 1 May 2025, supported until at least May 2030) |
 | Another organisation's tenant trusting yours or vice versa | **Cross-tenant access settings** | Inbound and outbound trust for multi-factor authentication claims, device claims and B2B direct connect |
 
 **Device identity.** A device can be *Entra registered* (personal, bring your own), *Entra joined* (cloud-only corporate), or *Entra hybrid joined* (domain-joined and also registered in Entra ID, the common transitional state). Device state is what lets Conditional Access say 'only from a compliant device', and Intune is what decides compliance.
@@ -215,7 +215,7 @@ flowchart LR
 |---|---|---|---|---|
 | Directory synchronisation | Entra Cloud Sync, Entra Connect Sync | AWS Directory Service, AD Connector, IAM Identity Center with an external IdP | Google Cloud Directory Sync, Workforce Identity Federation | Okta AD agent, Ping, SailPoint |
 | Workforce identity provider | Microsoft Entra ID | IAM Identity Center federated to an IdP | Cloud Identity | Okta, Ping, Keycloak |
-| Customer identity | Microsoft Entra External ID (Azure AD B2C is the earlier generation: verify its status for new projects) | Amazon Cognito | Identity Platform, Firebase Authentication | Auth0, Okta CIC, Keycloak |
+| Customer identity | Microsoft Entra External ID (Azure AD B2C closed to new customers on 1 May 2025) | Amazon Cognito | Identity Platform, Firebase Authentication | Auth0, Okta CIC, Keycloak |
 | Partner and guest access | B2B collaboration, cross-tenant access settings, entitlement management | IAM Identity Center external identities, Cognito federation | Cloud Identity external identities | Okta Org2Org, SAML federation |
 | Managed domain services for Kerberos and LDAP | Microsoft Entra Domain Services, or domain controllers on VMs | AWS Managed Microsoft AD | Managed Service for Microsoft Active Directory | Samba, self-managed domain controllers |
 | Device management and compliance | Microsoft Intune with Entra device identity | Systems Manager plus a third-party MDM | Endpoint management partners, BeyondCorp device trust | Workspace ONE, Jamf |

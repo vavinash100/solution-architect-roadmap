@@ -1,4 +1,4 @@
-# 20 Ticketing capstone: putting it together
+# 26 Ticketing capstone: putting it together
 
 > Information reflects December 2026. Azure first. This document integrates documents 01–19; prices and limits are intentionally omitted.
 
@@ -31,7 +31,7 @@ The capstone shows how separate ideas interact under a real constraint: a flash 
 5. Order confirmed; the outbox publishes the event; workers send tickets (12).
 6. Telemetry and SLO burn-rate alerts watch the whole path (18).
 
-![Animated diagram: 6. How it works](../images/05-25-1.svg)
+![Animated diagram: 6. How it works](../images/05-26-1.svg)
 
 <details><summary>Diagram source (Mermaid)</summary>
 
@@ -84,7 +84,7 @@ Build the thin slice in this order:
 ## 10. Architecture patterns and a reference scenario
 **Scenario.** 20,000 users hit a 5,000-seat sale in the first minute.
 
-![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-25-2.svg)
+![Animated diagram: 10. Architecture patterns and a reference scenario](../images/05-26-2.svg)
 
 <details><summary>Diagram source (Mermaid)</summary>
 

@@ -1,4 +1,4 @@
-# 21 Architectural styles: choosing the overall shape of a system
+# 22 Architectural styles: choosing the overall shape of a system
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** the Azure Architecture Center architecture-styles guide describes a style as a family of architectures that share certain characteristics, and lists N-tier, Web-Queue-Worker, Microservices, Event-driven, Big data and Big compute. The other styles here (modular monolith, service-based, hexagonal, microkernel, space-based, pipeline, peer-to-peer) come from the wider architecture literature and are tagged. Examples use a fictional online shop. No prices or limits are quoted; check current pricing.
 
@@ -170,6 +170,9 @@ flowchart TD
 
 </details>
 
+### In short: vertical slice architecture
+Layered code groups files by type: controllers, services, repositories. **Vertical slices** group by feature: everything for "Approve claim" sits together. A change then touches one folder. Slices suit applications with many separate use cases. Some duplication is accepted, and shared rules move into the domain model when they truly repeat. It combines well with a modular monolith and [domain-driven design](25-Domain-Driven-Design-and-Event-Storming.md).
+
 ## 7. Need and when to use it
 **Use the question "what forces are acting on this system?"**
 
@@ -191,7 +194,7 @@ flowchart TD
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Host a monolith or modular monolith | App Service, Container Apps | Elastic Beanstalk, App Runner, ECS Fargate | App Engine, Cloud Run | Docker on a VM, Heroku-style PaaS |
+| Host a monolith or modular monolith | App Service, Container Apps | Elastic Beanstalk, Amazon ECS Express Mode, ECS Fargate | App Engine, Cloud Run | Docker on a VM, Heroku-style PaaS |
 | Web-queue-worker | App Service + Service Bus or Storage Queues + Functions or WebJobs | Beanstalk with worker environment, SQS + Lambda | Cloud Run + Pub/Sub or Cloud Tasks | RabbitMQ + worker processes |
 | Microservices runtime | AKS, Container Apps, Service Fabric | EKS, ECS | GKE, Cloud Run | Self-managed Kubernetes, Nomad |
 | Event backbone | Service Bus, Event Grid, Event Hubs | SNS, SQS, EventBridge, Kinesis, MSK | Pub/Sub, Eventarc | Kafka, RabbitMQ, NATS |
@@ -199,7 +202,7 @@ flowchart TD
 | Pipelines and data flow | Data Factory, Fabric pipelines, Durable Functions | Glue, Step Functions, MWAA | Dataflow, Composer | Airflow, dbt, Apache Beam |
 | In-memory data grid (space-based flavour) | Azure Managed Redis, Cosmos DB | ElastiCache, MemoryDB | Memorystore | Hazelcast, Apache Ignite, Redis |
 | Big compute and batch | Azure Batch, CycleCloud | AWS Batch, ParallelCluster | Cloud Batch | Slurm, HTCondor |
-| Big data platform | Microsoft Fabric, Databricks, Synapse | EMR, Redshift, Glue | BigQuery, Dataproc | Spark, Trino, Flink |
+| Big data platform | Microsoft Fabric, Databricks | EMR, Redshift, Glue | BigQuery, Dataproc | Spark, Trino, Flink |
 
 **Decision rule:** the *hosting service* follows the *style*, never the reverse. Pick the style from the forces above, then pick the cheapest Azure service that can run it. AWS and GCP offer near-equivalents for every row; choose another cloud when the organisation already runs there, a required service is missing, or a data-residency rule says so.
 
@@ -269,7 +272,7 @@ az containerapp up --name shop-host --resource-group <rg> --source ./src/Shop.Ho
 
 **Step 6. Extract one module (rehearsal).** Choose the module with the clearest reason (for example `Catalog` search). Create a second host project that registers *only* that module and exposes `ICatalogApi` over HTTP. Replace in-process callers with a generated HTTP client. Deploy it as a second container app. Notice what you now need: timeouts, retries, authentication between services, tracing across the boundary. That list is the real price of the next style.
 
-**AWS and GCP equivalents.** Container hosts: App Runner or ECS Fargate (AWS), Cloud Run (GCP). Boundary tests are language-level and cloud-independent.
+**AWS and GCP equivalents.** Container hosts: Amazon ECS Express Mode or ECS Fargate (AWS), Cloud Run (GCP). Boundary tests are language-level and cloud-independent.
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: an online shop that grows over three years.** The point is that the style **changes as forces change**; it is not chosen once.
@@ -305,7 +308,7 @@ flowchart LR
 
 </details>
 
-Each step was triggered by a **measured pain**, not by fashion. That is the habit to build. The full end-to-end version of this thinking is the [25 Ticketing capstone](25-Ticketing-Capstone.md).
+Each step was triggered by a **measured pain**, not by fashion. That is the habit to build. The full end-to-end version of this thinking is the [26 Ticketing capstone](26-Ticketing-Capstone.md).
 
 **Combining styles is normal.** Pattern catalogue for what to add at each step: [23 Architectural patterns](23-Architectural-Patterns.md) (Strangler Fig for extraction, Queue-Based Load Leveling for stage 1, Competing Consumers for the worker).
 

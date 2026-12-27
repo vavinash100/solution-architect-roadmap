@@ -28,9 +28,10 @@
 | 22 | [Architectural styles](22-Architectural-Styles.md) | Monolith to serverless, layered vs hexagonal, choosing a style, evolution | 4 h |
 | 23 | [Architectural patterns](23-Architectural-Patterns.md) | About 40 patterns by problem: Strangler Fig, CQRS, Claim Check, Sidecar, rate limiting, with C# | 5 h |
 | 24 | [Design patterns and principles](24-Design-Patterns-and-Principles.md) | SOLID, the 23 GoF patterns, enterprise patterns, C# and Python examples, three-scale map | 5 h |
-| 25 | [Ticketing capstone](25-Ticketing-Capstone.md) | End-to-end integration | 4 h |
+| 25 | [Domain-driven design and event storming](25-Domain-Driven-Design-and-Event-Storming.md) | Finding boundaries, bounded contexts, aggregates, worked insurance example | 4 h |
+| 26 | [Ticketing capstone](26-Ticketing-Capstone.md) | End-to-end integration | 4 h |
 
-**Total about 79 hours.** Recommended order is the numeric order, **except that 22 to 24 (styles, patterns, design patterns) are best read right after 06**: they give the vocabulary the later documents use. Do the capstone (25) last. Dependencies: 05 needs 02 and 04; 09 needs 07 and 08; 12 to 15 build on each other; 19 and 20 build on 18.
+**Total about 83 hours.** Recommended order is the numeric order, **except that 22 to 25 (styles, patterns, design patterns, domain-driven design) are best read right after 06**: they give the vocabulary the later documents use. Do the capstone (26) last. Dependencies: 05 needs 02 and 04; 09 needs 07 and 08; 12 to 15 build on each other; 19 and 20 build on 18.
 
 ## Gaps
 - Documents 22 to 24 add the three levels of design vocabulary: architectural styles, architectural patterns and design patterns.

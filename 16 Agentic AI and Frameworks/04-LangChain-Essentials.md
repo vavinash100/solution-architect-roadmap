@@ -1,4 +1,4 @@
-# 03 LangChain essentials
+# 04 LangChain essentials
 
 > Information reflects December 2026. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
 
@@ -47,7 +47,7 @@ Use for fast prototyping and when you need many integrations. **Avoid** when a f
 |---|---|---|---|---|
 | Orchestration framework | Semantic Kernel, Microsoft Agent Framework | Strands (verify) | ADK (verify) | LangChain, LlamaIndex, Haystack |
 | Tracing | App Insights/OpenTelemetry | CloudWatch | Cloud Trace | LangSmith, Langfuse |
-| Model access | Foundry SDK (Azure OpenAI) | Bedrock | Vertex | OpenAI-compatible APIs |
+| Model access | Foundry SDK (Azure OpenAI) | Bedrock | Gemini Enterprise Agent Platform (formerly Vertex AI) | OpenAI-compatible APIs |
 
 Choose Semantic Kernel/Agent Framework for .NET and Azure-first teams; LangChain/LangGraph for Python ecosystems and portability.
 

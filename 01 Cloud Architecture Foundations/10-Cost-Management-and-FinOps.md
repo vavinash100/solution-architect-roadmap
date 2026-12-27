@@ -38,6 +38,11 @@ flowchart LR
 
 </details>
 
+### In short: FOCUS and sustainability
+**FOCUS** (FinOps Open Cost and Usage Specification) gives cloud bills the same column names and meanings across providers. It helps when you compare or combine Azure, AWS and GCP costs in one report.
+
+**Sustainability** uses the same habits as cost control: remove idle resources, right-size, scale to zero, and store less. Extra steps are choosing a region with cleaner electricity and running flexible batch work when the grid is cleaner. The **Software Carbon Intensity** measure is a rate, not a total: `((energy × grid carbon intensity) + hardware share) per unit`, for example per 1,000 orders. Report it next to unit cost. Azure and the other providers offer carbon reports for your usage (verify current tools).
+
 ## 7. Need and when to use it
 From day one. Commitments only after usage is stable.
 

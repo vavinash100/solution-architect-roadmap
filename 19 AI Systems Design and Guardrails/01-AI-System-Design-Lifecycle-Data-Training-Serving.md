@@ -47,7 +47,7 @@ Use this thinking for every ML feature that must run in production. **Avoid** re
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Pipelines | Azure ML, Data Factory, Fabric | SageMaker, Glue, Step Functions | Vertex Pipelines, Dataflow | Airflow, Kubeflow |
+| Pipelines | Azure ML, Data Factory, Fabric | SageMaker, Glue, Step Functions | Vertex AI Pipelines, Dataflow | Airflow, Kubeflow |
 | Feature store | Azure ML managed feature store, Fabric | SageMaker Feature Store | Vertex Feature Store | Feast |
 | Online serving | Managed online endpoints, AKS | SageMaker endpoints | Vertex endpoints | KServe, Triton |
 | Edge | Azure IoT Edge, ONNX Runtime | IoT Greengrass | Edge TPU, Vertex Edge | TensorFlow Lite |

@@ -61,20 +61,20 @@ jobs:
   secure-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - name: Secret scan
-        uses: gitleaks/gitleaks-action@v2        # check licence terms for organisations
+        uses: gitleaks/gitleaks-action@v3        # check licence terms for organisations
       - name: CodeQL init
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with: { languages: csharp }
       - name: Build
         run: dotnet build --configuration Release
       - name: CodeQL analyze
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
       - name: Dependency scan
         run: trivy fs --exit-code 1 --severity HIGH,CRITICAL .
-      - uses: azure/login@v2        # OIDC, no stored secret
+      - uses: azure/login@v3        # OIDC, no stored secret
         with: { client-id: ${{ vars.AZURE_CLIENT_ID }}, tenant-id: ${{ vars.AZURE_TENANT_ID }}, subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }} }
 ```
 Pin actions to commit SHAs for production; verify current action versions. Use OIDC federation with a federated credential on an Entra app.

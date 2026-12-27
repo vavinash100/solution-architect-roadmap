@@ -190,8 +190,8 @@ If none of these is true, the cluster is overhead.
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
 | Virtual machines | Azure Virtual Machines, Virtual Machine Scale Sets | EC2, Auto Scaling groups | Compute Engine, managed instance groups | VMware, Proxmox, OpenStack |
-| Managed web hosting | App Service, App Service Environment | Elastic Beanstalk, App Runner | App Engine, Cloud Run | Heroku, Render, Fly.io |
-| Serverless containers | Azure Container Apps | ECS on Fargate, App Runner | Cloud Run | Knative, Nomad |
+| Managed web hosting | App Service, App Service Environment | Elastic Beanstalk, Amazon ECS Express Mode | App Engine, Cloud Run | Heroku, Render, Fly.io |
+| Serverless containers | Azure Container Apps | ECS on Fargate, Amazon ECS Express Mode | Cloud Run | Knative, Nomad |
 | Managed Kubernetes | AKS, AKS Automatic (verify) | EKS, EKS Auto Mode (verify) | GKE Standard and Autopilot | OpenShift, Rancher, k3s |
 | Functions | Azure Functions | AWS Lambda | Cloud Run functions | OpenFaaS, Knative |
 | Batch and HPC | Azure Batch, CycleCloud for HPC | AWS Batch, ParallelCluster | Batch, HPC Toolkit | Slurm, Nextflow |

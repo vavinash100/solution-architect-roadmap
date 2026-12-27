@@ -5,7 +5,7 @@
 ## 1. Title and learning goals
 - Explain data warehouse, data lake and lakehouse.
 - Design a medallion (bronze/silver/gold) pipeline.
-- Apply data governance and choose between Fabric, Databricks and Synapse-style services.
+- Apply data governance and choose between Fabric, Databricks and existing Synapse estates.
 
 ## 2. Level path
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
@@ -39,6 +39,27 @@ flowchart LR
 4. Model business entities and aggregates (gold, star schema).
 5. Serve to BI, APIs and ML; govern with catalogue, quality rules and access control.
 
+### In short: Fabric, data mesh, data contracts and master data
+**Microsoft Fabric** is one analytics service with one storage layer, **OneLake**. Its main parts are Data Factory (move data), Lakehouse and Warehouse (store and query), Real-Time Intelligence (streams) and Power BI (reports). You buy shared **capacity**, so one heavy job can slow other users: separate critical reporting from experiments. **Mirroring** copies operational databases into OneLake without building a pipeline. Microsoft points new warehouse work to Fabric, while Synapse remains supported for existing estates.
+
+**Data mesh** means each business domain owns and publishes its data as a product, on a shared platform with common rules. It suits large organisations with many domains. A small company should keep one central team.
+
+**A data contract** is an agreement between the producer and the users of data:
+```yaml
+dataset: sales.orders
+owner: orders-team
+version: 2.1.0
+schema:
+  - { name: order_id, type: string, required: true, unique: true }
+  - { name: total, type: decimal, required: true, rule: "total >= 0" }
+  - { name: placed_at, type: timestamp, required: true }
+freshness: "available by 06:00 every day"
+breaking_changes: "new major version, 30 days notice"
+```
+Check it in the producer's pipeline, so that a breaking change fails there and not in a report.
+
+**Master data management (MDM)** creates one trusted record for shared things such as customers and products. Three common styles are a *registry* (links between systems), *consolidation* (a clean copy for reporting) and a *central hub* (the place where records are changed). Start with one entity and agree who decides when two systems disagree.
+
 ## 7. Need and when to use it
 Use for cross-system analytics, historical reporting, ML features. **Avoid** running heavy analytics on production OLTP, or building a platform before there are business questions.
 
@@ -47,7 +68,7 @@ Use for cross-system analytics, historical reporting, ML features. **Avoid** run
 |---|---|---|---|---|
 | Unified analytics platform | Microsoft Fabric (OneLake) | SageMaker Unified Studio / Glue + Athena + Redshift (verify) | BigQuery + Dataplex | Databricks, Snowflake |
 | Lake storage | ADLS Gen2 / OneLake | S3 | Cloud Storage | MinIO + Iceberg |
-| Warehouse | Fabric Warehouse, Synapse dedicated pools (verify roadmap) | Redshift | BigQuery | Snowflake |
+| Warehouse | Fabric Warehouse, Synapse dedicated pools (existing estates) | Redshift | BigQuery | Snowflake |
 | Orchestration/ETL | Data Factory (Fabric), Databricks Workflows | Glue, MWAA | Dataflow, Composer | Airflow, dbt |
 | Catalogue/governance | Microsoft Purview | Glue Catalog, Lake Formation, DataZone | Dataplex | DataHub, OpenMetadata |
 

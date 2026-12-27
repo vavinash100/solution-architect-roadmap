@@ -51,7 +51,7 @@ Always, in dynamic environments. **Avoid** hand-maintained IP lists and DIY regi
 |---|---|---|---|---|
 | Built-in discovery | AKS Services/CoreDNS; Container Apps environment DNS | ECS Service Connect / Cloud Map; EKS | GKE Services; Cloud Run URLs; Service Directory | Consul, Eureka, etcd |
 | Server-side balancing | Azure Load Balancer, Application Gateway | ELB (ALB/NLB) | Cloud Load Balancing | NGINX, HAProxy |
-| Client-side / mesh | Istio add-on, Dapr service invocation | App Mesh (verify status), Cloud Map | Cloud Service Mesh | Envoy, gRPC LB |
+| Client-side / mesh | Istio add-on, Dapr service invocation | VPC Lattice, Cloud Map | Cloud Service Mesh | Envoy, gRPC LB |
 
 ## 9. How to use it (hands-on, Azure first)
 1. In AKS: `kubectl expose deployment orders --port 80` creates a ClusterIP service; call `http://orders` inside the cluster.
@@ -111,4 +111,4 @@ Service registry; CoreDNS; EndpointSlice; client-side LB; headless service; heal
 - Microsoft Learn: Container Apps networking (verify).
 
 ## 18. Gaps identified and filled
-**Also covered:** Discovery, gRPC pinning, probes. **Verify:** App Mesh status.
+**Also covered:** Discovery, gRPC pinning, probes.

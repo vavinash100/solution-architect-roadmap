@@ -1,4 +1,4 @@
-# 21 Multi-region architecture: active-passive, active-active and failover
+# 19 Multi-region architecture: active-passive, active-active and failover
 
 > Information reflects December 2026. Azure first. Service behaviour around regions changes: check the reliability guide for each service. No prices or limits are stated.
 

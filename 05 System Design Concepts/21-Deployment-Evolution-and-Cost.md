@@ -1,4 +1,4 @@
-# 19 Deployment, evolution and cost
+# 21 Deployment, evolution and cost
 
 > Information reflects December 2026. Azure first. Check current pricing; none is quoted here.
 

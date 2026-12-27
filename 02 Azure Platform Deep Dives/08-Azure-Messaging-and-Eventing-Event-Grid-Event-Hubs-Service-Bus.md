@@ -1,4 +1,4 @@
-# 14 Azure messaging and eventing: Event Grid, Event Hubs, Service Bus and Storage Queues
+# 08 Azure messaging and eventing: Event Grid, Event Hubs, Service Bus and Storage Queues
 
 > Information reflects December 2026. Written from stable platform knowledge and the load-balancing and messaging guidance reviewed earlier; Azure features, tiers, limits and CLI names marked "verify" were not web-checked this round. No prices or limits are stated: check current pricing and quotas. Extends [Data and Integration 04 Serverless and event-driven](../11%20Data%20and%20Integration%20Architecture/04-Serverless-and-Event-Driven-Architecture-on-Azure.md) and [Microservices 05](../08%20Microservices/05-Event-Driven-Communication.md).
 

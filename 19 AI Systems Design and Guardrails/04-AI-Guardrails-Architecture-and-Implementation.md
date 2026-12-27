@@ -45,7 +45,7 @@ Use on every user-facing generative feature. **Avoid** relying on prompts alone 
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Managed safety | Foundry guardrails, Azure AI Content Safety, Prompt Shields | Bedrock Guardrails | Model Armor (verify), Vertex safety filters | NeMo Guardrails, Guardrails AI, Llama Guard |
+| Managed safety | Foundry guardrails, Azure AI Content Safety, Prompt Shields | Bedrock Guardrails | Model Armor (verify), Vertex AI safety filters | NeMo Guardrails, Guardrails AI, Llama Guard |
 | PII detection | Azure AI Language PII, Purview | Comprehend PII, Macie | Sensitive Data Protection (DLP) | Presidio |
 | Schema validation | Pydantic/JSON schema in app | same | same | Instructor, Pydantic |
 

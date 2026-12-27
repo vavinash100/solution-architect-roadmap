@@ -1,4 +1,4 @@
-# 20 Logging, OpenTelemetry and observability tools: what each one is and which you need
+# 18 Logging, OpenTelemetry and observability tools: what each one is and which you need
 
 > Information reflects December 2026. .NET and Azure first. Keys and endpoints are placeholders.
 

@@ -1,4 +1,4 @@
-# 03 Kubernetes and AKS essentials
+# 01 Kubernetes and AKS essentials
 
 > Information reflects December 2026. Supports [Microservices 07](../08%20Microservices/07-Service-Mesh.md). Kubernetes versions and AKS features change often (verify).
 
@@ -153,6 +153,7 @@ Pod; node; deployment; service; ingress; namespace; HPA; KEDA; GitOps; workload 
 **Answers.** 1) Maintains desired replicas and rolling updates. 2) Scheduling and protection from noisy neighbours. 3) Key Vault CSI driver / workload identity. Exercise: include `resources`, `readinessProbe`, `livenessProbe`, non-root `securityContext`.
 
 ## 17. Further reading
+- Next: [AKS in production](04-AKS-in-Production.md)
 - kubernetes.io documentation; Microsoft Learn: AKS baseline architecture (verify).
 
 ## 18. Gaps identified and filled

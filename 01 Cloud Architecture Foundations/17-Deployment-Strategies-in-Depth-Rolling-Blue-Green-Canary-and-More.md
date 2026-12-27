@@ -1,4 +1,4 @@
-# 19 Deployment strategies in depth: recreate, rolling, blue-green, canary, A/B, shadow, ring-based and feature flags
+# 17 Deployment strategies in depth: recreate, rolling, blue-green, canary, A/B, shadow, ring-based and feature flags
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** Azure Pipelines deployment jobs support three strategies (`runOnce`, `rolling`, `canary`), and the `rolling` strategy applies only to virtual machine resources in an environment. App Service deployment slots need the Standard, Premium or Isolated tier, can warm up before a swap, can send a chosen percentage of production traffic to a slot, and slots share the plan's compute. Kubernetes Deployments use `RollingUpdate` by default with `maxSurge` and `maxUnavailable` (default 25% each), and readiness probes decide when a new pod receives traffic. Blue-green, canary analysis and automatic rollback in Kubernetes usually need a tool such as Argo Rollouts or Flagger. No prices or limits are quoted: check current pricing and App Service limits. Snippets are placeholders and marked "verify" where exact syntax matters.
 

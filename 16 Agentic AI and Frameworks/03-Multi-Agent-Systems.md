@@ -1,4 +1,4 @@
-# 02 Multi-agent systems
+# 03 Multi-agent systems
 
 > Information reflects December 2026. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
 
@@ -39,13 +39,22 @@ flowchart TB
 3. Results pass back; reviewer checks quality.
 4. Shared state (blackboard) or message passing; limits on rounds.
 
+### In short: how agents connect
+| Protocol | Connects | Use when |
+|---|---|---|
+| **MCP** (Model Context Protocol) | An agent to tools and data | You want reusable tools ([MCP](../17%20MCP/README.md)) |
+| **A2A** (Agent2Agent) | An agent to another agent, often of another team or company | The other side is a separate system with its own owner |
+| **AG-UI** | An agent to a user interface | The screen must show progress and ask for approval |
+
+With A2A, an agent publishes an *agent card* that describes its skills and how to sign in. The caller sends a task and receives updates and a result. Inside one application, a function call or a queue is simpler. Treat another company's agent like any external API: authenticate it, limit what it receives and validate what it returns.
+
 ## 7. Need and when to use it
 Use when sub-tasks need different tools, skills or context sizes, or independent review improves quality. **Avoid** when one agent with good tools suffices.
 
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Frameworks | Microsoft Agent Framework, Semantic Kernel, AutoGen (verify status) | Strands Agents (verify), Bedrock multi-agent | ADK (verify) | LangGraph, CrewAI |
+| Frameworks | Microsoft Agent Framework (successor to Semantic Kernel and AutoGen) | Strands Agents (verify), Bedrock multi-agent | ADK (verify) | LangGraph, CrewAI |
 | Durable orchestration | Durable Functions, Logic Apps | Step Functions | Workflows | Temporal |
 | Messaging between agents | Service Bus, Event Grid | SQS/SNS | Pub/Sub | Kafka |
 

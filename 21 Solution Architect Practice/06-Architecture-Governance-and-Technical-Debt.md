@@ -1,4 +1,4 @@
-# 04 Architecture governance and technical debt
+# 06 Architecture governance and technical debt
 
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
@@ -39,6 +39,11 @@ flowchart LR
 3. Decisions recorded as ADRs; exceptions have owner and expiry.
 4. Automate checks: Azure Policy, dependency rules, performance tests, security scans.
 5. Track technical debt in the backlog with cost of delay; schedule repayment.
+
+### In short: technology radar and Wardley maps
+**Technology radar:** one page that sorts technologies into *Adopt, Trial, Assess, Hold*. Review it every quarter, and give each entry an owner and a reason. It answers "may we use this?" without a meeting.
+
+**Wardley map:** draw what users need at the top and the parts beneath it, then place each part from left to right by maturity: new idea, custom built, product, commodity. It helps with build or buy: invest on the left where you are different, and buy on the right. Building your own commodity, such as a login system, stands out at once.
 
 ## 7. Need and when to use it
 Use for organisations with several teams or regulated systems. **Avoid** reviews that gate every change or occur after build completion.

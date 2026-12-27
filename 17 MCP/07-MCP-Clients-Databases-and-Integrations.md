@@ -35,7 +35,7 @@ Use MCP when several apps/agents need the same tool or data connection. **Do not
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Tool integration | MCP via APIM, Copilot Studio connectors | MCP, Bedrock action groups | MCP, Vertex extensions | MCP SDKs, LangChain MCP adapters (verify) |
+| Tool integration | MCP via APIM, Copilot Studio connectors | MCP, Bedrock action groups | MCP, Vertex AI extensions | MCP SDKs, LangChain MCP adapters (verify) |
 | Database access | Azure MCP server for Azure resources (verify), custom server with read-only role | custom server, RDS Data API | custom server, BigQuery tools | community DB servers (review first) |
 | Gateway | API Management | API Gateway | Apigee | Envoy-based gateways |
 

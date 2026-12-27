@@ -15,8 +15,13 @@
 | 09 | [Microsoft licensing, agreements and commercial models](09-Microsoft-Licensing-Agreements-and-Commercial-Models.md) | 4 h |
 | 10 | [Azure certifications and career roadmap](10-Azure-Certifications-and-Career-Roadmap.md) | 2 h |
 | 11 | [Capstone case studies: three architecture packs](11-Capstone-Case-Studies.md) | 8 h |
-| 12 | [Solution Architect interview preparation](12-Solution-Architect-Interview-Preparation.md) | 3 h |
+| 12 | [Capstone A worked answer: retailer modernisation](12-Capstone-A-Worked-Answer-Retailer-Modernisation.md) | 4 h |
+| 13 | [Capstone B worked answer: regulated document assistant](13-Capstone-B-Worked-Answer-Regulated-Document-Assistant.md) | 4 h |
+| 14 | [Capstone C worked answer: B2B SaaS analytics](14-Capstone-C-Worked-Answer-B2B-SaaS-Analytics.md) | 4 h |
+| 15 | [Solution Architect interview preparation](15-Solution-Architect-Interview-Preparation.md) | 3 h |
 
-Total about 38 hours. Suggested order: numeric. Read 01 to 09 for the role, do the capstones (11) alongside your other study, then 10 and 12.
+Total about 50 hours. Suggested order: numeric. Read 01 to 09 for the role and do the capstones (11) alongside your other study. Open the worked answers (12 to 14) only after your own attempt, then finish with 10 and 15.
 
-**Status:** Written 12 of 12. CLI flags, API versions and links marked "verify" were not checked against live documentation.
+Reusable documents are in [templates](../templates/README.md).
+
+**Status:** Written 15 of 15. CLI flags, API versions and links marked "verify" were not checked against live documentation.

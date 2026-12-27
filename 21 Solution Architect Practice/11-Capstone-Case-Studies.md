@@ -1,4 +1,4 @@
-# 06 Capstone case studies: three architecture packs
+# 11 Capstone case studies: three architecture packs
 
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
@@ -11,7 +11,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-Complete most folders; start with [System Design 25 ticketing capstone](../05%20System%20Design%20Concepts/25-Ticketing-Capstone.md).
+Complete most folders; start with [System Design 26 ticketing capstone](../05%20System%20Design%20Concepts/26-Ticketing-Capstone.md).
 
 ## 4. Why
 Integrating concepts is the real skill. These cases force choices among the topics studied.
@@ -43,6 +43,8 @@ flowchart LR
 **Case A: Retailer modernisation.** 200 stores, on-prem ERP and POS, e-commerce on a monolith, peak seasonal traffic x10. Goals: online scalability, nightly analytics, exit the datacentre in 18 months. Topics: migration ([Migration 01](../12%20Migration%20and%20Platform%20Topics/01-Cloud-Migration-and-Modernisation.md)), landing zone, integration, data platform, hybrid connectivity, DR.
 **Case B: Regulated document assistant.** A healthcare provider wants a RAG assistant over clinical guidelines and internal policies; data must stay in-region; staff only see documents they may access. Topics: RAG, guardrails, compliance ([Migration 02](../12%20Migration%20and%20Platform%20Topics/02-Compliance-Privacy-and-Data-Residency.md)), Zero Trust, AI security, LLMOps.
 **Case C: B2B SaaS analytics product.** 3,000 customers, tiered pricing, per-tenant dashboards, enterprise customers require dedicated data and customer-managed keys. Topics: multi-tenancy, data platform, API design, observability, FinOps, platform engineering.
+
+**Worked answers (try first, then compare):** [A](12-Capstone-A-Worked-Answer-Retailer-Modernisation.md), [B](13-Capstone-B-Worked-Answer-Regulated-Document-Assistant.md), [C](14-Capstone-C-Worked-Answer-B2B-SaaS-Analytics.md). Use the [templates](../templates/README.md) for your own pack.
 
 ## 7. Need and when to use it
 Use after studying the relevant folders; time-box each case to 6–10 hours. **Avoid** reading solutions first: design, then compare with the reference architectures.
@@ -117,7 +119,7 @@ Use fictional data only; do not use real customer information in practice packs.
 
 ## 17. Further reading
 - Azure Architecture Center case studies and reference architectures (verify)
-- System Design 25 ticketing capstone
+- System Design 26 ticketing capstone
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

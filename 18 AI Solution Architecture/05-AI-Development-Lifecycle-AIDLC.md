@@ -146,6 +146,25 @@ flowchart LR
 
 </details>
 
+### In short: AI-assisted and spec-driven development
+Coding agents such as GitHub Copilot and Claude Code can plan, edit files, run tests and open pull requests. They work best with clear intent and quick checks.
+
+**Spec-driven development** keeps the written specification as the source of truth:
+1. **Specify** what and why, with examples and limits.
+2. **Plan** the design and the files involved.
+3. **Split** into small tasks, each with a test.
+4. **Build** one task at a time and review each change.
+
+| Rule | Reason |
+|---|---|
+| Keep an instructions file in the repository | The agent follows the same standards as the team |
+| Let tests and scanners decide, not confidence | Generated code can look right and be wrong |
+| Use small pull requests with a human owner | Large ones are not really reviewed |
+| No production credentials; run in a sandbox | A mistake or a hidden instruction can cause damage |
+| Check new packages | Invented or malicious names exist |
+
+Measure results by delivery time, defects and rework, not by lines generated.
+
 ## 7. Need and when to use it
 **Use Meaning A's lifecycle** for any product with a model or LLM component, scaled by risk (a marketing text helper needs lighter governance than a credit-decision model). **Consider Meaning B (AI-DLC or similar AI-native methods)** when a team has strong requirements discipline, good automated tests and architects ready to review AI output; it is not a replacement for engineering judgement. **Avoid** AI-autonomous generation of production systems without review, and avoid adopting a new methodology label without changing roles, rituals and controls.
 

@@ -1,4 +1,4 @@
-# 02 Kubernetes services, ingress, configuration and scaling
+# 03 Kubernetes services, ingress, configuration and scaling
 
 > Information reflects December 2026. Azure first.
 

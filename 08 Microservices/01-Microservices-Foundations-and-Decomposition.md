@@ -52,7 +52,7 @@ flowchart LR
 |---|---|---|---|---|
 | Run services | Container Apps, AKS | ECS, EKS | Cloud Run, GKE | Kubernetes |
 | Façade / gateway | API Management, Front Door | API Gateway | API Gateway, Apigee | Kong, YARP |
-| Service runtime toolkit | Dapr on Container Apps/AKS | App Mesh/Dapr | Dapr | Dapr, Spring Cloud |
+| Service runtime toolkit | Dapr on Container Apps/AKS | Dapr | Dapr | Dapr, Spring Cloud |
 | Alternatives to microservices | Modular monolith, serverless functions | same | same | same |
 
 ## 9. How to use it (hands-on, Azure first)

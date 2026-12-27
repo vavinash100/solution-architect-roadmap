@@ -98,6 +98,9 @@ flowchart LR
 
 </details>
 
+### In short: mutation testing
+Coverage shows which lines ran, not whether a test would notice a fault. **Mutation testing** makes small changes, such as `>` to `>=`, and runs the tests again. If they still pass, a test is missing. It is slow, so use it on important rules such as pricing. Tools: Stryker (.NET, JavaScript), PIT (Java), mutmut (Python).
+
 ## 7. Need and when to use it
 | Situation | Put effort into |
 |---|---|
@@ -145,8 +148,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with: { dotnet-version: '10.0.x' }
       - run: dotnet test --configuration Release
 ```

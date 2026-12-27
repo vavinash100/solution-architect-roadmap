@@ -166,7 +166,7 @@ flowchart TD
 **7. Indexing and time-to-live.** By default every property is indexed, which makes queries easy and writes more expensive. On write-heavy containers, switch to an include/exclude policy that indexes only what you query. Container or item level **time-to-live** expires old items automatically, which is the cheapest way to keep a telemetry container from growing forever.
 
 ## 7. Need and when to use it
-**Use Cosmos DB** for: globally distributed applications needing single-digit-millisecond reads; very high write throughput with predictable key-based access; schema-flexible documents; session and shopping-cart state; IoT and telemetry with time-to-live; event sourcing where the change feed does the fan-out. **Avoid** it for: reporting and ad-hoc analytics (use a lakehouse or a relational store, or Cosmos DB's analytical store with Fabric/Synapse Link); complex joins and transactions across entities; small applications where Azure SQL or PostgreSQL is cheaper and more familiar; workloads whose access pattern you cannot predict yet.
+**Use Cosmos DB** for: globally distributed applications needing single-digit-millisecond reads; very high write throughput with predictable key-based access; schema-flexible documents; session and shopping-cart state; IoT and telemetry with time-to-live; event sourcing where the change feed does the fan-out. **Avoid** it for: reporting and ad-hoc analytics (use a lakehouse or a relational store, or Cosmos DB mirrored into Fabric); complex joins and transactions across entities; small applications where Azure SQL or PostgreSQL is cheaper and more familiar; workloads whose access pattern you cannot predict yet.
 
 **The hard truth about modelling.** Cosmos DB rewards denormalising around access patterns. Design the queries first, the documents second. If you find yourself joining three containers, the data model is fighting the database.
 
@@ -178,8 +178,8 @@ flowchart TD
 | Wide-column | Cosmos DB for Cassandra | Keyspaces | Bigtable | Apache Cassandra, ScyllaDB |
 | Graph | Cosmos DB for Gremlin | Neptune | Spanner Graph (verify) | Neo4j, JanusGraph |
 | Key-value and table | Cosmos DB for Table, Azure Table Storage | DynamoDB | Firestore, Bigtable | Redis, etcd |
-| Change data capture | Change feed, Synapse Link / Fabric mirroring (verify) | DynamoDB Streams, Kinesis | Firestore triggers, Datastream | Debezium with Kafka |
-| Analytics over operational data | Analytical store with Fabric or Synapse Link; mirroring into Fabric (verify) | DynamoDB exports to S3, Athena | BigQuery federation | Debezium into a lakehouse |
+| Change data capture | Change feed, Fabric mirroring (verify) | DynamoDB Streams, Kinesis | Firestore triggers, Datastream | Debezium with Kafka |
+| Analytics over operational data | Mirroring into Fabric (Synapse Link for Cosmos DB retires in March 2029: verify) | DynamoDB exports to S3, Athena | BigQuery federation | Debezium into a lakehouse |
 
 **Choose Cosmos DB** when global distribution, elastic throughput or schema flexibility is a real requirement, not an aspiration. **Choose DynamoDB** for the same shape of workload on AWS; the partition-key thinking transfers almost exactly. **Choose Spanner** when you need relational semantics with global strong consistency and can pay for it. **Choose PostgreSQL or Azure SQL** when the data is relational, the volume is moderate and the team knows SQL: it will be cheaper and simpler, and you can add a cache for latency.
 

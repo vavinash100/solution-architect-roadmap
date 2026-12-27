@@ -1,4 +1,4 @@
-# 22 Architectural patterns: reusable solutions to recurring system-level problems
+# 23 Architectural patterns: reusable solutions to recurring system-level problems
 
 > Information reflects December 2026. **Web-checked (Dec 2026):** the Azure Architecture Center cloud design patterns catalog presents its patterns as technology-agnostic, usable on Azure, other clouds, on-premises and hybrid. It frames patterns against the fallacies of distributed computing (the network is reliable, latency is zero, bandwidth is infinite), and a *Rate Limiting* pattern article was added in June 2026. Pattern names follow that catalog where one exists. Items tagged (for example Transactional Outbox, Inbox, BFF variants) come from the wider literature. No prices or limits are quoted; numbers in code are illustrative placeholders.
 
@@ -47,7 +47,7 @@ Architecture rarely invents new solutions. It **recognises a recurring problem a
 | **Cache-Aside** | Repeated reads are slow or costly | Read cache first. On a miss load from the store and populate the cache | Azure Managed Redis, HybridCache | Stale data, stampedes (see [05](05-Caching-Eviction-and-CDNs.md)) |
 | **CQRS** | Reads and writes have different shapes and loads | Separate the write model (commands) from the read model (queries) | Write to SQL, read from Cosmos DB or AI Search | Eventual consistency. More moving parts. Do not apply to simple CRUD |
 | **Event Sourcing** | Need a full history, audit, or time-travel | Store the *sequence of events* as the source of truth. Rebuild state by replay | Cosmos DB change feed, Event Hubs, event stores | Complex queries and schema evolution of old events |
-| **Materialized View** | Queries are expensive to compute on the fly | Precompute a view shaped for the query | Synapse or Fabric, SQL indexed views, Cosmos DB | View lag and rebuild cost |
+| **Materialized View** | Queries are expensive to compute on the fly | Precompute a view shaped for the query | Fabric, SQL indexed views, Cosmos DB | View lag and rebuild cost |
 | **Sharding** | One data store cannot hold or serve the load | Split data across partitions by a key | Cosmos DB partition key, Elastic Database | Hot partitions, cross-shard queries (see [11](11-Sharding-Partitioning-and-Consistent-Hashing.md)) |
 | **Index Table** | Queries filter on fields that are not the key | Create tables indexed by the other fields | Secondary tables in Storage or Cosmos | Keeping indexes in sync |
 | **Claim Check** | Messages too large for the broker | Store the payload elsewhere, send a reference | Blob Storage + Service Bus | Orphaned blobs. Access control to the payload |

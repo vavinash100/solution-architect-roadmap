@@ -180,7 +180,7 @@ When a scenario uses Azure names, be ready with these equivalents.
 
 **Weak answer:** Claims to have no mistakes.
 
-**Study:** [21 Solution Architect Practice: Solution Architect Interview Preparation](../21%20Solution%20Architect%20Practice/12-Solution-Architect-Interview-Preparation.md)
+**Study:** [15 Solution Architect Practice: Solution Architect Interview Preparation](../21%20Solution%20Architect%20Practice/15-Solution-Architect-Interview-Preparation.md)
 
 </details>
 

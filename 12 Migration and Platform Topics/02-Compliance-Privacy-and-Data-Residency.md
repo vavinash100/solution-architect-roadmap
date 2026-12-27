@@ -39,6 +39,20 @@ flowchart LR
 
 </details>
 
+### In short: four rule sets an architect meets
+This is orientation, not legal advice. Confirm with legal or compliance staff.
+
+| Rule set | Covers | Design effect |
+|---|---|---|
+| **DPDP Act 2023 and Rules 2025 (India)** | Digital personal data | Clear notice and consent, easy withdrawal, erasure, security safeguards, breach notice to people and to the Data Protection Board, parental consent for under-18s |
+| **GDPR (EU)** | Personal data of people in the EU | Legal basis, rights requests, impact assessment, notice to the regulator within 72 hours of becoming aware of a reportable breach |
+| **PCI DSS** | Payment card data | Do not store card data if a provider can; separate and log what remains |
+| **HIPAA (US)** | Health information | Signed agreement with suppliers (BAA), least access, audit trail |
+
+**DPDP dates.** The Rules were notified in November 2025 and start in phases: the Board first, consent managers from November 2026, and the main duties for organisations from **May 2027**. A detailed breach report to the Board is due within 72 hours. Systems being designed now should therefore include consent records, erasure and breach reporting.
+
+**Reusable building blocks:** a data map, a consent record (who, what, when, version), an erase job that also covers copies and search indexes, retention per data type, and a rehearsed breach process.
+
 ## 7. Need and when to use it
 At design start for regulated data; retrofitting is expensive.
 

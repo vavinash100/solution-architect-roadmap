@@ -46,7 +46,7 @@ Use for interviews, design reviews and RFP responses. **Avoid** jumping to tools
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Autoscaling inference | Container Apps/AKS KEDA, managed endpoints | SageMaker autoscaling, EKS | Vertex autoscaling, GKE | KServe, Ray Serve |
+| Autoscaling inference | Container Apps/AKS KEDA, managed endpoints | SageMaker autoscaling, EKS | Vertex AI autoscaling, GKE | KServe, Ray Serve |
 | Queues for long jobs | Service Bus, Storage Queues | SQS | Pub/Sub, Cloud Tasks | Kafka, RabbitMQ |
 | Caching | Azure Managed Redis, CDN | ElastiCache, CloudFront | Memorystore, Cloud CDN | Redis, Varnish |
 

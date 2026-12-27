@@ -53,7 +53,7 @@ Any system using ML or LLMs, especially with tools, private data or user-generat
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open-source |
 |---|---|---|---|---|
-| AI platform | Microsoft Foundry (Azure OpenAI/models, agents) | Amazon Bedrock, SageMaker | Vertex AI | Hugging Face, self-hosted |
+| AI platform | Microsoft Foundry (Azure OpenAI/models, agents) | Amazon Bedrock, SageMaker | Gemini Enterprise Agent Platform (formerly Vertex AI) | Hugging Face, self-hosted |
 | Content safety / guardrails | Azure AI Content Safety, Prompt Shields, Foundry guardrails | Bedrock Guardrails | Vertex AI safety filters, Model Armor (verify) | NeMo Guardrails, Llama Guard |
 | AI posture | Defender for Cloud AI workloads (verify) | Security Hub, Bedrock monitoring | Security Command Center AI (verify) | Garak, PyRIT |
 

@@ -1,4 +1,4 @@
-# 17 Azure governance in depth: management groups, Azure Policy, RBAC, and how Resource Manager actually works
+# 15 Azure governance in depth: management groups, Azure Policy, RBAC, and how Resource Manager actually works
 
 > Information reflects December 2026. Written from the Azure Resource Manager, Azure Policy and RBAC models, which are stable; policy aliases, built-in definitions, preview features and portal names change and are marked "verify". No prices or limits are stated. Deepens [02 Landing zones and governance](02-Azure-Landing-Zones-and-Governance.md).
 

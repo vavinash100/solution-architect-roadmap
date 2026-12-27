@@ -57,12 +57,12 @@ stateDiagram-v2
 | Capability | Azure | AWS | GCP | Other |
 |---|---|---|---|---|
 | Client resilience library | Microsoft.Extensions.Resilience / Polly | Resilience4j, SDK retries | same | Resilience4j, Hystrix (legacy) |
-| Mesh-level breaking | Istio-based service mesh add-on for AKS, Dapr resiliency policies | App Mesh (verify status), Istio | Cloud Service Mesh | Istio, Linkerd, Envoy |
+| Mesh-level breaking | Istio-based service mesh add-on for AKS, Dapr resiliency policies | ECS Service Connect, VPC Lattice, Istio | Cloud Service Mesh | Istio, Linkerd, Envoy |
 | Backup | Azure Backup, SQL automated backups, Blob soft delete | AWS Backup | Backup and DR Service | Velero |
 | Cross-region DR | Azure Site Recovery, failover groups, Front Door | Elastic Disaster Recovery, Route 53 ARC | Cloud DR, multi-region LB | custom |
 | Chaos testing | Azure Chaos Studio | AWS Fault Injection Service | (use Litmus/Chaos Mesh) | Chaos Mesh, Litmus |
 
-AWS App Mesh has had a published end-of-support plan (verify before relying on it).
+AWS ended support for App Mesh on 30 September 2026: use ECS Service Connect or VPC Lattice.
 
 ## 9. How to use it (hands-on, Azure first)
 1. Add a breaker with the standard handler (.NET):
@@ -201,6 +201,6 @@ flowchart LR
 
 ## 18. Gaps identified and filled
 **Also covered:** Strategy ladder, chaos, backup immutability, library config.
-**Verify:** App Mesh support status; Chaos Studio fault names.
+**Verify:** Chaos Studio fault names.
 
 **See also:** [DotNET on Azure 04](../03%20DotNET%20on%20Azure/04-Resilience-Observability-and-Configuration-on-Azure.md) for the standard resilience handler in .NET.

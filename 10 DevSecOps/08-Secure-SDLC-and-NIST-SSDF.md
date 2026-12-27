@@ -125,8 +125,8 @@ Pick a target from OWASP SAMM scoring instead of guessing.
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Source control and code review | GitHub or Azure Repos with branch policies and CODEOWNERS | CodeCommit-compatible Git (verify availability) or GitHub with AWS integrations | Cloud Source Repositories (verify) or GitHub/GitLab | GitLab, Bitbucket |
-| SAST, secrets, dependency scanning | GitHub Advanced Security (CodeQL, secret scanning, Dependabot), Defender for Cloud DevOps security | Amazon Inspector, CodeGuru Security (verify), GitHub integrations | Artifact Analysis, Security Command Center, third-party scanners | SonarQube, Semgrep, Snyk, Trivy, Gitleaks, OWASP Dependency-Check |
+| Source control and code review | GitHub or Azure Repos with branch policies and CODEOWNERS | CodeCommit-compatible Git (verify availability) or GitHub with AWS integrations | Cloud Source Repositories (closed to new customers) or GitHub/GitLab | GitLab, Bitbucket |
+| SAST, secrets, dependency scanning | GitHub Advanced Security (CodeQL, secret scanning, Dependabot), Defender for Cloud DevOps security | Amazon Inspector, GitHub integrations | Artifact Analysis, Security Command Center, third-party scanners | SonarQube, Semgrep, Snyk, Trivy, Gitleaks, OWASP Dependency-Check |
 | Threat modelling | Microsoft Threat Modeling Tool, STRIDE | AWS threat modelling guidance (verify), Threat Composer | Google threat modelling guidance (verify) | OWASP Threat Dragon, IriusRisk, pytm |
 | Pipeline and policy gates | Azure Pipelines or GitHub Actions + environments with approvals, Azure Policy | CodePipeline/CodeBuild, Service Control Policies, AWS Config | Cloud Build, Cloud Deploy, Organisation Policy | Open Policy Agent, Kyverno, Conftest |
 | Artefact signing and provenance | Azure Container Registry with signing (Notation, verify), GitHub artifact attestations | AWS Signer, ECR signing (verify) | Binary Authorization, Artifact Registry attestations | Sigstore cosign, SLSA generators, in-toto |

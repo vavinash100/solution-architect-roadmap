@@ -47,7 +47,7 @@ Use ML when rules are too complex to write, data exists, and an error rate is to
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| ML platform | Azure Machine Learning | SageMaker | Vertex AI | MLflow, Kubeflow |
+| ML platform | Azure Machine Learning | SageMaker | Gemini Enterprise Agent Platform (formerly Vertex AI) | MLflow, Kubeflow |
 | Notebooks | Azure ML notebooks, Fabric | SageMaker Studio | Vertex Workbench | Jupyter, Colab |
 | Prebuilt AI APIs | Azure AI Services (Vision, Language, Speech) | Rekognition, Comprehend, Transcribe | Vision AI, Natural Language API | Hugging Face |
 | Experiment tracking | Azure ML + MLflow | SageMaker Experiments | Vertex Experiments | MLflow, Weights & Biases |
