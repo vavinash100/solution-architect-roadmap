@@ -1,6 +1,6 @@
 # 06 Testing AI agents with evals: from reading traces to a release gate
 
-> Information reflects December 2026. Azure first. Product names, evaluator names and preview labels change quickly: items marked "verify" were not run against a live service. The Python examples in section 9 use a pretend agent with no AI model and were run as written. **[Added]** topic. It takes topic ideas from Aparna Soneja's guide on testing agents (December 2026) and from the sources in section 17; the text, example and code here are original.
+> Information reflects December 2026. Azure first. Product names, evaluator names and preview labels change quickly: items marked "verify" were not run against a live service. The Python examples in section 9 use a pretend agent with no AI model and were run as written. It takes topic ideas from Aparna Soneja's guide on testing agents (December 2026) and from the sources in section 17; the text, example and code here are original.
 
 [05 AI evals](05-AI-Evals-Azure-AWS-GCP-Ragas-DeepEval.md) answers *which tools measure quality*. This document answers *what should I test, and can I trust the score*.
 

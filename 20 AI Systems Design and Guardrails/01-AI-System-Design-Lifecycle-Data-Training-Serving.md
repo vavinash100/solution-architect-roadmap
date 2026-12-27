@@ -1,6 +1,6 @@
 # 01 AI system design: lifecycle, data, training and serving
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Design the end-to-end ML system: data, training, validation, deployment, monitoring.
@@ -14,7 +14,7 @@
 [AI and ML Foundations 05 MLOps](../14%20AI%20and%20ML%20Foundations/05-Data-Science-Workflow-and-MLOps.md); [System Design 03](../05%20System%20Design%20Concepts/03-Scalability-and-Load-Balancing.md).
 
 ## 4. Why
-[From source] Notes cover data pipelines, model training pipeline, validation, deployment, monitoring and feedback, serving and inference architecture, edge inference. **[Added]** Interviewers and customers judge the system, not only the model.
+This document covers data pipelines, model training pipeline, validation, deployment, monitoring and feedback, serving and inference architecture, edge inference. Interviewers and customers judge the system, not only the model.
 
 ## 5. What it is
 **Plain language.** The blueprint of everything around a model so it works reliably for real users.
@@ -114,4 +114,4 @@ Feature data privacy; authenticated endpoints; model and prediction logs may con
 - Google 'Machine Learning Design Patterns' (book, verify)
 
 ## 18. Gaps identified and filled
-**[From source]** pipeline stages, serving, edge. **[Added]** SLAs, fallback, patterns.
+**Also covered:** SLAs, fallback, patterns.

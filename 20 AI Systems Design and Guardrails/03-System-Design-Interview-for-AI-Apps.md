@@ -1,6 +1,6 @@
 # 03 System design for AI apps: scaling, caching, deployment and interview guide
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Apply a repeatable interview framework to AI system design questions.
@@ -14,7 +14,7 @@
 [02 Components](02-LLM-and-Agentic-System-Components.md); [System Design 01 requirements](../05%20System%20Design%20Concepts/01-Requirements-and-Trade-offs.md).
 
 ## 4. Why
-[From source] The 20-section notes include LLM app architecture, prompt/chunking/vector DB design, model deployment and scaling, agents, tool calling, observability, cost, and an interview guide. **[Added]** Real architect interviews and RFP reviews use the same structure.
+The 20-section notes include LLM app architecture, prompt/chunking/vector DB design, model deployment and scaling, agents, tool calling, observability, cost, and an interview guide. Real architect interviews and RFP reviews use the same structure.
 
 ## 5. What it is
 **Plain language.** A step-by-step way to answer 'design an AI product' without missing parts.
@@ -112,4 +112,4 @@ Authentication, tenant isolation, prompt-injection defences, PII redaction, audi
 - Azure Architecture Center AI guidance (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** AI app design topics and interview guide. **[Added]** estimation method, case studies.
+**Also covered:** estimation method, case studies.

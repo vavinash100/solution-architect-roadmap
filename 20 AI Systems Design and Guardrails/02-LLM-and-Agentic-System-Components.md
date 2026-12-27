@@ -1,6 +1,6 @@
 # 02 LLM and agentic system components deep dive
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Name and design each component of an LLM application.
@@ -14,7 +14,7 @@
 [01 AI system design](01-AI-System-Design-Lifecycle-Data-Training-Serving.md); [AI Solution Architecture 01–02](../19%20AI%20Solution%20Architecture/01-LLM-Application-Architecture-and-RAG.md).
 
 ## 4. Why
-[From source] Notes list components: API gateway, orchestrator, LLM service, memory, vector database, external tools, observability, authentication, fault tolerance, security and privacy. **[Added]** An architect needs a reusable component map and the failure mode of each.
+This document covers components: API gateway, orchestrator, LLM service, memory, vector database, external tools, observability, authentication, fault tolerance, security and privacy. An architect needs a reusable component map and the failure mode of each.
 
 ## 5. What it is
 **Plain language.** The parts list of an AI application and what each part protects against.
@@ -115,4 +115,4 @@ JWT/OAuth/SSO authentication, per-user quotas, encrypted memory, redaction befor
 - OpenTelemetry GenAI semantic conventions (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** component list. **[Added]** failure modes, gateway/caching patterns, mapping.
+**Also covered:** failure modes, gateway/caching patterns, mapping.

@@ -1,6 +1,6 @@
 # 05 AI evals: Azure AI Evaluation SDK, Foundry evaluations, AWS and GCP equivalents, Ragas and DeepEval
 
-> Information reflects December 2026. Evaluation tooling changes quickly: SDK versions, preview labels and metric names below are a sketch. Check each vendor's current documentation ("verify") before relying on a name or a feature. No prices or limits are stated: check current pricing. **[Added]** topic, written from current vendor documentation. Azure first.
+> Information reflects December 2026. Evaluation tooling changes quickly: SDK versions, preview labels and metric names below are a sketch. Check each vendor's current documentation ("verify") before relying on a name or a feature. No prices or limits are stated: check current pricing. Azure first.
 
 ## 1. Title and learning goals
 - Explain what an "eval" is and why AI applications need them the way normal software needs tests.
@@ -230,9 +230,9 @@ flowchart TB
 - Related here: [RAG types](../17%20RAG%20and%20Vector%20Databases/README.md), [AI guardrails](04-AI-Guardrails-Architecture-and-Implementation.md), [Securing AI agents](../15%20AI%20Security/07-Securing-AI-Agents.md).
 
 ## 18. Gaps identified and filled
-- **[Added]** Whole topic: evals were not covered earlier.
-- **[Added]** Cloud mapping for Azure, AWS and GCP plus open source, with a decision guide.
-- **[Added]** RAG failure diagnosis table and CI plus production evaluation architecture.
+- **Also covered:** evals were not covered earlier.
+- **Also covered:** Cloud mapping for Azure, AWS and GCP plus open source, with a decision guide.
+- **Also covered:** RAG failure diagnosis table and CI plus production evaluation architecture.
 - Not verified here: exact current metric lists on AWS and GCP, agent-evaluation maturity outside Azure, and preview status of individual Foundry features. Marked "verify".
 
 **Self-review checklist:** 18 sections present ☑ diagrams labelled ☑ acronyms defined ☑ no prices or limits invented ☑ no secrets in examples ☑ unverified links marked "verify" ☑ date stated (December 2026) ☑

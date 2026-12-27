@@ -1,6 +1,6 @@
 # 04 AI guardrails: architecture and implementation
 
-> Information reflects December 2026. Source: your study-note PDFs; items from them are tagged **[From source]**, my additions **[Added]**. Azure first.
+> Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
 - Define guardrails and their categories.
@@ -14,7 +14,7 @@
 [02 Components](02-LLM-and-Agentic-System-Components.md); [AI Security 06](../15%20AI%20Security/06-OWASP-LLM-Top-10-and-Prompt-Injection.md).
 
 ## 4. Why
-[From source] Notes cover what guardrails are, goals, categories (safety, security, privacy, compliance, quality), workflow, architecture, implementation in Python, policies, input vs output guardrails, evaluation, deployment, monitoring and best practices. **[Added]** Guardrails reduce risk but do not replace access control or least privilege.
+This document covers what guardrails are, goals, categories (safety, security, privacy, compliance, quality), workflow, architecture, implementation in Python, policies, input vs output guardrails, evaluation, deployment, monitoring and best practices. Guardrails reduce risk but do not replace access control or least privilege.
 
 ## 5. What it is
 **Plain language.** Checks before and after the model that block or fix unsafe, private or off-topic content.
@@ -117,4 +117,4 @@ Guardrails can be bypassed (encoding tricks, multi-turn attacks): test continuou
 - OWASP LLM Top 10
 
 ## 18. Gaps identified and filled
-**[From source]** guardrail categories, architecture, implementation. **[Added]** fail-closed rule, action guardrails, red-team metrics.
+**Also covered:** fail-closed rule, action guardrails, red-team metrics.
