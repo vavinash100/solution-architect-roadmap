@@ -23,6 +23,8 @@ Perimeter security fails once attackers are inside or users work from anywhere. 
 **Plain language.** Never trust a request just because it comes from 'inside the network': check who, what device, what for, every time.
 **Technical definition.** Principles: *verify explicitly*, *use least privilege* (just-in-time/just-enough access), *assume breach* (segment, monitor, limit blast radius). Reference: NIST SP 800-207. Pillars in Microsoft's model: identities, endpoints, applications, data, infrastructure, network.
 
+**Analogy.** A castle and a hotel. The castle has a thick wall, and everyone inside is trusted. One spy is enough. In a modern hotel, your card opens your room and the gym, not other rooms, and only until Friday. **Zero trust turns the castle into a hotel.**
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/08-06-1.svg)
 
@@ -44,6 +46,29 @@ flowchart LR
 4. Microsegmentation, private endpoints, firewall egress control.
 5. Data classification, encryption, DLP.
 6. Continuous monitoring and automated response.
+
+### Walk through it: Meera from accounting works at home
+She opens the invoice system on her laptop at 21:00.
+
+| Question | Answer | Result |
+|---|---|---|
+| Who? | Meera, with a passkey | Good |
+| Which device? | Company laptop, encrypted, up to date | Good |
+| Is this normal? | Usual city, unusual time | A little more care |
+| What does she want? | Invoices, which is her job | Allowed |
+| Payment data of all customers? | Not her job | Refused |
+
+Now the same sign-in comes from an unknown device in another country, five minutes later. The password is right. The answer is still no.
+
+**Where to start?** Zero trust is a direction, not a product. A good order for most companies:
+1. Multifactor sign-in for everyone, and passkeys for administrators.
+2. Turn off old sign-in methods that cannot do this.
+3. Administrator rights only for a few hours at a time.
+4. No public addresses for databases and management.
+5. Give each application its own identity and small rights.
+6. Watch the logs, and practise an incident.
+
+The first three cost little and stop many common attacks.
 
 ## 7. Need and when to use it
 Adopt as the design principle for all new systems; migrate legacy gradually. **Avoid** treating it as a product to buy.
@@ -81,6 +106,23 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: from one laptop to everything
+1. **08:55.** An employee opens a false invoice. The attacker controls the laptop.
+2. **09:40.** The office network is flat. From the laptop, every server can be reached.
+3. **10:15.** On an old server, an administrator's password is stored in a script.
+4. **13:00.** The attacker is an administrator, switches off the backups and encrypts everything.
+
+**Where would zero trust have stopped it?**
+
+| Step | Protection |
+|---|---|
+| Laptop | Device check: this device is no longer healthy, so it gets no access |
+| Network | The laptop can reach the applications, not the servers |
+| Password in a script | Managed identities, and rights only for hours |
+| Backups | Backups that nobody can delete, with a separate administrator |
+
+No single layer is perfect. Here **any one** of the four would have made the damage much smaller. That is what *assume breach* means: plan for the day when one layer fails.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -127,6 +169,8 @@ Governance: policy exceptions with expiry and owners; metrics (MFA coverage, pri
 ## 17. Further reading
 - NIST SP 800-207
 - Microsoft Zero Trust guidance (verify)
+
+- [Zero Trust guidance center](https://learn.microsoft.com/security/zero-trust/zero-trust-overview) (Microsoft Learn, verify) and [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final) (NIST, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** ties the Auth, DevSecOps and Cloud documents into one architecture.

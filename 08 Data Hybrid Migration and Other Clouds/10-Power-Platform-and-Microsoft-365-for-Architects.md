@@ -31,6 +31,8 @@ Many internal needs are a form, an approval and a list. Building each as a custo
 | **SharePoint, Teams apps** | Documents and in-Teams experiences |
 | **Declarative agents** | Microsoft 365 Copilot shaped by your instructions, knowledge and actions |
 
+**Analogy.** A company kitchen. Everyone may cook something small there, and that is good. But if the whole company eats from one person's private pot, someone must ask who will cook when that person is on holiday.
+
 ## 6. How it works
 ![Animated diagram: Where low code fits](../images/08-10-1.svg)
 
@@ -43,6 +45,19 @@ flowchart LR
     G[Guardrails: environments, data policies] -.-> P & F
 ```
 </details>
+
+### Walk through it: low code or real code?
+The finance team wants an app for travel expenses. Ask five questions:
+
+| Question | Low code fits | Your own code fits |
+|---|---|---|
+| Who uses it? | 50 colleagues | 100,000 customers |
+| How complex are the rules? | Ten simple ones | Hundreds that change often |
+| Which systems? | Microsoft 365, a list, an approval | Many, with high load |
+| How bad is one day of downtime? | Annoying | Expensive |
+| Who will look after it? | Finance, with some help from IT | A development team |
+
+Many good answers are mixed: a Power App as the screen, and an API built by developers for the difficult rules.
 
 ## 7. Need and when to use it
 | Situation | Choose |
@@ -69,6 +84,13 @@ flowchart LR
 
 ## 10. Architecture patterns and a reference scenario
 **Fusion team:** business makers build the screens and developers own the APIs. **Reference scenario:** travel requests use a Power App on Dataverse. An Azure Function calculates the policy rules. Approval arrives in Teams.
+
+### Worked failure walkthrough: the app that left with its author
+1. **What happened.** An employee built an app for shift planning, in her own account. After a year, 300 people used it every day. Nobody in IT knew it.
+2. **Signal.** She left the company. On Monday her account was disabled, and the app stopped with it.
+3. **Contain.** An administrator takes over the ownership of the app and its flows, and signs the connections in again.
+4. **Fix.** Move it to its own production environment, as a *solution*, with connections that belong to a service account and with two owners.
+5. **Prevent.** A monthly list of apps with more than 20 users. Whoever appears on it receives help, not a punishment. Otherwise people will hide their apps.
 
 ## 11. Well-Architected view
 - **Reliability:** plan for request limits and failed runs.
@@ -110,6 +132,8 @@ Who owns the app in two years? What happens if it stops for a day? What data lea
 
 ## 17. Further reading
 - Microsoft Learn: Power Platform adoption guidance (verify); Microsoft Graph documentation (verify)
+
+- [Power Platform landing zones and adoption guidance](https://learn.microsoft.com/power-platform/guidance/adoption/methodology) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.

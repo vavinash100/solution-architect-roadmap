@@ -23,6 +23,8 @@ Enterprises run dozens of systems (ERP, CRM, legacy, SaaS). Integration is often
 **Plain language.** Making separate systems exchange data and trigger each other reliably.
 **Technical definition.** Styles: synchronous API, asynchronous messaging, event notification, batch file/ETL, data replication. Patterns: *content-based router*, *splitter/aggregator*, *message translator*, *canonical data model*, *claim check*, *anti-corruption layer*, *strangler fig*, *saga* ([Data ownership, saga and CQRS](../06%20Integration%20and%20Microservices/10-Data-Ownership-Saga-and-CQRS.md)).
 
+**Analogy.** Ways to reach a colleague: a phone call (**API**: an answer now, but both must be free), a letter in the box (**message**: read later, not lost), a notice on the board (**event**: whoever is interested reads it), and a moving van (**batch file**: a lot at once, once a day).
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/08-03-1.svg)
 
@@ -44,6 +46,24 @@ flowchart LR
 3. Define message contracts and versioning; avoid point-to-point sprawl.
 4. Add reliability: retries, idempotency, dead-letter queues, monitoring.
 5. Secure and govern: managed identities, API policies, catalogue.
+
+### Walk through it: one new order, four systems
+An order must reach the warehouse, the accounting system, the customer system and the newsletter.
+
+| Receiver | Needs | Style |
+|---|---|---|
+| Warehouse | Quickly, and never lost | Message in a queue |
+| Accounting | Once a day, complete | File at night |
+| Customer system | Soon | Subscribes to the event "order placed" |
+| Newsletter | It does not matter much | Subscribes to the same event |
+
+The order service sends **one** event. It does not know who listens. When a fifth system comes, nothing changes in the order service.
+
+**Compare the old way:** the order service calls all four, one after the other. If accounting is down, nobody can order.
+
+**When systems speak differently.** The old warehouse calls a customer `KUNNR`, with ten digits. Put a small **translator** (an anti-corruption layer) in between, so that this strange word does not spread through your own code.
+
+**How many connections?** Ten systems that all talk to each other directly can need 45 connections. With a shared broker it is ten.
 
 ## 7. Need and when to use it
 Use iPaaS/workflows for SaaS and business-process integration; messaging for decoupling; APIs for real-time queries. **Avoid** a heavyweight central bus for trivial integrations, and database-level integration across systems.
@@ -79,6 +99,14 @@ flowchart LR
 ```
 
 </details>
+
+### Worked failure walkthrough: the orders that disappeared
+1. **What happened.** The warehouse complained about 23 missing orders. The shop's system said that all of them had been sent.
+2. **Look in the dead-letter queue.** All 23 are there, since Thursday.
+3. **Why.** On Thursday the shop began to allow notes with emoji. The warehouse system refused them. After ten attempts the broker moved the messages aside, as designed. **Nobody was watching that queue.**
+4. **Contain.** Pack these 23 orders by hand.
+5. **Fix.** Remove characters that the warehouse cannot read, in the translator. Then send the 23 again. This is safe only because the warehouse ignores an order number that it already knows.
+6. **Prevent.** An alert for the **first** message in every dead-letter queue, an owner for each queue, and a tested way to send messages again.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -125,6 +153,8 @@ Least-privilege identities per connector; validate inbound payloads; encrypt B2B
 ## 17. Further reading
 - 'Enterprise Integration Patterns' (Hohpe, Woolf)
 - Azure Architecture Center: integration (verify)
+
+- [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/) by Hohpe and Woolf (verify) and [Integration architecture design](https://learn.microsoft.com/azure/architecture/integration/integration-start-here) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

@@ -23,6 +23,14 @@ Pay-per-use and scale-to-zero reduce idle cost and operations for spiky or event
 **Plain language.** Code that runs only when something happens, with the platform managing servers.
 **Technical definition.** *Functions-as-a-service* with triggers and bindings; *Event Grid* (reactive discrete events); *Service Bus* (reliable messaging); *Event Hubs* (streams); *Durable Functions* (stateful orchestration); *Container Apps* scale rules (KEDA) and jobs.
 
+**Analogy.** A taxi and your own car. The taxi (*serverless*) costs nothing while you do not use it, and it may take a moment to arrive. Your own car is always there, and you pay for it even in the garage. If you drive all day, the car is cheaper.
+
+| Good fit | Poor fit |
+|---|---|
+| Work that comes and goes | Steady, heavy load all day |
+| Short steps, started by an event | One calculation that runs for hours |
+| Small teams without server experience | An answer that must always come within 20 ms |
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/08-04-1.svg)
 
@@ -41,6 +49,19 @@ flowchart LR
 3. Function is stateless; state lives in storage/DB.
 4. Failures retry; poison messages go to dead-letter.
 5. Durable Functions model long workflows (fan-out/fan-in, human approval, timers).
+
+### Walk through it: a picture is uploaded
+A shop employee uploads a photo of a new book.
+
+1. The photo arrives in Blob Storage. That is the **event**.
+2. Event Grid tells the function: "new file, at this address".
+3. A function starts, reads the photo and creates three smaller sizes.
+4. It writes them to storage and ends. Nothing runs any more, and nothing costs any more.
+5. On Monday someone uploads 5,000 photos. The platform starts many copies at the same time.
+
+Step 5 is the strength and also the danger. **If each copy opens a connection to a small database, the database breaks.** So limit how many run at once, or put a queue in between.
+
+**When several steps belong together,** such as "charge the card, reserve the stock, send the mail, and wait for approval above 50,000", use Durable Functions. They remember where they are, even after a restart.
 
 ## 7. Need and when to use it
 Use for spiky, event-driven, glue and background tasks. **Avoid** for long-running CPU-heavy jobs, steady high-throughput services (cost), or when strict low latency cannot tolerate cold starts without mitigation.
@@ -78,6 +99,15 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: the function that called itself
+1. **What happened.** A function reacted to every new file in a container, made the photo smaller, and saved the result **in the same container**. The new file was an event again.
+2. **Signal.** In twenty minutes there were 300,000 files, and the cost alert fired.
+3. **Contain.** Stop the function app. Do this first, before you look for the reason.
+4. **Fix.** Write results to another container.
+5. **Prevent.** Set a maximum number of instances and a budget alert with several levels. Ask in every review: "Can the output of this function start it again?"
+
+**A second failure: the poison message.** One message with a wrong date failed, was tried again, failed, and so on, and the others behind it waited. **Fix:** after a few attempts it goes to the dead-letter queue, with an alert, and the rest continues.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -122,6 +152,8 @@ Function keys are not strong auth: use Entra ID/APIM; least-privilege identities
 ## 17. Further reading
 - Azure Functions documentation (verify)
 - Azure Architecture Center: event-driven architecture style
+
+- [Azure Functions best practices](https://learn.microsoft.com/azure/azure-functions/functions-best-practices) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled
 

@@ -23,6 +23,16 @@ Fraud checks, telemetry, personalisation and operational dashboards need seconds
 **Plain language.** Processing events as they arrive instead of in nightly batches.
 **Technical definition.** *Event streaming*: an append-only, partitioned, replayable log (Kafka, Event Hubs). Processing: windows (tumbling, hopping, sliding), watermarks for late events, stateful aggregation, joins, sinks.
 
+**Analogy.** A river and a lake. A nightly report is a lake: everything is there, and you look at it in peace. A stream is a river: it never stops, you see each drop once as it passes, and you decide what to do **now**.
+
+**Queue or stream?**
+
+| | Queue (Service Bus) | Stream (Event Hubs, Kafka) |
+|---|---|---|
+| A message is | A task: do this once | A fact: this happened |
+| After reading | It is removed | It stays for days; others can read it too |
+| Example | "Send this receipt" | "The page was viewed" |
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/08-02-1.svg)
 
@@ -40,6 +50,19 @@ flowchart LR
 3. Process with windows and watermarks; handle duplicates (idempotent sinks).
 4. Write to lake (history) and to a serving store (fast reads).
 At-least-once delivery is the norm; 'exactly-once' needs idempotent or transactional sinks.
+
+### Walk through it: which books are popular right now?
+The shop wants to show the most viewed books of the last minute.
+
+1. **Send.** Each page view becomes a small event: `{"book":"B7","time":"10:00:12"}`.
+2. **Split.** The stream has four partitions, and the key is the book. All events for B7 land in the same partition, in order.
+3. **Group in time.** A *tumbling window* is a box of one minute: 10:00 to 10:01, then 10:01 to 10:02. Count the events in each box.
+4. **Wait for latecomers.** A phone was in a tunnel, and its event from 10:00:50 arrives at 10:01:20. A **watermark** says how long to wait, for example 30 seconds. After that the box is closed.
+5. **Write the result** to a cache for the page, and keep the raw events in cheap storage.
+
+**Event time or arrival time?** Use the time when it happened. If you count by arrival, a phone network problem looks like a sudden wave of interest.
+
+**Do you really need a stream?** If someone looks at the report every morning, a nightly job is simpler and cheaper. Ask: "What would you **do** differently if you knew it within a minute?"
 
 ## 7. Need and when to use it
 Use for sub-minute freshness, event-driven integration, replay. **Avoid** when daily batch is acceptable (simpler, cheaper).
@@ -78,6 +101,15 @@ flowchart LR
 ```
 
 </details>
+
+### Worked failure walkthrough: the counter that counted twice
+1. **What happened.** The program that counts sales was restarted during an update. That evening the total was 4 percent too high.
+2. **Why.** It had handled 500 events but had not yet saved its position. After the restart it read the same 500 again.
+3. **Signal.** The stream's total does not match the database of orders.
+4. **Fix.** Do not add to a number. Write each sale with its event id, so that a repeated event replaces itself. Work out the total from these rows.
+5. **Prevent.** Assume that every event can arrive twice. Test it: stop the program in the middle and compare the results. Compare the stream with the source every night.
+
+**A second failure: falling behind.** One slow step made the reader later and later. After three days the oldest events were deleted before anyone had read them. **Fix:** an alert on the **delay** of the reader, and a retention time longer than your longest weekend.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -123,6 +155,8 @@ Authenticate producers; encrypt; PII in events; retention policy aligned with pr
 ## 17. Further reading
 - Azure Event Hubs docs (verify)
 - Kleppmann, 'Designing Data-Intensive Applications' (book)
+
+- [Azure Stream Analytics window functions](https://learn.microsoft.com/azure/stream-analytics/stream-analytics-window-functions) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

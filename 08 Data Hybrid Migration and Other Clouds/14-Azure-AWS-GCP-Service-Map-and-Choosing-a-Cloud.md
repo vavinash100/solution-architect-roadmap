@@ -23,6 +23,8 @@ Solution Architects are asked 'why this cloud?' and must translate between teams
 **Plain language.** A Rosetta stone for cloud services.
 **Technical definition.** Mapping by category plus decision criteria: existing estate, skills, regulatory regions, service fit, ecosystem, commercial terms, exit cost.
 
+**Analogy.** Languages. A dictionary gives you the word, but not the grammar. "Azure Functions is Lambda" helps you in a conversation. It does not tell you that the limits, the triggers and the prices are different.
+
 ## 6. How it works
 Decision flow:
 ![Animated diagram: 6. How it works](../images/08-14-1.svg)
@@ -41,6 +43,21 @@ flowchart TD
 ```
 
 </details>
+
+### Walk through it: a customer asks, "Which cloud?"
+A hospital group with 60 IT employees wants to move. Do not start with the clouds. Start with the hospital.
+
+| Question | Their answer | It speaks for |
+|---|---|---|
+| What do your people know? | Windows, SQL Server, Active Directory | Azure |
+| Which contracts exist? | A Microsoft agreement | Azure |
+| Where must data stay? | In the country | Whoever has a region there |
+| What is special? | Image analysis with a tool that a vendor offers only on AWS | AWS for this part |
+| How would you leave? | "We never thought about it" | A talk about exit costs |
+
+**Weigh the answers.** Give each question a weight before you give points. If you do it afterwards, you will only prove what you already wanted. Then test the top two for one week with **your** riskiest part, not with a demo.
+
+**One cloud or several?** One is the normal case: fewer skills to learn, one bill, one security model. A second cloud makes sense for a clear reason, such as a special service or a company that you bought. "To be independent" is rarely worth it: you pay with double knowledge, every day.
 
 ## 7. Need and when to use it
 Use for cloud selection, migration planning and cross-team conversations. **Avoid** multi-cloud 'for resilience' without a concrete requirement: it multiplies cost and complexity.
@@ -88,6 +105,13 @@ flowchart TB
 </details>
 Reduce lock-in with open protocols, but accept managed-service lock-in where the value is higher than the exit cost.
 
+### Worked failure walkthrough: the design that ran everywhere and nowhere well
+1. **What happened.** To avoid lock-in, a company used only what all three clouds offer: virtual machines and its own databases on them.
+2. **Two years later** four people were busy with patches, backups and failovers, work that a managed database does by itself. New features were late.
+3. **Then a second look:** in all this time, nobody had seriously thought about changing the cloud.
+4. **Fix.** Sort by the cost of leaving. *Cheap to leave:* containers, PostgreSQL, OpenTelemetry. Use them freely. *Expensive to leave:* a special database with its own data model. Use it only where it brings a lot, behind an interface of your own.
+5. **Prevent.** Write an exit plan of one page: how do we get our data out, how long does it take, and what must be rewritten? Often this answer is enough, and you can use managed services with a good conscience.
+
 ## 11. Well-Architected view
 | Pillar | Effect |
 |---|---|
@@ -130,6 +154,8 @@ Different IAM models; keep consistent least privilege, logging and key custody p
 ## 17. Further reading
 - Microsoft Learn: Azure for AWS professionals (verify)
 - Google Cloud: compare AWS and Azure services to Google Cloud (verify)
+
+- [Azure for AWS professionals](https://learn.microsoft.com/azure/architecture/aws-professional/) and [Azure for Google Cloud professionals](https://learn.microsoft.com/azure/architecture/gcp-professional/) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

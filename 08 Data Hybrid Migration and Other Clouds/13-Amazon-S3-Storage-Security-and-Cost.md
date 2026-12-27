@@ -23,6 +23,8 @@ S3 topics covered: storage classes, lifecycle JSON, access control, encryption, 
 **Plain language.** Unlimited file-like storage in buckets, with tiers that trade price for access speed.
 **Technical definition.** Object storage (key → object + metadata), 11-nines durability design, strong read-after-write consistency, versioning, lifecycle transitions, replication, event notifications.
 
+**Analogy.** A cloakroom for files. You hand over a file with a name (*key*) and get back exactly that file. There are no real folders: `reports/2026/jan.csv` is one long name that contains slashes. You cannot change one line inside a file. You replace the whole file.
+
 ## 6. How it works
 Storage classes (**verify current names, pricing and minimum storage durations**): Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval, Glacier Deep Archive.
 ![Animated diagram: 6. How it works](../images/08-13-1.svg)
@@ -42,6 +44,21 @@ Lifecycle rule (JSON sketch):
   "Expiration": {"Days": 365} }] }
 ```
 Security layers: IAM policies, bucket policies, Block Public Access, ACLs (disable), encryption (SSE-S3, SSE-KMS), TLS, VPC endpoints, access logs, Object Lock.
+
+### Walk through it: which class for which file?
+The shop keeps three kinds of files.
+
+| File | How often is it read? | Choice | Why |
+|---|---|---|---|
+| Product photos | All the time | Standard | Reading must be fast and free of extra fees |
+| Invoices | Often for a month, then rarely, and kept for years | Standard, then an infrequent-access class after 30 days | Cheaper to keep, a small fee to read |
+| Old logs, only for the auditors | Almost never | An archive class | Very cheap to keep; some classes take hours to read |
+| "We do not know" | | Intelligent-Tiering | AWS moves the files for you, for a small fee |
+
+**Two traps.** Cold classes have a **minimum time**: delete earlier and you pay anyway. And many tiny files can cost more in fees than they save, so pack them together first.
+
+### Who can read a file?
+Four settings decide together: the policy of the caller, the policy of the bucket, *Block Public Access*, and the encryption key. Keep *Block Public Access* on for the whole account. If something must be public, such as product photos, put CloudFront in front and leave the bucket private.
 
 ## 7. Need and when to use it
 Use S3 for backups, static content, data lakes, logs, ML datasets. **Avoid** for low-latency file-system semantics (use EFS/FSx).
@@ -80,6 +97,22 @@ flowchart LR
 ```
 
 </details>
+
+### Worked failure walkthrough: the backup that was deleted with the data
+1. **What happened.** Backups were in S3, in the same account as the live system. An attacker had stolen an administrator's keys.
+2. **They deleted** the database and then the backups, and asked for money.
+3. **Why did versioning not help?** It was on. But an administrator can also delete old versions.
+4. **What would have helped:**
+
+| Protection | Effect |
+|---|---|
+| Object Lock in compliance mode | Nobody can delete the files before the date, not even the administrator |
+| A second account for backups | Stolen keys of the first account are useless there |
+| Short-lived roles in place of keys | There is no key to steal |
+
+5. **Prevent.** Practise once a year: "The whole account is gone. Restore the shop." Measure the time.
+
+**A second failure: the surprise in the bill.** Versioning was on, with no rule for old versions. Each night a 50 GB file was replaced, and after a year 365 copies were stored. **Fix:** a lifecycle rule for *noncurrent* versions.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -126,6 +159,8 @@ Public-bucket leaks are a classic incident: enforce account-level Block Public A
 ## 17. Further reading
 - docs.aws.amazon.com/AmazonS3
 - Azure Blob lifecycle management docs (verify)
+
+- [Security best practices for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html) (AWS, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Azure/GCP mapping, security emphasis.

@@ -23,6 +23,8 @@ Many enterprises keep workloads on premises for latency, data residency, connect
 **Plain language.** Managing and connecting systems that live partly in the cloud and partly in your own sites or devices.
 **Technical definition.** *Hybrid*: on-premises plus cloud under common management (Azure Arc projects servers, Kubernetes and data services into Azure). *Edge*: compute near data sources (Azure Local, IoT Edge). *IoT*: devices → gateway → cloud ingestion (IoT Hub/MQTT) → processing.
 
+**Analogy.** A chain of shops. Head office sets the rules and wants to see the sales. But each shop must be able to sell when the phone line is dead. **The edge is the shop, and the cloud is head office.**
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/08-07-1.svg)
 
@@ -42,6 +44,25 @@ flowchart LR
 3. Local processing and store-and-forward.
 4. Central management: policy, patching, monitoring via Arc.
 5. Secure update (OTA) with rollback.
+
+### Walk through it: a cold room full of medicine
+A warehouse stores medicine that must stay between 2 and 8 degrees.
+
+1. **Sensors** measure the temperature every ten seconds.
+2. A small **computer on site** receives the values. If it is too warm for two minutes, it starts the alarm **itself**, with no internet needed.
+3. It sends one average per minute to the cloud, not every value. This saves traffic and cost.
+4. **The connection fails** for five hours. The computer keeps the values on its disk and sends them later, in the right order, with the original time.
+5. **In the cloud,** reports for the authorities, a view of all 40 sites, and a warning when a cooler slowly gets weaker.
+
+**What belongs where?**
+
+| On site | In the cloud |
+|---|---|
+| What must work without a connection | What needs data from all sites |
+| Decisions within milliseconds | Training of models, long reports |
+| Safety | History for years |
+
+**Hybrid servers.** Some servers stay in the building for years. **Azure Arc** shows them in the same portal as the cloud, with the same rules, updates and alerts.
 
 ## 7. Need and when to use it
 Use edge for low latency, bandwidth cost, offline operation, data residency. **Avoid** distributed edge estates without management automation.
@@ -76,6 +97,15 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: the update that silenced 2,000 devices
+1. **What happened.** A new version was sent to all devices at once. It contained a wrong network setting.
+2. **Signal.** The number of connected devices falls from 2,000 to zero in ten minutes.
+3. **The real problem.** Without a network they cannot receive a correction. People had to drive to 40 sites.
+4. **Fix.** Two versions on every device. It starts the new one, and if it cannot reach the cloud within five minutes, it goes back to the old one **by itself**.
+5. **Prevent.** Updates in rings: 5 devices, then 50, then one site, then all, with a day in between. Stop automatically when fewer devices report back than expected.
+
+**A second failure: one key for all.** All devices had the same password. One was stolen, and the attacker could speak for all of them. **Fix:** every device has its own certificate, and a single device can be blocked.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -122,6 +152,8 @@ OT networks need segmentation; certificate lifecycle; physical tamper risks; sec
 ## 17. Further reading
 - Azure Arc documentation (verify)
 - Azure IoT reference architecture (verify)
+
+- [Azure Arc overview](https://learn.microsoft.com/azure/azure-arc/overview) and [Azure IoT reference architecture](https://learn.microsoft.com/azure/architecture/reference-architectures/iot) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

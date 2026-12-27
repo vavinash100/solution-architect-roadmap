@@ -23,6 +23,8 @@ Many solution architects design SaaS products or internal platforms serving mult
 **Plain language.** One system serving many customers while keeping their data and performance separate.
 **Technical definition.** *Tenant*: customer organisation. Models: *silo* (dedicated stack per tenant), *pool* (shared resources, tenant ID in data), *bridge/hybrid* (shared app, separate databases or tiers).
 
+**Analogy.** Housing. *Silo:* every family has its own house. It is private and expensive, and every roof must be repaired. *Pool:* everyone shares one large flat with name labels on the shelves. It is cheap, and one missing label is a problem. *Bridge:* an apartment building with a shared entrance and private flats.
+
 ## 6. How it works
 | Model | Isolation | Cost per tenant | Operations | Use |
 |---|---|---|---|---|
@@ -49,6 +51,21 @@ flowchart TB
 3. Control noisy neighbours (quotas, throttling, queues per tenant tier).
 4. Automate onboarding (infrastructure + config + identity).
 5. Meter usage and cost per tenant.
+
+### Walk through it: the shop sells its software to other shops
+The software is good, and other bookshops want to use it. There are 200 small shops and one large chain.
+
+1. **Who is calling?** Every sign-in token holds the shop's id. The program reads it from the token, and **never** from an address or a form, because those can be changed.
+2. **Put the id on every row,** and let the **database** enforce the rule. If a developer forgets the filter, the database still returns nothing from other shops.
+```sql
+EXEC sp_set_session_context @key = N'tenant_id', @value = @tenantId, @read_only = 1;
+-- from now on, the security policy shows only this tenant's rows
+```
+3. **The large chain** wants its own database and its own encryption key. It gets both, for a higher price. The program looks up in the *tenant catalogue* which database to use.
+4. **Fair use.** Each shop may make a limited number of calls per minute, depending on its plan.
+5. **New customers** are created by a script in minutes, not by hand in days.
+
+**Start with the pool,** and keep the way to a separate database open from the first day. Moving one customer out later is normal. Building 200 separate systems at the start is not.
 
 ## 7. Need and when to use it
 Use pooled models for many small tenants; silo for compliance or large customers. **Avoid** relying on application code alone for isolation in sensitive domains.
@@ -84,6 +101,17 @@ flowchart LR
 
 </details>
 Scenario: B2B invoicing SaaS with Basic (pooled) and Enterprise (dedicated DB, own key) tiers.
+
+### Worked failure walkthrough: one shop saw another shop's sales
+1. **What happened.** A new report used a cache with the key `report-2026-12`. The first shop that opened it filled the cache. The second one received the same report.
+2. **Signal.** A customer calls: "Why does my report show the city of Delhi?"
+3. **Contain.** Turn the report off and empty the cache.
+4. **Why did the database rule not help?** It worked perfectly. The mistake was **behind** the database, in the cache.
+5. **Fix.** The tenant id belongs in every key: caches, files, search indexes, queues and logs.
+6. **Tell** the customers concerned. This is a data breach between two companies.
+7. **Prevent.** Create two test customers with very different data. An automatic test signs in as the first and searches every page for anything from the second.
+
+**A second failure: the noisy neighbour.** One shop imported 2 million products at noon, and all others waited. **Fix:** put large imports in a queue, with a limit per customer.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -129,6 +157,8 @@ Cross-tenant leakage is the top risk: enforce at multiple layers, test continuou
 ## 17. Further reading
 - Azure Architecture Center: multitenant solutions (verify)
 - AWS SaaS Lens (verify)
+
+- [Architect multitenant solutions on Azure](https://learn.microsoft.com/azure/architecture/guide/multitenant/overview) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

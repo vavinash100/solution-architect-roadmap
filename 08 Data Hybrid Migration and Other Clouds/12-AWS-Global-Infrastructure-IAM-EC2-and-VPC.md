@@ -23,6 +23,17 @@ This document covers cloud models, global infrastructure, IAM with JSON policies
 **Plain language.** The AWS equivalents of Azure's regions, identities, virtual machines and networks.
 **Technical definition.** *Region* (geographic area) → multiple *AZs*; *edge locations* for CDN; *IAM*: identities, roles, policies (allow/deny JSON); *EC2*: virtual servers (families by purpose); *VPC*: subnets, route tables, internet/NAT gateways, security groups (stateful) and NACLs (stateless).
 
+**If you know Azure, start here:**
+
+| You know | In AWS | What is different |
+|---|---|---|
+| Subscription | Account | Companies use many more accounts, often one per team and environment |
+| Resource group | Nothing exact | Tags and CloudFormation stacks come closest |
+| Entra ID | IAM Identity Center for people, IAM for workloads | Rights are written as JSON policies |
+| Managed identity | Role | A machine *assumes* the role and receives short-lived keys |
+| Virtual network, all zones | VPC, all zones | But a **subnet belongs to one zone** |
+| NSG | Security group and NACL | The security group sits on the machine, the NACL on the subnet |
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/08-12-1.svg)
 
@@ -44,6 +55,20 @@ IAM policy example (placeholders):
 { "Version": "2012-10-17", "Statement": [{ "Effect": "Allow", "Action": ["s3:GetObject"], "Resource": "arn:aws:s3:::<bucket>/reports/*" }] }
 ```
 Policies attach to roles; workloads assume roles (no long-lived keys).
+
+### Walk through it: how AWS decides "yes" or "no"
+A web server wants to read a file from S3.
+
+1. The server has a **role**, and AWS gives it temporary keys. There is no password on the machine.
+2. The request arrives: "role `web`, action `s3:GetObject`, file `reports/jan.csv`".
+3. AWS starts with **no**.
+4. Does any policy allow it? The role's policy allows `reports/*`. So: yes.
+5. Does any policy **deny** it, for example a rule of the whole organisation? One *deny* beats every *allow*.
+6. No deny was found, so the file is returned.
+
+Remember three lines: **the start is no, an allow makes it yes, and a deny always wins.** In Azure, by comparison, you mostly work with role assignments, and deny rules are rare.
+
+**Security group or NACL?** A security group is *stateful*: if a request may come in, the answer may go out. A NACL is *stateless*: you must allow both directions. Use security groups for daily work, and NACLs only for broad blocks.
 
 ## 7. Need and when to use it
 AWS fits when the data or estate is already there or specific services lead. Use multiple AZs for availability; roles instead of users for workloads.
@@ -77,6 +102,23 @@ flowchart LR
 ```
 
 </details>
+
+### Worked failure walkthrough: the server with no way out
+1. **What happened.** A new server in a private subnet could not install its updates. The network looked correct.
+2. **Check one layer at a time:**
+
+| Question | Command or place | Result |
+|---|---|---|
+| Does the subnet have a route out? | Route table | Yes, to the NAT gateway |
+| Does the NAT gateway run? | VPC page | Yes |
+| May the server go out? | Security group | Yes |
+| May the **answer** come back in? | NACL, incoming rules | **No** |
+
+3. **Why.** Someone had tightened the NACL and allowed only port 443 to come in. The answers come back on a high port, between 1024 and 65535.
+4. **Fix.** Allow the high ports for incoming answers, or go back to the default NACL and use security groups.
+5. **Prevent.** Keep network rules in code with a review, and use the *Reachability Analyzer* before you guess.
+
+**A second failure: two machines, one zone.** Both servers were in the same subnet, and therefore in one zone. The zone failed. In AWS you need **one subnet per zone**, which people who come from Azure often miss.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -126,6 +168,8 @@ MFA on root and admins; SCPs via Organizations; CloudTrail on; avoid wildcards i
 ## 17. Further reading
 - docs.aws.amazon.com: IAM, VPC, EC2 user guides
 - AWS Well-Architected Framework
+
+- [AWS services compared with Azure](https://learn.microsoft.com/azure/architecture/aws-professional/) (Azure Architecture Center) and [IAM policy evaluation logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) (AWS, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Azure mapping, landing-zone translation.
