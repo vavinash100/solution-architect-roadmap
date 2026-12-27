@@ -23,6 +23,18 @@ This document covers multi-agent architecture, communication, orchestration, pla
 **Plain language.** Several specialised agents working together, coordinated by a manager.
 **Technical definition.** *Multi-agent system (MAS)*: agents with roles, shared or passed state and a coordination pattern: hierarchical (orchestrator-workers), sequential pipeline, parallel fan-out, debate/critic, swarm/handoff.
 
+**Analogy.** A building site with a manager and three craftsmen. It works well if the jobs are really different and each knows when to start. For hanging one picture, it would be absurd.
+
+**Do you need several agents?** Usually not at the start.
+
+| Reason | Several agents? |
+|---|---|
+| The task has clearly different parts with different tools | Yes |
+| Parts can run at the same time and save time | Yes |
+| One part needs dangerous rights and the others do not | Yes: separate them |
+| "It sounds more modern" | No |
+| One agent makes mistakes | No. Improve the tools and instructions first |
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/10-04-1.svg)
 
@@ -50,6 +62,16 @@ flowchart TB
 | **AG-UI** | An agent to a user interface | The screen must show progress and ask for approval |
 
 With A2A, an agent publishes an *agent card* that describes its skills and how to sign in. The caller sends a task and receives updates and a result. Inside one application, a function call or a queue is simpler. Treat another company's agent like any external API: authenticate it, limit what it receives and validate what it returns.
+
+### Walk through it: a market report, and what it costs
+Task: "Compare five competitors on price, delivery and returns."
+
+- **One agent** visits five websites, one after the other. By the fifth its notes are long, and it forgets details of the first.
+- **A manager with five workers.** Each worker studies one competitor and returns **ten lines**, not everything it has read. The manager puts them together. This is faster, and each worker has a clean desk.
+
+**The price.** Every agent has its own instructions and its own conversation. Suppose that one agent needs 20,000 tokens. Five workers with 15,000 each and a manager with 25,000 need 100,000: **five times as much**. That can be worth it for a report on which someone decides something. It is not worth it for "when is the shop open?".
+
+**The most important detail** is the assignment. "Research competitor A" gives you five different kinds of report. Better: the goal, the exact fields, the format, the sources to use, and when to stop.
 
 ## 7. Need and when to use it
 Use when sub-tasks need different tools, skills or context sizes, or independent review improves quality. **Avoid** when one agent with good tools suffices.
@@ -84,6 +106,16 @@ flowchart LR
 
 </details>
 Scenario: market-research report with planner, researcher and writer, human sign-off before sending.
+
+### Worked failure walkthrough: two agents, one hour, no result
+1. **What happened.** A writer and a critic should improve a text together. The critic always found something. The writer always changed something.
+2. **Signal.** 140 rounds, and a bill for one text that was higher than for all others that day.
+3. **Why.** Nobody had said when it is **good enough**, or how many rounds are allowed.
+4. **Contain.** Stop the run. This needs a button that really exists.
+5. **Fix.** At most three rounds. The critic gets a list with five points and answers "passed" or "not passed" for each. After the third round a person receives the text with the open points.
+6. **Prevent.** For every group of agents: a maximum of rounds, tokens and minutes, in the **program** and not in the prompt.
+
+**A second failure: nobody was responsible.** Three workers wrote to the same document, and the last one overwrote the others. **Fix:** one agent writes, and the others only deliver.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -128,6 +160,8 @@ Prompt injection can spread between agents; validate messages between agents; re
 ## 17. Further reading
 - LangGraph multi-agent docs (verify)
 - Microsoft Agent Framework docs (verify)
+
+- [AI agent orchestration patterns](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** patterns, security, cost control.

@@ -24,6 +24,8 @@ Without a standard, every AI application needs a custom connector for every tool
 **Analogy.** USB-C for AI integrations.
 **Technical definition.** An open protocol using JSON-RPC 2.0 messages between *hosts/clients* (AI applications) and *servers* that expose *tools*, *resources* and *prompts*.
 
+**Before and after.** You have 4 AI applications and 6 systems: orders, calendar, documents and so on. Without a standard, each application needs its own connection to each system: 4 × 6 = **24** pieces of code. With MCP, each application learns the standard once, and each system gets one server: 4 + 6 = **10**.
+
 ## 6. How it works
 1. An AI application (host) runs one MCP client per server.
 2. Each server describes its capabilities.
@@ -31,6 +33,20 @@ Without a standard, every AI application needs a custom connector for every tool
 4. The result goes back into the model's context.
 
 ![Animated: Why MCP exists: N × M connectors become N + M](../images/10-08-1.svg)
+
+### Walk through it: "How many books did we sell yesterday?"
+An employee types this in an AI application that is connected to the shop's MCP server.
+
+1. The application (**host**) already knows the server's list of tools. One is called `get_sales`, with the description "Total sales for one day. Read-only."
+2. The **model** reads the question and the descriptions. It answers with a wish: "please call `get_sales` with `2026-12-26`". **The model cannot do anything by itself.** It only asks.
+3. The host checks: is this tool allowed? Must the user agree?
+4. The **client** sends the call to the **server**.
+5. The server checks the rights of this user, asks the database, and returns `{"books": 214}`.
+6. The model turns it into a sentence: "Yesterday we sold 214 books."
+
+**Who protects what?** The host protects the user from unwanted actions. The server protects the data. If the server relies on the host for that, anyone with another host gets in.
+
+**Is it the same as an API?** Your normal API stays. The MCP server is a thin layer in front, with fewer and better described functions, made for a reader that understands language and not programmers' documentation.
 
 ## 7. Need and when to use it
 Use MCP when several AI clients need the same tools, or when you want a governed tool layer. **Prefer a plain API call** when a single app needs a single stable integration and no model-chosen tool use.
@@ -49,6 +65,12 @@ Use MCP when several AI clients need the same tools, or when you want a governed
 
 ## 10. Architecture patterns and a reference scenario
 ![Animated: Where MCP sits in an enterprise](../images/10-08-2.svg)
+
+### Worked failure walkthrough: 140 tools and the wrong one
+1. **What happened.** The team turned every operation of its API into a tool: 140 of them. The model then often chose the wrong one, and each question became slow and expensive.
+2. **Why.** The descriptions of all 140 tools are sent to the model with every question. And `getOrder`, `getOrderV2`, `fetchOrderDetails` look the same to it.
+3. **Fix.** Think in tasks and not in operations. Eight tools were enough, such as `find_order`, `get_order_status` and `create_return_request`. Each has two sentences: what it does, and when **not** to use it.
+4. **Prevent.** A test with 50 typical questions: is the right tool chosen? Run it after every change to a description. The description is part of the program.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -91,6 +113,8 @@ Approved server list, review before use, per-user authorisation, logging. Check 
 ## 17. Further reading
 - modelcontextprotocol.io (checked).
 - Microsoft Learn: API Management MCP server overview (learn.microsoft.com/azure/api-management/mcp-server-overview, checked).
+
+- [Model Context Protocol](https://modelcontextprotocol.io/) (official site, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Spec date, governance view. **Verify:** product names for AWS/GCP.

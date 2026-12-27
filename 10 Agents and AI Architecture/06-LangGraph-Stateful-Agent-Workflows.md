@@ -23,6 +23,8 @@ This document covers core concepts, state management, LLM and tool integration, 
 **Plain language.** A flowchart you can run: boxes (nodes) do work, arrows (edges) decide what comes next, and a shared notebook (state) travels along.
 **Technical definition.** `StateGraph` with typed state, *nodes* (functions), *edges* (fixed or conditional), *checkpointer* (persist state per thread), *interrupts* (pause for humans), *subgraphs*.
 
+**Chain or graph?** A chain is a street: from A to B to C. A graph is a town: you can turn, go in a circle, wait at a traffic light, and tomorrow continue where you stopped today.
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/10-06-1.svg)
 
@@ -46,6 +48,39 @@ g.add_edge(START, 'plan'); g.add_conditional_edges('plan', route, {'tool':'tool'
 g.add_edge('tool', 'plan'); g.add_edge('answer', END)
 app = g.compile(checkpointer=checkpointer)
 ```
+
+### Walk through it: a refund with a pause
+A customer wants money back. The steps: read the request, look up the order, propose an amount, **wait for a person**, pay.
+
+The difficult step is the waiting. The employee may answer in two minutes or on Monday. You cannot keep a program running for so long. So the state is saved, and the program ends. This small version in plain Python shows the idea:
+```python
+import json
+
+saved = {}                                    # in real life: a database
+
+
+def run(thread_id, approved=None):
+    state = json.loads(saved.get(thread_id, '{"step": "propose"}'))
+    if state["step"] == "propose":
+        state = {"step": "wait", "amount": 450}
+    elif state["step"] == "wait" and approved is not None:
+        state["step"] = "pay" if approved else "refused"
+    if state["step"] == "pay":
+        state["step"] = "done"                # here you would call the payment service
+    saved[thread_id] = json.dumps(state)
+    return state
+
+
+print(run("order-42"))                        # Friday
+print(run("order-42", approved=True))         # Monday, after a restart
+```
+```text
+{'step': 'wait', 'amount': 450}
+{'step': 'done', 'amount': 450}
+```
+LangGraph gives you this in a solid form: the *checkpointer* saves the state, the *thread id* finds it again, and an *interrupt* is the pause.
+
+**What belongs in the state?** Facts that the next step needs: order number, amount, decision. Not the whole conversation, and not a 5 MB document. Save a reference to it.
 
 ## 7. Need and when to use it
 Use for multi-step, branching or long-running agent flows needing pause/resume and audit. **Avoid** for one-shot prompts.
@@ -81,6 +116,14 @@ flowchart TB
 
 </details>
 Scenario: refund agent: classify → fetch order → propose refund → human approval → call payment API (idempotent).
+
+### Worked failure walkthrough: paid twice after a crash
+1. **What happened.** The program called the payment service. The money was sent. Then the server restarted, **before** the state was saved.
+2. **After the restart** the graph continued from the last saved point, which was before the payment. It paid again.
+3. **Signal.** The finance team finds two payments with the same order number.
+4. **Why.** A checkpoint is saved *after* a step. Between "done" and "saved" there is always a small gap.
+5. **Fix.** Send a key with the payment, for example `refund-order-42`. The payment service recognises it the second time and pays only once. This is **idempotency** again, from [Resources, URLs and HTTP methods](../01%20Start%20Here/10-Resources-URLs-and-HTTP-Methods.md).
+6. **Prevent.** Test it: kill the program directly after the payment call. Do this for every step that changes something outside.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -125,6 +168,8 @@ Checkpoints contain conversation data: encrypt and set retention; authenticate t
 
 ## 17. Further reading
 - LangGraph documentation (langchain-ai.github.io/langgraph, verify)
+
+- [LangGraph documentation](https://docs.langchain.com/oss/python/langgraph/overview) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** durable alternatives, security, testing.

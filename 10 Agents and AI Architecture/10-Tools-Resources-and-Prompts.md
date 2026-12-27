@@ -26,6 +26,14 @@ Each primitive has a different controller: the model, the application or the use
 - *Resources* (application-controlled): readable data identified by URI (files, records).
 - *Prompts* (user-controlled): parameterised message templates (for example slash commands).
 
+**Who presses the button?** This one question tells you which of the three you need.
+
+| | Who decides to use it | Shop example |
+|---|---|---|
+| **Tool** | The model | `create_return_request` |
+| **Resource** | The application | The return policy as a document |
+| **Prompt** | The person, for example with `/summary` | "Summarise the complaints of this week" |
+
 ## 6. How it works
 1. Server lists primitives (`tools/list`, `resources/list`, `prompts/list`). In 2026-07-28 these lists no longer vary per connection and have deterministic ordering for caching.
 2. Host chooses what to show the model.
@@ -45,6 +53,34 @@ Each primitive has a different controller: the model, the application or the use
 - List results and `resources/read` carry `ttlMs` (how long the client may cache) and `cacheScope` (`public` or `private`, whether shared intermediaries may cache).
 - Tool `inputSchema` and `outputSchema` accept any JSON Schema 2020-12 keywords. Limit schema depth and never fetch remote `$ref` blindly.
 - A tool parameter marked `x-mcp-header` is copied into an `Mcp-Param-{Name}` HTTP header so a gateway can route or apply policy on it (for example by region). Do not mark secrets or personal data: headers are often logged.
+
+### Walk through it: from a poor tool to a good one
+**First try:**
+```json
+{ "name": "orders", "description": "Order functions", "inputSchema": { "type": "object" } }
+```
+The model does not know what it does, when to use it, or what to send.
+
+**Better:**
+```json
+{
+  "name": "find_orders",
+  "description": "Find a customer's orders by status. Returns at most 20, newest first. Read-only. Do not use it for one known order: use get_order_status.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "status": { "type": "string", "enum": ["placed", "shipped", "returned"] },
+      "since": { "type": "string", "format": "date", "description": "First day, for example 2026-12-01" }
+    },
+    "required": ["status"],
+    "additionalProperties": false
+  }
+}
+```
+
+**What makes it good?** The name says what it does. The description says what comes back, how much, and when **not** to use it. The `enum` makes a wrong status impossible. The customer is **not** an input: the server takes it from the sign-in, so that the model cannot ask for someone else.
+
+**A good error is a hint.** "Error 400" does not help the model. "`since` must be a date like 2026-12-01" does, and it usually gets it right the second time.
 
 ## 7. Need and when to use it
 Tools for actions or queries needing arguments; resources for stable reference data; prompts for repeatable workflows. **Avoid** huge tool lists; keep tool count focused.
@@ -68,6 +104,13 @@ Tools for actions or queries needing arguments; resources for stable reference d
 
 ## 10. Architecture patterns and a reference scenario
 ![Animated: Designing safe tools: split by risk](../images/10-10-2.svg)
+
+### Worked failure walkthrough: the tool that could do too much
+1. **What happened.** To save time, there was one tool: `run_sql(query)`. The demo was impressive.
+2. **In the second week** an employee wrote: "Remove the test orders from my list." The model sent `DELETE FROM orders WHERE customer_name LIKE '%test%'`. A real customer was called *Testa*.
+3. **Contain.** Take the tool away. Restore the data from the backup into a new table and copy back the missing rows.
+4. **Fix.** Small tools with a clear purpose, a database user that can only read, and a separate tool for deleting that needs a person's approval and can remove only one order at a time.
+5. **Prevent.** For each tool ask: "What is the worst thing that a **confused** colleague could do with it?" Design it for that, and not for the demo.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -109,6 +152,8 @@ Review tool descriptions as untrusted input in third-party servers (they can con
 ## 17. Further reading
 - modelcontextprotocol.io specification: server features (verify path).
 - Microsoft Learn: API Management MCP limitations (checked).
+
+- [MCP specification: tools](https://modelcontextprotocol.io/specification/) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** Controllers, poisoning risk, APIM limits.

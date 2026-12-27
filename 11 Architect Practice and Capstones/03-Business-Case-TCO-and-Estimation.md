@@ -23,6 +23,8 @@ Executives approve money, not diagrams. Solution architects supply the cost and 
 **Plain language.** Showing what a solution will cost over its life, what it will bring, and how sure we are.
 **Technical definition.** *TCO*: build + run + support + licences + training + exit over 3–5 years. *NPV/ROI/payback*: financial measures. *Estimation*: analogy, bottom-up, parametric; three-point (optimistic, likely, pessimistic; PERT mean = (O + 4M + P)/6).
 
+**Analogy.** Buying a car. The price in the window is only the beginning: insurance, fuel, repairs, parking, and what you get when you sell it. **TCO is the honest sum.** And there is always the option of not buying a car.
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/11-03-1.svg)
 
@@ -42,6 +44,25 @@ flowchart LR
 4. Estimate with ranges and confidence; list assumptions.
 5. Quantify benefits (savings, revenue, risk reduction) with owners.
 6. Sensitivity analysis: which assumptions change the answer?
+
+### Walk through it: a new returns system for the shop
+All numbers are invented units, only to show the method.
+
+**1. Always three options, one of them "do nothing".**
+
+| Cost over 3 years | Do nothing | Buy a product | Build it |
+|---|---|---|---|
+| At the start (build, migration, training) | 0 | 20 | 60 |
+| Each year (running, licences, support) | 0 | 15 | 8 |
+| Manual work each year | **40** | 8 | 5 |
+| Leaving at the end | 0 | 6 | 2 |
+| **Sum over 3 years** | **120** | **95** | **101** |
+
+Doing nothing looks free and is the most expensive. "Buy" is a little cheaper than "build". But 95 and 101 are so close that the numbers alone **do not** decide.
+
+**2. Estimate honestly.** A developer says "about 4 weeks" for a part. Ask three questions: best case? 2. Likely? 4. Worst? 12. The usual formula gives (2 + 4 × 4 + 12) / 6 = **5 weeks**. The worst case is far away from the likely one, so talk about *why* it could be 12.
+
+**3. What would change the answer?** If the number of returns doubles, manual work in "buy" doubles too, and "build" wins. So the question for the management is not "buy or build?" but "**how fast will we grow?**"
 
 ## 7. Need and when to use it
 Use for every investment decision and migration. **Avoid** false precision: single-number estimates for uncertain work.
@@ -74,6 +95,13 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: 40 percent cheaper, on paper
+1. **What happened.** A business case promised that the move to the cloud would save 40 percent. After a year the costs were 15 percent **higher**.
+2. **What was missing?** The old data centre ran for eight more months next to the cloud. Traffic out of the cloud was not in the table. The machines were copied in the same size, and most of them were asleep.
+3. **Contain.** Do not hide it. Show the management the three reasons with numbers, and a plan with dates.
+4. **Fix.** Make the machines smaller, switch off test systems at night, give the old building a final date.
+5. **Prevent.** Every business case gets a line for running **both** at the same time, one for training, and one for "things we do not know yet". After three months, compare plan and reality, together with the person who made the plan.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -120,6 +148,8 @@ Treat commercial data as confidential; mark pricing sources and dates.
 ## 17. Further reading
 - Azure Pricing Calculator (check current)
 - FinOps Foundation framework
+
+- [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/) and the [Cloud Adoption Framework: business case](https://learn.microsoft.com/azure/cloud-adoption-framework/strategy/) (Microsoft, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** no prices are stated by design.

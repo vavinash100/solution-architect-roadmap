@@ -23,6 +23,8 @@ Architect interviews test judgement, communication and breadth. Preparation usin
 **Plain language.** Practice for explaining designs, justifying choices and handling challenges.
 **Technical definition.** Three types: system design (whiteboard), scenario/trade-off questions, behavioural (STAR: situation, task, action, result).
 
+**What are they really testing?** Not whether you know the name of every service. They ask themselves: "Would I let this person talk to our customer? Do they ask before they answer? Do they see what can go wrong? Can they change their mind?"
+
 ## 6. How it works
 45-minute design structure:
 ![Animated diagram: 6. How it works](../images/12-02-1.svg)
@@ -44,6 +46,23 @@ Questions to practise:
 6. How do you handle a stakeholder demanding a technology you think wrong?
 7. How do you decide build vs buy?
 8. How would you migrate a critical system with minimal downtime?
+
+### Walk through it: one question, a weak and a strong answer
+**"Monolith or microservices for a team of five?"**
+
+**Weak:** "Microservices, because they scale better and are modern."
+
+**Strong:** "I would start with **one application** with clear modules. Five people cannot run ten services well: each needs a pipeline, monitoring and someone on call. I would change my mind if one part needed very different scaling, or if we grew to three teams. To keep that way open, I would separate the modules and give each its own tables from the start. **What do you know about growth?**"
+
+**What makes it strong?** A decision, a reason that fits *this* team, a condition under which it would be wrong, a preparation for that case, and a question back. You can use this pattern for almost any question.
+
+**A story with STAR,** for "Tell me about a mistake":
+- **Situation:** We moved a shop to the cloud, and I was responsible for the plan.
+- **Task:** The change had to happen in one night.
+- **Action:** I had tested the way there, but not the way **back**. At 3 a.m. we had to go back, and it took five hours.
+- **Result:** The shop opened two hours late. Since then, I practise the way back twice before each change, and I write down the time at which we stop trying.
+
+The last sentence is the important one: what do you do differently **today**?
 
 ## 7. Need and when to use it
 Use two to four weeks before interviews; repeat weekly. **Avoid** memorised answers.
@@ -74,6 +93,13 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: the right technology and the wrong conversation
+1. **What happened.** The interviewer plays a manager: "I want Kubernetes. A friend told me that it is the best." The candidate explains for five minutes why this is wrong. Every fact was correct.
+2. **The result:** no job. The note said: "Would argue with the customer."
+3. **A better way.** "What did your friend like about it?" It turns out that he is afraid of being tied to one provider. "That is a fair point. Containers give you that, and we can run them on a service that needs less work. If we outgrow it, we can move to Kubernetes. Shall I show you both with cost?"
+4. **What changed?** The same technical opinion. But first a question, then the reason *behind* the wish, and then a way that respects it.
+5. **Practise it** with a friend who plays a difficult customer. This cannot be learned by reading.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -116,6 +142,8 @@ Do not disclose confidential details from current or past employers.
 ## 17. Further reading
 - The roadmap documents; Azure Architecture Center
 - 'Designing Data-Intensive Applications' (book)
+
+- [Azure Architecture Center: reference architectures](https://learn.microsoft.com/azure/architecture/browse/) (Microsoft Learn): choose one, cover the text, and explain the picture aloud.
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

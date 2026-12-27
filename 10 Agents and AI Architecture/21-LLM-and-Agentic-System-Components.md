@@ -23,6 +23,8 @@ This document covers components: API gateway, orchestrator, LLM service, memory,
 **Plain language.** The parts list of an AI application and what each part protects against.
 **Technical definition.** *Gateway* (auth, quotas, routing), *orchestrator* (prompt, tools, flow), *LLM service* (hosted/self-hosted, streaming), *memory* (conversation/session, long-term), *vector DB*, *tools/APIs*, *cache* (exact and semantic), *guardrails*, *observability*, *evaluation*.
 
+**Analogy.** A call centre. The *gateway* is the reception that checks who calls. The *orchestrator* is the shift leader. The *model* is the person who talks. The *memory* is the customer's file, the *vector database* is the handbook, the *tools* are the buttons on the desk, and the *cache* is the list of answers for the questions that come fifty times a day.
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/10-21-1.svg)
 
@@ -44,6 +46,24 @@ flowchart TB
 
 </details>
 Fault tolerance: timeouts, retries with backoff, circuit breaker, model fallback, queue for long jobs, idempotent tool calls ([Idempotency and retries](../03%20System%20Design/12-Idempotency-and-Retries.md), [Circuit breakers, resilience, DR](../03%20System%20Design/14-Circuit-Breakers-Resilience-and-Disaster-Recovery.md)).
+
+### Walk through it: one question, and where the time goes
+"Where is my order, and can I still change the address?"
+
+| Step | Part | Time (example) | If it fails |
+|---|---|---|---|
+| Sign-in, limits | Gateway | 10 ms | Refuse |
+| Is this answer stored already? | Cache | 5 ms | Go on without it |
+| Load the last messages | Memory | 15 ms | Start a new conversation |
+| Search the address rules | Vector database | 80 ms | Answer without rules, and say so |
+| Model decides: call `get_order` | Model | 700 ms | Second model |
+| Look up the order | Tool | 60 ms | "I cannot see your order right now" |
+| Model writes the answer | Model | 1,800 ms, first words after 400 ms | Second model |
+| Check the answer | Guardrail | 100 ms | Do not send |
+
+**Read the table like an architect.** Nearly all the time is in the model. Making the database faster brings nothing here. What helps: show the words as they come (*streaming*), use a smaller model for the first decision, and avoid a second call to the model.
+
+The last column is the more important one. **Each part needs an answer to "and if not?"** before the launch.
 
 ## 7. Need and when to use it
 Use all components for production; omit memory/vector DB/tools in a simple prompt-only feature. **Avoid** semantic caching on personalised or permission-sensitive answers.
@@ -79,6 +99,13 @@ flowchart LR
 ```
 
 </details>
+
+### Worked failure walkthrough: the cache that knew too much
+1. **What happened.** To save money, answers were stored and used again for *similar* questions. Asha asked, "Where is my order?" and got her answer. Ravi asked, "Where's my order?" and got **Asha's** answer, with her address.
+2. **Signal.** Ravi called, and was not amused.
+3. **Contain.** Turn off the cache. It only costs money, not function.
+4. **Fix.** Store only answers that are the same for everyone, such as opening hours. Everything with personal data is either not stored, or stored with the user as part of the key.
+5. **Prevent.** Two test users ask the same question one after the other. Each must receive their own answer. This test belongs in every system with a cache.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -124,6 +151,8 @@ JWT/OAuth/SSO authentication, per-user quotas, encrypted memory, redaction befor
 ## 17. Further reading
 - Azure Architecture Center: baseline Foundry chat reference architecture (verify)
 - OpenTelemetry GenAI semantic conventions (verify)
+
+- [Baseline Foundry chat reference architecture](https://learn.microsoft.com/azure/architecture/ai-ml/architecture/baseline-azure-ai-foundry-chat) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** failure modes, gateway/caching patterns, mapping.

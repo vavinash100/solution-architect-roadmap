@@ -23,6 +23,8 @@ This document covers data pipelines, model training pipeline, validation, deploy
 **Plain language.** The blueprint of everything around a model so it works reliably for real users.
 **Technical definition.** Data ingestion and validation → feature engineering/feature store → training pipeline → evaluation → registry → serving (batch/online/stream/edge) → monitoring → feedback and retraining.
 
+**Analogy.** A bakery. *Batch* bakes everything at 4 a.m., and customers only take it from the shelf. *Online* bakes when someone orders: fresh, but the customer waits, and the oven must always be hot. Most good bakeries do both.
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/10-20-1.svg)
 
@@ -43,6 +45,23 @@ Serving patterns:
 | Online (request/response) | Recommendations, fraud | tens–hundreds ms |
 | Streaming | Real-time events | seconds |
 | Edge | Offline/low-latency devices | ms, no network |
+
+### Walk through it: "Customers also bought"
+The shop wants to recommend books.
+
+**Question 1: how fresh must it be?** Recommendations from last night are fine for the home page. For the page "you have just put this in your basket", they are not.
+
+**Question 2: how many?** 200,000 customers and 50,000 books. Scoring every pair is 10 billion calculations. That is possible at night, and impossible while someone waits.
+
+**So use two steps:**
+1. **At night (batch):** for each customer, find 200 books that could fit, and save them.
+2. **When the page opens (online):** sort these 200 by what the customer is doing right now. 200 calculations take a few milliseconds.
+
+**Question 3: what about new customers?** There is nothing at night to calculate for them. Show the popular books. This is the *cold start*, and forgetting it is the most common gap in a design.
+
+**Question 4: what if it fails?** Show the popular books too. **A shop without recommendations still sells. A shop that waits ten seconds for recommendations does not.**
+
+Then close the circle: save what was shown and what was clicked. Without this you cannot learn.
 
 ## 7. Need and when to use it
 Use this thinking for every ML feature that must run in production. **Avoid** real-time serving when batch meets the need (cheaper).
@@ -78,6 +97,13 @@ flowchart TB
 
 </details>
 Scenario: product recommendations, precomputed nightly with online re-ranking.
+
+### Worked failure walkthrough: the model that taught itself
+1. **What happened.** After half a year, everyone saw the same twenty books.
+2. **Why.** The model learns from clicks. People can only click on what they are shown. What was shown got clicks, was shown more often, and got more clicks. New books had no chance. This is a **feedback loop**.
+3. **Signal.** The number of *different* books sold falls, although the click rate looks good.
+4. **Fix.** Keep a small part, for example 5 percent, for books that the model would not have chosen. That costs a little today and gives you knowledge.
+5. **Prevent.** Measure not only clicks, but also variety, returns and satisfaction. One number alone will lead you astray.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -122,6 +148,8 @@ Feature data privacy; authenticated endpoints; model and prediction logs may con
 ## 17. Further reading
 - Microsoft Learn: ML at scale / Azure ML endpoints (verify)
 - Google 'Machine Learning Design Patterns' (book, verify)
+
+- [Architecture design for AI workloads](https://learn.microsoft.com/azure/architecture/ai-ml/) (Azure Architecture Center, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** SLAs, fallback, patterns.

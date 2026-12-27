@@ -23,6 +23,8 @@ This document covers setup, LLM integrations, prompts, chains, agents, memory, t
 **Plain language.** A toolkit of building blocks for apps that call language models.
 **Technical definition.** Open-source framework with abstractions: *chat models*, *prompt templates*, *output parsers*, *runnables/LCEL* (compose with `|`), *retrievers*, *document loaders*, *text splitters*, *vector store integrations*, *tools*, *memory/checkpointing*.
 
+**Analogy.** A box of building bricks. You get wheels, windows and doors, and you build a car quickly. If you need a very special car, the ready-made bricks can be in your way. Both experiences are normal with LangChain.
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/10-05-1.svg)
 
@@ -41,6 +43,46 @@ chain = prompt | llm | StrOutputParser()
 rag = {'context': retriever, 'question': RunnablePassthrough()} | prompt | llm | StrOutputParser()
 print(rag.invoke('What is our refund policy?'))
 ```
+
+### Walk through it: what does the `|` do?
+In LangChain you read `prompt | model | parser`. The idea behind it is simple: the result of one step is the input of the next. Here it is in plain Python, with no library:
+```python
+from functools import reduce
+
+
+def chain(*steps):
+    return lambda value: reduce(lambda current, step: step(current), steps, value)
+
+
+def prompt(question):
+    return f"Answer in one word. Question: {question}"
+
+
+def fake_model(text):
+    return {"content": " Paris \n", "tokens": 14}
+
+
+def parser(message):
+    return message["content"].strip()
+
+
+ask = chain(prompt, fake_model, parser)
+print(ask("What is the capital of France?"))
+```
+```text
+Paris
+```
+LangChain adds to this what you need in real projects: streaming, retries, parallel steps, and connections to many models and databases.
+
+**When is it worth it?**
+
+| Situation | Suggestion |
+|---|---|
+| One call to one model | Use the provider's own library |
+| A quick experiment with RAG | LangChain saves days |
+| You want to change models easily | LangChain, or a small wrapper of your own |
+| Steps with loops, waiting and approvals | LangGraph ([LangGraph: stateful agent workflows](06-LangGraph-Stateful-Agent-Workflows.md)) |
+| A .NET team | Microsoft Agent Framework ([Semantic Kernel: Microsoft's SDK for AI orchestration, and its path to Microsoft Agent Framework](07-Semantic-Kernel-and-Microsoft-Agent-Framework.md)) |
 
 ## 7. Need and when to use it
 Use for fast prototyping and when you need many integrations. **Avoid** when a few direct SDK calls are clearer, or when abstractions hide behaviour you must control.
@@ -74,6 +116,16 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: twelve layers and one missing word
+1. **What happened.** The answers suddenly became worse. The program had no error.
+2. **The search took two days.** The team looked at the prompt in the code, and it was fine. But that is a *template*. What does the model **really** receive?
+3. **Turn on tracing.** It shows each step with input and output. The context was empty: the search returned nothing, and the chain sent the prompt anyway.
+4. **Why.** After an update a filter field had a new name. The search found zero texts and did not complain.
+5. **Fix.** If the search finds nothing, stop and answer "I found nothing about this."
+6. **Prevent.** Tracing from the first day. Exact versions of all packages. A test that checks that at least one text is found for each of ten known questions.
+
+**The lesson for every framework:** you must be able to see the final text that goes to the model. If you cannot, you are guessing.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -119,6 +171,8 @@ Community integrations are third-party code: review dependencies; do not pass se
 ## 17. Further reading
 - python.langchain.com documentation (verify)
 - LangChain GitHub releases
+
+- [LangChain documentation](https://docs.langchain.com/) (verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** version caveats, alternatives, security.

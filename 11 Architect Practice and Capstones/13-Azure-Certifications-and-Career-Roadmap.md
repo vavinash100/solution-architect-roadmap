@@ -20,8 +20,10 @@ None.
 Certifications structure learning and signal knowledge; for a solution architect they complement real design experience.
 
 ## 5. What it is
-**Plain language.** A suggested exam path that matches the study folders.
+**Plain language.** A suggested exam path that matches the stages of this roadmap.
 **Technical definition.** Role-based Microsoft certifications (Fundamentals, Associate, Expert, Specialty), plus optional AWS/GCP architect certifications and TOGAF for enterprise architecture.
+
+**What is a certificate worth?** It opens doors, above all for a first interview and in consulting firms. It gives your learning a shape and a date. It does **not** prove that you can design a system. For that you need the second half: something that you have built and can explain.
 
 ## 6. How it works
 Suggested path (verify codes):
@@ -29,13 +31,13 @@ Suggested path (verify codes):
 |---|---|---|
 | Foundation | AZ-900 Azure Fundamentals | steps 1, 12 |
 | Admin core | AZ-104 Azure Administrator | steps 13–19, 67 |
-| Architect | AZ-305 Azure Solutions Architect Expert | System Design, steps 20 and 21, Data and Integration |
-| Security | SC-500 Cloud and AI Security Engineer (replaced AZ-500, retired 31 August 2026), SC-100 Cybersecurity Architect | Auth, DevSecOps, Zero Trust |
-| AI | AI-901 (Azure AI Fundamentals exam, replaced AI-900), AI-103 Azure AI Apps and Agents Developer (replaced AI-102, retired 30 June 2026) | AI folders |
+| Architect | AZ-305 Azure Solutions Architect Expert | Stages 3, 6 and 8, steps 20 and 21 |
+| Security | SC-500 Cloud and AI Security Engineer (replaced AZ-500, retired 31 August 2026), SC-100 Cybersecurity Architect | Stages 4 and 7, step 114 |
+| AI | AI-901 (Azure AI Fundamentals exam, replaced AI-900), AI-103 Azure AI Apps and Agents Developer (replaced AI-102, retired 30 June 2026) | Stages 9 and 10 |
 | Data | DP-600/DP-700 (Fabric) or successors | Data Platform |
-| Developer (optional) | AI-200 Azure AI Cloud Developer (replaced AZ-204, retired 31 July 2026) | DotNET, steps 15, 23, 123 |
+| Developer (optional) | AI-200 Azure AI Cloud Developer (replaced AZ-204, retired 31 July 2026) | Stage 5, steps 15, 23, 123 |
 | DevOps | AZ-400 | steps 17 and 18, Platform |
-| Multi-cloud | AWS Solutions Architect Associate/Professional; Google Professional Cloud Architect | AWS folder |
+| Multi-cloud | AWS Solutions Architect Associate/Professional; Google Professional Cloud Architect | steps 120 and 121 |
 | Enterprise | TOGAF Foundation/Certified | step 22 |
 
 ![Animated diagram: 6. How it works](../images/11-13-1.svg)
@@ -50,6 +52,20 @@ flowchart LR
 ```
 
 </details>
+
+### Walk through it: a realistic half year
+Ravi is a .NET developer. He works full-time and has six hours a week.
+
+| Weeks | Learn | Build | Exam |
+|---|---|---|---|
+| 1–4 | Stage 1, step 12 | Deploy a small website | AZ-900, if a certificate for beginners helps him |
+| 5–12 | Stage 2 | The same website with Bicep, a private network and monitoring | AZ-104 |
+| 13–20 | Stages 3 and 4 | Add a queue; break it on purpose; write three decision records | |
+| 21–26 | Review of Stages 2 to 4, practice questions | One capstone, presented to a colleague | AZ-305 |
+
+**One project all the way** is better than ten small exercises. After half a year he can say, "I built this, here it broke, and this is what I changed." That is the answer interviewers want to hear.
+
+**How to use practice questions.** For each wrong answer, write **why** the right one is right and why each of the other three is wrong. Twenty questions done like this teach more than two hundred done quickly.
 
 ## 7. Need and when to use it
 Take exams after hands-on practice in the matching folder. **Avoid** collecting certificates without projects.
@@ -80,6 +96,12 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: certified and speechless
+1. **What happened.** A candidate had five certificates. In the interview came the question: "Your website is slow every Monday at nine. What do you do?" He named eight services, and not one question.
+2. **Why.** He had learned names from question lists. Nobody had ever let him look for a mistake.
+3. **Fix.** Stop collecting for three months. Build one system, load it until it breaks, find the reason with the monitoring tools, repair it, and write it down.
+4. **Prevent.** For each certificate, plan one thing that you build and one story that you can tell. And renew in time: the role-based certificates are valid for one year, and the renewal is a free online test.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -123,6 +145,8 @@ Exam integrity rules; do not use cheating material.
 ## 17. Further reading
 - [Microsoft Learn: exam and assessment lab retirement](https://learn.microsoft.com/en-us/credentials/support/retired-certification-exams)
 - aws.amazon.com/certification (verify)
+
+- [Microsoft credentials](https://learn.microsoft.com/credentials/) and the [exam retirement list](https://learn.microsoft.com/credentials/support/retired-certification-exams) (Microsoft Learn, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** marked for verification because exams change.

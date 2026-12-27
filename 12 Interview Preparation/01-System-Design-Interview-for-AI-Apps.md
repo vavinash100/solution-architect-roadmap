@@ -43,6 +43,28 @@ flowchart LR
 
 </details>
 
+### Walk through it: "Design an assistant for 10,000 employees"
+**Ask first (3 minutes).** What should it know? Internal documents, about 1 million pages. May everyone see everything? No. How fast? First words within 2 seconds. What if it is wrong? Annoying, not dangerous.
+
+**Calculate aloud (4 minutes).** Interviewers want to see the way, not a perfect number.
+
+| Step | Calculation | Result |
+|---|---|---|
+| Questions a day | 10,000 people × 5 | 50,000 |
+| Average | 50,000 / (8 hours × 3,600) | about 1.7 per second |
+| Peak | five times the average | about 9 per second |
+| Text per question | 3,000 tokens in, 300 out | |
+| Input at the peak | 9 × 3,000 × 60 | about 1.6 million tokens a minute |
+| Running at the same time | 9 per second × 6 seconds each | about 54 |
+
+**Say what follows from it.** "1.6 million tokens a minute is above many standard limits. So I need reserved capacity or several deployments, and I will reduce the text: better search, four pieces instead of ten. My web servers are not the problem with 9 requests a second. **The model is the bottleneck.**"
+
+This one sentence shows that you understand AI systems.
+
+**Then draw** the main parts, choose **two** difficult points yourself, for example "rights in the search" and "how do we know that answers are right?", and go deep there.
+
+**Finish with** cost, monitoring, and what you would build first with three people and six weeks.
+
 ## 7. Need and when to use it
 Use for interviews, design reviews and RFP responses. **Avoid** jumping to tools before requirements.
 
@@ -76,6 +98,13 @@ flowchart TB
 
 </details>
 Bottlenecks: embedding throughput, index size, LLM concurrency limits.
+
+### Worked failure walkthrough: an interview that went wrong
+1. **Minute 1.** The candidate starts to draw: gateway, vector database, three models, a cache.
+2. **Minute 15.** The interviewer asks, "Who may see which document?" The candidate adds "security" as a box at the side.
+3. **Minute 25.** "How do you know that the answers are good?" Answer: "We use a very good model."
+4. **What was missing?** Questions at the beginning, numbers, and an idea of how to test. The boxes were not wrong. They were an answer to a question that nobody had asked.
+5. **How to save it in minute 15.** "That is an important point, and I started too early. Let me go back: rights change my search design. Here is how." Interviewers like it when someone corrects themselves. That is the job.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -120,6 +149,8 @@ Authentication, tenant isolation, prompt-injection defences, PII redaction, audi
 ## 17. Further reading
 - System Design Concepts [README](../TOPICS.md#system-design-concepts)
 - Azure Architecture Center AI guidance (verify)
+
+- Practise with [LLM and agentic system components deep dive](../10%20Agents%20and%20AI%20Architecture/21-LLM-and-Agentic-System-Components.md) and [LLM application architecture and RAG](../10%20Agents%20and%20AI%20Architecture/01-LLM-Application-Architecture-and-RAG.md) open beside you, and then without them.
 
 ## 18. Gaps identified and filled
 **Also covered:** estimation method, case studies.

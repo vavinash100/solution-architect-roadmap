@@ -23,6 +23,8 @@ Models know only their training data and can make things up. RAG grounds answers
 **Plain language.** The model gets relevant pages of your documents along with the question, then answers from them.
 **Technical definition.** *LLM* (large language model); *token*; *context window*; *embedding* (vector representing meaning); *vector search*; *chunking*; *RAG* = retrieve then generate; *grounding*; *citation*.
 
+**Analogy.** A new employee with an excellent education and no knowledge of your company. You do not send them back to school for each question. You put the right folder on their desk. The **model** is the employee, **retrieval** finds the folder, and the **prompt** is the desk. The desk has a limited size: that is the *context window*.
+
 ## 6. How it works
 Ingestion: documents → clean → chunk → embed → index (with metadata and access-control labels).
 Query: question → (optional rewrite) → embed → hybrid search (keyword + vector) → rerank → build prompt with top chunks → model → answer with citations → output checks.
@@ -43,6 +45,23 @@ flowchart LR
 ```
 
 </details>
+
+### Walk through it: more than a model
+The shop builds an assistant for its staff. The demo took one afternoon. Look at what was missing before 300 people could use it:
+
+| Part | Question it answers | In the demo |
+|---|---|---|
+| Sign-in and rights | Who asks, and what may they see? | Everyone saw everything |
+| Search | Which texts are useful? | One PDF |
+| Prompt building | What exactly does the model receive? | Text pasted together |
+| Model | Write the answer | **Yes, this worked** |
+| Checks | Is the answer supported by the sources? | None |
+| Log and tests | Is it getting better or worse? | "Looks good" |
+| Limits | What does it cost, and who stops it? | None |
+
+The model is one row out of seven. **Plan the other six,** because that is where the work is.
+
+**Where do rights belong?** In the search, not in the prompt. If a secret text has reached the model, the sentence "do not mention salaries" is no longer a protection. A text that a user may not read must never be found for this user.
 
 ## 7. Need and when to use it
 Use RAG for questions over private or changing knowledge. **Not** when a database query or rule gives an exact answer; **not** a substitute for permissions. Fine-tuning changes style or skills, not fresh facts.
@@ -85,6 +104,15 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: everyone could ask about salaries
+1. **What happened.** The assistant had read the whole company drive. An employee asked, "What does the head of sales earn?", and received an answer with a source.
+2. **Why.** The indexing job ran with an administrator's rights, so it could read everything. The rights of the files were not saved with the texts.
+3. **Contain.** Switch the assistant off, and delete the index. A filter added in a hurry will have a hole.
+4. **Fix.** Save with each text the groups that may read it. With each question, search only within the groups of this person. When rights change on the drive, the index must follow.
+5. **Prevent.** Two test users: one from sales, one from personnel. Twenty questions about forbidden topics, run automatically every night.
+
+**A surprise that many companies meet:** the assistant did not create the problem. The file had been open to everyone for years. Nobody had ever found it.
 
 ## 11. Well-Architected view
 | Pillar | Effect |

@@ -23,6 +23,8 @@ Building a server is mostly describing capabilities and implementing handlers. T
 **Plain language.** A small program that lists a few tools and does the work when asked.
 **Technical definition.** An MCP server implemented with an SDK that registers tools/resources/prompts, handles JSON-RPC, and speaks stdio or Streamable HTTP.
 
+**Analogy.** A counter in a government office. The employee behind the window has a short list of services on the wall. You say what you want, they check your identity card, go into the archive themselves, and bring you **one** sheet. They never let you walk into the archive.
+
 ## 6. How it works
 1. Choose scope: 3–10 well-described tools for one domain.
 2. Define input schemas; implement handlers calling your existing service code.
@@ -32,6 +34,45 @@ Building a server is mostly describing capabilities and implementing handlers. T
 6. Deploy and register in a catalogue.
 
 ![Animated: Building a server: five moves](../images/10-12-1.svg)
+
+### Walk through it: the inside of one tool
+The SDK handles the protocol. **Your** work is what happens inside the function. The order matters:
+```python
+import re
+
+ORDERS = {"A-1001": {"owner": "asha", "status": "shipped", "card": "****1111"}}
+
+
+def get_order_status(order_id: str, signed_in_user: str) -> dict:
+    if not re.fullmatch(r"[A-Z]-\d{4}", order_id):          # 1. is the input in the right form?
+        return {"error": "order_id must look like A-1001"}
+    order = ORDERS.get(order_id)
+    if order is None or order["owner"] != signed_in_user:   # 2. may this person see it?
+        return {"error": f"no order {order_id} for you"}
+    return {"order_id": order_id, "status": order["status"]}  # 3. only what is needed
+
+
+print(get_order_status("A-1001", "asha"))
+print(get_order_status("A-1001", "ravi"))
+print(get_order_status("1001", "asha"))
+```
+```text
+{'order_id': 'A-1001', 'status': 'shipped'}
+{'error': 'no order A-1001 for you'}
+{'error': 'order_id must look like A-1001'}
+```
+Ravi gets the same answer whether the order does not exist or is not his. The card number is never returned, because nobody asked for it.
+
+**Test this function without MCP and without a model.** It is normal code. Only then connect it, and try it in the Inspector.
+
+**Local or remote?**
+
+| | Local (stdio) | Remote (HTTP) |
+|---|---|---|
+| Runs | On the user's computer | On a server |
+| Good for | A developer's own tools | A team or customers |
+| Sign-in | The rights of the user's computer | OAuth, checked at every call |
+| Updates | Everyone installs by themselves | Once, for all |
 
 ## 7. Need and when to use it
 Build a server when you own a capability that agents need. **Reuse APIM's REST-to-MCP feature** when a REST API already exists. **Avoid** wrapping databases directly.
@@ -70,6 +111,14 @@ TypeScript v2 ships as separate `@modelcontextprotocol/server` and `@modelcontex
 
 ## 10. Architecture patterns and a reference scenario
 ![Animated: Two ways to get an MCP server on Azure](../images/10-12-2.svg)
+
+### Worked failure walkthrough: the server that said nothing
+1. **What happened.** The new server worked on its own. Connected to an application, it gave only "connection failed".
+2. **Why.** A developer had added `print("server started")`. With **stdio**, everything on the standard output is read as a protocol message. This line is not one, so the conversation broke.
+3. **Fix.** Write logs to the *error* output: `print("server started", file=sys.stderr)`, or use the logging module.
+4. **Prevent.** A test that starts the server as a real client does, and asks for the list of tools.
+
+**A second failure: 4 MB in one answer.** `list_products` returned all 12,000 products. The model's context was full, and it forgot the question. **Fix:** at most 20 results, only three fields each, and a note: "There are 11,980 more. Use a filter."
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -111,6 +160,8 @@ Use user-delegated tokens to downstream APIs (not a shared admin key); log every
 ## 17. Further reading
 - modelcontextprotocol.io docs: build a server (verify).
 - Microsoft Learn: Expose REST API in API Management as an MCP server (checked).
+
+- [Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) (official guide, verify).
 
 ## 18. Gaps identified and filled
 **Also covered:** APIM route, user-delegated identity, catalogue.

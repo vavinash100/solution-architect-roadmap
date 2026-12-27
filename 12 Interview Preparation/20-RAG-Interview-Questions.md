@@ -41,6 +41,18 @@ flowchart LR
 
 </details>
 
+### Walk through it: one question with the frame
+**"What is chunking, and how do you choose the size?"**
+
+1. **Define.** "Chunking means cutting documents into pieces that are stored and found one by one."
+2. **Explain.** "Each piece gets a vector for its meaning. For a question we look for the nearest pieces and give only those to the model."
+3. **Trade-off.** "Small pieces are found precisely, but their surroundings are missing. Large ones bring the surroundings, but also noise and cost."
+4. **Example.** "For contracts I cut by clause and add the heading. Then I measured with 50 questions: with fixed pieces of 500 tokens the right one was found in 70 percent of the cases, by clause in 88 percent." *(Use your own numbers here. If you have none, say how you would measure.)*
+
+It takes one minute. Then stop and let them ask.
+
+**If you do not know something:** "I have not used it. From the name I would expect that it does X, and I would check Y first." That is far better than inventing something, and in an interview about *hallucinations* it would be a sad joke.
+
 ## 7. Need and when to use it
 Use for revision after studying the topic documents. **Do not** memorise answers; practise explaining aloud.
 
@@ -70,6 +82,13 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: "We used RAG and it was great"
+1. **The interviewer asks further:** "How did you know that it was great?" Silence. "The users liked it."
+2. **Next:** "What was your worst wrong answer?" "I do not remember any."
+3. **The impression:** either the candidate only watched, or nobody measured.
+4. **Prepare three things** for each project that you mention: one number, one mistake with its reason, and one thing that you would do differently.
+5. **No project yet?** Build a small one in a weekend, with your own 20 documents and 20 questions. Write down which questions fail, and why. This is real experience, and you can talk about it honestly.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -118,6 +137,8 @@ Do not use real company or customer data in practice answers; never share confid
 ## 17. Further reading
 - The linked roadmap documents for each topic
 - Official documentation per service (verify links in those documents)
+
+- Build the small project with [RAG project structure and code walkthrough](../09%20AI%20Foundations%20and%20RAG/13-RAG-Project-Structure-and-Code.md) and measure it with [Advanced retrieval, evaluation and optimisation](../09%20AI%20Foundations%20and%20RAG/12-Advanced-Retrieval-Evaluation-and-Optimisation.md).
 
 ## 18. Gaps identified and filled
 **Also covered:** answer frame, links to study documents, trade-off emphasis.

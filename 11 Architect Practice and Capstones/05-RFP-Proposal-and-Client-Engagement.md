@@ -23,6 +23,8 @@ Pre-sales and consulting architects win or lose work on clarity of scope, honest
 **Plain language.** Understanding what a customer needs, proposing a solution, and agreeing what will and will not be delivered.
 **Technical definition.** *RFP/RFI/RFQ*; *SOW* (statement of work); *assumptions*, *constraints*, *dependencies*; commercial models: fixed price, time and materials, capped T&M, managed service; *SLA*/*SLO* commitments.
 
+**Analogy.** Renovating a kitchen. You say "a new kitchen". The builder thinks of cupboards, and you think of cupboards, floor, light and new pipes. A good offer writes down **what is not included**. It is less friendly on the first day, and it saves the friendship.
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/11-05-1.svg)
 
@@ -41,6 +43,24 @@ flowchart LR
 5. Estimate with ranges, risks and contingencies.
 6. Peer review (security, delivery, commercial).
 7. Submit; manage change requests after award.
+
+### Walk through it: a sentence in the request
+The request says: "The system must be fast and always available."
+
+You cannot build or test this sentence. Turn it into questions, in writing:
+
+| Question | Answer from the customer |
+|---|---|
+| Fast for what? | The search |
+| How fast, and for how many people at once? | Under 2 seconds, 500 people |
+| "Always": also on Sunday at 3 a.m.? | No. 6:00 to 22:00 |
+| What does one hour of downtime cost you? | "We would send people home" |
+
+Now you can write: "95 percent of searches answer in under 2 seconds with 500 users at the same time. Available 99.9 percent of the time between 6:00 and 22:00, measured each month." This can be designed, priced and tested.
+
+**Check the promise with arithmetic.** Your solution uses three services in a row, each with 99.9 percent. Together: 0.999 × 0.999 × 0.999 = **99.7 percent**. You cannot promise 99.9 with this design. Better to find out now.
+
+**Write assumptions as sentences that can be wrong:** "We assume that the customer delivers the product data by 1 March in the agreed format." If this does not happen, you have a reason to talk about time and money.
 
 ## 7. Need and when to use it
 Use for any formal engagement. **Avoid** committing to fixed price on unclear scope without discovery, or promising SLAs the design cannot meet (compute composite SLA first).
@@ -73,6 +93,13 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: "but that was obvious!"
+1. **What happened.** Fixed price, six months. In month five the customer asked: "And when do the ten years of old orders come into the new system?"
+2. **The offer** said nothing about it. The customer thought that it was obvious, and so did the team, in the other direction.
+3. **What now?** Do not argue about who was right. Estimate it, and offer three ways: only two years, all of them later, or all of them now with a change request.
+4. **The cost.** Even with a good solution, six weeks of trust are gone.
+5. **Prevent.** A fixed list for every offer, with yes or no for each: data migration, training, old interfaces, test data, support after the start, languages, accessibility. And a section "**Not included**", which you read aloud together in the meeting.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -119,6 +146,8 @@ Protect customer confidential information; contract terms on data processing, IP
 ## 17. Further reading
 - Microsoft partner and Azure Architecture Center resources (verify)
 - PMI/BABOK guides for requirements (verify)
+
+- [Templates in this repository](../templates/README.md): RFP response and cost estimate.
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.

@@ -23,6 +23,8 @@ Without governance, designs drift; with too much, delivery stalls. Architects ba
 **Plain language.** Light rules and reviews that keep many teams building compatible, safe systems; plus a plan for shortcuts taken.
 **Technical definition.** *ARB*, *principles and standards*, *ADRs*, *fitness functions* (automated checks of architectural properties), *policy as code*, *technical debt* (deliberate/inadvertent, prudent/reckless).
 
+**Analogy.** Traffic rules. Everyone drives on the same side, and nobody needs to ask the police before each journey. Only very large transports need a permit. Good governance works the same way: a few clear rules, automatic checks, and a meeting only for the unusual.
+
 ## 6. How it works
 ![Animated diagram: 6. How it works](../images/11-06-1.svg)
 
@@ -47,6 +49,27 @@ flowchart LR
 **Technology radar:** one page that sorts technologies into *Adopt, Trial, Assess, Hold*. Review it every quarter, and give each entry an owner and a reason. It answers "may we use this?" without a meeting.
 
 **Wardley map:** draw what users need at the top and the parts beneath it, then place each part from left to right by maturity: new idea, custom built, product, commodity. It helps with build or buy: invest on the left where you are different, and buy on the right. Building your own commodity, such as a login system, stands out at once.
+
+### Walk through it: which design needs a meeting?
+A company has 12 teams. Before, every design went to the board, and the waiting time was five weeks. The new rule has three lanes:
+
+| Lane | When | What happens |
+|---|---|---|
+| **Green** | Uses the approved way ("paved road") | Nothing. Automatic checks only |
+| **Yellow** | Something new inside one team | A short decision record, read by one architect within two days |
+| **Red** | Personal data in a new place, a new technology for all, or high cost | 45 minutes with the board |
+
+About 80 percent became green. The board now has time for the difficult cases.
+
+**A rule that is checked by a machine** is better than one in a document. "No service may read another service's database" becomes a test that fails in the pipeline.
+
+### Technical debt, explained with money
+A shortcut is a loan. You get speed today and pay **interest** every month: slower changes, more mistakes. A loan can be sensible, for example to be ready for the Christmas sale. It becomes dangerous when nobody writes it down.
+
+| Item | Interest | Cost to repay | Decision |
+|---|---|---|---|
+| Old payment library | 3 days a month | 10 days | Now: it pays off after four months |
+| Ugly admin page | 1 hour a month | 15 days | Leave it |
 
 ## 7. Need and when to use it
 Use for organisations with several teams or regulated systems. **Avoid** reviews that gate every change or occur after build completion.
@@ -78,6 +101,13 @@ flowchart TB
 ```
 
 </details>
+
+### Worked failure walkthrough: the board that everyone avoided
+1. **What happened.** The board met once a month and wanted 30 pages for each design. Teams began to call their projects "a small change".
+2. **Signal.** Officially there were four designs in a year. In reality, two teams had built two different sign-in systems.
+3. **Why.** The way through the board was more painful than the risk of being caught.
+4. **Fix.** Three lanes, two pages, an answer within a week. The board must also *offer* something: ready-made templates that save the team a week of work.
+5. **Prevent.** Measure the board itself: how long does an answer take, and how many teams come **voluntarily**? If nobody comes by choice, change the board and not the teams.
 
 ## 11. Well-Architected view
 | Pillar | Effect |
@@ -122,6 +152,8 @@ Exceptions are logged with owner, risk and expiry; audits use the decision log.
 ## 17. Further reading
 - 'Building Evolutionary Architectures' (book)
 - Team Topologies (book)
+
+- [Technical debt](https://martinfowler.com/bliki/TechnicalDebt.html) by Martin Fowler and the [Technology Radar](https://www.thoughtworks.com/radar) (Thoughtworks, verify).
 
 ## 18. Gaps identified and filled
 **Verify:** product names, features and links change often; check current official documentation.
