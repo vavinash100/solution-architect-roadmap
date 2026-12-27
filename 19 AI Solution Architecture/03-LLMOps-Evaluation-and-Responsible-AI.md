@@ -1,6 +1,6 @@
 # 03 LLMOps, evaluation and responsible AI
 
-> Information reflects December 2026. **[Added]** topic. Regulatory details change: confirm current law with your legal team (not legal advice).
+> Information reflects December 2026. Regulatory details change: confirm current law with your legal team (not legal advice).
 
 ## 1. Title and learning goals
 - Build an evaluation and release process for LLM features.
@@ -110,4 +110,5 @@ LLMOps; golden dataset; groundedness; LLM-as-judge; drift; red teaming; impact a
 - Microsoft Responsible AI principles; NIST AI RMF (see [AI Security 02](../15%20AI%20Security/02-AI-Security-Frameworks-and-Governance.md)); verify links.
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document.
+This document was written to fill a gap in the roadmap.
+

@@ -1,6 +1,6 @@
 # 01 LLM application architecture and RAG
 
-> Information reflects December 2026. **[Added]** topic. Azure first. Product names in the AI space change often (for example Azure AI Foundry is now called Microsoft Foundry); check current names before building (verify).
+> Information reflects December 2026. Azure first. Product names in the AI space change often (for example Azure AI Foundry is now called Microsoft Foundry); check current names before building (verify).
 
 ## 1. Title and learning goals
 - Describe the parts of an LLM application.
@@ -119,4 +119,4 @@ LLM; token; context window; embedding; vector; hybrid search; reranker; chunk; g
 - Microsoft Learn: Azure AI Search RAG overview (verify); Foundry documentation (verify).
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document; the source folder has security cards only, not application design.
+This document was written to fill a gap in the roadmap.

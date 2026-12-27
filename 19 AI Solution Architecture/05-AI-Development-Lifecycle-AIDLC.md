@@ -1,6 +1,6 @@
 # 05 AIDLC: the AI development lifecycle, two meanings (building AI systems, and building software with AI)
 
-> Information reflects December 2026. Information reflects December 2026. **Web-checked:** AWS's AI-Driven Development Life Cycle (AI-DLC) methodology: three phases (Inception, Construction, Operations), 'Mob Elaboration' and 'Mob Construction' rituals, 'bolts' instead of sprints and 'Units of Work' instead of epics, persistent context stored in the repository, humans making key decisions; NIST SP 800-218A (July 2024) for generative-AI secure development. Part A (lifecycle of ML and LLM systems) is general industry practice and is not a single vendor standard. Tool names marked "verify" were not checked.
+> Information reflects December 2026. **Web-checked:** AWS's AI-Driven Development Life Cycle (AI-DLC) methodology: three phases (Inception, Construction, Operations), 'Mob Elaboration' and 'Mob Construction' rituals, 'bolts' instead of sprints and 'Units of Work' instead of epics, persistent context stored in the repository, humans making key decisions; NIST SP 800-218A (July 2024) for generative-AI secure development. Part A (lifecycle of ML and LLM systems) is general industry practice and is not a single vendor standard. Tool names marked "verify" were not checked.
 
 ## 1. Title and learning goals
 - Explain the two common meanings of 'AIDLC' and which one a conversation means.
@@ -14,7 +14,7 @@
 [01 LLM application architecture and RAG](01-LLM-Application-Architecture-and-RAG.md) and [03 LLMOps, evaluation and responsible AI](03-LLMOps-Evaluation-and-Responsible-AI.md); [DevSecOps 08 Secure SDLC](../10%20DevSecOps/08-Secure-SDLC-and-NIST-SSDF.md).
 
 ## 4. Why
-'AIDLC' is used for two different things, which causes confusion in meetings. A solution architect must know both: how to run projects that *build AI features* (data, models, evaluation, drift) and how teams are starting to *build all software with AI as a teammate*. **[Added]** Each changes roles, risks and what you ask for in a design review.
+'AIDLC' is used for two different things, which causes confusion in meetings. A solution architect must know both: how to run projects that *build AI features* (data, models, evaluation, drift) and how teams are starting to *build all software with AI as a teammate*. Each changes roles, risks and what you ask for in a design review.
 
 ## 5. What it is
 **Two meanings (say which one you mean).**
@@ -256,4 +256,4 @@ Apply [NIST SP 800-218A](https://csrc.nist.gov/pubs/sp/800/218/a/final) (verify 
 - OWASP Top 10 for LLM Applications (genai.owasp.org, verify)
 
 ## 18. Gaps identified and filled
-**[From source]** the author's AI Learning Notes cover LLMOps, evaluation and agents (documents 01–03 in this folder). **[Added]** both meanings of AIDLC, the stage-by-stage AI system lifecycle, AWS AI-DLC phases and rituals, governance gates for AI-written code, links to SSDLC and NIST SP 800-218A.
+**Also covered:** both meanings of AIDLC, the stage-by-stage AI system lifecycle, AWS AI-DLC phases and rituals, governance gates for AI-written code, links to SSDLC and NIST SP 800-218A.

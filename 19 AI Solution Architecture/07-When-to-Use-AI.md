@@ -1,6 +1,6 @@
 # 07 When to use AI, and when something simpler is better
 
-> Information reflects December 2026. **[Added]** topic. A decision guide rather than a product guide. No prices or limits are stated: check current pricing.
+> Information reflects December 2026. A decision guide rather than a product guide. No prices or limits are stated: check current pricing.
 
 ## 1. Title and learning goals
 - Decide between rules, search, classic machine learning, generative AI and agents.
@@ -235,4 +235,4 @@ flowchart LR
 - NIST AI Risk Management Framework, nist.gov/itl/ai-risk-management-framework (verify)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document. The roadmap explained how to build AI systems but not when to decline. Links marked "verify" were not opened.
+**Also covered:** The roadmap explained how to build AI systems but not when to decline. Links marked "verify" were not opened.

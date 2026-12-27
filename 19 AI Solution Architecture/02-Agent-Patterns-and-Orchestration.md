@@ -1,6 +1,6 @@
 # 02 Agent patterns and orchestration
 
-> Information reflects December 2026. **[Added]** topic. Agent frameworks change quickly; names below are examples (verify current status).
+> Information reflects December 2026. Agent frameworks change quickly; names below are examples (verify current status).
 
 ## 1. Title and learning goals
 - Distinguish workflows from agents.
@@ -113,4 +113,5 @@ Agent; workflow; tool; orchestrator; handoff; human-in-the-loop; excessive agenc
 - Anthropic: "Building effective agents" (verify link); OWASP Agentic Top 10; Microsoft Learn agent docs (verify).
 
 ## 18. Gaps identified and filled
-**[Added]** Whole document.
+This document was written to fill a gap in the roadmap.
+

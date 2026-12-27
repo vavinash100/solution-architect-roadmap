@@ -1,9 +1,9 @@
 # 04 The modern AI ecosystem: a tool map for Solution Architects
 
-> Information reflects December 2026. Information reflects December 2026. **[From source]** two infographics you added (Top 6 API Architecture Styles; The Modern AI Ecosystem: Tools). Tool lists change monthly: I did not web-check each product, so names, features and licences marked "verify" must be confirmed before you rely on them. No prices or limits are stated. Companion to [01](01-LLM-Application-Architecture-and-RAG.md), [02](02-Agent-Patterns-and-Orchestration.md) and [03](03-LLMOps-Evaluation-and-Responsible-AI.md).
+> Information reflects December 2026. two infographics you added (Top 6 API Architecture Styles; The Modern AI Ecosystem: Tools). Tool lists change monthly: I did not web-check each product, so names, features and licences marked "verify" must be confirmed before you rely on them. No prices or limits are stated. Companion to [01](01-LLM-Application-Architecture-and-RAG.md), [02](02-Agent-Patterns-and-Orchestration.md) and [03](03-LLMOps-Evaluation-and-Responsible-AI.md).
 
 ## 1. Title and learning goals
-- Place the 100+ tools in your infographic into 11 layers and know what each layer does.
+- Place the 100+ tools into 11 layers and know what each layer does.
 - Choose a tool per layer using architecture criteria, not popularity.
 - Map each layer to Azure, AWS and GCP managed services and spot what the picture leaves out.
 
@@ -14,13 +14,13 @@
 [01 LLM application architecture and RAG](01-LLM-Application-Architecture-and-RAG.md). Helpful: [MCP folder](../16%20MCP/README.md).
 
 ## 4. Why
-The AI tool landscape changes monthly; names go stale, layers do not. An architect who knows the *layers* can evaluate any new tool in minutes: what job does it do, what does it replace, what does it need around it. **[Added]** Your infographic lists tools per layer but not the choosing criteria, the cloud-native equivalents or the non-functional concerns: this document adds them.
+The AI tool landscape changes monthly; names go stale, layers do not. An architect who knows the *layers* can evaluate any new tool in minutes: what job does it do, what does it replace, what does it need around it. A tool map lists tools per layer but not the choosing criteria, the cloud-native equivalents or the non-functional concerns: this document adds them.
 
 ## 5. What it is
 **City analogy (novice).** An AI system is a small city: the **LLM** is the power plant, **embeddings and vector databases** are the library catalogue, **RAG frameworks** are the librarians, **agents** are the workers, **MCP** is the standard plug socket, **memory** is each worker's notebook, **automation** is the bus timetable, **security** is the police and **observability** is the CCTV control room.
 
-**Your infographic's 11 layers [From source], with what each does.**
-| Layer | Job in the system | Tools named in the source image |
+**The 11 layers, with what each does.**
+| Layer | Job in the system | Example tools |
 |---|---|---|
 | LLM | Generates and reasons over text/images/code; hosted API or self-hosted | OpenAI GPT, Anthropic Claude, Google Gemini, Meta Llama, Mistral AI, Cohere, Hugging Face, Ollama, vLLM |
 | Agentic AI | Frameworks to plan, call tools and coordinate several agents | LangGraph, CrewAI, Microsoft AutoGen, Microsoft Agent Framework, LlamaIndex Workflows, AWS Strands Agents, CAMEL, Agno |
@@ -34,7 +34,7 @@ The AI tool landscape changes monthly; names go stale, layers do not. An archite
 | Automation | Run workflows and schedules around AI steps | n8n, Zapier, Make, Microsoft Power Automate, Temporal, Apache Airflow, Prefect, Kestra, Pipedream |
 | Vector database | Store and search embeddings | Pinecone, Weaviate, Qdrant, Milvus, Chroma, pgvector, Elasticsearch, Redis, MongoDB Atlas Vector Search |
 
-**Reading the picture critically [Added].** Some tools appear in several layers (Redis, PostgreSQL, Chroma, LangChain): a tool is a *product*, a layer is a *job*. 'Agentic AI' (frameworks) and 'AI Agent' (platform SDKs/services) overlap; treat the first as orchestration libraries and the second as vendor agent runtimes. 'Automation' mixes no-code tools (Zapier, Make, n8n), durable-execution engines (Temporal) and data orchestrators (Airflow, Prefect, Kestra).
+**Reading the picture critically.** Some tools appear in several layers (Redis, PostgreSQL, Chroma, LangChain): a tool is a *product*, a layer is a *job*. 'Agentic AI' (frameworks) and 'AI Agent' (platform SDKs/services) overlap; treat the first as orchestration libraries and the second as vendor agent runtimes. 'Automation' mixes no-code tools (Zapier, Make, n8n), durable-execution engines (Temporal) and data orchestrators (Airflow, Prefect, Kestra).
 
 ## 6. How it works
 **1. The layers in one request.**
@@ -187,7 +187,7 @@ Treat every tool and MCP server as code that can act: allow-list, least privileg
 - LLM; embedding; vector database; RAG; GraphRAG; agent; orchestration; MCP; guardrails; prompt injection; PII; observability; trace; evaluation; memory (short-term, long-term); durable execution; hybrid search; reranking.
 
 ## 16. Self-check questions and an exercise
-1. Which layers of your infographic does a customer-support chatbot need at minimum?
+1. Which layers does a customer-support chatbot need at minimum?
 2. Why can Redis appear under both Memory and Vector Database?
 3. When would you pick pgvector over a dedicated vector database?
 4. Why log traces from the first prototype?
@@ -205,4 +205,4 @@ Treat every tool and MCP server as code that can act: allow-list, least privileg
 - NIST AI Risk Management Framework (nist.gov/itl/ai-risk-management-framework)
 
 ## 18. Gaps identified and filled
-**[From source]** the 11 layers and about 100 tools in your infographic. **[Added]** layer-by-layer purpose, selection criteria, Azure/AWS/GCP equivalents, critique of overlaps, layers the picture omits (evaluation data, gateway, identity, governance, cost), hands-on and reference architecture. Tools not previously in this learning set (for example Mem0, Zep, Letta, DSPy, GraphRAG, RAGFlow, Helicone, Arize Phoenix, Kestra, Prefect, Zapier, Make, Voyage AI, Sentence Transformers) are placed here at overview level only.
+**Also covered:** layer-by-layer purpose, selection criteria, Azure/AWS/GCP equivalents, critique of overlaps, layers the picture omits (evaluation data, gateway, identity, governance, cost), hands-on and reference architecture. Tools not previously in this learning set (for example Mem0, Zep, Letta, DSPy, GraphRAG, RAGFlow, Helicone, Arize Phoenix, Kestra, Prefect, Zapier, Make, Voyage AI, Sentence Transformers) are placed here at overview level only.

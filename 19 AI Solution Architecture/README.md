@@ -1,6 +1,6 @@
 # AI Solution Architecture: learning path
 
-> Information reflects December 2026. **Added** topic (the source notes covered AI security and MCP, not application design). Product names change quickly: check each "verify" item.
+> Information reflects December 2026. Product names change quickly: check each "verify" item.
 
 | # | Document | Study time |
 |---|---|---|

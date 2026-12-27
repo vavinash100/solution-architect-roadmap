@@ -14,7 +14,7 @@
 [LLM application architecture and RAG](01-LLM-Application-Architecture-and-RAG.md); [Agent patterns](02-Agent-Patterns-and-Orchestration.md); [MCP](../16%20MCP/README.md).
 
 ## 4. Why
-**[Added]** A working agent needs much more than a model: knowledge, tools, orchestration, identity, safety checks, tracing and cost control. Assembling these yourself is slow and easy to get wrong. Foundry provides them as one Azure platform.
+A working agent needs much more than a model: knowledge, tools, orchestration, identity, safety checks, tracing and cost control. Assembling these yourself is slow and easy to get wrong. Foundry provides them as one Azure platform.
 
 ## 5. What it is
 **Plain language.** Azure's workshop for building AI assistants: pick a model, give it your documents and tools, run it safely and watch what it does.
@@ -56,7 +56,7 @@ Tool-call and tool-response guardrail checks were in preview at the time of writ
 | Identity | Microsoft Entra | Dedicated identity per agent | Your app's identity |
 | Choose it when | Standard assistant behaviour | Custom orchestration or framework | You want no agent resource in Foundry |
 
-**Preview and retirement traps [Added]:** some agent features (for example the optimizer and some voice options) are preview. The visual **Workflows** designer was scheduled to retire on 1 December 2026 without a generally available release, and the old Assistants API has been sunset. Check the current migration guidance before using older samples.
+**Preview and retirement traps:** some agent features (for example the optimizer and some voice options) are preview. The visual **Workflows** designer was scheduled to retire on 1 December 2026 without a generally available release, and the old Assistants API has been sunset. Check the current migration guidance before using older samples.
 
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
@@ -169,4 +169,4 @@ Foundry resource and project; prompt agent; hosted agent; Responses API; Foundry
 - learn.microsoft.com/azure/foundry/concepts/capability-reference (verify).
 
 ## 18. Gaps identified and filled
-**[Added]** The whole document: the starter notes had no dedicated Foundry page. Verify before use: feature status (GA or preview), portal naming for governance, SDK method names and AWS/GCP product names.
+**Also covered:** the starter notes had no dedicated Foundry page. Verify before use: feature status (GA or preview), portal naming for governance, SDK method names and AWS/GCP product names.
