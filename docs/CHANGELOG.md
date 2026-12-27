@@ -2,6 +2,12 @@
 
 History of additions and the facts verified against public documentation. Information reflects **December 2026**.
 
+## Logic Apps and scheduled jobs, 27 December 2026
+| Change | Where |
+|---|---|
+| Azure Logic Apps deep dive | Azure Platform Deep Dives 06 |
+| Scheduled and background jobs: timer triggers, Container Apps jobs, Quartz.NET, Hangfire and other options | Azure Platform Deep Dives 07 |
+
 ## Scenario interview questions and diagram refresh, 26 December 2026
 | Change | Where |
 |---|---|
