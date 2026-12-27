@@ -1,5 +1,8 @@
 # 01 AI agents and agentic AI fundamentals
 
+**Step 143 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
+
+
 > Information reflects December 2026. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** sections 4–6 and 15. **Practitioner:** 7–9, 13 and 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[AI and ML Foundations 07](../14%20AI%20and%20ML%20Foundations/07-LLMs-Transformers-Prompting-and-Fine-Tuning.md); [AI Solution Architecture 02](../19%20AI%20Solution%20Architecture/02-Agent-Patterns-and-Orchestration.md).
+**Read first:** [LLMs: transformers, prompting and fine-tuning](../14%20AI%20and%20ML%20Foundations/07-LLMs-Transformers-Prompting-and-Fine-Tuning.md). **Later, to go deeper:** [Agent patterns and orchestration](../19%20AI%20Solution%20Architecture/02-Agent-Patterns-and-Orchestration.md) (step 156).
 
 ## 4. Why
 Notes define agents (perceive, reason, plan, act), list types (rule-based, model-based, goal-based, utility-based, learning), architecture, memory, tool use, monitoring and deployment. Guidance on when not to use autonomy.
@@ -167,3 +170,6 @@ Excessive agency is the main risk ([AI Security 07](../15%20AI%20Security/07-Sec
 
 ## 18. Gaps identified and filled
 **Also covered:** patterns, limits, security link, AI agent compared with agentic AI.
+
+---
+**Previous:** [LLM application architecture and RAG](../19%20AI%20Solution%20Architecture/01-LLM-Application-Architecture-and-RAG.md) · **Next:** [Multi-agent systems](02-Multi-Agent-Systems.md) · [Learning path](../LEARNING-PATH.md)

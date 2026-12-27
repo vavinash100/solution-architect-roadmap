@@ -1,5 +1,8 @@
 # 02 Multi-agent systems
 
+**Step 144 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 3 h
+
+
 > Information reflects December 2026. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
 
 ## 1. Title and learning goals
@@ -121,3 +124,6 @@ Prompt injection can spread between agents; validate messages between agents; re
 
 ## 18. Gaps identified and filled
 **Also covered:** patterns, security, cost control.
+
+---
+**Previous:** [AI agents and agentic AI fundamentals](01-AI-Agents-and-Agentic-AI-Fundamentals.md) · **Next:** [LangChain essentials](03-LangChain-Essentials.md) · [Learning path](../LEARNING-PATH.md)

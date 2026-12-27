@@ -1,5 +1,8 @@
 # 03 LangChain essentials
 
+**Step 145 of 194** · [Stage 10: Agents and AI architecture](../LEARNING-PATH.md#stage-10-agents-and-ai-architecture) · about 4 h
+
+
 > Information reflects December 2026. Azure first. Agent frameworks change fast: every API shown is a sketch (verify against current docs).
 
 ## 1. Title and learning goals
@@ -111,3 +114,6 @@ Community integrations are third-party code: review dependencies; do not pass se
 
 ## 18. Gaps identified and filled
 **Also covered:** version caveats, alternatives, security.
+
+---
+**Previous:** [Multi-agent systems](02-Multi-Agent-Systems.md) · **Next:** [LangGraph: stateful agent workflows](04-LangGraph-Stateful-Agent-Workflows.md) · [Learning path](../LEARNING-PATH.md)
