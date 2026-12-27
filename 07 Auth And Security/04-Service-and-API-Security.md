@@ -1,5 +1,8 @@
 # 04 Service and API security (zero trust, mTLS, secrets)
 
+**Step 56 of 194** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[03 OAuth/OIDC](03-OAuth2-OIDC-and-Access-Control.md); [Microservices 07 Service mesh](../08%20Microservices/07-Service-Mesh.md).
+**Read first:** [OAuth 2.0, OIDC, access control](03-OAuth2-OIDC-and-Access-Control.md). **Later, to go deeper:** [Service mesh](../08%20Microservices/07-Service-Mesh.md) (step 94).
 
 ## 4. Why
 Internal networks are not safe; attackers move laterally using stolen credentials. Long-lived shared secrets are the most common weak point.
@@ -113,3 +116,6 @@ Zero trust; mTLS; HMAC; SPIFFE; managed identity; secret rotation; lateral movem
 **Also covered:** Rotation automation, identity-per-service, scanning.
 
 **See also:** [06 methods compared, including HMAC signing and mutual TLS](06-SSO-SAML-OAuth2-OIDC-JWT-and-API-Keys-Explained.md) and [Cloud 13 gateways](../01%20Cloud%20Architecture%20Foundations/13-Traffic-Management-Load-Balancing-Gateways-and-Networking-Primer.md).
+
+---
+**Previous:** [Authentication protocols compared](09-Auth-Protocols-Compared.md) · **Next:** [Web attack vectors and defences](05-Web-Attack-Vectors-and-Defences.md) · [Learning path](../LEARNING-PATH.md)

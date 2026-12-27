@@ -1,5 +1,8 @@
 # 01 Hashing, encryption and key management
 
+**Step 44 of 194** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 3 h
+
+
 > Information reflects December 2026. Azure first.
 
 ## 1. Title and learning goals
@@ -11,7 +14,7 @@
 - **Novice:** 4–6, 15. **Practitioner:** 7–9, 13, 16. **Architect:** 10–14.
 
 ## 3. Prerequisites
-[System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md). Next: [02 Sessions vs JWTs](02-Sessions-vs-JWTs.md).
+[System Design 17 Security](../05%20System%20Design%20Concepts/17-Security-and-Trust-Boundaries.md).
 
 ## 4. Why
 Wrong primitives cause breaches: fast hashes for passwords, home-made crypto, keys stored beside data. Most failures are key management, not algorithms.
@@ -123,3 +126,6 @@ Hash; salt; pepper; Argon2id; AES-GCM; nonce; KEK; DEK; HSM; envelope encryption
 
 ## 18. Gaps identified and filled
 **Also covered:** Rotation/recovery, CMK governance, nonce rules.
+
+---
+**Previous:** [Requests, responses, pagination](../06%20API%20Design/03-Requests-Responses-and-Pagination.md) · **Next:** [Sessions vs JWTs](02-Sessions-vs-JWTs.md) · [Learning path](../LEARNING-PATH.md)

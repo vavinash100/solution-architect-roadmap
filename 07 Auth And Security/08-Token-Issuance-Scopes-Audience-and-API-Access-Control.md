@@ -1,5 +1,8 @@
 # 08 Token issuance, scopes, audience validation and controlling who can call which API
 
+**Step 54 of 194** · [Stage 4: APIs, identity and security](../LEARNING-PATH.md#stage-4-apis-identity-and-security) · about 5 h
+
+
 > Information reflects December 2026. Azure (Microsoft Entra ID) first. All IDs, secrets and tokens below are placeholders.
 
 ## 1. Title and learning goals
@@ -364,3 +367,6 @@ Audience; issuer; scope; app role; delegated permission; application permission;
 **Also covered:** issuance step by step, audience format, scope and role design, .NET and gateway code, API-to-API flows, access models for one, some or all APIs, and a failure walkthrough. The code has not been compiled or run against a tenant; test it and check current package versions.
 
 **See also:** [09 Protocols compared](09-Auth-Protocols-Compared.md) and [Microservices 09](../08%20Microservices/09-Microservices-on-App-Service-Gateway-APIM-and-Service-to-Service-Auth.md).
+
+---
+**Previous:** [Tokens: access, ID, refresh and silent authentication](07-Tokens-Access-ID-Refresh-and-Silent-Authentication.md) · **Next:** [Authentication protocols compared](09-Auth-Protocols-Compared.md) · [Learning path](../LEARNING-PATH.md)
