@@ -119,6 +119,7 @@ C4; ADR; HLD; LLD; quality attribute; stakeholder; risk register; assumption; co
 **Answers.** 1) Context, decision, alternatives, consequences. 2) Container. 3) Lead with outcome, cost, risk. Exercise: compare Service Bus and Event Hubs against ordering, throughput and cost.
 
 ## 17. Further reading
+- [Architecture templates in this repository](../templates/README.md)
 - c4model.com; adr.github.io; Azure Architecture Center (verify all).
 
 ## 18. Gaps identified and filled

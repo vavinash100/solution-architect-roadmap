@@ -170,16 +170,16 @@ flowchart LR
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
-| Serverless containers (apps) | Azure Container Apps | AWS App Runner, ECS on Fargate | Cloud Run | Knative, Fly.io, Render |
+| Serverless containers (apps) | Azure Container Apps | Amazon ECS Express Mode, ECS on Fargate | Cloud Run | Knative, Fly.io, Render |
 | Managed Kubernetes | AKS | EKS | GKE | OpenShift, Rancher |
 | Containerised jobs | Container Apps jobs, Azure Batch | ECS tasks, AWS Batch, Fargate | Cloud Run jobs, Batch | Kubernetes Jobs, Argo Workflows |
 | Event-driven scaling | KEDA built in | Application Auto Scaling with SQS metrics, Lambda event sources | Cloud Run concurrency and min/max instances | KEDA on any Kubernetes |
-| Microservice runtime APIs | Dapr in Container Apps | App Mesh, Dapr on EKS | Dapr on GKE | Dapr |
+| Microservice runtime APIs | Dapr in Container Apps | ECS Service Connect, Dapr on EKS | Dapr on GKE | Dapr |
 | Container registry | Azure Container Registry | ECR | Artifact Registry | Harbor, GitHub Container Registry |
 | Secrets and identity | Managed identity, Key Vault references | IAM task roles, Secrets Manager | Service accounts, Secret Manager | Vault |
 | Ingress and edge | Built-in ingress + Front Door / Application Gateway | ALB, CloudFront | Cloud Run URLs + global load balancer | NGINX, Envoy |
 
-**Choose Azure Container Apps** as the default for new containerised services on Azure when Kubernetes control is not required. **Choose AKS** for platform teams that need Kubernetes features or portability across clusters. **Choose AWS App Runner or ECS Fargate / GCP Cloud Run** for the same serverless-container job on those clouds (Cloud Run is the closest equivalent). Keep apps portable by using standard containers, 12-factor configuration and Dapr/open APIs.
+**Choose Azure Container Apps** as the default for new containerised services on Azure when Kubernetes control is not required. **Choose AKS** for platform teams that need Kubernetes features or portability across clusters. **Choose Amazon ECS Express Mode or ECS Fargate / GCP Cloud Run** for the same serverless-container job on those clouds (Cloud Run is the closest equivalent). Keep apps portable by using standard containers, 12-factor configuration and Dapr/open APIs.
 
 ## 9. How to use it (hands-on, Azure first)
 1. **Create the environment** (CLI sketch; verify extension and flags):
@@ -202,7 +202,7 @@ az containerapp create -n hello -g rg-aca-demo --environment aca-env \
 8. **Dapr (optional):** enable Dapr on two apps; call one from the other by app id; add a pub/sub component bound to Service Bus.
 9. **Job:** create a scheduled job with a cron expression; check execution history.
 10. **Observe:** query Log Analytics for console logs and system logs; add an alert on restart count and 5xx.
-- AWS equivalent: App Runner or ECS Fargate service + SQS auto scaling. GCP: Cloud Run service with min instances 0 + Pub/Sub trigger.
+- AWS equivalent: ECS Express Mode or an ECS Fargate service + SQS auto scaling. GCP: Cloud Run service with min instances 0 + Pub/Sub trigger.
 
 ## 10. Architecture patterns and a reference scenario
 **Reference scenario: microservices platform without Kubernetes admin.**

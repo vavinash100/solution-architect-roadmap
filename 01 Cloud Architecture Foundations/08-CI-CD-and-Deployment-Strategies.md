@@ -39,6 +39,9 @@ flowchart LR
 
 </details>
 
+### In short: Managed DevOps Pools
+Build agents need patching, scaling and private network access. **Managed DevOps Pools** let Azure run agents for Azure DevOps inside your network settings, so that you do not maintain virtual machines yourself. Use Microsoft-hosted agents when builds need no private access, and self-hosted agents only for special hardware or software.
+
 ## 7. Need and when to use it
 Always. Canary/blue-green for high-risk or high-traffic services.
 
@@ -61,8 +64,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: azure/login@v2
+      - uses: actions/checkout@v7
+      - uses: azure/login@v3
         with: { client-id: ${{ vars.AZURE_CLIENT_ID }}, tenant-id: ${{ vars.AZURE_TENANT_ID }}, subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }} }
       - run: az deployment group create -g rg-app -f main.bicep
 ```
