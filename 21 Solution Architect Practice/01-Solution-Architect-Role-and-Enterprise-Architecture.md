@@ -1,5 +1,8 @@
 # 01 The Solution Architect role and enterprise architecture (TOGAF)
 
+**Step 22 of 194** · [Stage 2: Core Azure](../LEARNING-PATH.md#stage-2-core-azure) · about 3 h
+
+
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
@@ -108,3 +111,5 @@ Risk register, security review checkpoints, compliance mapping are standard arte
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
 
+---
+**Previous:** [Architecture documentation and stakeholder skills](../01%20Cloud%20Architecture%20Foundations/12-Architecture-Documentation-and-Stakeholder-Skills.md) · **Next:** [Azure governance: management groups, Policy, RBAC and ARM internals](../01%20Cloud%20Architecture%20Foundations/17-Azure-Governance-Policy-RBAC-and-ARM-Internals.md) · [Learning path](../LEARNING-PATH.md)

@@ -1,5 +1,8 @@
 # 05 Azure certifications and career roadmap
 
+**Step 174 of 194** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 2 h
+
+
 > Information reflects December 2026. Certification names, codes and prerequisites change often (exams are retired and replaced): verify every item on Microsoft Learn before booking. Not career advice. Information reflects December 2026.
 
 ## 1. Title and learning goals
@@ -117,3 +120,8 @@ Exam integrity rules; do not use cheating material.
 
 ## 18. Gaps identified and filled
 **Also covered:** marked for verification because exams change.
+
+---
+**Stage 11 checkpoint.** Present one capstone in 15 minutes, using the templates, to someone who will challenge it.
+
+**Previous:** [Capstone C worked answer: B2B SaaS analytics](11-Capstone-C-Worked-Answer-B2B-SaaS-Analytics.md) · **Next:** [System design for AI apps: scaling, caching, deployment and interview guide](../20%20AI%20Systems%20Design%20and%20Guardrails/03-System-Design-Interview-for-AI-Apps.md) · [Learning path](../LEARNING-PATH.md)

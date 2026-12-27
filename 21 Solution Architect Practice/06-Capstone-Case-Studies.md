@@ -1,5 +1,8 @@
 # 06 Capstone case studies: three architecture packs
 
+**Step 170 of 194** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 8 h
+
+
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
@@ -124,3 +127,5 @@ Use fictional data only; do not use real customer information in practice packs.
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
 
+---
+**Previous:** [Architecture governance and technical debt](04-Architecture-Governance-and-Technical-Debt.md) · **Next:** [Capstone A worked answer: retailer modernisation](09-Capstone-A-Worked-Answer-Retailer-Modernisation.md) · [Learning path](../LEARNING-PATH.md)

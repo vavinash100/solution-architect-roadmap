@@ -1,5 +1,8 @@
 # 04 Architecture governance and technical debt
 
+**Step 169 of 194** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
+
+
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
@@ -116,3 +119,5 @@ Exceptions are logged with owner, risk and expiry; audits use the decision log.
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap.
 
+---
+**Previous:** [RFPs, proposals and client engagement](03-RFP-Proposal-and-Client-Engagement.md) · **Next:** [Capstone case studies: three architecture packs](06-Capstone-Case-Studies.md) · [Learning path](../LEARNING-PATH.md)

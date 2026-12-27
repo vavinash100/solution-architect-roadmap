@@ -1,5 +1,8 @@
 # 02 Business case, TCO and estimation
 
+**Step 166 of 194** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 3 h
+
+
 > Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
@@ -111,3 +114,6 @@ Treat commercial data as confidential; mark pricing sources and dates.
 
 ## 18. Gaps identified and filled
 **Also covered:** no prices are stated by design.
+
+---
+**Previous:** [Microsoft Foundry: the platform for AI apps and agents](../19%20AI%20Solution%20Architecture/06-Microsoft-Foundry-Platform.md) · **Next:** [Microsoft licensing, agreements and commercial models](08-Microsoft-Licensing-Agreements-and-Commercial-Models.md) · [Learning path](../LEARNING-PATH.md)

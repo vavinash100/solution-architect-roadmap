@@ -1,5 +1,8 @@
 # 10 Capstone B worked answer: regulated document assistant
 
+**Step 172 of 194** · [Stage 11: Architect practice and capstones](../LEARNING-PATH.md#stage-11-architect-practice-and-capstones) · about 4 h
+
+
 > Information reflects December 2026. Azure first. This is **one good answer, not the only one**. The customer is fictional and every number is a stated assumption. This is a design exercise, not legal or clinical advice.
 
 ## 1. Title and learning goals
@@ -170,3 +173,6 @@ RAG; groundedness; citation; DPIA (data protection impact assessment); prompt in
 
 ## 18. Gaps identified and filled
 This document was written to fill a gap in the roadmap: the capstones had no worked answers.
+
+---
+**Previous:** [Capstone A worked answer: retailer modernisation](09-Capstone-A-Worked-Answer-Retailer-Modernisation.md) · **Next:** [Capstone C worked answer: B2B SaaS analytics](11-Capstone-C-Worked-Answer-B2B-SaaS-Analytics.md) · [Learning path](../LEARNING-PATH.md)
