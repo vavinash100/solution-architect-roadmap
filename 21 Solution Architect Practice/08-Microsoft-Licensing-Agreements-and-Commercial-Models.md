@@ -1,6 +1,6 @@
 # 08 Microsoft licensing and commercial models for architects: EA, MCA, CSP, Azure Hybrid Benefit, reservations and MACC
 
-> Information reflects December 2026. Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft is gradually moving Enterprise Agreement customers to the Microsoft Customer Agreement; Software Assurance benefits including Azure Hybrid Benefit are not available in CSP and are not a standard MCA-E feature; Azure reservation exchanges for savings-plan-eligible services end on 1 February 2027; reservations and savings plans are not refunded for unused term. **Commercial terms change frequently and vary by country, segment and negotiation. Nothing here is pricing or legal advice: confirm every term with your Microsoft account team or licensing partner, and take professional advice on contracts.** No prices or discount percentages are stated.
+> Information reflects December 2026. **Web-checked (Dec 2026):** Microsoft is gradually moving Enterprise Agreement customers to the Microsoft Customer Agreement; Software Assurance benefits including Azure Hybrid Benefit are not available in CSP and are not a standard MCA-E feature; Azure reservation exchanges for savings-plan-eligible services end on 1 February 2027; reservations and savings plans are not refunded for unused term. **Commercial terms change frequently and vary by country, segment and negotiation. Nothing here is pricing or legal advice: confirm every term with your Microsoft account team or licensing partner, and take professional advice on contracts.** No prices or discount percentages are stated.
 
 ## 1. Title and learning goals
 - Explain the agreement types (EA, MCA-E, CSP, pay-as-you-go) and who is in the room for each.
@@ -14,7 +14,7 @@
 [02 Business case, TCO and estimation](02-Business-Case-TCO-and-Estimation.md) and [Cloud 10 Cost management and FinOps](../01%20Cloud%20Architecture%20Foundations/10-Cost-Management-and-FinOps.md).
 
 ## 4. Why
-Architects are asked commercial questions constantly: 'can we reuse our SQL licences?', 'why is this VM twice the price?', 'should we commit?'. Getting these wrong turns a good technical design into an expensive one, and the levers often require a design change rather than a procurement conversation. **[Added]** Licensing was almost absent from this learning set and it is one of the clearest differentiators between a senior and a mid-level architect in a Microsoft shop.
+Architects are asked commercial questions constantly: 'can we reuse our SQL licences?', 'why is this VM twice the price?', 'should we commit?'. Getting these wrong turns a good technical design into an expensive one, and the levers often require a design change rather than a procurement conversation. Licensing was almost absent from this learning set and it is one of the clearest differentiators between a senior and a mid-level architect in a Microsoft shop.
 
 ## 5. What it is
 **Mobile-contract analogy (novice).** *Pay-as-you-go* is a prepaid SIM: no commitment, highest unit price. An *Enterprise Agreement* is a three-year contract with a big upfront commitment and the best rates. *CSP* is buying through a reseller who handles billing and support. *Reservations and savings plans* are like paying a year ahead for a cheaper monthly rate: you save, but you cannot get the money back if you stop using it.
@@ -231,4 +231,4 @@ Keep commercial documents and licence inventories in a controlled location: they
 - FinOps Foundation framework (finops.org) and the Microsoft FinOps toolkit (verify)
 
 ## 18. Gaps identified and filled
-**[From source]** cost appeared in Cloud 10 and SA Practice 02 as FinOps and TCO, with Azure Hybrid Benefit and Enterprise Agreement mentioned once each. **[Added]** the agreement types and their consequences, the full lever set with the catches, the stacking rules, the architect's cost conversation in order, the licensing questions that are really architecture questions, the February 2027 exchange change, and a commercial section template for a design.
+**Also covered:** the agreement types and their consequences, the full lever set with the catches, the stacking rules, the architect's cost conversation in order, the licensing questions that are really architecture questions, the February 2027 exchange change, and a commercial section template for a design.

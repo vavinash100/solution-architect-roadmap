@@ -1,6 +1,6 @@
 # 06 Capstone case studies: three architecture packs
 
-> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Not legal, financial or career advice; verify exam codes and framework versions.
+> Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
 - Produce a full architecture pack: requirements, context and container diagrams, ADRs, WAF review, risks.
@@ -120,4 +120,5 @@ Use fictional data only; do not use real customer information in practice packs.
 - System Design 20 ticketing capstone
 
 ## 18. Gaps identified and filled
-**[Added]** whole document.
+This document was written to fill a gap in the roadmap.
+

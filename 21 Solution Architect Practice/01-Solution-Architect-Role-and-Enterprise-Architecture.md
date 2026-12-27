@@ -1,6 +1,6 @@
 # 01 The Solution Architect role and enterprise architecture (TOGAF)
 
-> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Not legal, financial or career advice; verify exam codes and framework versions.
+> Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
 - Distinguish solution, enterprise, technical and domain architects.
@@ -106,4 +106,5 @@ Risk register, security review checkpoints, compliance mapping are standard arte
 - Microsoft Cloud Adoption Framework
 
 ## 18. Gaps identified and filled
-**[Added]** whole document.
+This document was written to fill a gap in the roadmap.
+

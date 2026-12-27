@@ -1,6 +1,6 @@
 # 02 Business case, TCO and estimation
 
-> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Not legal, financial or career advice; verify exam codes and framework versions.
+> Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
 - Build a total cost of ownership (TCO) comparison without inventing prices.
@@ -110,4 +110,4 @@ Treat commercial data as confidential; mark pricing sources and dates.
 - FinOps Foundation framework
 
 ## 18. Gaps identified and filled
-**[Added]** whole document; no prices are stated by design.
+**Also covered:** no prices are stated by design.

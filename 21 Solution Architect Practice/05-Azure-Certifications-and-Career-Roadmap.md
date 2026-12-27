@@ -1,6 +1,6 @@
 # 05 Azure certifications and career roadmap
 
-> Information reflects December 2026. **[Added]** topic. Certification names, codes and prerequisites change often (exams are retired and replaced): verify every item on Microsoft Learn before booking. Not career advice. Information reflects December 2026.
+> Information reflects December 2026. Certification names, codes and prerequisites change often (exams are retired and replaced): verify every item on Microsoft Learn before booking. Not career advice. Information reflects December 2026.
 
 ## 1. Title and learning goals
 - Map certifications to this roadmap.
@@ -116,4 +116,4 @@ Exam integrity rules; do not use cheating material.
 - aws.amazon.com/certification (verify)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document; marked for verification because exams change.
+**Also covered:** marked for verification because exams change.

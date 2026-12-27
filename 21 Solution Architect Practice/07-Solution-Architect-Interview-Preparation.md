@@ -1,6 +1,6 @@
 # 07 Solution Architect interview preparation
 
-> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Not legal, financial or career advice; verify exam codes and framework versions.
+> Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
 - Answer scenario, behavioural and design questions as an architect.
@@ -110,4 +110,5 @@ Do not disclose confidential details from current or past employers.
 - 'Designing Data-Intensive Applications' (book)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document.
+This document was written to fill a gap in the roadmap.
+

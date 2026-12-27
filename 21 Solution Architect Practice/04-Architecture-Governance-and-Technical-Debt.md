@@ -1,6 +1,6 @@
 # 04 Architecture governance and technical debt
 
-> Information reflects December 2026. **[Added]** topic: identified as missing for the Solution Architect path (not in the source notes). Not legal, financial or career advice; verify exam codes and framework versions.
+> Information reflects December 2026. Not legal, financial or career advice; verify exam codes and framework versions.
 
 ## 1. Title and learning goals
 - Run an architecture review board (ARB) that helps rather than blocks.
@@ -109,4 +109,5 @@ Exceptions are logged with owner, risk and expiry; audits use the decision log.
 - Team Topologies (book)
 
 ## 18. Gaps identified and filled
-**[Added]** whole document.
+This document was written to fill a gap in the roadmap.
+
