@@ -23,14 +23,14 @@ The AI tool landscape changes monthly; names go stale, layers do not. An archite
 | Layer | Job in the system | Example tools |
 |---|---|---|
 | LLM | Generates and reasons over text/images/code; hosted API or self-hosted | OpenAI GPT, Anthropic Claude, Google Gemini, Meta Llama, Mistral AI, Cohere, Hugging Face, Ollama, vLLM |
-| Agentic AI | Frameworks to plan, call tools and coordinate several agents | LangGraph, CrewAI, Microsoft AutoGen, Microsoft Agent Framework, LlamaIndex Workflows, AWS Strands Agents, CAMEL, Agno |
+| Agentic AI | Frameworks to plan, call tools and coordinate several agents | LangGraph, CrewAI, Microsoft Agent Framework, LlamaIndex Workflows, AWS Strands Agents, CAMEL, Agno |
 | RAG | Ground answers in your data: load, chunk, retrieve, generate | LangChain, LlamaIndex, Haystack, DSPy, RAGFlow, GraphRAG, Unstructured, EmbedChain |
 | Embedding | Turn text into vectors for similarity search | OpenAI Embeddings, Cohere Embed, Voyage AI, Sentence Transformers, BGE, Google Vertex AI Embeddings, Azure OpenAI Embeddings |
 | MCP | Standard way for models to use tools and data | MCP SDK, FastMCP, MCP Registry, GitHub, Slack, PostgreSQL, Google Drive and Filesystem MCP servers |
 | AI Security | Guardrails: filter inputs/outputs, detect injection, PII, jailbreaks | NVIDIA NeMo Guardrails, Guardrails AI, Microsoft Presidio, Lakera Guard, Prompt Security, Protect AI, Azure AI Content Safety, AWS Bedrock Guardrails |
 | Observability | Trace, evaluate and monitor LLM calls and agents | LangSmith, Langfuse, Arize Phoenix, Weights & Biases Weave, TruLens, Ragas, Promptfoo, Helicone |
 | Memory | Remember across turns and sessions | Mem0, Zep, Letta, LangGraph memory, Redis, PostgreSQL, Neo4j, Chroma |
-| AI Agent | Build and host agents on a platform SDK | OpenAI Agents SDK, LangChain Agents, PydanticAI, Semantic Kernel, Google ADK, AWS Bedrock Agents, Microsoft Foundry Agent Service |
+| AI Agent | Build and host agents on a platform SDK | OpenAI Agents SDK, LangChain Agents, PydanticAI, Semantic Kernel, Google ADK, Amazon Bedrock AgentCore, Microsoft Foundry Agent Service |
 | Automation | Run workflows and schedules around AI steps | n8n, Zapier, Make, Microsoft Power Automate, Temporal, Apache Airflow, Prefect, Kestra, Pipedream |
 | Vector database | Store and search embeddings | Pinecone, Weaviate, Qdrant, Milvus, Chroma, pgvector, Elasticsearch, Redis, MongoDB Atlas Vector Search |
 
@@ -116,7 +116,7 @@ flowchart TD
 | Capability | Azure | AWS | GCP | Other / open source |
 |---|---|---|---|---|
 | LLM access | Microsoft Foundry models (Azure OpenAI and partner models, verify catalogue) | Amazon Bedrock | Vertex AI Model Garden | OpenAI and Anthropic APIs, Hugging Face, Ollama, vLLM self-hosted |
-| Agent frameworks and runtimes | Semantic Kernel, Microsoft Agent Framework, AutoGen lineage, Microsoft Foundry Agent Service | Strands Agents, Bedrock Agents, AgentCore (verify) | Agent Development Kit (ADK), Vertex AI Agent Builder | LangGraph, CrewAI, LlamaIndex Workflows, PydanticAI, OpenAI Agents SDK |
+| Agent frameworks and runtimes | Semantic Kernel, Microsoft Agent Framework, AutoGen lineage, Microsoft Foundry Agent Service | Strands Agents, Amazon Bedrock AgentCore | Agent Development Kit (ADK), Gemini Enterprise Agent Platform (formerly Vertex AI) | LangGraph, CrewAI, LlamaIndex Workflows, PydanticAI, OpenAI Agents SDK |
 | RAG and search | Azure AI Search, Document Intelligence, Foundry IQ (verify) | Bedrock Knowledge Bases, OpenSearch, Kendra (verify) | Vertex AI Search, RAG Engine (verify) | LangChain, LlamaIndex, Haystack, DSPy, RAGFlow, GraphRAG |
 | Embeddings | Azure OpenAI embeddings | Titan Embeddings, Cohere on Bedrock | Vertex AI embeddings | Voyage AI, Cohere Embed, BGE, Sentence Transformers |
 | Vector database | Azure AI Search, Cosmos DB vector search, PostgreSQL pgvector, Azure Managed Redis | OpenSearch Serverless, Aurora/RDS pgvector, MemoryDB, S3 Vectors (verify) | Vertex AI Vector Search, AlloyDB/Cloud SQL pgvector, Memorystore | Pinecone, Weaviate, Qdrant, Milvus, Chroma, Elasticsearch, MongoDB Atlas |
@@ -196,7 +196,7 @@ Treat every tool and MCP server as code that can act: allow-list, least privileg
 
 **Exercise.** Draw the layer diagram for an HR policy assistant, pick one Azure-native and one open-source option per layer, and list three risks with mitigations.
 
-**Answers.** 1) LLM, embedding + vector store (if grounded), orchestration, guardrails, observability; memory and MCP optional. 2) It is a product serving different jobs: cache and session store vs vector index. 3) Modest data volume already in PostgreSQL, wanting one system, transactions and simple operations. 4) Debugging, cost and quality baselines all need traces; retrofitting is painful. 5) Frameworks are libraries you host (LangGraph, CrewAI); platforms are vendor-run agent runtimes (Bedrock Agents, Foundry Agent Service). 6) Evaluation/test data, identity and access control, data governance (Purview), cost management, model gateway. Exercise: see reference scenario; risks: injection, data leakage, stale index.
+**Answers.** 1) LLM, embedding + vector store (if grounded), orchestration, guardrails, observability; memory and MCP optional. 2) It is a product serving different jobs: cache and session store vs vector index. 3) Modest data volume already in PostgreSQL, wanting one system, transactions and simple operations. 4) Debugging, cost and quality baselines all need traces; retrofitting is painful. 5) Frameworks are libraries you host (LangGraph, CrewAI); platforms are vendor-run agent runtimes (Amazon Bedrock AgentCore, Foundry Agent Service). 6) Evaluation/test data, identity and access control, data governance (Purview), cost management, model gateway. Exercise: see reference scenario; risks: injection, data leakage, stale index.
 
 ## 17. Further reading
 - Microsoft: Microsoft Foundry, Azure AI Search and Content Safety documentation (learn.microsoft.com, verify)

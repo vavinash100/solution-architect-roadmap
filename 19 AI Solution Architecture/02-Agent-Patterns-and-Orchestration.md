@@ -49,7 +49,7 @@ Use an agent when steps cannot be predicted. **Use a workflow** when they can: c
 ## 8. Alternatives comparison
 | Capability | Azure | AWS | GCP | Other |
 |---|---|---|---|---|
-| Agent service | Foundry Agent Service (verify) | Bedrock Agents / AgentCore (verify) | Vertex AI Agent Builder (verify) | self-hosted |
+| Agent service | Foundry Agent Service (verify) | Amazon Bedrock AgentCore | Gemini Enterprise Agent Platform (formerly Vertex AI) | self-hosted |
 | Frameworks | Microsoft Agent Framework (verify), Semantic Kernel | Strands (verify) | ADK (verify) | LangGraph, others |
 | Tool protocol | MCP (APIM as gateway) | MCP | MCP | MCP |
 | Durable workflows | Durable Functions, Logic Apps | Step Functions | Workflows | Temporal |
